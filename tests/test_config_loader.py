@@ -89,12 +89,13 @@ def test_relative_data_dir_is_under_repo_root(tmp_path: Path) -> None:
 
 
 def test_expand_path_variants(tmp_path: Path) -> None:
-    env = {"USERPROFILE": "C:/Users/test", "FOO": "bar"}
+    profile = tmp_path / "Users" / "test"  # absolute on every OS (a bare "C:/..." is relative on Linux)
+    env = {"USERPROFILE": str(profile), "FOO": "bar"}
     base = tmp_path
-    assert loader.expand_path("%USERPROFILE%/x", base=base, env=env) == Path("C:/Users/test/x")
+    assert loader.expand_path("%USERPROFILE%/x", base=base, env=env) == profile / "x"
     assert loader.expand_path("${FOO}/y", base=base, env=env) == base / "bar" / "y"
     assert loader.expand_path("$FOO", base=base, env=env) == base / "bar"
-    assert loader.expand_path("%userprofile%/z", base=base, env=env) == Path("C:/Users/test/z")
+    assert loader.expand_path("%userprofile%/z", base=base, env=env) == profile / "z"
     # Linux: %USERPROFILE% falls back to $HOME.
     home = tmp_path / "home-u"
     assert loader.expand_path("%USERPROFILE%/d", base=base, env={"HOME": str(home)}) == home / "d"

@@ -84,7 +84,7 @@ okunana kadar karar verilmez). Gizlenen ilanlar gerekçeleriyle birlikte **Elene
   yapay zekâ sağlayıcısı, veri klasörü, platformlar, fiyat, bütçe, yıl ve kilometre sınırları, markalar
   ve favoriler, riskli kombinasyonlar, boya kuralları, Gözcü eşleştirmesi, zamanlama ve Telegram. Tüm
   ayarlar daha sonra Ayarlar sayfasından değiştirilebilir.
-- **Gözcü Chrome eklentisi:** açık ilanı ya da arama sonuçları sayfasını tek tıkla uygulamaya gönderir;
+- **Gözcü Chrome eklentisi:** açık ilanı ya da arama sonuçları sayfasını tek tıklamayla uygulamaya gönderir;
   Gözcü modunda kullanıcının seçtiği arama sekmelerini belirli aralıklarla ve yalnızca etkin saatlerde
   yeniler.
 - **Pazarlık desteği:** FIRSAT, ALINIR ve ARA kararlarında açılış teklifi ve hedef fiyat önerisi.
@@ -159,7 +159,7 @@ kullanmadan systemd ile kurulum: kurulum rehberi, bölüm 4.
 Bağlantı kurulmamışsa eklenti gönderimleri `İndirilenler\Kelepir\gelen\` klasörüne kaydeder; uygulama bu
 klasörü izler.
 
-- **Tek tıkla gönderme** (Alt+Shift+K): sayfa metni, ekran görüntüleri, ilan fotoğrafları ve ekspertiz
+- **Tek tıklamayla gönderme** (Alt+Shift+K): sayfa metni, ekran görüntüleri, ilan fotoğrafları ve ekspertiz
   PDF'i. Arama sonuçları sayfasında her ilan bir satır olarak alınır.
 - **Gözcü modu** (isteğe bağlı): yalnızca sahibinden ve arabam'da, kullanıcının "Bu sekmeyi izle" ile
   seçtiği arama sekmelerini belirli aralıklarla (varsayılan 20 dakika) ve etkin saatlerde yeniler.

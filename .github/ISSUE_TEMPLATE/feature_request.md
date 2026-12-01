@@ -1,25 +1,25 @@
 ---
 name: Özellik isteği
-about: Yeni bir özellik ya da iyileştirme öner
+about: Yeni bir özellik ya da iyileştirme önerin
 title: ""
 labels: enhancement
 assignees: ""
 ---
 
 > **Uyarı:** Kişisel veri, API anahtarı, token, eşleşme kodu ya da telefon numarası görünen gerçek ilan
-> ekran görüntüsü **yapıştırma**.
+> ekran görüntüsü **paylaşmayın**.
 >
-> Not: sahibinden.com / arabam.com'a sunucudan istek atan, doğrulama/bot korumasını aşan ya da hesap
+> Not: sahibinden.com / arabam.com'a sunucudan istek gönderen, doğrulama/bot korumasını aşan ya da hesap
 > otomasyonu yapan özellikler kabul edilmez ([DISCLAIMER.md](../../DISCLAIMER.md)).
 
 ## Sorun
 
-<!-- Bugün hangi ihtiyaç karşılanmıyor? -->
+<!-- Hangi ihtiyaç şu anda karşılanmıyor? -->
 
 ## Önerilen çözüm
 
 
-## Düşünülen alternatifler
+## Değerlendirilen alternatifler
 
 
 ## Ek bilgi

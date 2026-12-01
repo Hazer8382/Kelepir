@@ -1,6 +1,6 @@
 ---
 name: Hata bildirimi
-about: Bir şey beklendiği gibi çalışmıyor
+about: Bir özellik beklendiği gibi çalışmıyor
 title: ""
 labels: bug
 assignees: ""
@@ -8,15 +8,15 @@ assignees: ""
 
 > **Uyarı:** Kişisel veri, API anahtarı, Telegram token'ı, eşleşme kodu, panel parolası,
 > `secrets.yaml` / `profile.yaml` içeriği ya da telefon numarası görünen gerçek ilan ekran görüntüsü
-> **yapıştırma**. Kayıtları paylaşmadan önce temizle.
+> **paylaşmayın**. Kayıtları paylaşmadan önce bu tür bilgileri temizleyin.
 
 ## Ne oldu?
 
 
-## Ne bekliyordun?
+## Ne bekliyordunuz?
 
 
-## Nasıl tekrarlanır?
+## Hata nasıl tekrarlanır?
 
 1.
 2.

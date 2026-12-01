@@ -35,10 +35,17 @@ from kelepir.ui.api_gozcu import PING_PATH, WHITELIST_PATH
 from kelepir.ui.app import create_app
 
 REPO = Path(__file__).resolve().parents[1]
-# The configuration the suite runs on: the repo's config/, or the reference profile that the public
-# export's conftest selects (tests/fixtures/config_ref).
-CONFIG_DIR = Path(os.environ.get("KELEPIR_CONFIG_DIR") or REPO / "tests" / "fixtures" / "config_ref")
-SHIPPED_CONFIG = CONFIG_DIR.resolve() == (REPO / "tests" / "fixtures" / "config_ref").resolve()
+
+
+def config_dir() -> Path:
+    """The configuration the test runs on, read at call time (tmp_env sets it): the repo's config/, or
+    the reference profile the public export's conftest selects (tests/fixtures/config_ref)."""
+    return Path(os.environ.get("KELEPIR_CONFIG_DIR") or REPO / "tests" / "fixtures" / "config_ref")
+
+
+def shipped_config() -> bool:
+    return config_dir().resolve() == (REPO / "tests" / "fixtures" / "config_ref").resolve()
+
 BASE = "http://127.0.0.1:8765"
 TOKEN = "gozcu-pairing-code-0123456789abcdef"
 
@@ -57,12 +64,13 @@ def _make_whitelist() -> ModuleType:
 
 
 def bundle(profile: Profile | None = None) -> ConfigBundle:
-    return load_all(CONFIG_DIR, profile=profile)
+    return load_all(config_dir(), profile=profile)
 
 
 def baked_build(script: ModuleType) -> dict[str, Any]:
     """What make_whitelist.py builds from the configuration the suite runs on."""
-    return script.build(CONFIG_DIR / "models.yaml", CONFIG_DIR / "settings.yaml", CONFIG_DIR / "rules.yaml")
+    cfg = config_dir()
+    return script.build(cfg / "models.yaml", cfg / "settings.yaml", cfg / "rules.yaml")
 
 
 def families(data: dict[str, Any]) -> list[str]:
@@ -88,7 +96,7 @@ def test_no_profile_gives_exactly_the_baked_list(tmp_env: dict[str, str]) -> Non
     runtime = wl.whitelist_for_config(bundle())
     assert runtime == baked
     # ... and the generated module is that data (make_whitelist.py --check)
-    if SHIPPED_CONFIG:
+    if shipped_config():
         assert script.OUTPUT.read_text(encoding="utf-8") == script.render(runtime)
         assert runtime["favourites"] == "models.yaml"
     assert runtime["source"] == "config/models.yaml"
