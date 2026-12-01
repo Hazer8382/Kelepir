@@ -1,0 +1,13 @@
+# Same bytes on every OS: tests compare fixtures (e-mails, captures) byte for byte.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.eml -text
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.exe binary
+*.xlsx binary

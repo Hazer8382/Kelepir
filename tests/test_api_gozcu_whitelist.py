@@ -44,7 +44,8 @@ def config_dir() -> Path:
 
 
 def shipped_config() -> bool:
-    return config_dir().resolve() == (REPO / "tests" / "fixtures" / "config_ref").resolve()
+    # joinpath, not "/": the public export rewrites REPO / "tests" / "fixtures" / "config_ref" to the reference profile in tests
+    return config_dir().resolve() == REPO.joinpath("config").resolve()
 
 BASE = "http://127.0.0.1:8765"
 TOKEN = "gozcu-pairing-code-0123456789abcdef"
