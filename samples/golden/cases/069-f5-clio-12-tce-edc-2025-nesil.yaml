@@ -1,0 +1,64 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "069"
+title: "'RENAULT CLIO 1.2 TCE EDC 2025' 950.000 TL (Clio 6 mı, yanlış yıl mı?)"
+why: "Spec 10 nesil tuzağı: 'CLIO 1.2 TCE EDC 2025 @ 950k' → teyit, ✅ değil. Fiyat 2025 Clio 6 için çok düşük; tek sinyal (yıl) nesli kesinleştirmez."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-renault-clio-1.2-tce-edc-2025-1300000069/detay"
+  listing_title: "RENAULT CLIO 1.2 TCE EDC 2025"
+  make: Renault
+  model: Clio
+  version: "1.2 TCe EDC"
+  model_year: 2025
+  km: 14000
+  price_tl: 950000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: "Hatchback/5"
+  color: Beyaz
+  seller_type: private
+  city: Konya
+  district: Selçuklu
+  description: |
+    Garantisi devam ediyor. Boyasız, tramer yok, LPG yok. Ekspertiz raporu ektedir. Takas düşünmüyorum.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+  ekspertiz:
+    firm: "Örnek Ekspertiz Merkezi (sentetik)"
+    report_no: "SNT-2611-069"
+    date: "2026-11-28"
+    default_status: orijinal
+    structural_ok: true
+    microns: {hood: 118, roof: 112, trunk_lid: 121, front_left_fender: 115, front_right_fender: 119, front_left_door: 117, front_right_door: 114, rear_left_door: 120, rear_right_door: 116, rear_left_fender: 118, rear_right_fender: 122}
+    tramer_none: true
+    obd: []
+market:
+  p50_tl: 1251000
+  p25_tl: 1189000
+  p75_tl: 1311000
+  dealer_p50_tl: 1250000
+  n: 9
+  confidence: medium
+  k_tl: 1488749
+  source: "models.yaml clio6 notu ('950 bin TL'ye 2025 Clio 1.2 TCe EDC görünürse nesil ve yıl teyit et'); verify_priority_models.json: güncel model yılı ilanları K'nın %20–30 altı; TSB 202611R3 CLIO EVOLUTION PLUS 1.2 TCE EDC 115 2025 = 1.488.749 (en ucuz makul varyant)"
+  calc: "Clio 6 okuması: bayi ≈ 0,84 × K = 1.250.000 (14 bin km); × 0,95 (sahibinden) = 1.187.500 → 1.188.000 · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ARA
+  ai_pending: true
+  rule_row: 7
+  delivery: silent
+  must_include_reasons:
+    - {severity: F2, code_any: ["nesil_fiyat_teyit*"], text_any: ["nesil", "model yılı"]}
+  must_not_trigger:
+    - {category: ALINIR}
+    - {severity: R}
+    - {severity: F2, code_any: ["ekspertiz_yok*"]}
+  reject_reasons: []
+  call_questions_expected: true
+  must_ask:
+    - {code_any: ["soru_nesil_fiyat*"], text_any: ["model yılı", "nesil"]}
+  notes: 'Spec 5.6: nesil için ≥ 2 uyumlu sinyal gerekir; nesil kararı kademe ya da X durumunu değiştiriyorsa teyide kadar ✅ yok. Spec 10: ''CLIO 1.2 TCE EDC 2025 @ 950k → confirm, not ALINIR''. Clio 6 okumasıyla r = 950.000 / 1.188.000 − 1 = −%20,0 ≤ P4 −%15 → bayrak olmasa ✅ çıkardı; vaka bunu yakalar. Doğrusu satır 7 📞 ARA ''nesil / model yılı?'', sesli. F1''de sessizce düşmemeli (spec 5.6: asla sessiz düşme). K3 kabul edildi (2026-11-30): r ≤ −%20 ve aynı modelin başka nesli (Clio V 2020–2024) model yılına ±1 yılda → F2 ''nesil/model yılı teyit'' (rules.decision). K12 de kabul edildiği için vakaya temiz bir ekspertiz eklendi: 📞''nin tek sebebi nesil–fiyat çelişkisi olsun. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ARA (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

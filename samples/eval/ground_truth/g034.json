@@ -1,0 +1,178 @@
+{
+ "id": "g034",
+ "doc": "samples/golden/artifacts/034/ (ilan.png + ekspertiz.pdf, layout table)",
+ "title": "Megane 4 1.3 TCe EDC Touch 2020: tramer %7,0 (2023), sol arka kapı 310 µm, marşpiyel 420 µm",
+ "layout": "table",
+ "how_built": "generated from the case YAML with samples/golden/tools/artifact_content.py (same content model as the renderers)",
+ "sources": {
+  "ilan": {
+   "parts": {
+    "rear_right_fender": "original",
+    "rear_right_door": "original",
+    "trunk_lid": "original",
+    "hood": "original",
+    "front_right_door": "original",
+    "rear_bumper": "original",
+    "roof": "original",
+    "front_right_fender": "original",
+    "rear_left_fender": "original",
+    "front_left_fender": "original",
+    "front_left_door": "original",
+    "front_bumper": "original",
+    "rear_left_door": "local_painted"
+   },
+   "alt": {},
+   "flagged": {},
+   "not_reported": []
+  },
+  "ekspertiz": {
+   "parts": {
+    "front_bumper": "original",
+    "hood": "original",
+    "roof": "original",
+    "trunk_lid": "original",
+    "rear_bumper": "original",
+    "front_left_fender": "original",
+    "front_left_door": "original",
+    "rear_left_door": "painted",
+    "rear_left_fender": "original",
+    "front_right_fender": "original",
+    "front_right_door": "original",
+    "rear_right_door": "original",
+    "rear_right_fender": "original",
+    "chassis_front_left": "original",
+    "chassis_front_right": "original",
+    "chassis_rear_left": "original",
+    "chassis_rear_right": "original",
+    "podye_left": "original",
+    "podye_right": "original",
+    "a_pillar_left": "original",
+    "a_pillar_right": "original",
+    "b_pillar_left": "original",
+    "b_pillar_right": "original",
+    "c_pillar_left": "original",
+    "c_pillar_right": "original",
+    "sill_left": "original",
+    "sill_right": "original",
+    "trunk_floor": "original",
+    "floor": "original",
+    "front_bulkhead": "original",
+    "roof_rail_left": "original",
+    "roof_rail_right": "original"
+   },
+   "alt": {},
+   "flagged": {},
+   "not_reported": []
+  }
+ },
+ "microns": {
+  "hood": 128,
+  "roof": 121,
+  "trunk_lid": 127,
+  "front_left_fender": 124,
+  "front_left_door": 118,
+  "rear_left_door": 310,
+  "rear_left_fender": 133,
+  "front_right_fender": 131,
+  "front_right_door": 126,
+  "rear_right_door": 122,
+  "rear_right_fender": 129,
+  "sill_left": 420,
+  "sill_right": 415
+ },
+ "optional_parts": {},
+ "must_not": [],
+ "tramer": {
+  "durum": "var",
+  "toplam_tl": 38000,
+  "records": [
+   {
+    "tutar_tl": 38000,
+    "yil": 2023,
+    "ay": null
+   }
+  ]
+ },
+ "agir_hasar": "hayir",
+ "lpg": null,
+ "ekspertiz": {
+  "var_mi": "evet",
+  "firma_any": [
+   "ornek oto ekspertiz"
+  ],
+  "rapor_no": "SNT-2611-034",
+  "tarih_any": [
+   "2026-11-19"
+  ],
+  "km": 104000
+ },
+ "obd": {
+  "has_codes": false
+ },
+ "tyres": {
+  "mm": {
+   "on_sol": 7.2,
+   "on_sag": 7.1,
+   "arka_sol": 7.4,
+   "arka_sag": 7.3
+  },
+  "terms_any": [
+   "lastik"
+  ]
+ },
+ "mechanical_terms_any": [],
+ "vehicle": {
+  "marka": "Renault",
+  "model_any": [
+   "megane"
+  ],
+  "yil": 2020,
+  "km": 104000,
+  "yakit_any": [
+   "benzin"
+  ],
+  "vites_any": [
+   "otomatik"
+  ]
+ },
+ "listing_fields": {
+  "ilan_no": "1300000034",
+  "ilan_tarihi": "24 Kasım 2026",
+  "marka": "Renault",
+  "seri": "Megane",
+  "model": "1.3 TCe Touch",
+  "yil": "2020",
+  "yakit": "Benzin",
+  "vites": "Otomatik",
+  "km": "104.000",
+  "kasa_tipi": "Sedan",
+  "motor_gucu": "140 hp",
+  "renk": "Kırmızı",
+  "garanti": "Yok",
+  "agir_hasar_kayitli": "Hayır",
+  "tramer_metni": "38.000 TL",
+  "kimden": "Sahibinden",
+  "fiyat_metni": "985.000 TL",
+  "baslik": "MEGANE 1.3 TCE TOUCH EDC 2020 104 BİN KM",
+  "sehir": "Konya",
+  "ilce": "Selçuklu"
+ },
+ "listing_fields_optional": {},
+ "platform_any": [
+  "diger",
+  "gorunmuyor"
+ ],
+ "pii_forbidden": [
+  "XXXXXXXXXXXXX0034"
+ ],
+ "image_classes": {
+  "ilan.png": [
+   "ilan_bilgi",
+   "boya_semasi"
+  ],
+  "default": [
+   "ekspertiz"
+  ]
+ },
+ "notes": []
+}

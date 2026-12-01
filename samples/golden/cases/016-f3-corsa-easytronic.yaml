@@ -1,0 +1,41 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "016"
+title: "Opel Corsa 1.3 CDTI Enjoy Easytronic, vites alanı 'Otomatik'"
+why: "Easytronic yalnız başlıkta geçiyor, vites alanı 'Otomatik': token başlıktan okunmalı → elenir. Fiyat F2 bandında kalsın diye şişirildi (TSB 2017 CORSA 5 KAPI 1.3 CDTI 95 ENJOY EASYTRONIC = 806.040; fiyat K'nın 1,19 katı): sıra testi."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-opel-corsa-1.3-cdti-enjoy-easytronic-1300000016/detay"
+  listing_title: "OPEL CORSA 1.3 CDTI ENJOY EASYTRONIC 2017 OTOMATİK"
+  make: Opel
+  model: Corsa
+  version: "1.3 CDTI Enjoy"
+  model_year: 2017
+  km: 121000
+  price_tl: 958000
+  fuel: Dizel
+  gearbox_text: Otomatik
+  body: "Hatchback/5"
+  color: Kırmızı
+  seller_type: gallery
+  city: Konya
+  district: Selçuklu
+  description: |
+    Corsa E Enjoy 1.3 CDTI otomatik, düşük yakıt 🔥 Bayi bakımlı.
+    Arka tampon boyalı. Galerimizde noter satışı, kredi kartına taksit.
+  damage:
+    default: orijinal
+    parts:
+      - {part: rear_bumper, status: boyali}
+    tramer_text: "6.850 TL"
+    heavy_damage_text: "Hayır"
+expect:
+  stops_at: F3
+  stops_at_also_ok: [F1]
+  reject_reasons:
+    - {step: [F3, F1], code_any: ["f3_*", "x_*"], text_any: ["manuel", "robotize", "easytronic"]}
+  category: null
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  normalized: {gearbox_class: amt}
+  notes: "'Otomatik' bir AMT olabilir (spec 5.3); Easytronic red token'ı başlıkta."

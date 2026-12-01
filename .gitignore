@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual environment
+.venv/
+
+# Runtime data: database, analyses, raw documents, backups, logs, profile and secrets.
+# Never commit any of these.
+data/
+secrets.yaml
+profile.yaml
+settings_override.yaml
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+
+# Local environment
+.env
+launcher.env
+
+# Installer output: launcher config written by the wizard/installers, launchers copied by
+# deploy/install/windows/kur.ps1, default Linux data folder of deploy/install/linux/kur.sh,
+# compose env file written by kur.sh
+kelepir-launcher.json
+kelepir-launcher.json.bak
+/baslat.ps1
+/baslat.cmd
+/kelepir-veri/
+deploy/install/linux/.env
+
+# Editor / agent local state
+.claude/
+.vscode/
+.idea/

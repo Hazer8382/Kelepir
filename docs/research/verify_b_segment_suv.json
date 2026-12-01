@@ -1,0 +1,155 @@
+﻿{
+    "verdicts":  [
+                     {
+                         "claim":  "1. Nov 2026 TSB (202611R3): 2021 i20 1.4 MPI 6AT 1.039.342 (Jump) to 1.384.312 TL (Elite Plus); 2016-2020 i20 1.4 MPI \u0027OV\u0027 (4-speed auto) rows 852k-1.095M; so i20 1.4 MPI automatics MY2016-2022 sit inside the 900k-1.3M band.",
+                         "verdict":  "partially_correct",
+                         "evidence":  "The figures are right but the conclusion has exceptions. hyundai?yil=2021 (the page names file 202611R3, transferred 25 Nov 2026) lists i20 1.4 MPI 100 JUMP 6AT at 1.039.342, STYLE 6AT 1.155.660, ELITE 6AT 1.271.018 and ELITE PLUS 6AT 1.384.312 (high confidence). The OV rows for MY2016-2020 run from 852.164 (2016 JUMP OV) to 1.094.624 (2020 i20 FL 1.4 MPI ELITE OV PANORAMA SMART) (high). The 6AT rows are 965.399-1.269.115 for MY2020 and 1.139.490-1.297.173 for MY2022 (high). Wikipedia confirms the GB-generation 1.4 MPi used a 4-speed automatic and the BC3 generation a 6-speed automatic (high). Rows outside 0.9-1.3M: below 900k are 2016 JUMP OV 852.164, STYLE PANORAMA OV 853.811 and i20 COUPE 1.4 MPI OV 887.317; above 1.3M is 2021 ELITE PLUS 6AT 1.384.312. The claim also misses MY2023-2024 rows: i20 FL 1.4 MPI 100 JUMP OV at 1.281.585 / 1.291.045 and 2023 STYLE PLUS 6AT at 1.273.600 are in band too. On those FL rows \u0027OV\u0027 means the 6-speed automatic, not the 4-speed.",
+                         "correction":  "The TSB values are confirmed. i20 1.4 MPI automatics for MY2016-2022 range from 852k to 1.384M TL. Most are inside 0.9-1.3M, except the 2016 Jump OV and Style Panorama OV (about 852-854k, below the band) and the 2021 Elite Plus 6AT (1.384M, above it). MY2023-2024 Jump automatics (1.27-1.29M) are also in band. \u0027OV\u0027 marks the 4-speed automatic only on GB-generation rows (MY2016-2020); on i20 FL rows it marks the 6-speed automatic.",
+                         "sources":  [
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/hyundai?yil=2021",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/hyundai?yil=2016",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/hyundai?yil=2020",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/hyundai?yil=2022",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/hyundai?yil=2023",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/hyundai?yil=2024",
+                                         "https://en.wikipedia.org/wiki/Hyundai_i20"
+                                     ]
+                     },
+                     {
+                         "claim":  "2. Bayon 1.4 MPI AT is 1.247-1.507M TL for MY2021-2024 in Nov 2026 TSB; arabam asks 1.35-1.58M for 2021-2024; only 2021-2022 Jump/Style touch the band and need ~10-15% negotiation to reach 1.15M.",
+                         "verdict":  "partially_correct",
+                         "evidence":  "TSB 202611R3 (high confidence): MY2021 has STYLE AT 1.319.675, STYLE DESIGN AT 1.403.614 and ELITE AT 1.436.184, with no Jump AT row at all. MY2022 has JUMP AT 1.246.995, STYLE AT 1.333.008, ELITE AT 1.454.849 and STYLE DESIGN AT 1.507.288. MY2023 has JUMP AT 1.293.399, STYLE AT 1.358.364 and ELITE AT 1.488.295. MY2024 has JUMP AT 1.302.948, STYLE AT 1.368.388 and ELITE AT 1.499.280. The 1.247-1.507M range is therefore right. However, the only Bayon automatic TSB values at or under 1.3M are 2022 Jump AT and 2023 Jump AT. The 2021 Style AT is 1.32M, and no 2021 Jump AT exists. arabam.com returned HTTP 403 to WebFetch, so the 1.35-1.58M asking-price range could not be checked.",
+                         "correction":  "The TSB range of 1.247-1.507M TL for MY2021-2024 is confirmed. Only 2022 Jump AT (1.247M) and 2023 Jump AT (1.293M) are at or under 1.3M; 2024 Jump AT is 1.303M. No MY2021 Jump AT exists; the cheapest 2021 automatic is the Style AT at 1.320M. The arabam asking range (1.35-1.58M) and the 10-15% negotiation estimate are unverified.",
+                         "sources":  [
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/hyundai?yil=2021",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/hyundai?yil=2022",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/hyundai?yil=2023",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/hyundai?yil=2024",
+                                         "https://www.arabam.com/ikinci-el/otomobil/hyundai-bayon"
+                                     ]
+                     },
+                     {
+                         "claim":  "3. Yaris XP130 automatics fully in band (2017-2019 1.5 MDS 0.86-1.05M; 2016-2019 1.5 Hybrid 0.90-1.12M); XP210 (2020-2021: MDS 1.32-1.54M, Hybrid 1.56-1.82M) and C-HR 1.2T from MY2018 (1.28-1.54M) are above the band.",
+                         "verdict":  "partially_correct",
+                         "evidence":  "All values are from TSB 202611R3 (high confidence). The 1.5 MDS rows run from 860.511 (2017 FUN SPECIAL MDS) to 1.048.793 (2019 STYLE X-TREND MDS), as claimed. The hybrid rows are 901.448 (2016 COOL) to 1.123.921 (2019 SPIRIT X-TREND), but the 2019 \u0027YARIS 1.5 HYBRID SPIRIT\u0027 row is 1.470.930, an outlier above the band. XP130 rows also continue into MY2020: FUN SPECIAL MDS 948.346, MDS MULTIMEDYA 978.764, STYLE X-TREND MDS 1.247.523, HYBRID COOL 1.155.316 and HYBRID SPIRIT X-TREND 1.336.897. MY2016-2017 also have in-band 1.33 MULTIDRIVE S rows (748.693-1.078.808). For XP210, the MDS rows are 1.319.882-1.543.173 and the hybrid rows 1.559.260-1.815.743, except \u00272020 YARIS 1.5 DREAM X-PACK MULTIDRIVE S\u0027 at 1.048.661. C-HR 1.2T MDS rows are 1.280.167-1.538.553 for MY2018-2019, except \u00272019 C-HR 1.2 TURBO FLAME MULTIDRIVE S\u0027 at 1.131.309 and \u00272020 C-HR 1.2 TURBO 4x4 FLAME MULTIDRIVE S\u0027 at 1.163.462. MY2016 C-HR 1.2T MDS rows are 1.175.531-1.349.550 (and 1.8 HYBRID ADVANCE E-CVT is 1.272.699). MY2017 C-HR 1.2T MDS rows are 1.253.718-1.401.751. Many of these are inside a band that tops out at 1.3M.",
+                         "correction":  "The XP130 1.5 MDS range (MY2017-2019) is confirmed, and XP130 automatics also exist for MY2016-2017 (1.33 MDS) and MY2020 (948k-1.34M). XP130 hybrids are 0.90-1.12M except the 2019 Hybrid Spirit at 1.471M. The XP210 ranges are confirmed except the 2020 Dream X-Pack MDS at 1.049M. The C-HR is not entirely above the band: MY2016-2017 1.2T Multidrive S rows (1.18-1.40M), the MY2016 1.8 Hybrid Advance (1.273M), and the anomalous MY2019 Flame MDS (1.131M) and MY2020 4x4 Flame MDS (1.163M) fall within 0.9-1.3M.",
+                         "sources":  [
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/toyota?yil=2016",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/toyota?yil=2017",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/toyota?yil=2018",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/toyota?yil=2019",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/toyota?yil=2020",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/toyota?yil=2021"
+                                     ]
+                     },
+                     {
+                         "claim":  "4. VW-group compact SUVs are out of reach (T-Roc 1.5 TSI DSG 1.628M 2019, Kamiq 1.0 TSI DSG 1.548M 2020, T-Cross only from MY2023 at 1.58-1.66M); Polo 1.0 TSI DSG 2017-2020 1.11-1.33M and Ibiza 1.0 TSI DSG 2017-2021 0.91-1.20M are in band; all use the dry 7-speed DQ200 (max 250 Nm) per Wikipedia.",
+                         "verdict":  "partially_correct",
+                         "evidence":  "TSB 202611R3 (high confidence): T-ROC 1.5 TSI ACT (150) HIGHLINE DSG is 1.628.069 (2019); there are no MY2017-2018 T-Roc rows. KAMIQ 1.0 TSI 110 DSG PREMIUM is 1.548.225 (2020); there are no MY2019 Kamiq rows. T-Cross DSG rows already exist in MY2022 (1.0 TSI 110 LIFE DSG 1.519.697, STYLE DSG 1.595.684), so they do not start in MY2023 (MY2023 is 1.583.018-1.662.169). Polo 1.0 TSI 95 DSG is 1.107.949-1.327.810 for MY2017-2020, and MY2021 COMFORTLINE DSG at 1.278.263 is also in band. Ibiza 1.0 EcoTSI DSG is 908.281-1.203.434 for MY2017-2021. The claim misses a VW-group small SUV that is in band: SEAT ARONA 1.0 ECOTSI 115 DSG is 952.359-1.017.093 (MY2017), 1.066.256-1.080.561 (MY2018), 1.141.091 (MY2019) and 1.154.250-1.154.447 (MY2020), and ARONA 1.6 TDI DSG is 1.139.820-1.188.262 (MY2018). The English and German Wikipedia DSG articles support only \u0027DQ200 = 7-speed dry clutch, up to 250 Nm (engines up to 132 kW)\u0027. Neither maps the T-Roc, T-Cross, Kamiq, Arona or 1.5 TSI to the DQ200, and the T-Roc article says only \u00277-speed DSG\u0027. The DQ200 mapping is plausible (medium confidence) but not supported by the cited source.",
+                         "correction":  "T-Roc (from 1.628M, MY2019+), Kamiq (from 1.548M, MY2020+) and T-Cross (DSG from MY2022 at 1.52M; not MY2023) are above the band. The SEAT Arona 1.0 EcoTSI 115 DSG is a VW-group B-SUV inside the band: about 0.95-1.15M for MY2017-2020. The Polo (1.11-1.33M; MY2021 Comfortline DSG 1.278M) and Ibiza (0.91-1.20M) figures are confirmed. The Wikipedia article confirms only the DQ200\u0027s 250 Nm dry-clutch rating, not that each of these models uses it.",
+                         "sources":  [
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/volkswagen?yil=2019",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/volkswagen?yil=2022",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/volkswagen?yil=2021",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/volkswagen?yil=2020",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/volkswagen?yil=2017",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/skoda?yil=2020",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/seat?yil=2017",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/seat?yil=2018",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/seat?yil=2019",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/seat?yil=2020",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/seat?yil=2021",
+                                         "https://en.wikipedia.org/wiki/Direct-shift_gearbox",
+                                         "https://de.wikipedia.org/wiki/Direktschaltgetriebe",
+                                         "https://en.wikipedia.org/wiki/Volkswagen_T-Roc"
+                                     ]
+                     },
+                     {
+                         "claim":  "5. TSB version strings encode gearbox; accept OV, AT/6AT/AT6/AT8, EAT6/EAT8, MULTIDRIVE S/MDS, E-CVT, CVT/X-TRONIC, DSG/TIPTRONIC (VW), DCT/7DCT/DDCT/TCT, EDC, A/T, POWERSHIFT (Kuga only); reject ETG5/ETG6, EASY-R, EASYTRONIC, DUALOGIC, AMT; all observed on sigortaninsesi.",
+                         "verdict":  "partially_correct",
+                         "evidence":  "I found these tokens on sigortaninsesi pages (high confidence): OV (Hyundai, Ford, Kia, Opel), AT/6AT (Hyundai, Kia), AT6/AT8 (Opel), EAT6/EAT8 and ETG5/ETG6 (Peugeot), MULTIDRIVE S/MDS and E-CVT (Toyota), CVT (Nissan, Mitsubishi), X-TRONIC (Nissan, Dacia), DSG and TIPTRONIC (VW), DCT/7DCT (Hyundai, Kia, Fiat), TCT (Fiat 500X), EDC (Renault, Dacia), A/T (Ford, Fiat), EASY-R (Dacia, Renault), EASYTRONIC (Opel), DUALOGIC (Fiat) and AMT (Kia Picanto 1.0 67 AMT). DDCT did not appear on the Fiat MY2017/2018 pages I checked. The \u0027Kuga only\u0027 qualifier is wrong as an observation: POWERSHIFT appears on \u0027FIESTA ST LINE1.0 ECOBOOST 100 POWERSHIFT\u0027 (MY2017, 772.283), \u0027B-MAX TITANIUM 1.6i 105 POWERSHIFT E6\u0027 (MY2017) and \u0027FOCUS III MCA ... POWERSHIFT\u0027 (MY2017-2018). Variants and typos the list misses: PWS (Focus), POWESHIFT (B-Max), XTRONIC (Dacia), XTR. and XTRO. (Qashqai), ETA6 (3008 GT), ESASY-R (Sandero), AT9 (Fiat 500X), \u0027MULTIDRIVE\u0027 without the S, MULTIDRIVES, MULTIDRIV, \u0027MULTIDRIVRE S\u0027, MULTID.S and \u00271,5\u0027 with a comma (Toyota). XP130 \u0027YARIS 1.5 HYBRID ...\u0027 rows have no gearbox token at all. \u0027AT\u0027 occurs inside \u0027LAUREATE\u0027 (Dacia), so substring matching gives false positives. \u0027OV\u0027 is generic: it marks the 4-speed automatic on GB i20, the 6-speed automatic on i20 FL MY2023-24, Fiesta Mk8 and EcoSport, and probably the dry Powershift on \u0027FIESTA ... 1.6i 105 OV\u0027 (medium confidence).",
+                         "correction":  "Gearbox tokens are mostly present but cannot be used as a fixed whitelist. POWERSHIFT also appears on Fiesta, B-Max and Focus III, so \u0027Kuga only\u0027 can only be a deliberate reliability rule (wet vs dry clutch), not an observation. The filter needs word-boundary regex plus fuzzy variants (PWS, POWESHIFT, XTRONIC/XTR./XTRO., ETA6, ESASY-R, AT9, MULTIDRIV*), a rule that Toyota HYBRID means automatic, and per-make/model/engine mapping because \u0027OV\u0027 does not identify the gearbox type. DDCT was not observed.",
+                         "sources":  [
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/ford?yil=2017",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/ford?yil=2018",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/opel?yil=2018",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/peugeot?yil=2018",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/fiat?yil=2017",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/fiat?yil=2018",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/renault?yil=2018",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/nissan?yil=2018",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/kia?yil=2020",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/dacia?yil=2019",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/dacia?yil=2016",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/toyota?yil=2017",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/hyundai?yil=2023"
+                                     ]
+                     },
+                     {
+                         "claim":  "6. Listing gearbox fields/titles are unreliable: 2PLAN lists a 2017 Octavia 1.6 TDI DSG as \u0027Yari Otomatik\u0027; arabam titles call Bayon 1.4 MPI cars \u0027DCT\u0027 though the 1.4 MPI uses a 6-speed torque-converter automatic; so accept both \u0027Otomatik\u0027 and \u0027Yari Otomatik\u0027 and classify by engine/version.",
+                         "verdict":  "partially_correct",
+                         "evidence":  "https://2plan.com.tr/ikinci-el/renault/captur/ shows the full 106-car inventory with no Captur, i.e. a fallback list. Its card \u0027SKODA OCTAVIA 1.6 TDI OPTIMAL 2017\u0027 (140,214 km, 1.259.000 TL, Dizel) has gearbox \u0027Yarı Otomatik\u0027 (high confidence). The card does not say DSG; that is inferred. The same page labels \u0027SKODA SUPERB 1.6 TDI Style 2018\u0027 with fuel \u0027Benzin\u0027, which is wrong for a TDI and further supports unreliable fields (high). The arabam \u0027DCT\u0027 titles could not be checked because arabam.com returned HTTP 403. Wikipedia\u0027s Bayon page lists the 1.4 MPi with a \u00276-speed manual\u0027 or \u00276-speed automatic\u0027 and the 1.0 T-GDi with a \u00277-speed DCT\u0027 (high). The cited i20 page does not mention the Bayon but gives the BC3 1.4 MPi a 6-speed automatic. TSB also separates \u0027BAYON 1.4 MPI ... AT\u0027 from \u0027BAYON 1.0T ... DCT\u0027.",
+                         "correction":  "The 2PLAN example is confirmed as \u0027Yarı Otomatik\u0027 on a 2017 Octavia 1.6 TDI, but DSG is inferred, not stated. The arabam \u0027DCT\u0027 titles for Bayon 1.4 MPI are unverified (403). The Bayon 1.4 MPI is a 6-speed automatic (the source does not say torque converter, but TSB distinguishes AT from DCT). The design conclusion, accepting both labels and classifying by engine/version, is sound.",
+                         "sources":  [
+                                         "https://2plan.com.tr/ikinci-el/renault/captur/",
+                                         "https://2plan.com.tr/ikinci-el/hyundai/bayon/",
+                                         "https://en.wikipedia.org/wiki/Hyundai_Bayon",
+                                         "https://en.wikipedia.org/wiki/Hyundai_i20",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/hyundai?yil=2022"
+                                     ]
+                     },
+                     {
+                         "claim":  "7. Asking prices deviate from TSB by roughly -20% to +15% (2PLAN 2020 Grandland X 1.2T Enjoy 97,680 km 1.259M vs 1.52M TSB; 2020 Sportage 1.6 CRDi Elegance 1.55M vs 1.92M; 2023 Bayon Style 1.58M vs 1.358M TSB; Sozcu 20 Nov 2026 reports bargaining up to 15%), so kelepir detection needs live comparable medians with TSB as a prior.",
+                         "verdict":  "partially_correct",
+                         "evidence":  "On 2PLAN, \u0027OPEL GRANDLAND X 1.2 T ENJOY 2020\u0027 (97,680 km) is 1.259.000 TL and \u0027KIA SPORTAGE 1.6 CRDi Elegance 2020\u0027 (91,626 km) is 1.550.000 TL (high confidence). TSB 202611R3 has \u0027GRANDLAND X 1.2 130 S\u0026S AT8 ENJOY\u0027 at 1.524.620, so the Grandland is -17.4%. It has \u0027SPORTAGE ELEGANCE 1.6 DIZEL 136 DCT\u0027 at 1.918.292 (other Elegance trims 1.929-1.984M), so the Sportage is -19.2%. \u0027BAYON 1.4 MPI STYLE AT\u0027 MY2023 is 1.358.364 (high). The 1.58M arabam ask could not be checked (403); it would be +16.3%, slightly beyond +15%. I could not find the Sozcu 20 Nov 2026 article on \u0027up to 15%\u0027 bargaining. The Sozcu otomotiv/ekonomi sections show only a 27 Nov 2026 used-car article (ODMD/Indicata October volumes) with no bargaining figure, and my web-search budget was exhausted. The TSB row anomalies listed in the warnings support the conclusion.",
+                         "correction":  "The two 2PLAN-vs-TSB gaps (-17.4% and -19.2%) are confirmed. The Bayon ask and the Sozcu 15% figure are unverified. The observed spread is about -19% to +16%, not -20% to +15%. The conclusion, live comparable medians with TSB only as a prior, is supported.",
+                         "sources":  [
+                                         "https://2plan.com.tr/ikinci-el/renault/captur/",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/opel?yil=2020",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/kia?yil=2020",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/hyundai?yil=2023",
+                                         "https://www.sozcu.com.tr/otomotiv",
+                                         "https://www.sozcu.com.tr/ikinci-el-otomobil-piyasasinda-dengeler-degisti-bir-model-acik-ara-one-cikti-p384765"
+                                     ]
+                     },
+                     {
+                         "claim":  "8. Nov 2026 TSB automatic gaps: no automatic Duster MY2018-2020 (EDC only MY2016-2017 1.5 dCi 110 at 892-912k and MY2021+ 1.3 TCe 150 at 1.19M+); Fiesta automatic only 1.0 EcoBoost 100 6AT in MY2020-2021 (958k-1.021M), MY2017 was 1.0 EcoBoost Powershift (772k); no automatic EcoSport MY2017-2022 or ASX MY2018.",
+                         "verdict":  "refuted",
+                         "evidence":  "Duster (TSB 202611R3, high confidence): MY2016 has no EDC row. MY2017 has \u0027DUSTER LAUREATE 4x2 1.5 DCI 110 EDC\u0027 891.817 and \u0027DUSTER BLACKSHADOW 1.5 DCI 110 EDC\u0027 912.330. MY2018 does have EDC rows: \u0027DUSTER COMFORT 1.5 DCI (110) EDC\u0027 1.054.676 and \u0027DUSTER PRESTIGE 1.5 DCI (110) EDC\u0027 1.112.943. MY2019 and MY2020 have none. MY2021 has 1.3 TURBO 150 EDC 4x2 at 1.185.471 / 1.304.368 / 1.429.371. Fiesta: MY2017 has \u0027TREND/TITANIUM/ST LINE 1.0 ECOBOOST 100 OV\u0027 at 720.947 / 778.526 / 896.121, \u0027ST LINE1.0 ECOBOOST 100 POWERSHIFT\u0027 at 772.283 and \u00271.6i 105 OV\u0027 at 654.920-798.946. MY2018 has 1.0 EcoBoost 100 OV at 758.885-905.269. MY2019 has \u0027TITANIUM 1.0 ECOBOOST 100 OV\u0027 at 888.674. MY2020 has \u0027STYLE 1.0 ECOBOOST 95 6AT\u0027 934.715, \u0027STYLE 1.0 ECOBOOST 100 6AT\u0027 957.890 and \u0027TITANIUM 1.0 ECOBOOST 100 OV\u0027 979.494. MY2021 has \u0027STYLE 1.0 ECOBOOST 100 6AT\u0027 1.020.976. EcoSport: \u00271.0i ECOBOOST 125 ... OV\u0027 is 1.138.771 (MY2018), 1.052.598-1.184.256 (MY2019), 1.107.159-1.198.904 (MY2020) and 1.170.599-1.313.921 (MY2021). MY2017 has only 1.5 TDCi manual. MY2022 was not checked. Reading \u0027OV\u0027 as an automatic (otomatik vites) is medium-high confidence: Wikipedia confirms a 6-speed automatic for the facelift 1.0 EcoBoost EcoSport (US market). ASX MY2018: only \u0027ASX 1.6 INTENSE\u0027 982.836 appears, so that part is confirmed.",
+                         "correction":  "Duster EDC exists for MY2017 (892-912k) and MY2018 (1.055-1.113M, 1.5 dCi 110 EDC), not for MY2016, MY2019 or MY2020; MY2021 1.3 TCe 150 EDC is 1.185-1.429M. Fiesta automatics exist in every year MY2017-2021: OV rows MY2017-2020 (655k-979k), Powershift MY2017 (772k), and 6AT MY2020-2021 (935k-1.021M). EcoSport 1.0 EcoBoost 125 OV automatics exist MY2018-2021 (1.05-1.31M), many inside the band. Only the \u0027no automatic ASX MY2018\u0027 statement holds.",
+                         "sources":  [
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/dacia?yil=2016",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/dacia?yil=2017",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/dacia?yil=2018",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/dacia?yil=2019",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/dacia?yil=2020",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/dacia?yil=2021",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/ford?yil=2017",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/ford?yil=2018",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/ford?yil=2019",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/ford?yil=2020",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/ford?yil=2021",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/mitsubishi?yil=2018",
+                                         "https://en.wikipedia.org/wiki/Ford_EcoSport"
+                                     ]
+                     }
+                 ],
+    "additional_warnings":  [
+                                "CRITICAL (checkable): https://www.sigortaninsesi.com/arac/kasko-degeri/ford?yil=2018 (Nov 2026 TSB, file 202611R3) lists automatic Fiestas \u0027FIESTA TREND/TITANIUM/ST LINE 1.0 ECOBOOST 100 OV\u0027 at 758.885 / 828.225 / 905.269 TL and \u0027ECOSPORT 1.0i ECOBOOST 125 ST-LINE OV\u0027 at 1.138.771 TL (confidence: high for the rows, medium-high that OV means automatic).",
+                                "CRITICAL (checkable): https://www.sigortaninsesi.com/arac/kasko-degeri/dacia?yil=2018 lists \u0027DUSTER COMFORT 1.5 DCI (110) EDC\u0027 at 1.054.676 TL and \u0027DUSTER PRESTIGE 1.5 DCI (110) EDC\u0027 at 1.112.943 TL, while dacia?yil=2016 has no Duster EDC row (high).",
+                                "CRITICAL (checkable): https://www.sigortaninsesi.com/arac/kasko-degeri/seat?yil=2018 lists \u0027ARONA 1.0 ECOTSI 115 DSG S\u0026S STYLE\u0027 at 1.066.256 TL; MY2017 is 952.359, MY2019 FR 1.141.091 and MY2020 FR 1.154.447. This is a VW-group B-SUV inside 0.9-1.3M that the plan omits (high).",
+                                "CRITICAL (checkable): https://www.sigortaninsesi.com/arac/kasko-degeri/volkswagen?yil=2022 lists \u0027T-CROSS 1.0 TSI 110 LIFE DSG\u0027 at 1.519.697 TL, so T-Cross DSG rows start at MY2022, not MY2023 (high).",
+                                "CRITICAL (checkable): https://www.sigortaninsesi.com/arac/kasko-degeri/toyota?yil=2016 lists \u0027C-HR 1.2 TURBO ADVANCE MULTIDRIVE S\u0027 at 1.175.531 TL, and toyota?yil=2019 lists \u0027C-HR 1.2 TURBO FLAME MULTIDRIVE S\u0027 at 1.131.309 TL. Both are inside 0.9-1.3M (high).",
+                                "CRITICAL (checkable): XP130 Yaris hybrid TSB rows carry no gearbox token, e.g. \u0027YARIS 1.5 HYBRID COOL\u0027 at 919.757 TL on https://www.sigortaninsesi.com/arac/kasko-degeri/toyota?yil=2018, so a token-only gearbox filter would drop these automatics (high).",
+                                "CRITICAL (checkable): The TSB token \u0027OV\u0027 does not identify the gearbox type. \u0027i20 1.4 MPI JUMP OV\u0027 (MY2016, GB 4-speed automatic) and \u0027i20 FL 1.4 MPI 100 JUMP OV\u0027 (MY2023, 1.281.585 TL, 6-speed automatic) both use it (https://www.sigortaninsesi.com/arac/kasko-degeri/hyundai?yil=2023), and so do Ford (\u0027FIESTA TITANIUM ICA 1.6i 105 OV\u0027, probably dry Powershift), Kia (Picanto/Stonic) and Opel (Corsa) (high for presence, medium for the gearbox mapping).",
+                                "CRITICAL (checkable): POWERSHIFT is not Kuga-only. https://www.sigortaninsesi.com/arac/kasko-degeri/ford?yil=2017 lists \u0027FIESTA ST LINE1.0 ECOBOOST 100 POWERSHIFT\u0027 at 772.283 TL and \u0027FOCUS III MCA TITANIUM 1.6 125 5K POWERSHIFT\u0027 at 932.707 TL, plus the variants \u0027PWS\u0027 and \u0027POWESHIFT\u0027 (B-Max) (high).",
+                                "TSB rows are noisy, so do not price against a single row. Examples: 2019 \u0027YARIS 1.5 HYBRID SPIRIT\u0027 1.470.930 vs \u0027SPIRIT X-TREND\u0027 1.123.921; 2020 \u0027YARIS 1.5 DREAM X-PACK MULTIDRIVE S\u0027 1.048.661 vs \u0027DREAM MULTIDRIVE S\u0027 1.342.258; 2020 i20 \u00271.4 MPI 100 STYLE 6MT\u0027 1.105.636 above \u0027STYLE 6AT\u0027 1.065.129; 2023 i20 \u0027STYLE PLUS 6AT\u0027 1.273.600 below \u0027STYLE 6AT\u0027 1.398.625; 2021 Duster \u0027COMFORT 1.3 TURBO 150 EDC\u0027 1.304.368 above \u0027PRESTIGE\u0027 1.185.471. Use robust per-model/year/gearbox medians and live comparables (high).",
+                                "Other in-band automatic B-SUVs and crossovers the plan does not mention (all Nov 2026 TSB, high): Peugeot 2008 1.2 PureTech 110 EAT6 MY2018 852k-1.011M (peugeot?yil=2018); Renault Captur 1.2 Turbo EDC 120 MY2018 1.099-1.143M (renault?yil=2018); Nissan Juke 1.6 CVT MY2018 839k-1.192M (nissan?yil=2018); Kia Stonic 1.4 OV / 1.0 DCT MY2020 1.084-1.313M (kia?yil=2020); Opel Crossland X 1.2 AT MY2018 944k-1.147M and Mokka X 1.4 AT MY2018 1.082-1.182M (opel?yil=2018); Ford EcoSport OV MY2018-2020; Duster EDC MY2017-2018.",
+                                "arabam.com returned HTTP 403 to automated fetch on 2026-11-29 (https://www.arabam.com/ikinci-el/otomobil/hyundai-bayon). Expect bot protection, check the ToS, and do not design around bypassing it. All arabam-based numbers in claims 2, 6 and 7 are unverified.",
+                                "2PLAN\u0027s /ikinci-el/{brand}/{model}/ URLs (e.g. /ikinci-el/renault/captur/ and /ikinci-el/hyundai/bayon/) fall back silently to the full 106-car inventory when nothing matches. A scraper must re-check make and model on each card and not trust the URL. 2PLAN card fields are also wrong at times: a \u00272018 SKODA SUPERB 1.6 TDI\u0027 is shown with fuel \u0027Benzin\u0027 (high).",
+                                "Version strings contain formatting artefacts: \u00271,5\u0027 with a comma (Toyota), run-together words (\u00271.2PURETECH\u0027, \u0027MULTIDRIVES\u0027, \u0027DIZEL130\u0027), truncations (\u0027MULTIDRIV\u0027, \u0027MULTID.S\u0027) and typos (\u0027MULTIDRIVRE\u0027, \u0027ESASY-R\u0027, \u0027ETA6\u0027, \u0027COLLOZIONE\u0027). Normalise before tokenising, and match \u0027AT\u0027 only as a whole word because it occurs inside \u0027LAUREATE\u0027 (high).",
+                                "The TSB page says used-car values cover vehicles up to 15 model years old and are compiled with INDICATA\u0027s help (https://www.tsb.org.tr/tr/kasko-deger-listesi). The site is JS-driven, so the file name 202611R3 and the 25 Nov 2026 date come only from the sigortaninsesi mirror. sigortaninsesi also notes the values ignore km, damage and cosmetic condition (medium).",
+                                "The DQ200 mapping (T-Roc 1.5 TSI, T-Cross/Kamiq/Arona 1.0 TSI) is plausible from the 250 Nm / 132 kW envelope, but neither the English nor the German Wikipedia DSG article states it. If gearbox-risk scoring depends on it, verify against VW-group technical data (medium/low).",
+                                "My web-search budget ran out on the first query, so this check used only direct page fetches (no search engines). I could not locate the Sozcu 20 Nov 2026 \u0027up to 15% bargaining\u0027 article or any arabam data. These need a follow-up session with search enabled."
+                            ]
+}

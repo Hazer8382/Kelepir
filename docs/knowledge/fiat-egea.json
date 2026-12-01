@@ -1,0 +1,1550 @@
+{
+  "group": "Fiat Egea",
+  "updated": "2026-11-29",
+  "language": "tr",
+  "scope": "Egea'nın otomatik varyantları (E-torQ AT6, 1.6 Multijet 120/130 DCT, 1.5 Hibrit DCT) + olmayan 1.3 Multijet otomatik + Dualogic. Egea = Tofaş (Bursa) üretimi Fiat Tipo; Türkiye'de 10 yıl üst üste en çok tercih edilen model, toplam 1.417.047 üretim, üretim Haziran 2026'da bitti.",
+  "summary_md": "docs/knowledge/fiat-egea.md",
+  "market_key_format": "typical_ask_tl / tsb_kasko_dec2026_tl anahtarları: 'YYYY' = tüm kasalar; 'YYYY_sedan' / 'YYYY_cross' = kasa ayrımı. Değerler [min, max] TL.",
+  "cost_method": "Kasım 2026 TL, kaba aralık (±%30). (1) Türkiye kaynaklı fiyat/şikâyet verisi TÜFE ile taşındı: 2025 sonu x1,26 (docs/research/tramer_legal_scams.json); Nisan-Mayıs 2026 x1,13-1,15 (TCMB aylık TÜFE). (2) Yoksa parça fiyatı (TR fiyat karşılaştırma ya da UK/AB perakende) x TCMB 27.11.2026 döviz satış kuru (1 EUR = 55,61 TL; 1 GBP = 66,66 TL; 1 USD = 50,70 TL) + işçilik. Özel servis işçiliği: isinolsa Nisan 2026 iş başı ortalamaları x1,15 (çift kavrama 15-22 bin, triger 9,5-15,5 bin, şanzıman yağı 2,5-4,5 bin TL). Yetkili işçilik: Fiat tablosu bulunamadı; vekil olarak Hyundai TR Eylül 2026 önerilen 3.600 TL+KDV/saat (=4.320 TL). 'tahmin' yazan kalemler tek kaynaklı ya da parça fiyatı varsayımına dayalıdır.",
+  "fx_tcmb_2026_11_27": {
+    "EUR": 55.6058,
+    "GBP": 66.6556,
+    "USD": 50.6955
+  },
+  "global_rules": [
+    "MY2021'de hiç otomatik Egea yok (TSB 2021'de DCT/AT satırı yok): '2021 otomatik' = yıl/ruhsat hatası ya da manuel.",
+    "MY2020'de E-torQ otomatik yok; MY2025+ hibrit yok.",
+    "2020 öncesi 'otomatik' Egea: benzin ise E-torQ AT6, dizel ise 1.6 Multijet DCT - yakıt alanıyla ayır.",
+    "'Yarı otomatik' Egea = DCT ya da hibrit -> gerçek otomatik say. 1.3 Multijet / 1.4 Fire / 1.4 T-Jet / 1.0 FireFly + otomatik = veri hatası.",
+    "TSB markası 'TOFAS-FIAT' (kod 100); 'STATION' içinde 'AT' geçer, ham alt-dize ile vites çıkarma.",
+    "İlan/kasko oranı: Egea DCT 2022 ilanları TSB kaskonun ~0,82-0,92'si (>100 bin km); E-torQ AT6 ilanları kaskoya yakın ya da üstünde."
+  ],
+  "recall_howto": [
+    "Fiat yetkili servisine şasi numarası (VIN, 17 hane: ruhsatta ve ön cam köşesinde) ile sor; geri çağırma işlemleri ücretsizdir.",
+    "Herkese açık bir Fiat Türkiye VIN sorgu sayfası bulunamadı (fiat.com.tr otomatik erişime 403 veriyor).",
+    "e-Devlet'te 'Otomotiv Gönüllü Geri Çağırma' (Sanayi ve Teknoloji Bakanlığı) hizmeti tek bir blog kaynağında anılıyor; doğrulanmadı.",
+    "AB/UK referansı: car-recalls.eu (Rapex/Safety Gate) ve car-recalls.co.uk (DVSA). Egea = Tofaş üretimi Tipo, parçalar ortak."
+  ],
+  "variants": [
+    {
+      "key": "fiat/egea/356/1.6-etorq-110-at6/2015-2019",
+      "make": "Fiat",
+      "model": "Egea Sedan / Hatchback / Station Wagon",
+      "generation": "Egea faz 1 (Tipo 356/357/358), Tofaş Bursa",
+      "engine": "1.6 E-torQ 110 HP benzinli, atmosferik, triger zinciri (orta-yüksek güven)",
+      "gearbox": "Aisin 6 ileri tam otomatik, tork konvertörlü (AT6)",
+      "gearbox_type": "torque_converter",
+      "years": "MY2015-2019 (Sedan 2015-2019; HB/SW 2016/17-2019). MY2020'de yok.",
+      "valid_model_years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019
+      ],
+      "fuel": "benzin",
+      "tsb_names": [
+        "EGEA SEDAN|HB|S.WAGON <paket> 1.6 E-TORQ 110 AT6",
+        "... 1.6 E-TORQ 110 AT"
+      ],
+      "packages": "Sedan: Easy, Urban, Lounge, Lounge Plus, Mirror. HB/SW: Easy Plus, Urban Plus, Lounge Plus, Mirror, S-Design, Sport, Street.",
+      "issues": [
+        {
+          "title": "Sonradan LPG dönüşümü çok yaygın (şehir içi 9-10,5 L/100 km); bakımsız LPG'de sübap/sübap yuvası aşınması",
+          "scope": "varyant",
+          "years": "tümü",
+          "severity": "yüksek",
+          "check": "Kullanıcı kuralı: LPG = ALINMAZ. Ruhsatta LPG kaydı; stepne yuvasında tank; yakıt kapağında ikinci dolum ağzı; konsolda LPG anahtarı; motor bölmesinde regülatör/enjektör rampası. 'LPG söküldü' de sorgulanmalı.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_basis": "maliyet değil eleme konusu.",
+          "confidence": "yüksek",
+          "sources": [
+            "https://www.araclo.com/blog/fiat-egea-1.6-e-torq-alinir-mi-yakit-tuketimi-performans-ve-kullanici-yorumlari-2026",
+            "docs/research/priority_models.json"
+          ]
+        },
+        {
+          "title": "Aisin AT6: yağı hiç değişmemiş yüksek km araçta sert/gecikmeli geçiş, devir fırlaması; nadiren valf bloğu/selenoid",
+          "scope": "varyant",
+          "years": "tümü",
+          "severity": "düşük",
+          "check": "P->R/D geçişi, hafif gazla 1->6, kickdown; ATF değişim faturası (60-80 bin km); şanzıman hata kaydı.",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 60000,
+          "cost_independent_tl": [
+            6000,
+            40000
+          ],
+          "cost_authorized_tl": [
+            10000,
+            60000
+          ],
+          "cost_basis": "ATF değişimi 6-18 bin (isinolsa şanzıman yağı işçiliği x1,15 + 6-7 L yağ); valf bloğu/selenoid onarımı 25-60 bin (tahmin); komple revizyon 60-120 bin (tahmin, nadir).",
+          "confidence": "orta (şanzıman sağlam kabul ediliyor)",
+          "sources": [
+            "https://www.araclo.com/blog/fiat-egea-1.6-e-torq-alinir-mi-yakit-tuketimi-performans-ve-kullanici-yorumlari-2026",
+            "docs/research/priority_models.json",
+            "https://www.isinolsa.com/2026-oto-servis-iscilik-ucretleri-aciklandi/"
+          ]
+        },
+        {
+          "title": "Yağ eksiltme ve rölanti düzensizliği raporları (zayıf kanıt; araclo E-torQ'da yağ yakma riskini 'çok düşük' sayıyor)",
+          "scope": "varyant",
+          "years": "tümü",
+          "severity": "düşük",
+          "check": "Yağ çubuğu; bakım arası yağ ekleniyor mu sor; soğuk çalıştırmada zincir şıkırtısı (zincir sesi varsa ~25-50 bin TL, tahmin).",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_basis": "veri yok.",
+          "confidence": "düşük",
+          "sources": [
+            "docs/research/priority_models.json",
+            "https://www.araclo.com/blog/fiat-egea-1.6-e-torq-alinir-mi-yakit-tuketimi-performans-ve-kullanici-yorumlari-2026"
+          ]
+        },
+        {
+          "title": "Akü erken boşalma / akü-şase bağlantısı gevşek: aynı anda ESP, yokuş kalkış, park sensörü uyarıları; direksiyon ağırlaşır, camlar/ekran kapanabilir",
+          "scope": "ortak (Egea faz 1)",
+          "years": "2016-2020",
+          "severity": "orta",
+          "check": "Akü yük testi; eksi kutup ve şase kablosu sıkı ve oksitsiz mi; kontakta tüm uyarı ışıkları sönüyor mu. 5-6 gün park sonrası çalışmama şikâyeti var mı sor.",
+          "cost_tl_min": 1000,
+          "cost_tl_max": 9000,
+          "cost_basis": "tahmin: bağlantı onarımı/akü değişimi (60-72 Ah).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar",
+            "https://www.araclo.com/blog/fiat-egea-1.6-e-torq-alinir-mi-yakit-tuketimi-performans-ve-kullanici-yorumlari-2026"
+          ]
+        },
+        {
+          "title": "Ön takım tıkırtısı: salıncak burçları, amortisör üst takozu, rotil, Z-rot",
+          "scope": "ortak",
+          "years": "tümü, ~60.000 km sonrası",
+          "severity": "orta",
+          "check": "Bozuk yolda/kasiste tıkırtı dinle; liftte rotil, burç ve Z-rot boşluğu; direksiyon boşluğu.",
+          "cost_tl_min": 8000,
+          "cost_tl_max": 25000,
+          "cost_basis": "tahmin: yan sanayi parça + özel servis işçiliği + rot ayarı.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Direksiyon ara mili/kutusu tıkırtısı veya virajda sertleşme-takılma (kullanıcı şikâyetleri)",
+          "scope": "ortak (dizellerde daha çok anılıyor)",
+          "years": "tümü",
+          "severity": "orta",
+          "check": "Park manevrasında ve virajda direksiyonu sağa-sola çevirip tık/sertlik hisset; servis kaydında direksiyon işlemi var mı.",
+          "cost_tl_min": 8000,
+          "cost_tl_max": 30000,
+          "cost_basis": "tahmin: ara mil değişimi (alt uç) - direksiyon kutusu revizyonu (üst uç).",
+          "confidence": "düşük-orta",
+          "sources": [
+            "https://www.sikayetvar.com/en/fiat-us/fiat-egea-16-multijet-steering-shaft-malfunction",
+            "https://www.araclo.com/blog/fiat-egea-1.6-multijet-130-hp-dct-incelemesi-ne-kadar-yakar-alinir-mi"
+          ]
+        },
+        {
+          "title": "Cam krikosu plastik kızağı kırılması; merkezi kilit motoru veya sürücü kapısı menteşe bölgesinde kablo demeti kopması",
+          "scope": "ortak (Egea faz 1)",
+          "years": "2015-2020",
+          "severity": "düşük",
+          "check": "Tüm camları sonuna kadar birkaç kez aç-kapa (yavaşlama/sürtünme sesi); her kapıyı kumandadan ve içeriden kilitle-aç.",
+          "cost_tl_min": 3000,
+          "cost_tl_max": 8000,
+          "cost_basis": "tahmin, kapı başına parça + işçilik.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Multimedya donma/yeniden başlama, Bluetooth ses kopması, geri görüş kamerası siyah ekran",
+          "scope": "ortak (Egea faz 1)",
+          "years": "2015-2020",
+          "severity": "düşük",
+          "check": "Ekranı 15 dk kullan; telefon eşle ve ara; geri vitese birkaç kez tak, kamera gelsin. Yazılım sürümünü sor.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_basis": "yazılım güncellemesi düşük maliyet; ünite değişimi fiyatı bulunamadı.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar",
+            "https://www.araclo.com/blog/fiat-egea-1.6-e-torq-alinir-mi-yakit-tuketimi-performans-ve-kullanici-yorumlari-2026"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Sürücü hava yastığı kablosu direksiyondaki kelepçeye sürtünüp aşınabilir (kısa devre, yanlış açılma/uyarı lambası)",
+          "scope": "Üretim 03.09.2015-09.11.2016 (UK); AB yayın 17.02.2017",
+          "applies": "2015-2016 üretim E-torQ AT6 ve 120 DCT",
+          "turkey": "TR'de uygulandığı yalnız araclo'da geçiyor; resmi TR duyurusu bulunamadı",
+          "check": "Fiat yetkili servisine şasi no ile sor (ücretsiz).",
+          "sources": [
+            "https://car-recalls.eu/recall/fiat-tipo-2015-2016/",
+            "https://car-recalls.co.uk/recall/fiat-tipo-steering-wheel-airbag-may-fail-to-deploy-correctly/",
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Sürücü hava yastığı şişirici kimyasal karışımı hatalı; kazada doğru açılmayabilir",
+          "scope": "MY2016, 2016 sonu-2017 başı üretim (AB yayın 25.05.2017)",
+          "applies": "2016-2017 üretim E-torQ AT6 ve 120 DCT",
+          "turkey": "TR'de uygulandığı yalnız araclo'da geçiyor",
+          "check": "Şasi no ile yetkili servis sorgusu.",
+          "sources": [
+            "https://car-recalls.eu/recall/fiat-tipo-2016/",
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "Soğuk çalıştırma",
+          "normal": "Kısa süre yüksek rölanti sonra düzgün; metalik zincir şıkırtısı yok."
+        },
+        {
+          "check": "P->R ve P->D geçişi (frende)",
+          "normal": "1 sn içinde, hafif bir tık; vuruntu yok."
+        },
+        {
+          "check": "Hafif gazla 1->6",
+          "normal": "Yumuşak geçiş, ~2.000 d/d civarı; devir fırlaması (flare) ve gecikme yok."
+        },
+        {
+          "check": "Kickdown ve manuel mod (+/-)",
+          "normal": "Vites ~1 sn içinde düşer; manuel mod komutlara uyar."
+        },
+        {
+          "check": "50-80 km/s sabit hafif gaz",
+          "normal": "Titreme/sarsıntı yok (tork konvertör kilitleme)."
+        },
+        {
+          "check": "Beyin taraması (motor + şanzıman)",
+          "normal": "Kayıtlı hata yok; şanzıman yağ sıcaklığı normal."
+        },
+        {
+          "check": "LPG izi",
+          "normal": "Hiç yok. Varsa ALINMAZ."
+        },
+        {
+          "check": "Akü, şase kablosu, uyarı ışıkları",
+          "normal": "Kontakta tüm ışıklar söner; akü testi iyi."
+        },
+        {
+          "check": "Bozuk yolda ön takım, direksiyon",
+          "normal": "Tıkırtı ve boşluk yok."
+        },
+        {
+          "check": "Cam, kilit, multimedya, kamera (15 dk)",
+          "normal": "Hepsi takılmadan çalışır."
+        }
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (yağ + filtreler; benzin)",
+          "interval": "≈15.000 km / 1 yıl (resmî plan doğrulanmadı; kitapçıkla doğrula)",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 20000,
+          "note": "Özel 6-10 bin (4-5 L yağ + filtre + işçilik), yetkili 12-20 bin (Hyundai TR Eylül 2026 Elantra 1.6: 15,5-21,8 bin vekil)."
+        },
+        {
+          "item": "Otomatik şanzıman yağı (ATF)",
+          "interval": "60.000-80.000 km",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 18000,
+          "note": "Özel 6-11 bin, yetkili 10-18 bin (tahmin)."
+        },
+        {
+          "item": "Buji",
+          "interval": "30.000-40.000 km",
+          "cost_tl_min": 1500,
+          "cost_tl_max": 4000,
+          "note": "tahmin."
+        },
+        {
+          "item": "Triger zinciri",
+          "interval": "Planlı değişim yok; ses/uzama varsa",
+          "cost_tl_min": 25000,
+          "cost_tl_max": 50000,
+          "note": "kaba tahmin, nadir."
+        }
+      ],
+      "seller_questions": [
+        "Araca hiç LPG takıldı mı, söküldü mü? Ruhsatta kayıt var mı?",
+        "Şanzıman yağı hiç değişti mi, kaç km'de, fatura var mı?",
+        "Bakımlar nerede yapıldı, son bakım kaç km'de?",
+        "Araç filo, kiralık ya da taksi çıkışlı mı?",
+        "Bakım arasında yağ ekleniyor mu?",
+        "Ön takım ya da direksiyonda işlem yapıldı mı?",
+        "Ekspertizde beyin taramasına izin verir misiniz?"
+      ],
+      "liquidity": "yüksek",
+      "market": {
+        "typical_ask_tl": {
+          "2016": [
+            700000,
+            850000
+          ],
+          "2017": [
+            780000,
+            950000
+          ],
+          "2018": [
+            850000,
+            1050000
+          ],
+          "2019": [
+            950000,
+            1150000
+          ]
+        },
+        "typical_ask_basis": "araclo fiyat rehberi, Mayıs 2026 (km: 2016 150-250 bin, 2017 100-200 bin, 2018 80-160 bin, 2019 60-130 bin). TSB Egea değerleri Mayıs'tan bu yana ~%1-3 değişti; aralıklar korundu. İlanlar kaskoya yakın ya da biraz üstünde.",
+        "tsb_kasko_dec2026_tl": {
+          "2015": [
+            856533,
+            856533
+          ],
+          "2016": [
+            810000,
+            893000
+          ],
+          "2017": [
+            760000,
+            930000
+          ],
+          "2018": [
+            875000,
+            964000
+          ],
+          "2019": [
+            906000,
+            1090000
+          ]
+        },
+        "in_band_note": "950 bin-1,3 M bandına çoğunlukla 2018 üst paket ve 2019 girer; 2016-2017'lerin çoğu bandın altında kalır (hiç bakılmaz).",
+        "packages": "Lounge / Lounge Plus / Mirror daha iyi tutar; Easy/Urban taban. HB/SW nadir.",
+        "traps": [
+          "LPG'li ya da LPG'si sökülmüş araç (kural: ALINMAZ).",
+          "'2020 E-torQ otomatik' yoktur: yıl ya da motor hatalı.",
+          "7-11 yaşında araç: kauçuk, ön takım, akü yaşlanması.",
+          "Yüksek şehir içi tüketim: satıcı 'az yakar' derse gerçekçi değil."
+        ],
+        "examples_marketplace_secondary": [
+          "otonomi (bayi ilanı, önceki araştırma 29.11.2026): 2018 Urban 184 bin km 1.025.000 TL - yalnız teyit için"
+        ],
+        "sources": [
+          "https://www.araclo.com/blog/fiat-egea-1.6-e-torq-alinir-mi-yakit-tuketimi-performans-ve-kullanici-yorumlari-2026",
+          "docs/research/valuation_market.json",
+          "docs/research/priority_models.json",
+          "docs/research/verify_priority_models.json",
+          "https://sorgu.com.tr/kasko/arac/{YIL}/TOFAS-FIAT"
+        ]
+      },
+      "plan_group": "P1",
+      "verdict": "P1 - katılıyorum: Egea'nın en basit ve en sağlam otomatiği (benzin + Aisin AT6). Ama araçlar 7-11 yaşında, çoğu ilan 950 binin altında ya da LPG'li; bantta temiz ilan az.",
+      "disagreement": null
+    },
+    {
+      "key": "fiat/egea/356/1.6-multijet-120-dct/2016-2020",
+      "make": "Fiat",
+      "model": "Egea Sedan / Hatchback / Station Wagon",
+      "generation": "Egea faz 1 (Tipo 356/357/358), Tofaş Bursa",
+      "engine": "1.6 Multijet II 120 HP dizel (Euro 6; 'E6D' 2019 sonu-2020), triger kayışı, DPF. E6D'de AdBlue olup olmadığı doğrulanmadı.",
+      "gearbox": "6 ileri kuru çift kavramalı DCT (FPT C635 DDCT; elektro-hidrolik ünite, çift kütleli volan, 350 Nm)",
+      "gearbox_type": "dct_dry",
+      "years": "MY2016-2020",
+      "valid_model_years": [
+        2016,
+        2017,
+        2018,
+        2019,
+        2020
+      ],
+      "fuel": "dizel",
+      "tsb_names": [
+        "EGEA SEDAN|HB|S.WAGON <paket> 1.6 M.JET 120 DCT",
+        "... 1.6 M.JET 120 DCT (E6D)",
+        "yazım hatası: '1.6 .JET 120 DCT'"
+      ],
+      "packages": "Easy, Comfort, Urban, Urban Plus, Lounge, Lounge Plus, Mirror, S-Design, Sport, Street, Long.",
+      "issues": [
+        {
+          "title": "Kuru çift kavrama aşınması: kalkışta titreme (judder), düşük hızda tereddüt, 2. viteste vuruntu, kaçırma",
+          "scope": "C635 DCT (120 ve 130 HP ortak)",
+          "years": "tümü; tipik 40.000-120.000 km, yoğun dur-kalkta erken (2023 Cross'ta 48.000 km'de değişim örneği)",
+          "severity": "yüksek",
+          "check": "Düz yolda ve yokuşta 10 kez dur-kalk; 5-20 km/s sürünme; 20 dk sıcak sürüş sonrası tekrar. Beyin taramasında (MultiECUScan/servis cihazı) kavrama aşınma ve temas noktası adaptasyon değerleri; kavrama değişim faturası.",
+          "cost_tl_min": 55000,
+          "cost_tl_max": 105000,
+          "cost_independent_tl": [
+            60000,
+            85000
+          ],
+          "cost_authorized_tl": [
+            55000,
+            105000
+          ],
+          "cost_basis": "Parça: LuK 602 0004 00 RepSet 2CT (Tipo 356 1.6 Multijet uyumlu) UK'de 696-771 GBP x 66,66 = 46-51 bin TL. Özel işçilik: isinolsa çift kavrama 15-22 bin x1,15 = 17-25 bin. Yetkili: şikâyet verisi 40.000 TL (2023 Egea Cross, 48 bin km, yetkili, büyük olasılıkla Eylül 2025) x~1,36 = ~54 bin; üst uç 8-10 saat (Haynes 500X: 10 saat) x 4.320 TL + set. Çift kütleli volan da gerekirse +20-35 bin TL (kaba tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar",
+            "https://www.araclo.com/blog/fiat-egea-1.6-multijet-130-hp-dct-incelemesi-ne-kadar-yakar-alinir-mi",
+            "https://gearsmagazine.com/magazine/the-flat-500-l-ddct-c635/",
+            "https://www.buycarparts.co.uk/luk/13471637",
+            "https://www.autopartspro.co.uk/carparts-online/clutch-kit/fiat-tipo/mf-luk",
+            "https://www.sikayetvar.com/fiat/garanti-kapsamindaki-48000-km-fiat-egeada-kavrama-arizasi-ve-40000-tl-ucret-iadesi-talebi",
+            "https://www.isinolsa.com/2026-oto-servis-iscilik-ucretleri-aciklandi/",
+            "https://www.hyundai.com/content/dam/hyundai/downloads/tr/tr/periyodik-bakim-fiyatlari/periyodik-bakim-tablosu-eylul-2026.pdf",
+            "https://www.tcmb.gov.tr/kurlar/today.xml",
+            "https://uk.haynes.com/pages/repair-guides-change-clutch-car-fiat-500x"
+          ]
+        },
+        {
+          "title": "Elektro-hidrolik ünite (pompa, akümülatör, valf bloğu/selenoidler, iki basınç hortumu) veya şanzıman beyni arızası: 'şanzıman arızası' uyarısı, boşta ya da tek viteste kalma, aşırı ısınma uyarısı",
+          "scope": "C635 DCT (120 ve 130 HP ortak)",
+          "years": "tümü, km'den bağımsız",
+          "severity": "yüksek",
+          "check": "Kontak açılınca pompa birkaç saniye çalışıp susmalı (sık/uzun çalışıyorsa iç kaçak/akümülatör); uzun sıcak sürüş; şanzıman hata geçmişi; şanzıman çevresinde hidrolik yağ izi.",
+          "cost_tl_min": 25000,
+          "cost_tl_max": 120000,
+          "cost_basis": "tahmin. araclo (Nisan 2026) garanti dışı şanzıman onarımı 40-70 bin TL x1,13 = 45-80 bin; Gears Magazine: komple valf bloğu/selenoid seti bayi fiyatı ~1.400 USD (2019) ~ 71 bin TL (yalnız parça); alt uç uzman serviste selenoid/hortum/pompa onarımı.",
+          "confidence": "düşük-orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar",
+            "https://www.araclo.com/blog/fiat-egea-1.6-multijet-130-hp-dct-incelemesi-ne-kadar-yakar-alinir-mi",
+            "https://gearsmagazine.com/magazine/the-flat-500-l-ddct-c635/",
+            "https://www.sozcu.com.tr/25-bin-kilometreyi-bile-goremeden-ariza-isigi-yanan-otomobiller-belli-oldu-p223062",
+            "https://www.tcmb.gov.tr/kurlar/today.xml"
+          ]
+        },
+        {
+          "title": "Triger kayışı, gergi ve avare rulmanı arızası (kopma = motor hasarı)",
+          "scope": "1.6 Multijet",
+          "years": "tümü; değişim ~120.000 km / 5 yıl (Fiat planı doğrulanamadı; bazı kaynaklar ~100.000 km önerir)",
+          "severity": "yüksek",
+          "check": "Triger + devirdaim faturası (km ve tarih). Fatura yoksa satın alır almaz değiştir, masrafı pazarlığa yaz.",
+          "cost_tl_min": 15000,
+          "cost_tl_max": 30000,
+          "cost_independent_tl": [
+            15000,
+            25000
+          ],
+          "cost_authorized_tl": [
+            20000,
+            30000
+          ],
+          "cost_basis": "Parça: Gates set (500L 1.6 Multijet) 3.090 TL (cimri, 02.08.2026), Bosch devirdaimli set (Linea 1.6 Multijet) 3.075-4.528 TL (akakce 2026) -> set+devirdaim 4-8 bin. Özel işçilik isinolsa 9,5-15,5 bin x1,15. Yetkili: 3-4 saat x 4.320 TL + orijinal set 8-12 bin (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar",
+            "docs/research/priority_models.json",
+            "https://www.cimri.com/triger-setleri/en-ucuz-gates-fiat-500l-1-6-d-multijet-2012-2018-triger-seti-fiyatlari,2431854276",
+            "https://www.akakce.com/triger-gergi-seti/bosch.html",
+            "https://www.isinolsa.com/2026-oto-servis-iscilik-ucretleri-aciklandi/",
+            "https://www.hyundai.com/content/dam/hyundai/downloads/tr/tr/periyodik-bakim-fiyatlari/periyodik-bakim-tablosu-eylul-2026.pdf"
+          ]
+        },
+        {
+          "title": "DPF tıkanması (kısa mesafe/şehir içi); rejenerasyon tamamlanmayınca yağa mazot karışır, yağ seviyesi yükselir, güç kaybı",
+          "scope": "1.6 Multijet",
+          "years": "tümü",
+          "severity": "orta",
+          "check": "Beyinde DPF doluluk % ve son rejenerasyon mesafesi; yağ çubuğu MAX üstü ve mazot kokusu; DPF uyarı lambası; kullanım profili sor.",
+          "cost_tl_min": 5500,
+          "cost_tl_max": 90000,
+          "cost_basis": "Profesyonel temizlik 5-6 bin TL (araclo, Nisan 2026) x1,13 = 5,5-7 bin. Yeni DPF kaba tahmin 30-90 bin (UK yan sanayi ~400-700 GBP, orijinal ~1.200-1.600 EUR x TCMB kuru).",
+          "confidence": "orta (temizlik), düşük (değişim)",
+          "sources": [
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar",
+            "https://www.araclo.com/blog/fiat-egea-1.6-multijet-130-hp-dct-incelemesi-ne-kadar-yakar-alinir-mi",
+            "https://www.tcmb.gov.tr/kurlar/today.xml"
+          ]
+        },
+        {
+          "title": "EGR valfi tıkanması (çekiş düşük, rölanti düzensiz); EGR soğutucusu ve termostat yuvasından antifriz kaçağı",
+          "scope": "1.6 Multijet",
+          "years": "tümü, ~100.000 km sonrası",
+          "severity": "orta",
+          "check": "EGR hata kodları; antifriz seviyesi ve EGR soğutucu çevresinde kalıntı; genleşme kabında yağ izi.",
+          "cost_tl_min": 10000,
+          "cost_tl_max": 40000,
+          "cost_basis": "tahmin: EGR valfi yan sanayi ~150-300 EUR (8-17 bin TL) + işçilik; orijinal parça ve soğutucu değişimi üst uç.",
+          "confidence": "düşük-orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar",
+            "https://www.tcmb.gov.tr/kurlar/today.xml"
+          ]
+        },
+        {
+          "title": "Enjektör arızası: soğukta düzensiz rölanti, siyah duman, güç kaybı",
+          "scope": "1.6 Multijet",
+          "years": "özellikle 80.000 km sonrası",
+          "severity": "orta",
+          "check": "Beyinde enjektör düzeltme (balans) değerleri limit içinde ve birbirine yakın mı; soğuk çalıştırma dumanı.",
+          "cost_tl_min": 10000,
+          "cost_tl_max": 25000,
+          "cost_basis": "tahmin, enjektör başına (revizyonlu-yeni) + kodlama; 4 adet gerekirse x4.",
+          "confidence": "düşük-orta",
+          "sources": [
+            "https://www.araclo.com/blog/fiat-egea-1.6-multijet-130-hp-dct-incelemesi-ne-kadar-yakar-alinir-mi",
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Direksiyon ara mili/kutusu tıkırtısı veya virajda sertleşme-takılma (kullanıcı şikâyetleri)",
+          "scope": "ortak (dizellerde daha çok anılıyor)",
+          "years": "tümü",
+          "severity": "orta",
+          "check": "Park manevrasında ve virajda direksiyonu sağa-sola çevirip tık/sertlik hisset; servis kaydında direksiyon işlemi var mı.",
+          "cost_tl_min": 8000,
+          "cost_tl_max": 30000,
+          "cost_basis": "tahmin: ara mil değişimi (alt uç) - direksiyon kutusu revizyonu (üst uç).",
+          "confidence": "düşük-orta",
+          "sources": [
+            "https://www.sikayetvar.com/en/fiat-us/fiat-egea-16-multijet-steering-shaft-malfunction",
+            "https://www.araclo.com/blog/fiat-egea-1.6-multijet-130-hp-dct-incelemesi-ne-kadar-yakar-alinir-mi"
+          ]
+        },
+        {
+          "title": "Akü erken boşalma / akü-şase bağlantısı gevşek: aynı anda ESP, yokuş kalkış, park sensörü uyarıları; direksiyon ağırlaşır, camlar/ekran kapanabilir",
+          "scope": "ortak (Egea faz 1)",
+          "years": "2016-2020",
+          "severity": "orta",
+          "check": "Akü yük testi; eksi kutup ve şase kablosu sıkı ve oksitsiz mi; kontakta tüm uyarı ışıkları sönüyor mu. 5-6 gün park sonrası çalışmama şikâyeti var mı sor.",
+          "cost_tl_min": 1000,
+          "cost_tl_max": 9000,
+          "cost_basis": "tahmin: bağlantı onarımı/akü değişimi (60-72 Ah).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar",
+            "https://www.araclo.com/blog/fiat-egea-1.6-e-torq-alinir-mi-yakit-tuketimi-performans-ve-kullanici-yorumlari-2026"
+          ]
+        },
+        {
+          "title": "Ön takım tıkırtısı: salıncak burçları, amortisör üst takozu, rotil, Z-rot",
+          "scope": "ortak",
+          "years": "tümü, ~60.000 km sonrası",
+          "severity": "orta",
+          "check": "Bozuk yolda/kasiste tıkırtı dinle; liftte rotil, burç ve Z-rot boşluğu; direksiyon boşluğu.",
+          "cost_tl_min": 8000,
+          "cost_tl_max": 25000,
+          "cost_basis": "tahmin: yan sanayi parça + özel servis işçiliği + rot ayarı.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Cam krikosu plastik kızağı kırılması; merkezi kilit motoru veya sürücü kapısı menteşe bölgesinde kablo demeti kopması",
+          "scope": "ortak (Egea faz 1)",
+          "years": "2015-2020",
+          "severity": "düşük",
+          "check": "Tüm camları sonuna kadar birkaç kez aç-kapa (yavaşlama/sürtünme sesi); her kapıyı kumandadan ve içeriden kilitle-aç.",
+          "cost_tl_min": 3000,
+          "cost_tl_max": 8000,
+          "cost_basis": "tahmin, kapı başına parça + işçilik.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Multimedya donma/yeniden başlama, Bluetooth ses kopması, geri görüş kamerası siyah ekran",
+          "scope": "ortak (Egea faz 1)",
+          "years": "2015-2020",
+          "severity": "düşük",
+          "check": "Ekranı 15 dk kullan; telefon eşle ve ara; geri vitese birkaç kez tak, kamera gelsin. Yazılım sürümünü sor.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_basis": "yazılım güncellemesi düşük maliyet; ünite değişimi fiyatı bulunamadı.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar",
+            "https://www.araclo.com/blog/fiat-egea-1.6-e-torq-alinir-mi-yakit-tuketimi-performans-ve-kullanici-yorumlari-2026"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Sürücü hava yastığı kablosu direksiyondaki kelepçeye sürtünüp aşınabilir (kısa devre, yanlış açılma/uyarı lambası)",
+          "scope": "Üretim 03.09.2015-09.11.2016 (UK); AB yayın 17.02.2017",
+          "applies": "2015-2016 üretim E-torQ AT6 ve 120 DCT",
+          "turkey": "TR'de uygulandığı yalnız araclo'da geçiyor; resmi TR duyurusu bulunamadı",
+          "check": "Fiat yetkili servisine şasi no ile sor (ücretsiz).",
+          "sources": [
+            "https://car-recalls.eu/recall/fiat-tipo-2015-2016/",
+            "https://car-recalls.co.uk/recall/fiat-tipo-steering-wheel-airbag-may-fail-to-deploy-correctly/",
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Sürücü hava yastığı şişirici kimyasal karışımı hatalı; kazada doğru açılmayabilir",
+          "scope": "MY2016, 2016 sonu-2017 başı üretim (AB yayın 25.05.2017)",
+          "applies": "2016-2017 üretim E-torQ AT6 ve 120 DCT",
+          "turkey": "TR'de uygulandığı yalnız araclo'da geçiyor",
+          "check": "Şasi no ile yetkili servis sorgusu.",
+          "sources": [
+            "https://car-recalls.eu/recall/fiat-tipo-2016/",
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "Kontak açılınca DCT hidrolik pompası",
+          "normal": "Birkaç saniye vızıldar ve susar; sürüşte sık sık uzun süre çalışmaz."
+        },
+        {
+          "check": "Düz yolda ve yokuşta 10 kez dur-kalk",
+          "normal": "Titreme/sarsıntı yok, kalkış yumuşak; yokuşta Hill Hold ~2 sn tutar, geri kaçma yok."
+        },
+        {
+          "check": "5-20 km/s sürünme, 1<->2 geçişleri, geri vites",
+          "normal": "Vuruntu yok; geri vitese 1 sn içinde girer."
+        },
+        {
+          "check": "20+ dk sıcak sürüş sonrası aynı testler",
+          "normal": "Davranış değişmez; şanzıman aşırı ısınma uyarısı yok."
+        },
+        {
+          "check": "Beyin taraması (motor + DCT; MultiECUScan, Fiat servis cihazı)",
+          "normal": "Kayıtlı hata yok; kavrama aşınma/temas noktası adaptasyonu ve hidrolik basınç cihazın limitinde. Limite yakınsa 'yakın masraf' yaz."
+        },
+        {
+          "check": "Şanzıman çevresi ve hortumlar",
+          "normal": "Hidrolik yağ izi yok."
+        },
+        {
+          "check": "Triger faturası",
+          "normal": "Son değişim 120.000 km / 5 yıl içinde, devirdaim dahil."
+        },
+        {
+          "check": "DPF doluluğu, son rejenerasyon, yağ seviyesi",
+          "normal": "Doluluk düşük, rejenerasyon düzenli; yağ MIN-MAX arası, mazot kokusu yok."
+        },
+        {
+          "check": "Enjektör düzeltme değerleri, soğuk çalıştırma",
+          "normal": "Değerler limit içinde ve birbirine yakın; duman ve düzensiz rölanti yok."
+        },
+        {
+          "check": "Turbo",
+          "normal": "Islık yok, intercooler hortumunda yağ yok, çekiş düzgün."
+        },
+        {
+          "check": "Km tutarlılığı (TÜVTÜRK raporları, servis kayıtları, beyindeki km)",
+          "normal": "Hepsi uyumlu; filo aracında 30-50 bin km/yıl olağandır."
+        }
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (yağ + filtreler; dizel)",
+          "interval": "≈20.000 km / 1 yıl (resmî plan doğrulanmadı; servis kayıtlarında '20-40 bin bakımı' görülür). Yağı 10-15 bin km'de değiştirmek DPF'li dizelde iyi olur.",
+          "cost_tl_min": 7000,
+          "cost_tl_max": 22000,
+          "note": "Özel 7-11 bin, yetkili 13-22 bin. Yetkili: Hyundai TR Eylül 2026 resmi tablosu (Elantra 1.6: 15,5-21,8 bin TL, KDV dahil) vekil alındı."
+        },
+        {
+          "item": "Triger seti + devirdaim",
+          "interval": "~120.000 km / 5 yıl (doğrula); fatura yoksa hemen",
+          "cost_tl_min": 15000,
+          "cost_tl_max": 30000,
+          "note": "Özel 15-25 bin, yetkili 20-30 bin."
+        },
+        {
+          "item": "DCT dişli yağı + hidrolik yağı",
+          "interval": "Fiat 'ömürlük' kabul edebilir; uzmanlar ~60.000 km önerir",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 12000,
+          "note": "tahmin: isinolsa şanzıman yağı işçiliği 2,5-4,5 bin x1,15 + yağ."
+        },
+        {
+          "item": "Kavrama seti (K1+K2)",
+          "interval": "Tipik 80.000-150.000 km; şehir içinde erken",
+          "cost_tl_min": 55000,
+          "cost_tl_max": 105000,
+          "note": "Çift kütleli volan gerekirse +20-35 bin (kaba)."
+        },
+        {
+          "item": "DPF",
+          "interval": "Kısa mesafe kullanımında 100-150 bin km'de temizlik",
+          "cost_tl_min": 5500,
+          "cost_tl_max": 90000,
+          "note": "Temizlik 5,5-7 bin; değişim 30-90 bin (kaba)."
+        }
+      ],
+      "seller_questions": [
+        "Kavrama seti hiç değişti mi? Kaç km'de, nerede, faturası var mı?",
+        "Şanzıman yazılım güncellemesi ya da kavrama adaptasyonu yapıldı mı?",
+        "Triger seti kaç km'de değişti, devirdaim dahil mi, fatura?",
+        "DPF/EGR temizliği veya değişimi oldu mu? Araç çoğunlukla şehir içinde mi kullanıldı?",
+        "Araç filo, kiralık ya da taksi çıkışlı mı? İlk sahibi şirket mi?",
+        "Bakımlar yetkili serviste mi, son bakım kaç km'de?",
+        "Ekspertizde motor ve şanzıman beyin taramasına izin verir misiniz?"
+      ],
+      "liquidity": "çok yüksek",
+      "market": {
+        "typical_ask_tl": {
+          "2016": [
+            650000,
+            890000
+          ],
+          "2017": [
+            690000,
+            920000
+          ],
+          "2018": [
+            700000,
+            960000
+          ],
+          "2019": [
+            760000,
+            1060000
+          ],
+          "2020": [
+            800000,
+            1140000
+          ]
+        },
+        "typical_ask_basis": "TSB kasko x 0,75-0,95 (yüksek km alt uç, <120 bin km üst uç). Oran, Otokoç ilanlarının TSB'ye oranından (0,82-0,92, >100 bin km; docs/research/valuation_market.json) ve önceki araştırmadaki bayi örneklerinden (0,75-0,93) türetildi.",
+        "tsb_kasko_dec2026_tl": {
+          "2016": [
+            822000,
+            937000
+          ],
+          "2017": [
+            857000,
+            974000
+          ],
+          "2018": [
+            860000,
+            1010000
+          ],
+          "2019": [
+            951000,
+            1120000
+          ],
+          "2020": [
+            996000,
+            1197000
+          ]
+        },
+        "in_band_note": "Banta çoğunlukla 2019-2020 ve <150 bin km araçlar girer; 2016-2018 ve 200 bin km+ olanlar bandın altında.",
+        "packages": "Lounge/Lounge Plus/Mirror/S-Design daha iyi tutar; Easy/Comfort filo tabanı.",
+        "traps": [
+          "Filo/kiralık çıkışlı çok yüksek km (30-50 bin km/yıl).",
+          "Km düşürme: TÜVTÜRK ve servis kayıtlarıyla karşılaştır.",
+          "Taksi/ticari geçmiş (F4'te elenir; ruhsat ve tavan ışığı izleri).",
+          "Faturasız triger ve kavrama: yakın masraf olarak fiyattan düş."
+        ],
+        "examples_marketplace_secondary": [
+          "otonomi (bayi ilanı, önceki araştırma 29.11.2026): 2017 Comfort 236-249 bin km 726-835 bin; 2019 Easy 248 bin km 749 bin; 2020 Mirror 119 bin km 1,115 M; 2020 Urban Plus 100 bin km 1,03 M - yalnız teyit için"
+        ],
+        "sources": [
+          "docs/research/valuation_market.json",
+          "docs/research/priority_models.json",
+          "docs/research/verify_priority_models.json",
+          "https://sorgu.com.tr/kasko/arac/{YIL}/TOFAS-FIAT"
+        ]
+      },
+      "plan_group": "P2",
+      "verdict": "P2 - katılıyorum: kuru DCT + dizel + çoğu yüksek km; kavrama/hidrolik ünite ve triger/DPF masrafı yakın. Beyin taraması olmadan ALINIR verilmemeli.",
+      "disagreement": null
+    },
+    {
+      "key": "fiat/egea/356-fl/1.6-multijet-130-dct/2022-2026",
+      "make": "Fiat",
+      "model": "Egea Sedan / Hatchback (2022) / Cross / Cross Wagon (2022-2024)",
+      "generation": "Egea makyajlı (FL, 2020 sonu-2026); otomatik yalnız MY2022+ (Mart 2022'de satışa çıktı)",
+      "engine": "1.6 Multijet II 130 HP dizel, Euro 6d, triger kayışı, DPF + SCR/AdBlue (araclo teknik tablosu; orta güven, dolum kapağından teyit et)",
+      "gearbox": "6 ileri kuru çift kavramalı DCT (C635; 120 HP ile aynı tip)",
+      "gearbox_type": "dct_dry",
+      "years": "MY2022-2026 (MY2021'de hiç otomatik Egea yok). Üretim 30.06.2026'da bitti.",
+      "valid_model_years": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "fuel": "dizel",
+      "tsb_names": [
+        "EGEA SEDAN <paket> 1.6 M.JET 130 DCT",
+        "... 1.6 M.JET 130 DCT GSR",
+        "EGEA CROSS <paket> 1.6 M.JET 130DCTGSR TRAC+"
+      ],
+      "packages": "Sedan: Easy, Easy Plus, Urban, Lounge, Limited (2023+). HB: Street/Urban (2022). Cross: Street, Street Plus, Urban, Lounge, Limited. Cross Wagon 2022-2024.",
+      "issues": [
+        {
+          "title": "Kuru çift kavrama aşınması: kalkışta titreme (judder), düşük hızda tereddüt, 2. viteste vuruntu, kaçırma",
+          "scope": "C635 DCT (120 ve 130 HP ortak)",
+          "years": "tümü; tipik 40.000-120.000 km, yoğun dur-kalkta erken (2023 Cross'ta 48.000 km'de değişim örneği)",
+          "severity": "yüksek",
+          "check": "Düz yolda ve yokuşta 10 kez dur-kalk; 5-20 km/s sürünme; 20 dk sıcak sürüş sonrası tekrar. Beyin taramasında (MultiECUScan/servis cihazı) kavrama aşınma ve temas noktası adaptasyon değerleri; kavrama değişim faturası.",
+          "cost_tl_min": 55000,
+          "cost_tl_max": 105000,
+          "cost_independent_tl": [
+            60000,
+            85000
+          ],
+          "cost_authorized_tl": [
+            55000,
+            105000
+          ],
+          "cost_basis": "Parça: LuK 602 0004 00 RepSet 2CT (Tipo 356 1.6 Multijet uyumlu) UK'de 696-771 GBP x 66,66 = 46-51 bin TL. Özel işçilik: isinolsa çift kavrama 15-22 bin x1,15 = 17-25 bin. Yetkili: şikâyet verisi 40.000 TL (2023 Egea Cross, 48 bin km, yetkili, büyük olasılıkla Eylül 2025) x~1,36 = ~54 bin; üst uç 8-10 saat (Haynes 500X: 10 saat) x 4.320 TL + set. Çift kütleli volan da gerekirse +20-35 bin TL (kaba tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar",
+            "https://www.araclo.com/blog/fiat-egea-1.6-multijet-130-hp-dct-incelemesi-ne-kadar-yakar-alinir-mi",
+            "https://gearsmagazine.com/magazine/the-flat-500-l-ddct-c635/",
+            "https://www.buycarparts.co.uk/luk/13471637",
+            "https://www.autopartspro.co.uk/carparts-online/clutch-kit/fiat-tipo/mf-luk",
+            "https://www.sikayetvar.com/fiat/garanti-kapsamindaki-48000-km-fiat-egeada-kavrama-arizasi-ve-40000-tl-ucret-iadesi-talebi",
+            "https://www.isinolsa.com/2026-oto-servis-iscilik-ucretleri-aciklandi/",
+            "https://www.hyundai.com/content/dam/hyundai/downloads/tr/tr/periyodik-bakim-fiyatlari/periyodik-bakim-tablosu-eylul-2026.pdf",
+            "https://www.tcmb.gov.tr/kurlar/today.xml",
+            "https://uk.haynes.com/pages/repair-guides-change-clutch-car-fiat-500x"
+          ]
+        },
+        {
+          "title": "Elektro-hidrolik ünite (pompa, akümülatör, valf bloğu/selenoidler, iki basınç hortumu) veya şanzıman beyni arızası: 'şanzıman arızası' uyarısı, boşta ya da tek viteste kalma, aşırı ısınma uyarısı",
+          "scope": "C635 DCT (120 ve 130 HP ortak)",
+          "years": "tümü, km'den bağımsız",
+          "severity": "yüksek",
+          "check": "Kontak açılınca pompa birkaç saniye çalışıp susmalı (sık/uzun çalışıyorsa iç kaçak/akümülatör); uzun sıcak sürüş; şanzıman hata geçmişi; şanzıman çevresinde hidrolik yağ izi.",
+          "cost_tl_min": 25000,
+          "cost_tl_max": 120000,
+          "cost_basis": "tahmin. araclo (Nisan 2026) garanti dışı şanzıman onarımı 40-70 bin TL x1,13 = 45-80 bin; Gears Magazine: komple valf bloğu/selenoid seti bayi fiyatı ~1.400 USD (2019) ~ 71 bin TL (yalnız parça); alt uç uzman serviste selenoid/hortum/pompa onarımı.",
+          "confidence": "düşük-orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar",
+            "https://www.araclo.com/blog/fiat-egea-1.6-multijet-130-hp-dct-incelemesi-ne-kadar-yakar-alinir-mi",
+            "https://gearsmagazine.com/magazine/the-flat-500-l-ddct-c635/",
+            "https://www.sozcu.com.tr/25-bin-kilometreyi-bile-goremeden-ariza-isigi-yanan-otomobiller-belli-oldu-p223062",
+            "https://www.tcmb.gov.tr/kurlar/today.xml"
+          ]
+        },
+        {
+          "title": "Triger kayışı, gergi ve avare rulmanı arızası (kopma = motor hasarı)",
+          "scope": "1.6 Multijet",
+          "years": "tümü; değişim ~120.000 km / 5 yıl (Fiat planı doğrulanamadı; bazı kaynaklar ~100.000 km önerir)",
+          "severity": "yüksek",
+          "check": "Triger + devirdaim faturası (km ve tarih). Fatura yoksa satın alır almaz değiştir, masrafı pazarlığa yaz.",
+          "cost_tl_min": 15000,
+          "cost_tl_max": 30000,
+          "cost_independent_tl": [
+            15000,
+            25000
+          ],
+          "cost_authorized_tl": [
+            20000,
+            30000
+          ],
+          "cost_basis": "Parça: Gates set (500L 1.6 Multijet) 3.090 TL (cimri, 02.08.2026), Bosch devirdaimli set (Linea 1.6 Multijet) 3.075-4.528 TL (akakce 2026) -> set+devirdaim 4-8 bin. Özel işçilik isinolsa 9,5-15,5 bin x1,15. Yetkili: 3-4 saat x 4.320 TL + orijinal set 8-12 bin (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar",
+            "docs/research/priority_models.json",
+            "https://www.cimri.com/triger-setleri/en-ucuz-gates-fiat-500l-1-6-d-multijet-2012-2018-triger-seti-fiyatlari,2431854276",
+            "https://www.akakce.com/triger-gergi-seti/bosch.html",
+            "https://www.isinolsa.com/2026-oto-servis-iscilik-ucretleri-aciklandi/",
+            "https://www.hyundai.com/content/dam/hyundai/downloads/tr/tr/periyodik-bakim-fiyatlari/periyodik-bakim-tablosu-eylul-2026.pdf"
+          ]
+        },
+        {
+          "title": "DPF tıkanması (kısa mesafe/şehir içi); rejenerasyon tamamlanmayınca yağa mazot karışır, yağ seviyesi yükselir, güç kaybı",
+          "scope": "1.6 Multijet",
+          "years": "tümü",
+          "severity": "orta",
+          "check": "Beyinde DPF doluluk % ve son rejenerasyon mesafesi; yağ çubuğu MAX üstü ve mazot kokusu; DPF uyarı lambası; kullanım profili sor.",
+          "cost_tl_min": 5500,
+          "cost_tl_max": 90000,
+          "cost_basis": "Profesyonel temizlik 5-6 bin TL (araclo, Nisan 2026) x1,13 = 5,5-7 bin. Yeni DPF kaba tahmin 30-90 bin (UK yan sanayi ~400-700 GBP, orijinal ~1.200-1.600 EUR x TCMB kuru).",
+          "confidence": "orta (temizlik), düşük (değişim)",
+          "sources": [
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar",
+            "https://www.araclo.com/blog/fiat-egea-1.6-multijet-130-hp-dct-incelemesi-ne-kadar-yakar-alinir-mi",
+            "https://www.tcmb.gov.tr/kurlar/today.xml"
+          ]
+        },
+        {
+          "title": "EGR valfi tıkanması (çekiş düşük, rölanti düzensiz); EGR soğutucusu ve termostat yuvasından antifriz kaçağı",
+          "scope": "1.6 Multijet",
+          "years": "tümü, ~100.000 km sonrası",
+          "severity": "orta",
+          "check": "EGR hata kodları; antifriz seviyesi ve EGR soğutucu çevresinde kalıntı; genleşme kabında yağ izi.",
+          "cost_tl_min": 10000,
+          "cost_tl_max": 40000,
+          "cost_basis": "tahmin: EGR valfi yan sanayi ~150-300 EUR (8-17 bin TL) + işçilik; orijinal parça ve soğutucu değişimi üst uç.",
+          "confidence": "düşük-orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar",
+            "https://www.tcmb.gov.tr/kurlar/today.xml"
+          ]
+        },
+        {
+          "title": "Enjektör arızası: soğukta düzensiz rölanti, siyah duman, güç kaybı",
+          "scope": "1.6 Multijet",
+          "years": "özellikle 80.000 km sonrası",
+          "severity": "orta",
+          "check": "Beyinde enjektör düzeltme (balans) değerleri limit içinde ve birbirine yakın mı; soğuk çalıştırma dumanı.",
+          "cost_tl_min": 10000,
+          "cost_tl_max": 25000,
+          "cost_basis": "tahmin, enjektör başına (revizyonlu-yeni) + kodlama; 4 adet gerekirse x4.",
+          "confidence": "düşük-orta",
+          "sources": [
+            "https://www.araclo.com/blog/fiat-egea-1.6-multijet-130-hp-dct-incelemesi-ne-kadar-yakar-alinir-mi",
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "AdBlue/SCR arızası: NOx sensörü, pompa/ısıtıcı, dolum ağzında kristalleşme; 'X km sonra motor çalışmayacak' uyarısı",
+          "scope": "1.6 Multijet 130 E6D",
+          "years": "2022+",
+          "severity": "orta",
+          "check": "AdBlue uyarısı geçmişi, SCR/NOx hata kodları, dolum ağzında beyaz kristal. AdBlue'nun varlığını dolum kapağından teyit et.",
+          "cost_tl_min": 15000,
+          "cost_tl_max": 85000,
+          "cost_basis": "kaba tahmin: NOx sensörü ~250-400 EUR; pompa/ısıtıcı/depo modülü ~700-1.500 EUR x 55,61 + işçilik.",
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/blog/fiat-egea-1.6-multijet-130-hp-dct-incelemesi-ne-kadar-yakar-alinir-mi",
+            "https://www.tcmb.gov.tr/kurlar/today.xml"
+          ]
+        },
+        {
+          "title": "Direksiyon ara mili/kutusu tıkırtısı veya virajda sertleşme-takılma (kullanıcı şikâyetleri)",
+          "scope": "ortak (dizellerde daha çok anılıyor)",
+          "years": "tümü",
+          "severity": "orta",
+          "check": "Park manevrasında ve virajda direksiyonu sağa-sola çevirip tık/sertlik hisset; servis kaydında direksiyon işlemi var mı.",
+          "cost_tl_min": 8000,
+          "cost_tl_max": 30000,
+          "cost_basis": "tahmin: ara mil değişimi (alt uç) - direksiyon kutusu revizyonu (üst uç).",
+          "confidence": "düşük-orta",
+          "sources": [
+            "https://www.sikayetvar.com/en/fiat-us/fiat-egea-16-multijet-steering-shaft-malfunction",
+            "https://www.araclo.com/blog/fiat-egea-1.6-multijet-130-hp-dct-incelemesi-ne-kadar-yakar-alinir-mi"
+          ]
+        },
+        {
+          "title": "Ön takım tıkırtısı: salıncak burçları, amortisör üst takozu, rotil, Z-rot",
+          "scope": "ortak",
+          "years": "tümü, ~60.000 km sonrası",
+          "severity": "orta",
+          "check": "Bozuk yolda/kasiste tıkırtı dinle; liftte rotil, burç ve Z-rot boşluğu; direksiyon boşluğu.",
+          "cost_tl_min": 8000,
+          "cost_tl_max": 25000,
+          "cost_basis": "tahmin: yan sanayi parça + özel servis işçiliği + rot ayarı.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "10,25\" ekran kararması/kendini yeniden başlatma, Android Auto bağlanmaması, gri kamera; sürüş destek sistemlerinin (şerit, çarpışma, yokuş kalkış) kendiliğinden kapanması",
+          "scope": "ortak (Egea makyajlı)",
+          "years": "2021+",
+          "severity": "orta",
+          "check": "15 dk ekran + telefon yansıtma + kamera testi; uzun test sürüşünde 'sistem devre dışı' uyarısı çıkıyor mu; hata kaydı okut.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_basis": "çoğu yazılım güncellemesiyle çözülüyor; ünite fiyatı bulunamadı.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar",
+            "https://www.araclo.com/vehicles/fiat-egea/356-makyajli/1-5-hibrit-130-48v/kronik-sorunlar"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Hatalı jantlarda yorulma çatlağı (kopma, yol tutuş kaybı)",
+          "scope": "MY2021 (AB yayın 28.03.2022)",
+          "applies": "2021 üretim; 2022 başı DCT/hibritte şasi ile kontrol et",
+          "turkey": "araclo'ya göre TR'de geri çağırma",
+          "check": "Şasi no ile sorgu; jant iç yüzünde çatlak kontrolü.",
+          "sources": [
+            "https://car-recalls.eu/recall/fiat-tipo-2021-wheel-rims/",
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "Kontak açılınca DCT hidrolik pompası",
+          "normal": "Birkaç saniye vızıldar ve susar; sürüşte sık sık uzun süre çalışmaz."
+        },
+        {
+          "check": "Düz yolda ve yokuşta 10 kez dur-kalk",
+          "normal": "Titreme/sarsıntı yok, kalkış yumuşak; yokuşta Hill Hold ~2 sn tutar, geri kaçma yok."
+        },
+        {
+          "check": "5-20 km/s sürünme, 1<->2 geçişleri, geri vites",
+          "normal": "Vuruntu yok; geri vitese 1 sn içinde girer."
+        },
+        {
+          "check": "20+ dk sıcak sürüş sonrası aynı testler",
+          "normal": "Davranış değişmez; şanzıman aşırı ısınma uyarısı yok."
+        },
+        {
+          "check": "Beyin taraması (motor + DCT; MultiECUScan, Fiat servis cihazı)",
+          "normal": "Kayıtlı hata yok; kavrama aşınma/temas noktası adaptasyonu ve hidrolik basınç cihazın limitinde. Limite yakınsa 'yakın masraf' yaz."
+        },
+        {
+          "check": "Şanzıman çevresi ve hortumlar",
+          "normal": "Hidrolik yağ izi yok."
+        },
+        {
+          "check": "Triger faturası",
+          "normal": "Son değişim 120.000 km / 5 yıl içinde, devirdaim dahil."
+        },
+        {
+          "check": "DPF doluluğu, son rejenerasyon, yağ seviyesi",
+          "normal": "Doluluk düşük, rejenerasyon düzenli; yağ MIN-MAX arası, mazot kokusu yok."
+        },
+        {
+          "check": "Enjektör düzeltme değerleri, soğuk çalıştırma",
+          "normal": "Değerler limit içinde ve birbirine yakın; duman ve düzensiz rölanti yok."
+        },
+        {
+          "check": "Turbo",
+          "normal": "Islık yok, intercooler hortumunda yağ yok, çekiş düzgün."
+        },
+        {
+          "check": "Km tutarlılığı (TÜVTÜRK raporları, servis kayıtları, beyindeki km)",
+          "normal": "Hepsi uyumlu; filo aracında 30-50 bin km/yıl olağandır."
+        },
+        {
+          "check": "AdBlue dolum kapağı ve uyarı geçmişi",
+          "normal": "Kapak var (yakıt kapağının yanında), AdBlue/SCR uyarısı ve kodu yok, dolum ağzında kristal yok."
+        },
+        {
+          "check": "10,25\" ekran, telefon yansıtma, kamera, sürüş destek uyarıları",
+          "normal": "15 dk testte kararma/yeniden başlama yok; 'sistem devre dışı' uyarısı yok."
+        },
+        {
+          "check": "Garanti durumu (şasi ile)",
+          "normal": "Kalan garanti varsa kavrama/ünite riski düşer; satıcı belgelesin."
+        }
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (yağ + filtreler; dizel)",
+          "interval": "≈20.000 km / 1 yıl (resmî plan doğrulanmadı; servis kayıtlarında '20-40 bin bakımı' görülür). Yağı 10-15 bin km'de değiştirmek DPF'li dizelde iyi olur.",
+          "cost_tl_min": 7000,
+          "cost_tl_max": 22000,
+          "note": "Özel 7-11 bin, yetkili 13-22 bin. Yetkili: Hyundai TR Eylül 2026 resmi tablosu (Elantra 1.6: 15,5-21,8 bin TL, KDV dahil) vekil alındı."
+        },
+        {
+          "item": "Triger seti + devirdaim",
+          "interval": "~120.000 km / 5 yıl (doğrula); fatura yoksa hemen",
+          "cost_tl_min": 15000,
+          "cost_tl_max": 30000,
+          "note": "Özel 15-25 bin, yetkili 20-30 bin."
+        },
+        {
+          "item": "DCT dişli yağı + hidrolik yağı",
+          "interval": "Fiat 'ömürlük' kabul edebilir; uzmanlar ~60.000 km önerir",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 12000,
+          "note": "tahmin: isinolsa şanzıman yağı işçiliği 2,5-4,5 bin x1,15 + yağ."
+        },
+        {
+          "item": "Kavrama seti (K1+K2)",
+          "interval": "Tipik 80.000-150.000 km; şehir içinde erken",
+          "cost_tl_min": 55000,
+          "cost_tl_max": 105000,
+          "note": "Çift kütleli volan gerekirse +20-35 bin (kaba)."
+        },
+        {
+          "item": "DPF",
+          "interval": "Kısa mesafe kullanımında 100-150 bin km'de temizlik",
+          "cost_tl_min": 5500,
+          "cost_tl_max": 90000,
+          "note": "Temizlik 5,5-7 bin; değişim 30-90 bin (kaba)."
+        },
+        {
+          "item": "AdBlue dolumu",
+          "interval": "kullanıma göre",
+          "cost_tl_min": 600,
+          "cost_tl_max": 1200,
+          "note": "Yıllık; araclo Mayıs 2026 500-1.000 TL x1,13."
+        }
+      ],
+      "seller_questions": [
+        "Kavrama seti hiç değişti mi? Kaç km'de, nerede, faturası var mı?",
+        "Şanzıman yazılım güncellemesi ya da kavrama adaptasyonu yapıldı mı?",
+        "Triger seti kaç km'de değişti, devirdaim dahil mi, fatura?",
+        "DPF/EGR temizliği veya değişimi oldu mu? Araç çoğunlukla şehir içinde mi kullanıldı?",
+        "Araç filo, kiralık ya da taksi çıkışlı mı? İlk sahibi şirket mi?",
+        "Bakımlar yetkili serviste mi, son bakım kaç km'de?",
+        "Ekspertizde motor ve şanzıman beyin taramasına izin verir misiniz?",
+        "AdBlue uyarısı hiç çıktı mı, AdBlue sistemi onarıldı mı?",
+        "Garantisi devam ediyor mu?"
+      ],
+      "liquidity": "çok yüksek",
+      "market": {
+        "typical_ask_tl": {
+          "2022_sedan": [
+            980000,
+            1085000
+          ],
+          "2022_cross": [
+            1200000,
+            1340000
+          ],
+          "2023_sedan": [
+            1050000,
+            1250000
+          ],
+          "2024_sedan": [
+            1150000,
+            1300000
+          ]
+        },
+        "typical_ask_basis": "Otokoç 2. El kurumsal stok, 29.11.2026: 2022 Easy 97-139 bin km 980 bin-1,0 M; 2022 Urban 111-157 bin km 1,025-1,085 M; 2022 Cross Street Plus 66 bin km 1,30 M; 2024 Easy 76 bin km 1,185 M. 2023 ve Cross aralıkları önceki araştırmadan (Otokoç).",
+        "tsb_kasko_dec2026_tl": {
+          "2022_sedan": [
+            1108000,
+            1372000
+          ],
+          "2022_cross": [
+            1211000,
+            1415000
+          ],
+          "2023_sedan": [
+            1210000,
+            1485000
+          ],
+          "2024_sedan": [
+            1330000,
+            1632000
+          ]
+        },
+        "in_band_note": "Sedan 2022-2024 ve Cross 2022 bantta. 2022 sedan pazarlıkla 1,15 M altına rahat iner.",
+        "packages": "Urban / Lounge / Limited ve Cross daha iyi tutar; Easy (beyaz/gri) filo tabanı. DCT yeni araçta manuelden 140-230 bin TL pahalıydı (araclo).",
+        "traps": [
+          "3-4 yılda 100-160 bin km filo aracı (Otokoç/Avis/Budget/leasing).",
+          "'+KDV' ya da faturalı fiyat: KDV eklenince bant dışına çıkabilir.",
+          "'2021 model otomatik' yoktur: yıl/ruhsat hatası ya da manuel.",
+          "Cross ile sedan fiyatı karıştırılmasın (Cross ~%15-20 pahalı)."
+        ],
+        "sources": [
+          "https://www.otokocikinciel.com/ikinci-el/fiat/egea",
+          "docs/research/priority_models.json",
+          "docs/research/verify_priority_models.json",
+          "docs/research/valuation_market.json",
+          "https://sorgu.com.tr/kasko/arac/{YIL}/TOFAS-FIAT",
+          "https://www.araclo.com/blog/fiat-egea-1.6-multijet-130-hp-dct-incelemesi-ne-kadar-yakar-alinir-mi",
+          "https://www.cnnturk.com/otomobil/fiat-egea-tofastaki-uretim-yolculugunu-bitirdi-3439796"
+        ]
+      },
+      "plan_group": "P1",
+      "verdict": "P1 (kullanıcı istedi) - kısmen katılıyorum: yeni ve düşük km ama şanzıman 120 HP ile aynı kuru C635, üstüne AdBlue. Teknik risk P2 düzeyinde.",
+      "disagreement": "Plan P1 diyor; kanıt teknik riskin 120 HP DCT (P2) ile aynı olduğunu gösteriyor: aynı kuru C635 (LuK 602 0004 00 seti Tipo 1.6 Multijet'e uyuyor), 48 bin km'de kavrama değişimi şikâyeti (2023 Cross, yetkili 40 bin TL), 30-50 bin km'de şanzıman arızası anlatımları (araclo), ayrıca AdBlue. Öneri: filtrede P1 kalsın, F6'da 120 HP ile aynı DCT risk ağırlığı uygulansın; DCT beyin taraması yoksa ALINIR verilmesin."
+    },
+    {
+      "key": "fiat/egea/356-fl/1.5-t4-hybrid-130-dct7/2022-2024",
+      "make": "Fiat",
+      "model": "Egea Sedan / Hatchback / Cross / Cross Wagon Hybrid",
+      "generation": "Egea makyajlı (FL)",
+      "engine": "1.5 T4 GSE (FireFly) turbo benzinli 130 HP / 240 Nm + 48V hafif hibrit (15 kW e-motor şanzıman içinde, P2)",
+      "gearbox": "7 ileri ıslak çift kavramalı hibrit DCT (Magna 7HDT300)",
+      "gearbox_type": "dct_wet",
+      "gearbox_note": "Islak: Magna kavrama ve e-motorun tek yağ devresiyle soğutulduğunu söylüyor; kardeşi 7DCT300 ıslak (orta-yüksek güven). Stellantis TSB 21-040-26 aynı şanzımanı '7-Spd 7HDT300 Hybrid Auto Trans' olarak adlandırıyor.",
+      "years": "MY2022-2024 (Nisan 2022'den; 2025 TSB'de yok)",
+      "valid_model_years": [
+        2022,
+        2023,
+        2024
+      ],
+      "fuel": "benzin-hibrit (ilanlarda 'Hibrit' ya da 'Benzin' görünebilir)",
+      "tsb_names": [
+        "EGEA SEDAN <paket> 1.5 T4 HIBRIT 130 AT",
+        "... 1.5 T4 130 AT",
+        "... 1.5 T4 MHEV 130"
+      ],
+      "packages": "Easy, Urban, Lounge, Limited; HB Urban; Cross Street/Urban/Lounge/Limited; Cross Wagon.",
+      "issues": [
+        {
+          "title": "48V batarya basınç valfi (PBU): su girerse batarya arızası, aşırı ısınma, yangın riski (geri çağırma)",
+          "scope": "varyant",
+          "years": "üretim 18.11.2022-12.05.2023",
+          "severity": "yüksek",
+          "check": "Şasi ile yetkili servise sor: geri çağırma yapıldı mı? Yapılmadıysa satış öncesi yaptırılsın.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 0,
+          "cost_basis": "geri çağırma ücretsiz.",
+          "confidence": "yüksek",
+          "sources": [
+            "https://car-recalls.eu/recall/fiat-tipo-2022-2023-48-volt-battery-overheating/",
+            "https://car-recalls.co.uk/recall/fiat-tipo-2022-2023-a-faulty-48-volt-battery/",
+            "https://www.araclo.com/vehicles/fiat-egea/356-makyajli/1-5-hibrit-130-48v/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Kavrama aktüatör silindir motoru arızası (7HDT300): şanzıman uyarısı, tek ya da çift vitesler veya geri vites kullanılamaz; kod P2787, P27F3 (kavrama sıcaklığı yüksek), P28C7, P28D5 (motor faz). Neden: şanzıman içi parçacık aktüatör pompasını tıkıyor",
+          "scope": "varyant (Stellantis bülteni ikiz Jeep Renegade/Compass 2022-2025 için; aynı şanzıman olduğundan Egea'ya da uygulanması muhtemel)",
+          "years": "2022-2024",
+          "severity": "yüksek",
+          "check": "Hibrit + şanzıman hata geçmişinde bu kodlar; servis kaydında aktüatör değişimi; test sürüşünde geri vites ve 1-2 vites devreye giriyor mu.",
+          "cost_tl_min": 6500,
+          "cost_tl_max": null,
+          "cost_basis": "Bülten işçiliği 1,5-3,0 saat x 4.320 TL = 6,5-13 bin TL + parça 6000631759 (fiyat bulunamadı). Garantide ücretsiz.",
+          "confidence": "orta",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2026/MC-11032841-0001.pdf"
+          ]
+        },
+        {
+          "title": "Hibrit geçişlerinde ve vites düşerken sarsıntı/vuruntu; düşük hızda kararsız geçiş; geri vitese gecikmeli giriş",
+          "scope": "varyant",
+          "years": "2022+",
+          "severity": "orta",
+          "check": "10 dur-kalk, yokuş kalkışı, park manevrası; yazılım güncelleme kaydı. Servisin 'bu araç için normal' dediği şikâyetler var.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_basis": "yazılım güncellemesi (garantide ücretsiz); kalıcı çözüm belirsiz.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.sikayetvar.com/fiat/hibrit-gecis-ve-vites-dususlerinde-vuruntu-sorunu-cozulmedi",
+            "https://vision-mobility.de/en/news/the-fiat-tipo-hybrid-is-an-immature-taxi-base-167489.html",
+            "https://www.araclo.com/vehicles/fiat-egea/356-makyajli/1-5-hibrit-130-48v/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Hibrit sistemin kapanması / elektrikli su pompası (devirdaim motoru) arızası: hibrit uyarısı, elektrik desteği kesilir, batarya boşalır",
+          "scope": "varyant",
+          "years": "2022+",
+          "severity": "orta",
+          "check": "Hibrit uyarı geçmişi; servis kaydında su pompası değişimi; sıcak sürüş sonrası uyarı.",
+          "cost_tl_min": 10000,
+          "cost_tl_max": 25000,
+          "cost_basis": "tahmin: elektrikli su pompası ~150-300 EUR x 55,61 + işçilik.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/fiat-egea/356-makyajli/1-5-hibrit-130-48v/kronik-sorunlar",
+            "https://www.sikayetvar.com/fiat/hibrit-gecis-ve-vites-dususlerinde-vuruntu-sorunu-cozulmedi"
+          ]
+        },
+        {
+          "title": "Kısa üretim (2022-2024) ve özel serviste sınırlı tecrübe; 48V batarya garanti dışı fiyatı bulunamadı",
+          "scope": "varyant",
+          "years": "2022-2024",
+          "severity": "orta",
+          "check": "Yetkili servis geçmişi tam mı; kalan garanti; 48V batarya garanti şartları.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_basis": "veri yok.",
+          "confidence": "orta",
+          "sources": [
+            "docs/research/priority_models.json",
+            "docs/research/models_shortlist.json"
+          ]
+        },
+        {
+          "title": "Ön takım tıkırtısı: salıncak burçları, amortisör üst takozu, rotil, Z-rot",
+          "scope": "ortak",
+          "years": "tümü, ~60.000 km sonrası",
+          "severity": "orta",
+          "check": "Bozuk yolda/kasiste tıkırtı dinle; liftte rotil, burç ve Z-rot boşluğu; direksiyon boşluğu.",
+          "cost_tl_min": 8000,
+          "cost_tl_max": 25000,
+          "cost_basis": "tahmin: yan sanayi parça + özel servis işçiliği + rot ayarı.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "10,25\" ekran kararması/kendini yeniden başlatma, Android Auto bağlanmaması, gri kamera; sürüş destek sistemlerinin (şerit, çarpışma, yokuş kalkış) kendiliğinden kapanması",
+          "scope": "ortak (Egea makyajlı)",
+          "years": "2021+",
+          "severity": "orta",
+          "check": "15 dk ekran + telefon yansıtma + kamera testi; uzun test sürüşünde 'sistem devre dışı' uyarısı çıkıyor mu; hata kaydı okut.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_basis": "çoğu yazılım güncellemesiyle çözülüyor; ünite fiyatı bulunamadı.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar",
+            "https://www.araclo.com/vehicles/fiat-egea/356-makyajli/1-5-hibrit-130-48v/kronik-sorunlar"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "48V batarya basınç valfi (PBU) hatalı olabilir; su girerse batarya arızası ve aşırı ısınma, yangın riski",
+          "scope": "Üretim 18.11.2022-12.05.2023; dünyada 4.271 araç (Tipo/Egea, 500X, Tonale); Rapex A12/01603/23 (14.07.2023); UK R/2023/168",
+          "applies": "1.5 Hibrit",
+          "turkey": "araclo: Kasım 2022-Mayıs 2023 üretim Egea hibritlerde geri çağırma",
+          "check": "Şasi no ile yetkili servis: işlem yapıldı mı? Yapılmadıysa satıştan önce yaptırılsın.",
+          "sources": [
+            "https://car-recalls.eu/recall/fiat-tipo-2022-2023-48-volt-battery-overheating/",
+            "https://car-recalls.co.uk/recall/fiat-tipo-2022-2023-a-faulty-48-volt-battery/",
+            "https://www.araclo.com/vehicles/fiat-egea/356-makyajli/1-5-hibrit-130-48v/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Hatalı jantlarda yorulma çatlağı (kopma, yol tutuş kaybı)",
+          "scope": "MY2021 (AB yayın 28.03.2022)",
+          "applies": "2021 üretim; 2022 başı DCT/hibritte şasi ile kontrol et",
+          "turkey": "araclo'ya göre TR'de geri çağırma",
+          "check": "Şasi no ile sorgu; jant iç yüzünde çatlak kontrolü.",
+          "sources": [
+            "https://car-recalls.eu/recall/fiat-tipo-2021-wheel-rims/",
+            "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar"
+          ]
+        }
+      ],
+      "service_bulletins": [
+        {
+          "title": "TSB 21-040-26 (12.05.2026): hibrit DCT kavrama aktüatör silindir motoru; Jeep Renegade/Compass 2022-2025, 1.5 MHEV + 7HDT300, Genişletilmiş Avrupa pazarı",
+          "applies": "Egea hibritte aynı şanzıman; uygulanabilirliği şasi ile servise sor",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2026/MC-11032841-0001.pdf"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "Şasi ile servis sorgusu: geri çağırma, bülten, yazılım",
+          "normal": "48V batarya geri çağırması (kapsamdaysa) yapılmış; yazılımlar güncel."
+        },
+        {
+          "check": "Sistemi başlatma",
+          "normal": "İlk denemede 'hazır'; uyarı lambası yok."
+        },
+        {
+          "check": "10 kez dur-kalk ve yokuş kalkışı",
+          "normal": "Elektrik->benzin geçişi hissedilmez ya da çok hafif; vites düşerken vuruntu yok."
+        },
+        {
+          "check": "Park manevrası",
+          "normal": "Geri vitese 1 sn içinde girer."
+        },
+        {
+          "check": "Sert gaz",
+          "normal": "Geçişler kesik değil, şanzıman kararsız kalmıyor."
+        },
+        {
+          "check": "20+ dk sıcak sürüş sonrası",
+          "normal": "Hibrit/şanzıman uyarısı yok; hararet normal."
+        },
+        {
+          "check": "Hibrit + şanzıman hata geçmişi (servis cihazı)",
+          "normal": "P2787, P27F3, P28C7, P28D5 ve hibrit sistem kodları yok."
+        },
+        {
+          "check": "Start-stop ve elektrik desteği",
+          "normal": "Batarya doluyken start-stop çalışır, kalkışta elektrik desteği hissedilir."
+        }
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (turbo benzin)",
+          "interval": "≈15.000 km / 1 yıl (resmî plan doğrulanmadı)",
+          "cost_tl_min": 7000,
+          "cost_tl_max": 22000,
+          "note": "Özel 7-11 bin, yetkili 13-22 bin (vekil: Hyundai TR Eylül 2026 tablosu)."
+        },
+        {
+          "item": "Islak DCT yağı",
+          "interval": "bulunamadı (servis planına bak)",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "note": "Aralık ve fiyat doğrulanmadı."
+        },
+        {
+          "item": "48V batarya",
+          "interval": "planlı değişim yok",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "note": "Garanti dışı fiyat bulunamadı; yetkiliden şasiyle teklif al."
+        }
+      ],
+      "seller_questions": [
+        "48V batarya geri çağırması yapıldı mı (Kasım 2022-Mayıs 2023 üretimi)?",
+        "Şanzıman ve hibrit yazılım güncellemeleri yapıldı mı, servis kaydı var mı?",
+        "Hibrit uyarısı çıktı mı; su pompası ya da kavrama aktüatörü değişti mi?",
+        "Garantisi devam ediyor mu, bakımlar yetkili serviste mi?",
+        "Araç filo ya da kiralık çıkışlı mı?",
+        "Ekspertizde hibrit ve şanzıman taramasına izin verir misiniz?"
+      ],
+      "liquidity": "orta",
+      "market": {
+        "typical_ask_tl": {
+          "2022_sedan": [
+            920000,
+            1150000
+          ],
+          "2023_sedan": [
+            1000000,
+            1250000
+          ],
+          "2022_cross": [
+            1000000,
+            1300000
+          ]
+        },
+        "typical_ask_basis": "TSB kasko x 0,85-0,95 (ilan örneği az; kurumsal stokta görülmedi). Tahmini.",
+        "tsb_kasko_dec2026_tl": {
+          "2022_sedan": [
+            1079000,
+            1278000
+          ],
+          "2023_sedan": [
+            1155000,
+            1436000
+          ],
+          "2024_sedan": [
+            1269000,
+            1578000
+          ],
+          "2022_cross": [
+            1150000,
+            1368000
+          ],
+          "2023_cross": [
+            1231000,
+            1479000
+          ]
+        },
+        "in_band_note": "Sedan 2022-2023 ve Cross 2022 bantta.",
+        "packages": "Lounge/Limited ve Cross daha iyi tutar.",
+        "traps": [
+          "TSB/ilanda 'AT' yazması tork konvertör sanılmasın: 7 ileri DCT.",
+          "Otokoç gibi kaynaklarda yakıt 'Benzin' görünebilir; hibrit olduğunu motor adından anla.",
+          "48V geri çağırma kapsamındaki araçta işlem yapılmamışsa ALINIR verme."
+        ],
+        "examples_marketplace_secondary": [
+          "otonomi (bayi ilanı, önceki araştırma 29.11.2026): Cross 2022 Lounge 80 bin km 1,215 M - yalnız teyit için"
+        ],
+        "sources": [
+          "docs/research/priority_models.json",
+          "docs/research/verify_priority_models.json",
+          "https://sorgu.com.tr/kasko/arac/{YIL}/TOFAS-FIAT",
+          "https://www.haberturk.com/fiat-egea-hibrit-motora-gecti-3351538-ekonomi"
+        ]
+      },
+      "plan_group": "Dikkat",
+      "verdict": "Dikkat - katılıyorum: ıslak 7 ileri DCT kavrama aşınması açısından kuru DCT'den iyi, ama 48V batarya geri çağırması, kavrama aktüatörü bülteni, sarsıntı şikâyetleri ve kısa üretim riskli. Yalnız çok ucuzsa ve servis geçmişi tamsa.",
+      "disagreement": null
+    },
+    {
+      "key": "fiat/egea/356/1.3-multijet-automatic/none",
+      "make": "Fiat",
+      "model": "Egea",
+      "generation": "tüm Egea'lar",
+      "engine": "1.3 Multijet 95 HP dizel",
+      "gearbox": "yalnız manuel; otomatik/DCT/Dualogic hiç üretilmedi",
+      "gearbox_type": "nonexistent",
+      "years": "yok (TSB TOFAS-FIAT 2015-2026'da 1.3 M.JET için AT/DCT satırı yok)",
+      "valid_model_years": [],
+      "fuel": "dizel",
+      "tsb_names": [],
+      "detection_note": "İlan 'otomatik' ya da 'yarı otomatik' diyorsa: ya araç manueldir ya motor yanlış yazılmıştır (1.6 Multijet DCT olabilir). Paket/motor metni ve TSB adıyla doğrula; doğrulanamazsa manuel say (F3'te elenir). 1.4 Fire, 1.4 T-Jet, 1.0 FireFly Egea'lar da yalnız manueldir.",
+      "issues": [],
+      "recalls": [],
+      "checks": [],
+      "maintenance": [],
+      "seller_questions": [
+        "Ruhsatta motor hacmi ve şanzıman ne yazıyor? (1.3 ise manueldir)"
+      ],
+      "liquidity": "-",
+      "plan_group": "Yok (veri hatası, manuel say)",
+      "verdict": "Böyle bir araç yok; ilan hatalıdır. Manuel kabul et.",
+      "disagreement": null,
+      "sources": [
+        "docs/research/priority_models.json",
+        "docs/research/verify_priority_models.json",
+        "docs/research/models_shortlist.json"
+      ]
+    },
+    {
+      "key": "fiat/*/dualogic/any",
+      "make": "Fiat",
+      "model": "Dualogic'li Fiat'lar (örn. Linea, Punto/Grande Punto, 500, 500L, Fiorino/Qubo); Egea'da hiç yok",
+      "generation": "-",
+      "engine": "1.3 Multijet, 1.4 Fire vb.",
+      "gearbox": "Dualogic: tek kavramalı robotize manuel (AMT)",
+      "gearbox_type": "amt_single_clutch",
+      "years": "Egea'da yok",
+      "valid_model_years": [],
+      "fuel": "-",
+      "tsb_names": [
+        "... DUALOGIC"
+      ],
+      "detection_note": "TSB/ilan metninde 'DUALOGIC' tokenı = robotize = manuel sayılır (F3'te elenir). 'Egea Dualogic' yazan ilan hatalıdır: ya manueldir ya 1.6 Multijet DCT'dir; motor ve TSB ile doğrula. 'Yarı otomatik' yazan Egea = DCT ya da hibrit (gerçek otomatik sayılır).",
+      "issues": [],
+      "recalls": [],
+      "checks": [],
+      "maintenance": [],
+      "seller_questions": [],
+      "liquidity": "-",
+      "plan_group": "Asla",
+      "verdict": "Asla - katılıyorum (tek kavramalı robotize, kullanıcı kuralı).",
+      "disagreement": null,
+      "sources": [
+        "docs/research/priority_models.json",
+        "docs/research/models_shortlist.json"
+      ]
+    }
+  ],
+  "open_issues": [
+    "Resmî Fiat bakım aralığı (benzin/dizel km) ve DCT/AT6 yağ değişim planı birincil kaynaktan doğrulanamadı.",
+    "Türkiye geri çağırma kayıtları resmi kaynaktan doğrulanamadı (yalnız araclo); UK DVSA sitesi bot korumasıyla (Incapsula) durdurdu, aşılmadı.",
+    "130 HP E6D'de AdBlue tek kaynaklı (araclo); 120 HP E6D'de AdBlue bilinmiyor.",
+    "Hibrit 48V batarya ve aktüatör parçası (6000631759) Türkiye fiyatı bulunamadı.",
+    "DPF, EGR, enjektör, AdBlue, çift kütleli volan maliyetleri kaba tahmindir."
+  ],
+  "sources": [
+    "docs/research/models_shortlist.json",
+    "docs/research/priority_models.json",
+    "docs/research/tramer_legal_scams.json",
+    "docs/research/valuation_market.json",
+    "docs/research/verify_priority_models.json",
+    "https://car-recalls.co.uk/recall/fiat-tipo-2020-2021-the-airbag-module-software/",
+    "https://car-recalls.co.uk/recall/fiat-tipo-2022-2023-a-faulty-48-volt-battery/",
+    "https://car-recalls.co.uk/recall/fiat-tipo-steering-wheel-airbag-may-fail-to-deploy-correctly/",
+    "https://car-recalls.eu/common-problems/fiat/tipo",
+    "https://car-recalls.eu/model/Tipo/",
+    "https://car-recalls.eu/recall/fiat-tipo-2015-2016/",
+    "https://car-recalls.eu/recall/fiat-tipo-2016/",
+    "https://car-recalls.eu/recall/fiat-tipo-2021-airbag/",
+    "https://car-recalls.eu/recall/fiat-tipo-2021-wheel-rims/",
+    "https://car-recalls.eu/recall/fiat-tipo-2022-2023-48-volt-battery-overheating/",
+    "https://forum.donanimhaber.com/egea-1-6-multijet2-dct-detayli-inceleme-80-bin-km-geride-kaldi--130178669-28",
+    "https://gearsmagazine.com/magazine/the-flat-500-l-ddct-c635/",
+    "https://moparinsiders.com/magna-stellantis-sign-agreement-to-bring-48-volt-hybrid-transmission-to-more-vehicles/",
+    "https://sorgu.com.tr/kasko/arac/{YIL}/TOFAS-FIAT",
+    "https://static.nhtsa.gov/odi/tsbs/2026/MC-11032841-0001.pdf",
+    "https://uk.haynes.com/pages/repair-guides-change-clutch-car-fiat-500x",
+    "https://vision-mobility.de/en/news/the-fiat-tipo-hybrid-is-an-immature-taxi-base-167489.html",
+    "https://www.akakce.com/triger-gergi-seti/bosch.html",
+    "https://www.araclo.com/blog/arac-geri-cagirma-recall-nasil-sorgulanir-guncel-kampanyalar-2026",
+    "https://www.araclo.com/blog/fiat-egea-1.6-e-torq-alinir-mi-yakit-tuketimi-performans-ve-kullanici-yorumlari-2026",
+    "https://www.araclo.com/blog/fiat-egea-1.6-multijet-130-hp-dct-incelemesi-ne-kadar-yakar-alinir-mi",
+    "https://www.araclo.com/vehicles/fiat-egea/356-makyajli/1-5-hibrit-130-48v/kronik-sorunlar",
+    "https://www.araclo.com/vehicles/fiat-egea/kronik-sorunlar",
+    "https://www.autopartspro.co.uk/carparts-online/clutch-kit/fiat-tipo/mf-luk",
+    "https://www.buycarparts.co.uk/luk/13471637",
+    "https://www.cimri.com/triger-setleri/en-ucuz-gates-fiat-500l-1-6-d-multijet-2012-2018-triger-seti-fiyatlari,2431854276",
+    "https://www.cnnturk.com/otomobil/fiat-egea-tofastaki-uretim-yolculugunu-bitirdi-3439796",
+    "https://www.haberturk.com/fiat-egea-hibrit-motora-gecti-3351538-ekonomi",
+    "https://www.hyundai.com/content/dam/hyundai/downloads/tr/tr/periyodik-bakim-fiyatlari/periyodik-bakim-tablosu-eylul-2026.pdf",
+    "https://www.isinolsa.com/2026-oto-servis-iscilik-ucretleri-aciklandi/",
+    "https://www.otokocikinciel.com/ikinci-el/fiat/egea",
+    "https://www.sikayetvar.com/en/fiat-us/fiat-egea-16-multijet-steering-shaft-malfunction",
+    "https://www.sikayetvar.com/fiat/garanti-kapsamindaki-48000-km-fiat-egeada-kavrama-arizasi-ve-40000-tl-ucret-iadesi-talebi",
+    "https://www.sikayetvar.com/fiat/hibrit-gecis-ve-vites-dususlerinde-vuruntu-sorunu-cozulmedi",
+    "https://www.sozcu.com.tr/25-bin-kilometreyi-bile-goremeden-ariza-isigi-yanan-otomobiller-belli-oldu-p223062",
+    "https://www.tcmb.gov.tr/kurlar/today.xml",
+    "https://www.technopat.net/sosyal/konu/fiat-egea-1-6-multijet-dct-kavrama-turu-nedir.3758926/"
+  ]
+}

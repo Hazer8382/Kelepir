@@ -1,0 +1,70 @@
+# Golden case (synthetic, staging 2026-11-30). Format: samples/golden/README.md
+# Beklenti anahtarları depodaki koşucunun biçimine çevrildi (entegrasyon, 30.11.2026).
+id: '221'
+title: 'Kalibrasyon 8: Corolla 1.8 Hybrid Dream 2019, 160 bin km, sağ iki kapı değişen, 1.080.000 TL'
+why: 'Kullanıcı: ''Alınır'' (direk/podye orijinal; tramer 95k nominal).'
+input:
+  channel: user_text
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.8-hybrid-dream-kal08-1300000123/detay
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  listing_title: COROLLA 1.8 HYBRID DREAM 2019
+  make: Toyota
+  model: Corolla
+  version: 1.8 Hybrid Dream
+  model_year: 2019
+  km: 160000
+  price_tl: 1080000
+  fuel: Hibrit
+  body: Sedan
+  color: Beyaz
+  description: Sağ ön ve sağ arka kapı değişen; direkler ve podyeler orijinal. Tramer 95.000 TL.
+  damage:
+    default: orijinal
+    parts:
+    - part: front_right_door
+      status: degisen
+    - part: rear_right_door
+      status: degisen
+    - part: a_pillar_right
+      status: orijinal
+    - part: b_pillar_right
+      status: orijinal
+    - part: c_pillar_right
+      status: orijinal
+    - part: podye_right
+      status: orijinal
+    - part: sill_right
+      status: orijinal
+    tramer_text: 95.000 TL
+    heavy_damage_text: Hayır
+market:
+  p50_tl: 1213000
+  p25_tl: 1152000
+  p75_tl: 1274000
+  p50_clean_tl: 1304000
+  n: 12
+  confidence: medium
+  k_tl: 1481372
+  source: uygulama önseli 1.304.000 (TSB 1.481.372 × 0,880 @160 bin km)
+  calc: iki değişen kapı −%7 → 1.213.000
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINIR
+  ai_pending: true
+  rule_row: 6
+  delivery: silent
+  favourite: true
+  firsat: false
+  olur: yuksek
+  must_not_trigger:
+  - severity: R
+  - severity: F2
+  reject_reasons: []
+  call_questions_expected: true
+  notes: 'docs/kullanici-kalibrasyon.md senaryo 8. r = −%11 → ⭐; değişen kapılar + direkler orijinal → serbest; tramer nominal 95.000/1.481.372 = %6,4 → F1 notu (TÜFE''li hesap %64 → gizlenirdi). U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ALINIR (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'
+  must_include_reasons: []

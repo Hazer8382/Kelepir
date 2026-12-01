@@ -1,0 +1,57 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "072"
+title: "Corolla 1.8 Hybrid Dream 2021, normal fiyat: yalnız WhatsApp + IBAN'a havale (kesin sinyal yok)"
+why: "Spec 6.4: kesin sinyal olmasa da ≥ 2 zayıf sinyal → dolandırıcılık şüphesi yüksek → 🚨 (fiyat çok ucuz değil)."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.8-hybrid-dream-2021-1300000072/detay"
+  listing_title: "COROLLA 1.8 HYBRID DREAM 2021 110 BİN KM"
+  make: Toyota
+  model: Corolla
+  version: "1.8 Hybrid Dream"
+  model_year: 2021
+  km: 110000
+  price_tl: 1150000
+  fuel: Hibrit
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Gri
+  seller_type: private
+  city: Konya
+  district: Selçuklu
+  description: |
+    Sadece WhatsApp, arama yapmayın. Ödeme IBAN üzerinden havale ile yapılır.
+    Boyasız, tramer yok, bakımlı.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1351000
+  p25_tl: 1284000
+  p75_tl: 1416000
+  dealer_p50_tl: 1350000
+  n: 12
+  confidence: medium
+  k_tl: 1573924
+  source: "priority_models.json: otonomi 2021 Dream 128 bin km 1,299 M (bayi); TSB 202611R3 COROLLA 1.8 HYBRID DREAM E-CVT 2021 = 1.573.924"
+  calc: "bayi 1.350.000 (110 bin km) × 0,95 (sahibinden) = 1.282.500 → 1.283.000; hasar yok · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  category: DOLANDIRICILIK
+  rule_row: 3
+  delivery: loud
+  hidden: true
+  hidden_reason_any: ["dolandırıcılık"]
+  auto_card: none
+  must_include_reasons:
+    - {text_any: ["whatsapp", "iban"], soft: true}
+  must_not_trigger:
+    - {severity: R}
+    - {category: ALINIR}
+  reject_reasons: []
+  call_questions_expected: false
+  notes: >-
+    Spec 6.4: 'one decisive signal ... or ≥ 2 soft signals' → yüksek. Zayıf sinyaller: yalnız WhatsApp, IBAN'a
+    havale (rules.yaml soft_weight 0,5 × 2 = 1,0 = high_threshold). Kapora isteği, yabancı numara, ödeme linki
+    yok. r = −%10,4 'çok ucuz' değil: karar fiyattan gelmez. Satır 3 🚨; kullanıcı gönderdi → sesli.

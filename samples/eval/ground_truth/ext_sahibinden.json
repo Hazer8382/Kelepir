@@ -1,0 +1,52 @@
+{
+  "id": "ext_sahibinden",
+  "doc": "extension/tests/fixtures/listing-sahibinden-like.html",
+  "title": "Eklenti test sayfası (sahibinden benzeri, sentetik): Corolla 1.8 Hybrid 2020, sayfa.txt biçiminde metin",
+  "layout": "sayfa.txt: görünen metin (li strong+span bitişik: 'İlan No1310352887'), GİZLİ BÖLÜMLER (kapalı sekmedeki boya listesi, satıcı notu, kapalı <details>), HASAR ŞEMASI (CSS sınıflarından 13 parça), ALANLAR, RAPOR BAĞLANTILARI. Telefonlar eklentide silinmiş.",
+  "how_built": "scripts/eval/sayfa_txt.py ile üretilen metin ve fixture HTML elle karşılaştırıldı.",
+  "sources": {
+    "ilan": {
+      "parts": {
+        "front_bumper": "original",
+        "hood": "original",
+        "roof": "original",
+        "front_right_fender": "painted",
+        "front_right_door": "original",
+        "rear_right_door": "replaced",
+        "rear_right_fender": "original",
+        "front_left_fender": "local_painted",
+        "front_left_door": "original",
+        "rear_left_door": "original",
+        "rear_left_fender": "original",
+        "trunk_lid": "original",
+        "rear_bumper": "painted"
+      },
+      "alt": {},
+      "flagged": {},
+      "not_reported": ["a_pillar_left", "a_pillar_right", "b_pillar_left", "b_pillar_right", "podye_left", "podye_right",
+                       "floor", "trunk_floor", "chassis_front_left", "chassis_front_right"]
+    }
+  },
+  "conflicts": ["Kapalı <details>: 'Lokal boya sağ arka kapıda yapıldı' — şema 'Değişmiş' diyor; en ağır olan (replaced) kalmalı."],
+  "microns": {},
+  "must_not": [],
+  "tramer": {"durum": "var", "toplam_tl": 12500, "records": [{"tutar_tl": 12500, "yil": null, "ay": null}]},
+  "agir_hasar": "hayir",
+  "lpg": "gorunmuyor",
+  "ekspertiz": {"var_mi_any": ["gorunmuyor", "hayir", "evet"]},
+  "obd": null,
+  "tyres": null,
+  "mechanical_terms_any": [],
+  "vehicle": null,
+  "listing_fields": {
+    "marka": "Toyota", "seri": "Corolla", "yil": "2020", "km": "85000", "vites": "Otomatik", "yakit": "Hybrid",
+    "kimden": "Galeriden", "agir_hasar_kayitli": "Hayır", "ilan_tarihi": "28 Kasım 2026", "takas": "Hayır",
+    "ilan_no": "1310352887", "fiyat_metni": "1.150.000 TL", "baslik": "Toyota Corolla 1.8 Hybrid Flame X-Pack 2020"
+  },
+  "listing_fields_optional": {"model": "1.8 Hybrid Flame X-Pack", "motor": "1.8 Hybrid", "paket": "Flame X-Pack",
+                              "tramer_metni": "12.500 TL"},
+  "platform_any": ["sahibinden"],
+  "pii_forbidden": ["0532 123 45 67", "5321234567", "0532 999 88 77", "999 88 77", "321 54 76", "Test Oto"],
+  "image_classes": null,
+  "notes": ["Kullanıcı notu (VERİ): 'Satıcı kaput orijinal dedi.' — şema da kaput orijinal diyor."]
+}

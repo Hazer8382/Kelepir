@@ -1,0 +1,56 @@
+# Golden case (synthetic, staging 2026-11-30). Format: samples/golden/README.md
+# Beklenti anahtarları depodaki koşucunun biçimine çevrildi (entegrasyon, 30.11.2026).
+id: '206'
+title: 'Megane 4 1.5 dCi EDC 2017: kaput değişen + arka üst direklerde lokal boya'
+why: 'U15: kaput değişmiş araç hiç gösterilmez (Elenenler); arka üst direk lokal boyası istisnası kaput R''sini kurtarmaz.'
+input:
+  channel: user_text
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-renault-megane-1.5-dci-edc-touch-1300000108/detay
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  listing_title: MEGANE 1.5 DCI EDC TOUCH 2017
+  make: Renault
+  model: Megane
+  version: 1.5 dCi EDC Touch
+  model_year: 2017
+  km: 150000
+  price_tl: 960000
+  fuel: Dizel
+  body: Sedan
+  color: Beyaz
+  description: Kaput değişen, arka üst direklerde lokal boya var. Diğer parçalar orijinal. Ağır hasar kaydı yoktur.
+  damage:
+    default: orijinal
+    parts:
+    - part: hood
+      status: degisen
+    tramer_text: 40.000 TL
+    heavy_damage_text: Hayır
+market:
+  p50_tl: 1000000
+  p25_tl: 950000
+  p75_tl: 1050000
+  n: 12
+  confidence: medium
+  k_tl: 1116334
+  source: TSB 202611R3 MEGANE SEDAN TOUCH 1.5 DCI EDC 110 2017 = 1.116.334; önsel ~0,9 × K
+  calc: kaba piyasa; karar R ile verildiği için fiyat sonucu değiştirmez
+expect:
+  stops_at: null
+  category: ALINMAZ
+  rule_row: 1
+  delivery: silent
+  hidden: true
+  must_include_reasons:
+  - severity: R
+    part: hood
+  must_not_trigger:
+  - category: ARA
+  - category: RISKLI_UCUZ
+  reject_reasons: []
+  call_questions_expected: false
+  notes: 'U15: kaput değişen → R → gizli, nedeni Elenenler''de. Metindeki ''arka üst direklerde lokal boya'' X (istisna) olarak
+    tanınır ama R varken önemsizdir.'

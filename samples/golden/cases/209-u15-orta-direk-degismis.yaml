@@ -1,0 +1,55 @@
+# Golden case (synthetic, staging 2026-11-30). Format: samples/golden/README.md
+# Beklenti anahtarları depodaki koşucunun biçimine çevrildi (entegrasyon, 30.11.2026).
+id: '209'
+title: 'Clio 5 1.3 TCe EDC 2020: ''sağ orta direk değişmiş'''
+why: 'U15: ''orta direk üst direk değişmiş gösterme'' → R, gizli.'
+input:
+  channel: user_text
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-renault-clio-1.3-tce-edc-icon-orta-direk-1300000111/detay
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  listing_title: CLIO 1.3 TCE EDC ICON 2020
+  make: Renault
+  model: Clio
+  version: 1.3 TCe EDC Icon
+  model_year: 2020
+  km: 90000
+  price_tl: 990000
+  fuel: Benzin
+  body: Hatchback/5
+  color: Beyaz
+  description: Sağ orta direk değişmiş, sağ ön kapı değişen. Kaput tavan orijinal. Ağır hasar kaydı yoktur.
+  damage:
+    default: orijinal
+    parts:
+    - part: front_right_door
+      status: degisen
+    tramer_text: 60.000 TL
+    heavy_damage_text: Hayır
+market:
+  p50_tl: 1260000
+  p25_tl: 1197000
+  p75_tl: 1323000
+  n: 12
+  confidence: medium
+  k_tl: 1216649
+  source: uygulama önseli (clio5_13tce 2020)
+  calc: fiyat sonucu değiştirmez (R)
+expect:
+  stops_at: null
+  category: ALINMAZ
+  rule_row: 1
+  delivery: silent
+  hidden: true
+  must_include_reasons:
+  - severity: R
+    text_any:
+    - direk
+  must_not_trigger:
+  - category: ARA
+  reject_reasons: []
+  call_questions_expected: false
+  notes: 'U15: B direği (orta direk) değişimi R → gizli (değişen kapı + direk işlemi de R).'

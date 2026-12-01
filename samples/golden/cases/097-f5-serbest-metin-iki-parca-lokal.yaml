@@ -1,0 +1,56 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "097"
+title: "Şema 'hepsi orijinal' ama açıklama '2 parça lokal boya var' (parçalar belirtilmemiş), Clio 5 1.3 TCe EDC Touch 2020"
+why: "Parçası yazılmayan boya beyanı şemayla çelişiyor: o iki parça kaput veya tavan da olabilir → kaput/tavan orijinal teyit edilemez (spec 6.1: belirtilmemiş = bilinmiyor; çelişkide en ağır durum) → F2 → 📞 ARA 'hangi parçalar?'."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-renault-clio-1.3-tce-touch-edc-2020-1300000097/detay"
+  listing_title: "CLIO 1.3 TCE EDC TOUCH 2020 70 BİN KM"
+  make: Renault
+  model: Clio
+  version: "1.3 TCe EDC Touch"
+  model_year: 2020
+  km: 70000
+  price_tl: 980000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: "Hatchback/5"
+  color: Gri
+  seller_type: private
+  city: Konya
+  district: Selçuklu
+  description: |
+    Aracımda 2 parça lokal boya var, değişen yok. LPG yok. Takas olmaz.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1169000
+  p25_tl: 1101000
+  p75_tl: 1241000
+  n: 10
+  confidence: medium
+  k_tl: 1114173
+  app_prior_tl: 1169000
+  source: "TSB 202611R3 CLIO TOUCH 1.3 TCE EDC 130 2020 = 1.114.173 (122-1232); kasko_ratio_prior clio5_hb.tce13_edc 1,005 @ 100 bin km (30.11.2026 kullanıcı kalibrasyonu, önceki 1,04)"
+  calc: "U23 (30.11.2026): piyasa = uygulamanın önseli (estimate_fair_value, emsalsiz): K × 1,005, 70 bin km → 1.169.000; parçası belli olmayan 2 lokal boya düşülmez (U17: 3 civatalı parçaya kadar piyasa normali)"
+  calibration: "önsel kullanıcıyla uyumlu (Clio 5 1.3 TCe 2020 −%3,4 kalibrasyonu önsele işlendi, 30.11.2026); fiyat 1.010.000'den 980.000'e indi (sesli 📞 payı)"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ARA
+  ai_pending: true
+  rule_row: 7
+  delivery: silent
+  must_include_reasons:
+    - {severity: F2, code_any: ["kw_parca_boyali_sayi*"], text_any: ["boyalı parça", "parça"]}
+  must_not_trigger:
+    - {severity: R}
+    - {category: ALINIR}
+  reject_reasons: []
+  call_questions_expected: true
+  must_ask:
+    - {code_any: ["soru_kw_parca_boyali_sayi*"], text_any: ["hangi parça", "kaput"]}
+  normalized: {price_status: nakit, gearbox_class: dct_wet, seller_type: private}
+  notes: 'Şema 13 parçayı orijinal gösteriyor, metin 2 lokal boyalı parça diyor: ilan içi çelişki. Kaput/tavan dahil olabilir (kaputta lokal boya da R), bu yüzden kaput ve tavan için ''orijinal'' kabul edilemez → F2 soru (K5, 2026-11-30 kabul: keywords.yaml parca_boyali_sayi + rules.decision). Metin ''kaput ve tavan orijinal'' deseydi iki parça civatalı panel olurdu (A) → soru düşer. Ekspertiz yok: K12 de 📞 verir (iki gerekçe). r = 980.000/1.169.000 − 1 = −%16,2 (⭐ bandı; sesli 📞 eşiği settings loud_ara −%10''a 6,2 puan, K3''ün −%20''sine 3,8 puan), fiyat favori tavanı 1.170.000''in altında, P = 1 → satır 7, sesli. U23 (30.11.2026): 1.0 motor F1''de elendiği için araç Clio 5 1.3 TCe EDC Touch 2020 yapıldı (eski: 1.0 TCe Joy X-Tronic 2023, 955.000 TL); beklenti aynı (parçası yazılmayan ''2 parça lokal boya'' beyanı F2 → satır 7 kapsamı korunuyor). U18''den beri rapor yokluğu ayrı 📞 gerekçesi değil, ilk iş ''📄 Ekspertiz raporu iste''; satır 7''yi F2 parça sorusu verir. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ARA (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

@@ -1,0 +1,8 @@
+# Installer line endings must survive a Windows checkout (core.autocrlf): bash breaks on CR,
+# cmd.exe labels are only reliable with CRLF.
+*.sh        text eol=lf
+*.service   text eol=lf
+Dockerfile  text eol=lf
+*.yml       text eol=lf
+*.cmd       text eol=crlf
+*.ps1       text eol=crlf

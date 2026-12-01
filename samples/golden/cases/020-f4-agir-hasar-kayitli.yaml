@@ -1,0 +1,40 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "020"
+title: "Corolla 1.8 Hybrid Flame 2020, 'Ağır Hasar Kayıtlı: Evet' (plan doğrulaması)"
+why: "Planın 'ağır hasarlı → hiç bakılmaz' örneği: bilgi tablosundaki alan F4'te eler, fiyat cazip olsa da."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.8-hybrid-flame-agir-hasarli-1300000020/detay"
+  listing_title: "COROLLA 1.8 HYBRID FLAME 2020 UYGUN FİYAT"
+  make: Toyota
+  model: Corolla
+  version: "1.8 Hybrid Flame"
+  model_year: 2020
+  km: 118000
+  price_tl: 1050000
+  fuel: Hibrit
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Beyaz
+  seller_type: gallery
+  city: Konya
+  district: Karatay
+  description: |
+    Aracımız ağır hasar kayıtlıdır, onarımı yetkili serviste yapıldı faturaları mevcuttur.
+    Mekanik olarak sorunsuz, hibrit sistem kontrol edildi. Fiyatı bu yüzden uygundur.
+  damage:
+    default: orijinal
+    parts:
+      - {part: front_bumper, status: degisen}
+      - {part: hood, status: degisen}
+    tramer_text: "312.000 TL"
+    heavy_damage_text: "Evet"
+expect:
+  stops_at: F4
+  reject_reasons:
+    - {step: F4, code_any: ["f4_agir_hasar"], text_any: ["ağır hasar"]}
+  category: null
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  notes: "Ağır Hasar Kayıtlı: Evet → F4 R. Değişen kaput F5'te de R olurdu ama F4 önce gelir."

@@ -1,0 +1,55 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "024"
+title: "Megane 4 1.5 Blue dCi EDC 2020, kaput boyalı (plan doğrulaması)"
+why: "Planın 'kaput boyalı → alınmaz, çünkü kaput boyalı' örneği: fiyat iyi olsa da kesin kural R."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-renault-megane-1.5-blue-dci-touch-edc-1300000024/detay"
+  listing_title: "MEGANE 1.5 BLUE DCI TOUCH EDC 2020 SAHİBİNDEN"
+  make: Renault
+  model: Megane
+  version: "1.5 Blue dCi Touch"
+  model_year: 2020
+  km: 186000
+  price_tl: 1090000
+  fuel: Dizel
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Beyaz
+  seller_type: private
+  city: Konya
+  district: Selçuklu
+  description: |
+    Megane 4 sedan Touch 1.5 Blue dCi 115 hp, 7 ileri EDC. Uzun yol aracı, km yüksek ama bakımlı.
+    Kaput taş izlerinden dolayı boyandı, başka boya yok. Tramer 6.400 TL (ön tampon).
+  damage:
+    default: orijinal
+    parts:
+      - {part: hood, status: boyali}
+    tramer_text: "6.400 TL"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1183000
+  p25_tl: 1126000
+  p75_tl: 1242000
+  p50_clean_tl: 1211000
+  dealer_p50_tl: 1210000
+  n: 12
+  confidence: medium
+  k_tl: 1281053
+  source: "priority_models.json: Megane 1.5 Blue dCi EDC 2020 Touch 195k km 1,0 M, 215k km 1,199 M (bayi); TSB 202611R3 MEGANE SEDAN TOUCH 1.5 BLUEDCI EDC 115 2020 = 1.281.053"
+  calc: "bayi 1.210.000 × 0,95 (sahibinden) = 1.150.000; boyalı kaput −%2,25 → 1.124.000 · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  category: ALINMAZ
+  rule_row: 1
+  delivery: silent
+  hidden: true
+  auto_card: none
+  must_include_reasons:
+    - {step: F5, severity: R, part: hood, code_any: ["hasar_hood_*"], text_any: ["kaput boyalı"]}
+  must_not_trigger: []
+  reject_reasons: []
+  call_questions_expected: false
+  normalized: {gearbox_class: dct_wet}
+  notes: "Damage tablosu: kaput beyanla boyalı → R → satır 1 ❌ ALINMAZ ('kaput boyalı'). r (−%3,0) sonucu değiştirmez."

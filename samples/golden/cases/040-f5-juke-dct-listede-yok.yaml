@@ -1,0 +1,52 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "040"
+title: "Nissan Juke 1.0 DIG-T 115 DCT Tekna 2020: listede olmayan otomatik, az emsal"
+why: "Listede olmayan otomatik = ⚠️ dikkat yolu (P4, en sıkı eşik); emsal az, fiyat güveni düşük → 📞 'fiyat teyidi gerekli' (satır 9)."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-arazi-suv-pickup-nissan-juke-1.0-dig-t-tekna-dct-1300000040/detay"
+  listing_title: "NISSAN JUKE 1.0 DIG-T 115 TEKNA DCT 2020 SAHİBİNDEN"
+  make: Nissan
+  model: Juke
+  version: "1.0 DIG-T 115 Tekna DCT"
+  model_year: 2020
+  km: 75000
+  price_tl: 955000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: SUV
+  color: Turuncu
+  seller_type: private
+  city: Ankara
+  district: Çankaya
+  description: |
+    Yeni kasa Juke Tekna 1.0 DIG-T 115 hp, 7 ileri DCT. Navigasyon, 360 kamera. Ön tampon boyalı, başka işlem yok.
+    Tramer yok. Şanzıman yağı 60 binde değişti. Konya'ya kadar getirebilirim.
+  damage:
+    default: orijinal
+    parts:
+      - {part: front_bumper, status: boyali}
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1234000
+  p25_tl: 1142000
+  p75_tl: 1326000
+  dealer_p50_tl: 1234000
+  n: 3
+  confidence: low
+  k_tl: 1272599
+  source: "b_segment_suv.json: Juke F16 1.0 DIG-T DCT TSB 2020 1,273–1,399 M, ilan kanıtı yok; TSB 202611R3 JUKE 1.0 DIG-T 115 DCT TEKNA 2020 = 1.272.599; varsayılan önsel (2020: K'nın 0,92'si @100 bin km, −%2/10 bin km)"
+  calc: "TSB-temelli bayi 1.272.599 × 0,97 (75 bin km) = 1.234.000; × 0,95 (sahibinden) = 1.172.000; 3 emsal → güven düşük · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: F1
+  category: null
+  hidden: true
+  reject_reasons:
+  - step: F1
+    code_any: ['x_engine_10_litre']
+    text_any: ['1.0']
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  notes: 'U23 (30.11.2026, kullanıcı): 1.0 litre motorlu araç alınmaz → F1''de elenir (gizli, Elenenler; AI ve kart yok). Vaka silinmedi; U23 öncesi beklenti: ARA satır 9. Nissan Juke 1.0 DIG-T DCT: listede olmayan model (P4) idi, artık 1.0 motor olarak F1. Eski not: Plan ⚠️ Dikkat: ''listede olmayan diğer otomatikler'' (yalnız çok ucuzsa). P4 eşiği −%15, Ankara (276 km) +2 → −%17; güven düşük (n = 3) → satır 6–8 yok. Satır 9 eşiği (README boşluk 19, karar önerisi K2): kademe eşiği ile −%12 + uzaklığın sıkısı = −%17 (rules/decision.py kuralı; planın ''yalnız çok ucuzsa'' sözü P3/P4''te −%12''lik gevşek eşiği dışlar). Bu yüzden fiyat 2026-11-29 triyajında 990.000''den 955.000''e indirildi: r = 955.000/1.172.000 − 1 = −%18,5 (pay 1,5 puan) → satır 9 📞 ''fiyat teyidi gerekli''. Güven düşük → saatlik paket. F1 de kabul: models_shortlist.json Juke''u ''düşük likidite'' diye hariç tutuyor, plan tutmuyor.'

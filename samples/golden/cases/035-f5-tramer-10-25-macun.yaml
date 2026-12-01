@@ -1,0 +1,85 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "035"
+title: "Egea 1.6 Multijet DCT 2022 'Yarı Otomatik': tramer %16, sol arka çamurluk 520 µm, sağ arka kapı 820 µm"
+why: "Tramer %10–25 = F2 soru; arka çamurlukta ≥ 400 µm (macun ihtimali) F2; ≥ 800 µm ağır macun → 📞 ARA, ret değil. İlan ve rapordaki aynı tramer kaydı bir kez sayılmalı."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-fiat-egea-1.6-multijet-urban-dct-2022-1300000035/detay"
+  listing_title: "GALERİDEN EGEA 1.6 MULTİJET URBAN DCT 2022 YARI OTOMATİK"
+  listing_date: "2026-11-23"
+  make: Fiat
+  model: Egea
+  version: "1.6 Multijet Urban DCT"
+  model_year: 2022
+  km: 70000
+  price_tl: 955000
+  fuel: Dizel
+  gearbox_text: "Yarı Otomatik"
+  body: Sedan
+  color: Gri
+  engine_power: "130 hp"
+  warranty: "Yok"
+  seller_type: gallery
+  seller_text: Galeriden
+  city: Konya
+  district: Karatay
+  description: |
+    Galerimizden Egea Urban 1.6 Multijet 130 hp DCT, yarı otomatik çift kavrama 🚗
+    Sol arka çamurluk ve sağ arka kapı boyalı, değişen yok. 2022'de 52.000 TL tramer.
+    Noterde satış, kredi imkanı, takas olur. Ekspertiz raporu galerimizde.
+  damage:
+    default: orijinal
+    parts:
+      - {part: rear_left_fender, status: boyali}
+      - {part: rear_right_door, status: boyali}
+    tramer_text: "52.000 TL (2022)"
+    heavy_damage_text: "Hayır"
+  ekspertiz:
+    firm: "Örnek Galeri Ekspertizi (sentetik)"
+    report_no: "SNT-2611-035"
+    date: "2026-11-17"
+    default_status: orijinal
+    structural_ok: true
+    parts:
+      - {part: rear_left_fender, status: boyali}
+      - {part: rear_right_door, status: boyali}
+    microns: {hood: 121, roof: 118, trunk_lid: 125, front_left_fender: 116, front_right_fender: 122, front_left_door: 119, front_right_door: 124, rear_left_door: 127, rear_right_door: 820, rear_left_fender: 520, rear_right_fender: 123}
+    tramer_records:
+      - {amount_tl: 52000, year: 2022}
+    obd: []
+    tyres_mm: {on_sol: 5.1, on_sag: 5.2, arka_sol: 6.0, arka_sag: 6.1}
+    comment: "Sol arka çamurluk ve sağ arka kapı boyalı. Kalın boya ölçümleri macun şüphesi taşır."
+market:
+  p50_tl: 1132000
+  p25_tl: 1075000
+  p75_tl: 1190000
+  p50_clean_tl: 1220000
+  dealer_p50_tl: 1220000
+  n: 13
+  confidence: medium
+  k_tl: 1245278
+  source: "priority_models.json: otonomi 2022 Urban 69 bin km 1,235 M; Otokoç 2022 Urban 111–157 bin km 1,025–1,085 M (bayi); TSB 202611R3 EGEA SEDAN URBAN 1.6 M.JET 130 DCT 2022 = 1.245.278"
+  calc: "galeri: satıcı farkı 0 → temiz 1.220.000 (70 bin km); macunlu arka çamurluk −%5, macunlu kapı −%2,25 → 1.132.000"
+artifacts:
+  ekspertiz_pdf: two_column
+  ilan_png: true
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ARA
+  ai_pending: true
+  rule_row: 7
+  delivery: silent
+  must_include_reasons:
+    - {severity: F2, part: rear_left_fender}
+    - {severity: F2, part: rear_right_door, soft: true}
+    - {severity: F1, text_any: ["tramer"]}
+  must_not_trigger:
+    - {severity: R}
+    - {category: ALINMAZ}
+  reject_reasons: []
+  call_questions_expected: true
+  must_ask:
+    - {code_any: ["soru_tramer*"], text_any: ["tramer", "parça", "parca"], soft: true}
+  normalized: {gearbox_class: [dct_dry, dct_wet], price_status: nakit, seller_type: gallery}
+  notes: 'p50 hasarlı araç için (spec 6.5 önselleri). Tramer tek kayıt: ilan ''52.000 TL (2022)'' = rapor 52.000 (2022); 52.000 ×3,9 / K 1,245 M = %16,3 → F2 (civatalı belgesi yok; bant yine F2). İki kez sayılırsa %32,6 ve ''yalnız civatalı'' bilinmediği için R → ❌ olur: bu vaka tekrar saymayı yakalar (README boşluk 14). Taban 118 µm → fabrika sınırı 163. Sol arka çamurluk 520 → macun bandı (400–800), arka çamurlukta ≥ 400 → F2. Sağ arka kapı 820 → ağır bant; kapı için şiddet tabloda yok (README boşluk 6), bu eşleştirici yumuşak (UYARI). Sonuç ona bağlı değil: çamurluk ve tramer F2 zaten var. r = 955.000/1.132.000 − 1 = −%15,6 (pay 7,6 puan), P = 1 → satır 7 📞 ARA (spec 6.1: F2 → ARA). Galeri → saatlik paket. Tramer nominal (ana oturum kararı 30.11.2026): 52.000 / güncel kasko = %4,2 → F1 not + PARCA sorusu (TÜFE''li hesapla %16 → F2 idi); macun bulguları F2 kalır, satır 7 değişmez. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ARA (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

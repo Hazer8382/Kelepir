@@ -1,0 +1,37 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "078"
+title: "Egea 1.6 Multijet DCT Urban 2022, engelli raporuyla alındı (ÖTV muaf), ilk tescil 2022"
+why: "ÖTV muafiyetli araç ilk tescilden 5 yıl dolmadan elenir (spec 0 F4, rules.yaml otv_exempt_years: 5)."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-fiat-egea-1.6-multijet-urban-dct-2022-1300000078/detay"
+  listing_title: "EGEA 1.6 MULTİJET URBAN DCT 2022 SAHİBİNDEN"
+  make: Fiat
+  model: Egea
+  version: "1.6 Multijet Urban DCT"
+  model_year: 2022
+  first_reg_year: 2022
+  km: 60000
+  price_tl: 1020000
+  fuel: Dizel
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Gri
+  seller_type: private
+  city: Konya
+  district: Meram
+  description: |
+    Araç engelli raporuyla alındı (ÖTV muafiyetli), 2022 tescilli. Boyasız, tramer yok, servis bakımlı.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+expect:
+  stops_at: F4
+  reject_reasons:
+    - {step: F4, code_any: ["f4_otv*"], text_any: ["ötv", "otv", "engelli"]}
+  category: null
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  notes: "Spec 0 F4: 'ÖTV-exempt < 5 yrs' → gösterilmez. İlk tescil 2022 → Aralık 2026'da 4 yıl < 5 → F4."

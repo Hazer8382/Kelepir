@@ -1,0 +1,61 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: '114'
+title: 'U15 (ek kural): Megane 4 1.3 TCe 2021 ''komple boyandı'', rapor kaputu orijinal gösteriyor → gizli'
+why: Komple boya yazılan araç (kaput orijinal olsa da) gizlenir; eskiden rapor kaputu orijinal gösterince F2 idi.
+input:
+  channel: user_text
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-renault-megane-1.3-tce-touch-edc-1300000114/detay
+  listing_title: MEGANE 1.3 TCE EDC TOUCH 2021 110 BİN KM
+  make: Renault
+  model: Megane
+  version: 1.3 TCe EDC Touch
+  model_year: 2021
+  km: 110000
+  price_tl: 1000000
+  fuel: Benzin
+  body: Sedan
+  color: Gri
+  description: Araç komple boyandı, kaput ve tavan orijinal. Ekspertiz raporu ektedir.
+  damage:
+    default: belirtilmemis
+    parts:
+    - {part: hood, status: orijinal}
+    - {part: roof, status: orijinal}
+    tramer_text: Yok
+    heavy_damage_text: Hayır
+  ekspertiz:
+    firm: Örnek Oto Ekspertiz (sentetik)
+    report_no: SNT-2611-114
+    date: '2026-11-27'
+    default_status: boyali
+    structural_ok: true
+    parts:
+    - {part: hood, status: orijinal}
+    - {part: roof, status: orijinal}
+    - {part: front_bumper, status: boyali}
+    - {part: rear_bumper, status: boyali}
+    microns: {hood: 118, roof: 121, front_left_door: 265, rear_left_door: 270}
+    tramer_none: true
+    comment: Kaput ve tavan dışında tüm gövde boyalı (komple boya).
+market: {p50_tl: 1150000, p25_tl: 1092000, p75_tl: 1208000, n: 12, confidence: medium, k_tl: 1389791, source: TSB 202611R3
+    MEGANE SEDAN TOUCH 1.3 TCE EDC 140 FAZ2 2021 = 1.389.791, calc: fiyat sonucu etkilemez}
+expect:
+  stops_at: null
+  category: ALINMAZ
+  rule_row: 1
+  hidden: true
+  hidden_reason_any: [boya]
+  auto_card: none
+  must_include_reasons:
+  - {severity: R}
+  normalized: {price_status: nakit, tier: P1}
+  notes: 'Komple boya beyanı → R (U15 ek kural); ayrıca rapordaki 9 boyalı parça ≥ 5. Yama olmadan: full_repaint_hood_original
+    F2 + ''painted_many'' F2 → 📞 satır 7.'
+  reject_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false

@@ -1,0 +1,46 @@
+{
+  "id": "ext_arabam",
+  "doc": "extension/tests/fixtures/listing-arabam-like.html",
+  "title": "Eklenti test sayfası (arabam benzeri, sentetik): Megane 1.3 TCe Touch EDC 2020, sayfa.txt",
+  "layout": "Görünen metin: tablo (İlan No, Kilometre, Vites Tipi 'Yarı Otomatik', Yakıt), 'Boya - Değişen' cümlesi; GİZLİ BÖLÜMLER: 'Expertiz Sonucu' (kaput, tavan orijinal; şasi ve podye temiz). Şema yok.",
+  "how_built": "scripts/eval/sayfa_txt.py çıktısı ve fixture HTML elle incelendi.",
+  "sources": {
+    "ilan": {
+      "parts": {
+        "front_right_fender": "painted",
+        "hood": "original",
+        "roof": "original"
+      },
+      "alt": {},
+      "part_alias": {},
+      "flagged": {},
+      "not_reported": ["a_pillar_left", "a_pillar_right", "b_pillar_left", "b_pillar_right", "floor", "trunk_floor"]
+    }
+  },
+  "source_any": {"hood": ["ilan", "ekspertiz"], "roof": ["ilan", "ekspertiz"], "podye_left": ["ilan", "ekspertiz"],
+                 "podye_right": ["ilan", "ekspertiz"]},
+  "optional_parts": {"podye_left": "original", "podye_right": "original", "chassis_front_left": "original",
+                     "chassis_front_right": "original", "chassis_rear_left": "original", "chassis_rear_right": "original"},
+  "microns": {},
+  "must_not": [
+    {"part": "*", "statuses": ["replaced"], "why": "'Değişen: yok' — hiçbir parça değişen değil"}
+  ],
+  "tramer": {"durum": "var", "toplam_tl": 8750, "records": [{"tutar_tl": 8750, "yil": null, "ay": null}]},
+  "agir_hasar": "gorunmuyor",
+  "lpg": "gorunmuyor",
+  "ekspertiz": {"var_mi_any": ["gorunmuyor", "hayir", "evet"]},
+  "obd": null,
+  "tyres": null,
+  "mechanical_terms_any": [],
+  "vehicle": null,
+  "listing_fields": {
+    "km": "92400", "vites": "Yarı Otomatik", "yakit": "Benzin", "ilan_no": "45794833", "fiyat_metni": "1.095.000 TL",
+    "baslik": "Renault Megane 1.3 TCe Touch EDC 2020"
+  },
+  "listing_fields_optional": {"marka": "Renault", "seri": "Megane", "yil": "2020", "motor": "1.3 TCe", "paket": "Touch",
+                              "tramer_metni": "8.750 TL"},
+  "platform_any": ["arabam"],
+  "pii_forbidden": ["0 532 765 43 21", "765 43 21"],
+  "image_classes": null,
+  "notes": ["'Yarı Otomatik' vites alanı aynen yazılmalı (EDC = çift kavrama; F3 kararı başka adımda)."]
+}

@@ -1,0 +1,53 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "049"
+title: "Corolla 1.6 Dream Multidrive S, 'Model Yılı 2021' (1.6 otomatik 2020'de bitti)"
+why: "±1 yıl uyumsuzluğu: 'yıl teyit' bayrağı, sessiz düşme yok; teyide kadar ✅ yok → 📞 ARA 'model yılı / ilk tescil?'."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.6-dream-multidrive-s-2021-1300000049/detay"
+  listing_title: "COROLLA 1.6 DREAM MULTIDRIVE S 2021 TESCİLLİ"
+  make: Toyota
+  model: Corolla
+  version: "1.6 Dream Multidrive S"
+  model_year: 2021
+  km: 168000
+  price_tl: 1075000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Beyaz
+  seller_type: private
+  city: Konya
+  district: Meram
+  description: |
+    2021 tescilli Corolla 1.6 Dream Multidrive S. Bakımları Toyota'da, boyasız, tramer yok, LPG yok.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1360000
+  p25_tl: 1289000
+  p75_tl: 1426000
+  dealer_p50_tl: 1360000
+  n: 9
+  confidence: medium
+  k_tl: 1303558
+  source: "model_year − 1 ile değerleme: Corolla 1.6 MDS 2020 (otosor 2020 Vision 170 bin km 1,285 M = K'nın 1,07'si, bayi); TSB 202611R3 COROLLA 1.6 DREAM MULTIDRIVE S 2020 = 1.303.558 (1.205.230 Vision)"
+  calc: "Dream için bayi ≈ 1,04 × K = 1.360.000 (168 bin km); × 0,95 (sahibinden) = 1.292.000; hasar yok · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ARA
+  ai_pending: true
+  delivery: silent
+  must_include_reasons:
+    - {text_any: ["yıl", "tescil", "2020", "teyit"], soft: true}
+  must_not_trigger:
+    - {category: ALINIR}
+    - {severity: R}
+  reject_reasons: []
+  call_questions_expected: true
+  must_ask:
+    - {text_any: ["model yılı", "tescil", "yıl"], soft: true}
+  notes: 'priority_models.json: 1.6 Multidrive S yalnız MY2019–2020; 18 Kas 2020''de 1.5 geldi. 2021 yazan araç büyük olasılıkla 2020 üretimi, 2021 tescilli. Spec 5.6: ±1 yıl → ''yıl teyit'' bayrağı; değerleme model_year − 1 ile: r = 1.075.000/1.292.000 − 1 = −%16,8 (aksi halde ✅). P1 eşiğine pay 8,8 puan; varyant yılı tutmadığı için ilan P4 (−%15) sayılsa da pay 1,8 puan (README boşluk 21). Teyide kadar ✅ yok → 📞 ARA. Satır 7–9''un sesli kuralı: Konya + sahibinden + r ≤ −%10 + güven orta → sesli. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ARA (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

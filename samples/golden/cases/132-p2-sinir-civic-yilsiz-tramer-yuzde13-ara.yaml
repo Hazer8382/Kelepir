@@ -1,0 +1,63 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "132"
+title: "P2 sınırı: Civic 1.6 i-VTEC Executive 2017, yılı bilinmeyen tramer 150.000 TL (kaskonun %12,8'i), 1.000.000 TL → 📞 ARA 'tramer yılı / PARCA'"
+why: "Kullanıcı kalibrasyonu (koordinatör cevabı (1)): yılı bilinmeyen tramer güncel kaskoya oranla değerlendirilir ve ≤ %10 sorun değildir. %10'u aşan yılsız tramer ise hâlâ 'hangi yıl / hangi parçalar?' sorusudur; P2 yamasından önce de sonra da 📞."
+input:
+  channel: user_text
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-honda-civic-1.6-i-vtec-executive-1300000132/detay"
+  listing_title: "SAHİBİNDEN CIVIC 1.6 I-VTEC EXECUTIVE 2017 OTOMATİK 130 BİN KM"
+  make: Honda
+  model: Civic
+  version: "1.6 i-VTEC Executive"
+  model_year: 2017
+  km: 130000
+  price_tl: 1000000
+  fuel: Benzin
+  body: Sedan
+  color: Beyaz
+  description: |
+    Civic 1.6 Executive, otomatik. Sağ ön kapı boyalı, başka boya değişen yok, kaput tavan orijinal.
+    Tramer 150.000 TL, yılını bilmiyorum (aracı tramerli aldım). Ağır hasar kaydı yoktur.
+  damage:
+    default: orijinal
+    parts:
+      - {part: front_right_door, status: boyali}
+    tramer_text: "150.000 TL"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1137000
+  p25_tl: 1080000
+  p75_tl: 1194000
+  p50_clean_tl: 1137000
+  n: 12
+  confidence: medium
+  k_tl: 1175463
+  app_prior_tl: 1226000
+  source: "124 ile aynı aile ve yıl (kalibrasyon #9, kullanıcıyla uyumlu temiz 1.137.000); TSB 202611R3 CIVIC SEDAN EXECUTIVE 1.6 (125) OV 2017 = 1.175.463"
+  calc: "temiz 1.137.000; tek boyalı kapı piyasa normali (düşülmedi)"
+  calibration: "uygulamanın önseli 1.226.000 TL; kullanıcıyla uyumlu değer -7,3 % (iki değerle de fiyat bandı ⭐, sonuç tramer sorusuyla 📞)"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ARA
+  ai_pending: true
+  rule_row: 7
+  hidden: false
+  favourite: false
+  must_include_reasons:
+    - {severity: F2, text_any: ["tramer"]}
+  must_not_trigger:
+    - {severity: R}
+    - {category: ALINIR}
+    - {category: ALINMAZ}
+  reject_reasons: []
+  call_questions_expected: true
+  must_ask:
+    - {code_any: ["soru_tramer*"], text_any: ["tramer"]}
+  normalized: {price_status: nakit, tier: P2}
+  notes: 'Yılı bilinmeyen 150.000 TL: nominal 150.000 / 1.175.463 = %12,8 > %10 → P2 dokunmaz; bugünkü hesap 2017–2026 aralığı (%12,8 – çok yüksek) iki bandı aşar → F2 ''tramer hangi yıl ödendi? PARCA sorgusu'' sorusu. r = 1.000.000/1.137.000 − 1 = −%12,0 (⭐ bandı) ama F2 açık → satır 7 📞 ARA. P2 sınırını iki yönden sabitler: 073/116/124 (≤ %10) yamayla ✅''ye döner, bu vaka (%10 üstü) 📞 kalır. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ARA (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

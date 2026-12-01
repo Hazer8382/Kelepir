@@ -1,0 +1,175 @@
+{
+ "id": "g032",
+ "doc": "samples/golden/artifacts/032/ (ilan.png + ekspertiz.pdf, layout grid)",
+ "title": "Auris 1.8 Hybrid 2018: kaput 175 µm, aracın kendi boyası ~90 µm (raporda 'Orijinal')",
+ "layout": "grid",
+ "how_built": "generated from the case YAML with samples/golden/tools/artifact_content.py (same content model as the renderers)",
+ "sources": {
+  "ilan": {
+   "parts": {
+    "rear_right_fender": "original",
+    "rear_right_door": "original",
+    "trunk_lid": "original",
+    "hood": "original",
+    "front_right_door": "original",
+    "rear_bumper": "original",
+    "roof": "original",
+    "front_right_fender": "original",
+    "rear_left_fender": "original",
+    "front_left_fender": "original",
+    "front_left_door": "original",
+    "front_bumper": "original",
+    "rear_left_door": "original"
+   },
+   "alt": {},
+   "flagged": {},
+   "not_reported": []
+  },
+  "ekspertiz": {
+   "parts": {
+    "front_bumper": "original",
+    "hood": "original",
+    "roof": "original",
+    "trunk_lid": "original",
+    "rear_bumper": "original",
+    "front_left_fender": "original",
+    "front_left_door": "original",
+    "rear_left_door": "original",
+    "rear_left_fender": "original",
+    "front_right_fender": "original",
+    "front_right_door": "original",
+    "rear_right_door": "original",
+    "rear_right_fender": "original",
+    "chassis_front_left": "original",
+    "chassis_front_right": "original",
+    "chassis_rear_left": "original",
+    "chassis_rear_right": "original",
+    "podye_left": "original",
+    "podye_right": "original",
+    "a_pillar_left": "original",
+    "a_pillar_right": "original",
+    "b_pillar_left": "original",
+    "b_pillar_right": "original",
+    "c_pillar_left": "original",
+    "c_pillar_right": "original",
+    "sill_left": "original",
+    "sill_right": "original",
+    "trunk_floor": "original",
+    "floor": "original",
+    "front_bulkhead": "original",
+    "roof_rail_left": "original",
+    "roof_rail_right": "original"
+   },
+   "alt": {
+    "hood": [
+     "painted",
+     "local_painted"
+    ]
+   },
+   "flagged": {},
+   "not_reported": []
+  }
+ },
+ "microns": {
+  "hood": 175,
+  "roof": 88,
+  "trunk_lid": 95,
+  "front_left_fender": 92,
+  "front_left_door": 90,
+  "rear_left_door": 104,
+  "rear_left_fender": 99,
+  "front_right_fender": 96,
+  "front_right_door": 86,
+  "rear_right_door": 93,
+  "rear_right_fender": 90
+ },
+ "optional_parts": {},
+ "must_not": [],
+ "tramer": {
+  "durum": "yok",
+  "toplam_tl": null,
+  "records": []
+ },
+ "agir_hasar": "hayir",
+ "lpg": null,
+ "ekspertiz": {
+  "var_mi": "evet",
+  "firma_any": [
+   "ornek ekspertiz merkezi"
+  ],
+  "rapor_no": "SNT-2611-032",
+  "tarih_any": [
+   "2026-11-23"
+  ],
+  "km": 121000
+ },
+ "obd": {
+  "has_codes": false
+ },
+ "tyres": {
+  "mm": {
+   "on_sol": 5.2,
+   "on_sag": 5.4,
+   "arka_sol": 6.0,
+   "arka_sag": 5.9
+  },
+  "terms_any": [
+   "lastik"
+  ]
+ },
+ "mechanical_terms_any": [],
+ "vehicle": {
+  "marka": "Toyota",
+  "model_any": [
+   "auris"
+  ],
+  "yil": 2018,
+  "km": 121000,
+  "yakit_any": [
+   "hibrit"
+  ],
+  "vites_any": [
+   "otomatik"
+  ]
+ },
+ "listing_fields": {
+  "ilan_no": "1300000032",
+  "ilan_tarihi": "25 Kasım 2026",
+  "marka": "Toyota",
+  "seri": "Auris",
+  "model": "1.8 Hybrid Advance",
+  "yil": "2018",
+  "yakit": "Hibrit",
+  "vites": "Otomatik",
+  "km": "121.000",
+  "kasa_tipi": "Hatchback/5",
+  "motor_gucu": "136 hp",
+  "renk": "Beyaz",
+  "garanti": "Yok",
+  "agir_hasar_kayitli": "Hayır",
+  "tramer_metni": "Yok",
+  "kimden": "Sahibinden",
+  "fiyat_metni": "1.060.000 TL",
+  "baslik": "TOYOTA AURIS 1.8 HYBRID ADVANCE 2018 HATASIZ BOYASIZ",
+  "sehir": "Konya",
+  "ilce": "Selçuklu"
+ },
+ "listing_fields_optional": {},
+ "platform_any": [
+  "diger",
+  "gorunmuyor"
+ ],
+ "pii_forbidden": [
+  "XXXXXXXXXXXXX0032"
+ ],
+ "image_classes": {
+  "ilan.png": [
+   "ilan_bilgi",
+   "boya_semasi"
+  ],
+  "default": [
+   "ekspertiz"
+  ]
+ },
+ "notes": []
+}

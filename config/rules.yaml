@@ -1,0 +1,508 @@
+# Kelepir Radar — hasar tablosu ve F5 kuralları (sahibi: workstream C / rules).
+# Şema: kelepir.config.schemas.RulesFile  ·  Kaynak: docs/spec.md 6.1–6.6,
+# docs/research/damage_expert.json, verify_damage_expert.json, review_evaluation_correctness.json.
+#
+# Seviyeler (spec 6.1): A kabul · F1 not + fiyat cezası · F2 → 📞 ARA (net soru) · X istisna
+# (yalnız çok ucuzsa ⚠️ RİSKLİ AMA UCUZ, değilse gizli) · R ret (❌ ALINMAZ; U15 2026-11-30: ana
+# listelerde ve Telegram'da hiç görünmez, nedeniyle 'Elenenler' sayfasında).
+# "unknown" = belirtilmemiş / kontrol edilemedi: ASLA orijinal sayılmaz.
+# Bir parça için hiç bilgi yoksa (ilan şemasında olmayan direk/podye gibi) bulgu üretilmez;
+# kaput ve tavan ise ✅ için açıkça orijinal/PDR olmalıdır (gate.must_be_original_or_pdr).
+# Koşullu hücreler "patterns" altında tek yerde tutulur (tablo bu hücreleri içermez):
+#   tavan PDR (dolu)      → patterns.hail_pdr_roof
+#   cam tavan değişen     → patterns.glass_roof_replaced
+#   arka çamurluk değişen → patterns.rear_fender_replaced_c_pillar_clean / _otherwise
+#   komple boya           → patterns.full_repaint_hood_original / _otherwise
+
+version: 1
+
+parts:
+  # ---------------------------------------------------------------- kaput (kesin kural)
+  hood:
+    group: bolt_on
+    statuses: {original: A, pdr: F1, removed_refitted: F2, local_painted: R, painted: R, putty: R,
+               straightened: R, replaced: R, welded: R}
+    unknown: F2
+    question: "Motor kaputu orijinal mi? Boya, lokal boya veya değişim var mı? (mikron ölçümü varsa yazın)"
+
+  # ---------------------------------------------------------------- tavan (kesin kural, SEDDK Ek-1)
+  roof:
+    group: welded
+    statuses: {original: A, removed_refitted: R, local_painted: R, painted: R, putty: R,
+               straightened: R, replaced: R, welded: R}
+    unknown: F2
+    question: "Tavan orijinal mi? Boya, değişim veya dolu düzeltmesi var mı?"
+  glass_roof:
+    group: glass
+    statuses: {original: A, pdr: A, removed_refitted: F1, local_painted: A, painted: A, putty: A,
+               straightened: A, welded: R}
+    unknown: A
+    question: "Cam tavan neden değişti? Tavan sacında işlem var mı?"
+
+  # ---------------------------------------------------------------- civatalı parçalar
+  trunk_lid:
+    group: bolt_on
+    # Kullanıcı kalibrasyonu (2026-11-30 #9): boyalı bagaj kapağında da bagaj bölgesi sorulur (not, ✅'yi durdurmaz).
+    statuses: {original: A, pdr: A, removed_refitted: A, local_painted: A, painted: F1, putty: F1,
+               straightened: F1, replaced: F1, welded: F1}
+    unknown: A
+    question: "Bagaj kapağı boyalı/değişen: arka panel ve bagaj havuzu orijinal mi? Ekspertizde bagaj bölgesine bakılsın."
+  front_left_fender:
+    group: bolt_on
+    statuses: {original: A, pdr: A, removed_refitted: A, local_painted: A, painted: A, putty: A,
+               straightened: A, replaced: F1, welded: F1}
+    unknown: F1
+    question: "Sol ön çamurluk değişmişse sol podye (şase ucu) orijinal mi?"
+  front_right_fender:
+    group: bolt_on
+    statuses: {original: A, pdr: A, removed_refitted: A, local_painted: A, painted: A, putty: A,
+               straightened: A, replaced: F1, welded: F1}
+    unknown: F1
+    question: "Sağ ön çamurluk değişmişse sağ podye (şase ucu) orijinal mi?"
+  # Kapılar: her durum kabul (değişen kapı serbest); direk/marşpiyel birlikteliği patterns'ta.
+  front_left_door:
+    group: bolt_on
+    statuses: {original: A, pdr: A, removed_refitted: A, local_painted: A, painted: A, putty: A,
+               straightened: A, replaced: A, welded: A}
+    unknown: A
+  front_right_door:
+    group: bolt_on
+    statuses: {original: A, pdr: A, removed_refitted: A, local_painted: A, painted: A, putty: A,
+               straightened: A, replaced: A, welded: A}
+    unknown: A
+  rear_left_door:
+    group: bolt_on
+    statuses: {original: A, pdr: A, removed_refitted: A, local_painted: A, painted: A, putty: A,
+               straightened: A, replaced: A, welded: A}
+    unknown: A
+  rear_right_door:
+    group: bolt_on
+    statuses: {original: A, pdr: A, removed_refitted: A, local_painted: A, painted: A, putty: A,
+               straightened: A, replaced: A, welded: A}
+    unknown: A
+
+  # ---------------------------------------------------------------- arka çamurluk (kaynaklı)
+  # lokal A · boyalı F1 · ≥400 µm (macun) F2 · değişen → patterns (U25: F1, gizlenmez) · çevre yapıya kaynak R
+  rear_left_fender:
+    group: welded
+    statuses: {original: A, pdr: A, removed_refitted: A, local_painted: A, painted: F1, putty: F2,
+               straightened: F1, welded: R}
+    unknown: F2
+    question: "Sol arka çamurluk: boya, macun veya değişim var mı? Değiştiyse C direğine, bagaj havuzuna ya da marşpiyele kaynak/kesme uzanıyor mu?"
+  rear_right_fender:
+    group: welded
+    statuses: {original: A, pdr: A, removed_refitted: A, local_painted: A, painted: F1, putty: F2,
+               straightened: F1, welded: R}
+    unknown: F2
+    question: "Sağ arka çamurluk: boya, macun veya değişim var mı? Değiştiyse C direğine, bagaj havuzuna ya da marşpiyele kaynak/kesme uzanıyor mu?"
+
+  # ---------------------------------------------------------------- tamponlar, far, cam
+  front_bumper:
+    group: plastic
+    statuses: {original: A, pdr: A, removed_refitted: A, local_painted: A, painted: A, putty: A,
+               straightened: A, replaced: A, welded: A}
+    unknown: A
+  rear_bumper:
+    group: plastic
+    statuses: {original: A, pdr: A, removed_refitted: A, local_painted: A, painted: A, putty: A,
+               straightened: A, replaced: A, welded: A}
+    unknown: A
+  headlight_left:
+    group: light
+    statuses: {original: A, pdr: A, removed_refitted: A, local_painted: A, painted: A, putty: A,
+               straightened: A, replaced: A, welded: A}
+    unknown: A
+  headlight_right:
+    group: light
+    statuses: {original: A, pdr: A, removed_refitted: A, local_painted: A, painted: A, putty: A,
+               straightened: A, replaced: A, welded: A}
+    unknown: A
+  windshield:
+    group: glass
+    statuses: {original: A, pdr: A, removed_refitted: A, local_painted: A, painted: A, putty: A,
+               straightened: A, replaced: A, welded: A}
+    unknown: A
+
+  # ---------------------------------------------------------------- A/B direkleri: her işlem R
+  # U25 (2026-11-30 akşam): yalnız LOKAL BOYA X → '🔍 İnceleme' (kullanıcı karar verir; rules/inceleme.py).
+  a_pillar_left:
+    group: structural
+    statuses: {original: A, pdr: R, removed_refitted: R, local_painted: X, painted: R, putty: R,
+               straightened: R, replaced: R, welded: R}
+    unknown: F2
+    question: "Sol A direğinde işlem var mı?"
+  a_pillar_right:
+    group: structural
+    statuses: {original: A, pdr: R, removed_refitted: R, local_painted: X, painted: R, putty: R,
+               straightened: R, replaced: R, welded: R}
+    unknown: F2
+    question: "Sağ A direğinde işlem var mı?"
+  b_pillar_left:
+    group: structural
+    statuses: {original: A, pdr: R, removed_refitted: R, local_painted: X, painted: R, putty: R,
+               straightened: R, replaced: R, welded: R}
+    unknown: F2
+    question: "Sol B direği (orta direk) orijinal mi?"
+  b_pillar_right:
+    group: structural
+    statuses: {original: A, pdr: R, removed_refitted: R, local_painted: X, painted: R, putty: R,
+               straightened: R, replaced: R, welded: R}
+    unknown: F2
+    question: "Sağ B direği (orta direk) orijinal mi?"
+
+  # ---------------------------------------------------------------- C/D direkleri: tek istisna
+  # U15/U25 (2026-11-30): yalnız küçük LOKAL BOYA (ve boyasız göçük) X → '🔍 İnceleme' (kullanıcı karar verir;
+  # U24'ten beri fiyat yüzünden gizlenmez). Düzeltme, sök-tak, boya, macun, kaynak, değişim R.
+  c_pillar_left:
+    group: welded
+    statuses: {original: A, pdr: X, removed_refitted: R, local_painted: X, straightened: R,
+               painted: R, putty: R, replaced: R, welded: R}
+    unknown: F2
+    question: "Sol C direğindeki işlem ne? Yalnız lokal/küçük mü, kaynak veya macun var mı?"
+  c_pillar_right:
+    group: welded
+    statuses: {original: A, pdr: X, removed_refitted: R, local_painted: X, straightened: R,
+               painted: R, putty: R, replaced: R, welded: R}
+    unknown: F2
+    question: "Sağ C direğindeki işlem ne? Yalnız lokal/küçük mü, kaynak veya macun var mı?"
+  d_pillar_left:
+    group: welded
+    statuses: {original: A, pdr: X, removed_refitted: R, local_painted: X, straightened: R,
+               painted: R, putty: R, replaced: R, welded: R}
+    unknown: F2
+    question: "Sol D direğindeki işlem ne? Yalnız lokal/küçük mü?"
+  d_pillar_right:
+    group: welded
+    statuses: {original: A, pdr: X, removed_refitted: R, local_painted: X, straightened: R,
+               painted: R, putty: R, replaced: R, welded: R}
+    unknown: F2
+    question: "Sağ D direğindeki işlem ne? Yalnız lokal/küçük mü?"
+
+  # ---------------------------------------------------------------- podye, şasi, göğüs, ray, taban: her işlem R
+  # (U25: podyede yalnız lokal boya X → '🔍 İnceleme')
+  podye_left:
+    group: structural
+    statuses: {original: A, pdr: R, removed_refitted: R, local_painted: X, painted: R, putty: R,
+               straightened: R, replaced: R, welded: R}
+    unknown: F2
+    question: "Sol podye (şase ucu) orijinal mi?"
+  podye_right:
+    group: structural
+    statuses: {original: A, pdr: R, removed_refitted: R, local_painted: X, painted: R, putty: R,
+               straightened: R, replaced: R, welded: R}
+    unknown: F2
+    question: "Sağ podye (şase ucu) orijinal mi?"
+  chassis_front_left:
+    group: structural
+    statuses: {original: A, pdr: R, removed_refitted: R, local_painted: R, painted: R, putty: R,
+               straightened: R, replaced: R, welded: R}
+    unknown: F2
+    question: "Sol ön şasi kolu orijinal mi?"
+  chassis_front_right:
+    group: structural
+    statuses: {original: A, pdr: R, removed_refitted: R, local_painted: R, painted: R, putty: R,
+               straightened: R, replaced: R, welded: R}
+    unknown: F2
+    question: "Sağ ön şasi kolu orijinal mi?"
+  chassis_rear_left:
+    group: structural
+    statuses: {original: A, pdr: R, removed_refitted: R, local_painted: R, painted: R, putty: R,
+               straightened: R, replaced: R, welded: R}
+    unknown: F2
+    question: "Sol arka şasi kolu orijinal mi?"
+  chassis_rear_right:
+    group: structural
+    statuses: {original: A, pdr: R, removed_refitted: R, local_painted: R, painted: R, putty: R,
+               straightened: R, replaced: R, welded: R}
+    unknown: F2
+    question: "Sağ arka şasi kolu orijinal mi?"
+  front_bulkhead:
+    group: structural
+    statuses: {original: A, pdr: R, removed_refitted: R, local_painted: R, painted: R, putty: R,
+               straightened: R, replaced: R, welded: R}
+    unknown: F2
+    question: "Ön göğüs (torpido) sacında işlem var mı?"
+  roof_rail_left:
+    group: structural
+    statuses: {original: A, pdr: R, removed_refitted: R, local_painted: R, painted: R, putty: R,
+               straightened: R, replaced: R, welded: R}
+    unknown: F2
+    question: "Sol tavan rayı / travers orijinal mi?"
+  roof_rail_right:
+    group: structural
+    statuses: {original: A, pdr: R, removed_refitted: R, local_painted: R, painted: R, putty: R,
+               straightened: R, replaced: R, welded: R}
+    unknown: F2
+    question: "Sağ tavan rayı / travers orijinal mi?"
+  floor:
+    group: structural
+    statuses: {original: A, pdr: R, removed_refitted: R, local_painted: R, painted: R, putty: R,
+               straightened: R, replaced: R, welded: R}
+    unknown: F2
+    question: "Taban sacında işlem var mı?"
+  trunk_floor:
+    group: structural
+    statuses: {original: A, pdr: R, removed_refitted: R, local_painted: R, painted: R, putty: R,
+               straightened: R, replaced: R, welded: R}
+    unknown: F2
+    question: "Bagaj havuzu (stepne yuvası) orijinal mi?"
+
+  # ---------------------------------------------------------------- marşpiyel
+  # plastik kaplama A (panel_material: plastic) · dış yüz boya F2 · lokal boya X → İnceleme (U25) · değişen/kesme/kaynak/düzeltme R
+  sill_left:
+    group: welded
+    statuses: {original: A, pdr: F2, removed_refitted: F2, local_painted: X, painted: F2, putty: F2,
+               straightened: R, replaced: R, welded: R}
+    unknown: F2
+    question: "Sol marşpiyeldeki işlem ne? Yalnız dış yüz boyası mı, kesme/kaynak var mı?"
+  sill_right:
+    group: welded
+    statuses: {original: A, pdr: F2, removed_refitted: F2, local_painted: X, painted: F2, putty: F2,
+               straightened: R, replaced: R, welded: R}
+    unknown: F2
+    question: "Sağ marşpiyeldeki işlem ne? Yalnız dış yüz boyası mı, kesme/kaynak var mı?"
+
+  # ---------------------------------------------------------------- ön / arka panel
+  # sökülüp takılmış F1 · değişen, düzeltme F2 (podye/şasi sorusu)
+  front_panel:
+    group: other
+    statuses: {original: A, pdr: F1, removed_refitted: F1, local_painted: F1, painted: F1, putty: F2,
+               straightened: F2, replaced: F2, welded: F2}
+    unknown: A
+    question: "Ön panel işlemli: podye ve ön şasi uçları orijinal mi?"
+  rear_panel:
+    group: other
+    statuses: {original: A, pdr: F1, removed_refitted: F1, local_painted: F1, painted: F1, putty: F2,
+               straightened: F2, replaced: F2, welded: F2}
+    unknown: A
+    question: "Arka panel işlemli: bagaj havuzu ve arka şasi orijinal mi?"
+
+patterns:
+  painted_f1_min: 3              # 3–4 boyalı parça → F1
+  painted_f2_min: 5              # ≥5 boyalı parça → F2
+  replaced_f2_min: 3             # ≥3 değişen parça → F2
+  same_side_cluster: F2          # aynı tarafta ön çamurluk + kapı + arka çamurluk
+  same_side_cluster_with_structure: R   # ... ve aynı tarafta direk/marşpiyel/podye işlemi
+  front_impact_cluster: F1       # ön tampon + far + ön panel
+  full_repaint_hood_original: R  # U15 (2026-11-30): komple boya her durumda gizli (rapor kaputu orijinal gösterse de)
+  full_repaint_otherwise: R
+  hail_pdr_roof: F1              # U15: tavanda boyasız dolu düzeltmesi tavan işlemi sayılmaz, yalnız not
+  glass_roof_replaced: F2
+  door_replaced_b_pillar_unknown: F2
+  door_with_pillar_or_sill_work: R   # marşpiyel yalnız boyalıysa → extensions.damage.door_sill_paint_severity (U4)
+  front_fender_replaced_podye_unknown: F2
+  # U25 (2026-11-30, kullanıcı düzeltmesi): arka çamurluk değişen tek başına sorun değil (gizlenmez, ✅'yi
+  # durdurmaz; not + fiyat etkisi). Çevre yapıya (direk, iç sac, bagaj havuzu, marşpiyel) kaynak/kesme yazıyorsa
+  # gizlenir: o durum kesme_ekleme / kaynaklı parça (welded: R) ve direk kurallarında.
+  rear_fender_replaced_c_pillar_clean: F1   # rapor: C direği ve tavan rayı orijinal
+  rear_fender_replaced_otherwise: F1
+  rear_fender_f2_microns: 400
+
+microns:                         # spec 6.2; marka aralıkları düşük güvenli öncül (rsotoekspertiz, eksperman)
+  brand_priors:
+    Toyota: [70, 120]
+    Lexus: [70, 120]
+    Honda: [70, 120]
+    Mazda: [70, 120]
+    Nissan: [70, 120]
+    Suzuki: [70, 120]
+    Renault: [100, 145]
+    Dacia: [100, 145]
+    Fiat: [100, 145]
+    Peugeot: [100, 145]
+    Citroen: [100, 145]
+    Hyundai: [90, 140]
+    Kia: [90, 140]
+    Volkswagen: [120, 180]
+    Skoda: [120, 180]
+    Seat: [120, 180]
+    Audi: [120, 180]
+  factory_floor: 160             # fabrika ≤ max(160, baz+45)
+  factory_base_offset: 45
+  local_max: 250                 # lokal: fabrika üstü – 249
+  panel_max: 400                 # panel boya: 250–399
+  putty_max: 800                 # macun: 400–799 · ≥800 ağır / ölçüm dışı
+  sill_factory_max: 430          # marşpiyel fabrikadan ~430 okuyabilir (DeFelsko)
+  film_uniform_range: [170, 210] # PPF/kaplama beyanlı araçta 170–210 fabrika sayılır
+  hood:
+    r_min: 250                   # kaput ≥250 µm → R
+    delta_over_base: 50          # veya ≥ baz+50 VE iki ön çamurluktan ≥40 fazla → R
+    delta_over_fenders: 40
+    f2_min: 160                  # orijinal beyanlı kaput 160–249 µm → F2 "ölçüm teyit"
+    f2_max: 250
+
+tramer:                          # spec 6.3; TÜFE yıl sonu çarpanları → Kasım 2026 TL
+  cpi_multipliers:
+    2018: 11.2                   # docs/research/tramer_legal_scams.json (yaklaşık)
+    2019: 10.0
+    2020: 8.9
+    2021: 6.5
+    2022: 3.9
+    2023: 2.4
+    2024: 1.65
+    2025: 1.26
+    2026: 1.0
+  min_amount_tl: 500
+  bands:
+    - {max_ratio: 0.03, severity: A, label: "%3 altı"}
+    - {max_ratio: 0.10, severity: F1, label: "%3–10",
+       question: "Tramer %3–10: PARCA sorgusu ile hangi parçaların ödendiğini kontrol edin."}
+    - {max_ratio: 0.25, severity: F2, severity_if_not_bolt_on: F2, label: "%10–25",
+       question: "Tramer hangi parçalar için ödendi? (PARCA sorgusu / ekspertiz) Yalnız civatalı parçalar mı?"}
+    - {max_ratio: null, severity: X, severity_if_not_bolt_on: R, label: "%25 üstü",
+       question: "Tramer yalnızca civatalı (sökülüp takılan) parçalar için mi ödendi?"}
+
+scam:                            # spec 6.4: 1 kesin sinyal veya ≥2 zayıf sinyal → yüksek
+  decisive_signals: [deposit_request, foreign_number, external_payment_link, abroad_shipping,
+                     safe_deposit, notary_deposit]
+  soft_signals: [whatsapp_only, seller_abroad, refuses_plate_vin, refuses_ekspertiz,
+                 new_account_single_listing, iban_not_owner, rushed_notary, dont_negotiate,
+                 duplicate_photos, remote_access, city_plate_mismatch, shipping_delivery]
+  decisive_weight: 1.0
+  soft_weight: 0.5
+  high_threshold: 1.0
+  medium_threshold: 0.5
+
+motivated:                       # spec 6.4: fiyat girdisi yok; pazarlık önceline ve rapora gider
+  signals:
+    acil: 1.0
+    tayin: 1.0
+    tasinma: 1.0
+    nakit_ihtiyaci: 1.0
+    borc: 1.0
+    yurtdisi_cikis: 1.0
+    yeni_arac: 0.5
+    relisted: 1.0
+    long_listed: 0.5
+    price_cut: 0.5               # her indirim için (en fazla extensions.motivated.max_price_cuts)
+  negotiation_bonus_pct: 2.0
+  firm_price_malus_pct: 2.0
+
+resale:                          # spec 6.5: düşük güvenli ağırlıklar (Aracendeks: değişen −%9,6, 1–2 boya −%3,2)
+  weights:
+    x_damage: 1.5
+    tramer_high: 1.5
+    tramer_mid: 0.5
+    painted_many: 1.0
+    painted_some: 0.3
+    replaced: 1.0
+    km_very_high: 1.5
+    km_high: 0.8
+    fleet: 0.8
+    taxi: 2.0
+    color: 0.5
+    gearbox_dry_dct: 0.7
+    liquidity_low: 1.0
+    liquidity_medium: 0.4
+    liquidity_very_high: -0.5
+    owners_many: 0.5
+  easy_max: 1.0                  # puan ≤1 kolay · ≥3 zor · arası orta
+  hard_min: 3.0
+  labels: {}                     # engel metinlerini değiştirmek için (anahtar = ağırlık adı)
+
+f4:
+  lpg_removed_rejects: true      # "LPG söküldü/iptal" de elenir
+  otv_exempt_years: 5            # ÖTV muafiyetli araç ilk tescilden 5 yıl dolmadan elenir
+  taxi_commercial_rejects: true
+  fleet_rental_severity: F1      # filo/kiralık geçmişi: not
+
+gate:                            # ✅ ALINIR kapısı (spec 6.6 satır 6/7)
+  must_be_original_or_pdr: [hood, roof]
+  # Raporun "belirtilmemiş / kontrol edilemedi / ORİJİNAL - HASAR MEVCUT" dediği bu parçalar 📞 ARA
+  # (samples/eval/REPORT.md, Konya Taliant 'havuz içinde hasar mevcut' asla ✅ olmamalı).
+  unknown_to_ara: [hood, roof, podye_left, podye_right, a_pillar_left, a_pillar_right,
+                   b_pillar_left, b_pillar_right, c_pillar_left, c_pillar_right,
+                   trunk_floor, floor, chassis_front_left, chassis_front_right,
+                   chassis_rear_left, chassis_rear_right, front_bulkhead]
+  require_benzin_for_petrol: true
+  min_price_confidence: medium
+
+extensions:                      # workstream C ayarları (kelepir.rules._config ile doğrulanır)
+  damage:
+    count_local_paint: true      # lokal boya da "boyalı parça" sayılır
+    report_sources: [report, corporate_json]   # "rapor teyidi" sayılan kaynaklar
+    low_confidence: 0.6          # bu güvenin altındaki okumalar bilinmiyor sayılır
+    low_reading_abs: 60          # <60 µm veya baz−40 altı: "değişen şüphesi" notu
+    low_reading_below_base: 40
+    door_sill_paint_severity: F2 # kullanıcı kararı U4: değişen kapı + aynı taraf marşpiyel BOYASI → 📞 (podye sorulur);
+                                 # marşpiyel kesme/kaynak/değişim ve direk işlemi R kalır (docs/decisions.md)
+    hide_worked_min: 5           # U15: boyalı + lokal boyalı + değişen gövde parçası ≥ 5 → R (gizli), favoriler dahil
+    hide_replaced_min: 3         # U15: değişen gövde parçası (kapılar dahil) ≥ 3 → R (gizli)
+  gate:
+    # K12 (2026-11-30 kabul; plan: "ekspertiz yoksa 📞 ARA"): ✅ için rapor kanıtı gerekir — ekspertiz
+    # belgesi (PDF / rapor görseli / kurumsal platformun rapor belgesi) ya da kaput, tavan ve A/B
+    # direklerini kapsayan kurumsal ekspertiz dökümü. Yoksa 📞 ARA "Ekspertiz raporu var mı?".
+    require_report: true
+    document_sources: [report, corporate_json]
+    structured_sources: [corporate_json, report]
+    structured_parts: [hood, roof, a_pillar_left, a_pillar_right, b_pillar_left, b_pillar_right]
+    # 'Rezerve' / 'Satıldı' rozeti (Otokoç, Toyota) ✅'yi durdurur: 📞 "Araç hâlâ satışta mı?"
+    reserved_blocks_alinir: true
+    # U18 (2026-11-30, K12'yi kısmen değiştirir): kaput, tavan ve direkler ilan şeması/açıklamasına göre
+    # temizse rapor yokluğu ✅'yi durdurmaz; ilk iş "📄 Ekspertiz raporu iste". Bilinmiyorsa 📞 ARA.
+    report_optional_when_listing_clean: true
+  bands:
+    # U17 (2026-11-30) fiyat algısı: r = nakit fiyat / piyasa (benzer ilanların tipik İSTEK fiyatı) - 1.
+    # Kullanıcının örnekleri kabul testidir (Clio 5 1.3 TCe 2020, piyasa ~1,12 M: 1,10 M → 📞,
+    # 1,08 M → ✅, ≤ 1,03 M → ⭐). Değerler kesirdir (-0.03 = %3 altı).
+    firsat_max: -0.08            # ⭐ FIRSAT (fiyat güveni en az orta)
+    alinir_max: -0.03            # ✅ ALINIR
+    ara_max: 0.05                # 📞 ARA "ara, teklif ver"
+    ara_low_max: 0.10            # 📞 ARA (düşük öncelik) yalnız ara_low_tiers için; üstü ❌
+    ara_low_tiers: [P1, P2]
+    tier_shift: {P3: -0.12, P4: -0.12}   # karar P10: Dikkat grubu / listede olmayan yalnız çok ucuzsa (12 puan sıkı; ✅ ancak %15 altı)
+    max_distance_pp: 2           # uzaklık en fazla +2 puan (hiç gösterilmez, U21)
+    low_confidence_widen: 0.025  # fiyat güveni düşükse ✅/⭐ yok (📞 "fiyatı teyit et"), üst sınırlar +2,5 puan
+    edge_tolerance: 0.01         # sınırın 1 puan üstü: her şey temizse iyi banda
+    risky_cheap_r: -0.15         # U15: yalnız C/D direği lokal boya + temiz piyasanın %15+ altı → ⚠️
+  olur:
+    # U19 "olur ihtimali" 0-100: 🟢 >= 70 · 🟡 40-69 · 🔴 < 40 (kelepir.rules.olur)
+    base: 40
+    favourite: 20
+    condition_max: 25            # temiz araç; boyalı parça başı -3, değişen başı -6
+    per_painted: 3
+    per_replaced: 6
+    open_item: 3                 # açık soru başı (en fazla -9)
+    open_items_max: 9
+    hood_roof_unknown: 8
+    tramer_mid: 3
+    tramer_high: 8
+    tramer_straddle: 3
+    band_points: {firsat: 20, alinir: 15, ara: 8, ara_dusuk: 0, alinmaz: -35}
+    low_confidence_band_cap: 8
+    budget_tight: 10
+    budget_out: 30
+    km_low: 80000
+    km_low_bonus: 3
+    km_high: 150000
+    km_high_points: 5
+    km_very_high: 200000
+    km_very_high_points: 10
+    green_min: 70
+    yellow_min: 40
+  calibration:
+    # Kullanıcı kalibrasyonu (docs/kullanici-kalibrasyon.md, 30.11.2026) ve ana oturum kararları.
+    alinir_needs_ask_in_budget: true   # karar P7: ✅/⭐ yalnız ilan fiyatı bütçe/favori tavanı içindeyse; üstü en fazla 📞 "ara, teklif ver"
+    tramer_nominal: all                # tramer oranı TÜFE'siz (tutar / güncel kasko), kullanıcı nominal okur: all | favourites | none
+    # U26 (30.11.2026): güvenilir okunan km (ilan alanı / Gözcü satır sütunu / rapor) 200.000 üstü → gizli
+    # (tam 200.000 geçer). Metinden (uyarı e-postası) okunan ya da yıla göre akla yatmayan km elemez, sorulur.
+    km_hide_above: 200000
+    # U26 düzeltmesi: Corolla 1.8 Hybrid (sedan, HB/TS) muaf; onda favori tavanı (220.000) geçerli, üstü görünür ❌.
+    km_hide_exempt_families: [corolla_e210_sedan_hybrid, corolla_e210_hb_ts_hybrid]
+  generation:
+    # K3 (2026-11-30 kabul): fiyat piyasanın %20+ altındaysa ve aynı modelin başka bir nesli ya da
+    # X kaydı model yılına ±1 yıl yakınsa → F2 "nesil/model yılı teyit" (spec 10 Clio 2025 @ 950k).
+    price_refute_r: -0.20
+    year_window: 1
+  resale:
+    holding_km: 45000            # satışa kadar eklenecek km (≈3 yıl)
+    km_high: 150000
+    km_very_high: 200000
+    tramer_mid: 0.03
+    tramer_high: 0.10
+    owners_many: 3
+    unpopular_colors: [sarı, yeşil, turuncu, mor, pembe, kahverengi, bordo, altın]
+  motivated:
+    long_listed_days: 30
+    max_price_cuts: 3
+    default_weight: 0.5

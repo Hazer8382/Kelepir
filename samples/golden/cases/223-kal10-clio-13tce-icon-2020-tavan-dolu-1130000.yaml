@@ -1,0 +1,58 @@
+# Golden case (synthetic, staging 2026-11-30). Format: samples/golden/README.md
+# Beklenti anahtarları depodaki koşucunun biçimine çevrildi (entegrasyon, 30.11.2026).
+id: '223'
+title: 'Kalibrasyon 10: Clio 5 1.3 TCe EDC Icon 2020, 80 bin km, tavanda boyasız dolu, 1.130.000 TL'
+why: 'Kullanıcı: ''Alınır'' (tavanda boyasız dolu kabul).'
+input:
+  channel: user_text
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-renault-clio-1.3-tce-edc-icon-kal10-1300000125/detay
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  listing_title: CLIO 1.3 TCE EDC ICON 2020
+  make: Renault
+  model: Clio
+  version: 1.3 TCe EDC Icon
+  model_year: 2020
+  km: 80000
+  price_tl: 1130000
+  fuel: Benzin
+  body: Hatchback/5
+  color: Gri
+  description: Tavanda boyasız dolu izleri var, başka işlem yok. Tramer yok.
+  damage:
+    default: orijinal
+    tramer_text: Yok
+    heavy_damage_text: Hayır
+market:
+  p50_tl: 1255000
+  p25_tl: 1192000
+  p75_tl: 1318000
+  n: 12
+  confidence: medium
+  k_tl: 1216649
+  app_prior_tl: 1255000
+  source: 'uygulama önseli 1.255.000 (estimate_fair_value: TSB 1.216.649 × 1,005 @ 100 bin km, 80 bin km; kasko_ratio_prior.yaml
+    clio5_hb.tce13_edc 2020, 30.11.2026 kullanıcı kalibrasyonu; önceki önsel 1.301.000)'
+  calc: boyasız dolu (tavan PDR) önselde yalnız −%0,3; karar için değer kaybı sayılmadı
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINIR
+  ai_pending: true
+  rule_row: 6
+  delivery: silent
+  favourite: true
+  firsat: false
+  first_action_any: [Ekspertiz raporu iste]
+  must_include_reasons:
+  - severity: F1
+    part: roof
+  must_not_trigger:
+  - severity: R
+  - severity: F2
+  reject_reasons: []
+  call_questions_expected: true
+  notes: 'docs/kullanici-kalibrasyon.md senaryo 10. Tavan PDR yalnız not (U15); r = 1.130.000/1.255.000 − 1 = −%10,0 → ⭐ (önceki önselle 1.301.000: −%13); 1,13 M ≤ 1,17 M Clio tavanı. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ALINIR (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

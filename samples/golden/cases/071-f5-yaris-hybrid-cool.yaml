@@ -1,0 +1,55 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "071"
+title: "Toyota Yaris 1.5 Hybrid Cool 2020, piyasa fiyatında"
+why: "Spec 10: 'YARIS 1.5 HYBRID COOL' → e_cvt (Toyota tam hibrit). Adil fiyat → ❌ ALINMAZ (satır 10)."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-toyota-yaris-1.5-hybrid-cool-1300000071/detay"
+  listing_title: "TOYOTA YARIS 1.5 HYBRID COOL 2020"
+  make: Toyota
+  model: Yaris
+  version: "1.5 Hybrid Cool"
+  model_year: 2020
+  km: 70000
+  price_tl: 1090000
+  fuel: Hibrit
+  gearbox_text: Otomatik
+  body: "Hatchback/5"
+  color: Kırmızı
+  seller_type: private
+  city: Konya
+  district: Meram
+  description: |
+    Yaris Hybrid Cool, şehir içi 4 litre. Toyota bakımlı, boyasız, tramer yok.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1151000
+  p25_tl: 1095000
+  p75_tl: 1211000
+  dealer_p50_tl: 1150000
+  n: 9
+  confidence: medium
+  k_tl: 1155316
+  source: "models_shortlist.json: Yaris ilanları 1,0–1,3 M (bayi); TSB 202611R3 YARIS 1.5 HYBRID COOL 2020 = 1.155.316"
+  calc: "bayi 1.150.000 (70 bin km) × 0,95 (sahibinden) = 1.092.500 → 1.093.000; hasar yok · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINIR
+  ai_pending: true
+  rule_row: 6
+  delivery: silent
+  hidden: false
+  price_band: alinir
+  first_action_any: ["Ekspertiz raporu iste"]
+  must_include_reasons: []
+  must_not_trigger:
+    - {severity: R}
+    - {category: ALINMAZ}
+  reject_reasons: []
+  call_questions_expected: false
+  normalized: {gearbox_class: e_cvt, price_status: nakit}
+  notes: 'Vites: Toyota ''HYBRID'' → e_cvt (spec 5.3 ve 10). Kademe P2 (Yaris otomatik/hibrit) → eşik −%10. r = 1.090.000/1.093.000 − 1 = −%0,3 (bayi okumasıyla −%5,2) → eşik yok → satır 10 ❌ ALINMAZ, sessiz. 2026-11-30 (U17): piyasa bayi düzeyi istek fiyatı (÷0,95 → 1.151.000), r = −%5,3 → ✅ bandı (−%8 < r ≤ −%3); rapor yok ama kaput/tavan şemaya göre orijinal (U18) → satır 6 ✅, ilk iş rapor. Vites testi (e-CVT) aynı. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ALINIR (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

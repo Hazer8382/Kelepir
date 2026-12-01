@@ -1,0 +1,124 @@
+# Kelepir Radar — 81 il, il merkezinin koordinatları ve Konya'ya KARAYOLU mesafesi.
+# Sahibi: B (valuation). Şema: kelepir.config.schemas.CitiesFile
+# distance_km = il merkezinden Konya il merkezine karayolu mesafesi (km), Karayolları Genel
+#   Müdürlüğü (KGM) "İl Merkezleri Arası Mesafe Cetveli"nden (ilmesafe.xlsx, 03.03.2026 güncellemesi,
+#   https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/Root/Uzakliklar.aspx; indirildi 29.11.2026).
+#   Örnek: Konya–İstanbul 676 km (eski kuş uçuşu x 1,2 tahmini 553 km idi), Ankara 259, Antalya 271.
+#   Kontrol: OSRM/OpenStreetMap rotalarıyla medyan fark %1,5.
+# Tabloda değeri olmayan bir yer (veya base başka bir il olursa) için yedek hesap:
+#   kuş uçuşu (haversine) x bölge katsayısı (extensions.road_factors; KGM tablosu / kuş uçuşu
+#   oranının bölge medyanı), bölge bilinmiyorsa road_factor_default.
+# Eşik etkisi (settings.yaml distance): Konya 0, <=300 km +2, <=600 km +4, >600 km +6 puan.
+# aliases: kısa adlar ve büyük ilçeler ("Selçuklu, Konya", "Antep", "Gebze"); birden çok ilde
+# bulunan ilçe adları (Ereğli, Yenişehir, Gölbaşı, Kemer, Edremit ...) bilerek eklenmedi.
+# Eşleştirme Türkçe katlama ile yapılır (İ/ı, ş, ğ ... fark etmez).
+
+version: 1
+base: Konya
+extensions:
+  road_table:                      # distance_km sütununun kaynağı
+    base: Konya                    # tablo bu ile göre; base değişirse distance_km kullanılmaz (yedek hesap)
+    source: "KGM İl Merkezleri Arası Mesafe Cetveli (ilmesafe.xlsx, 03.03.2026) — https://www.kgm.gov.tr/SiteCollectionDocuments/KGMdocuments/Root/Uzakliklar/ilmesafe.xlsx"
+    retrieved: "2026-11-29"
+    cross_check: "OSRM (OpenStreetMap) en hızlı rota, 29.11.2026: medyan fark %1,5; en büyük fark Marmara'da (Ankara otoyolu üzerinden giden rota)"
+  road_factor_default: 1.27        # 80 ilin KGM / kuş uçuşu oranı medyanı
+  road_factors:                    # bölge medyanları (KGM / kuş uçuşu), yalnız yedek hesap için
+    marmara: 1.38
+    ege: 1.19
+    akdeniz: 1.45
+    ic_anadolu: 1.13
+    karadeniz: 1.28
+    dogu_anadolu: 1.24
+    guneydogu_anadolu: 1.30
+  regions:                         # coğrafi bölge -> plaka kodları
+    marmara: [10, 11, 16, 17, 22, 34, 39, 41, 54, 59, 77]
+    ege: [3, 9, 20, 35, 43, 45, 48, 64]
+    akdeniz: [1, 7, 15, 31, 32, 33, 46, 80]
+    ic_anadolu: [6, 18, 26, 38, 40, 42, 50, 51, 58, 66, 68, 70, 71]
+    karadeniz: [5, 8, 14, 19, 28, 29, 37, 52, 53, 55, 57, 60, 61, 67, 69, 74, 78, 81]
+    dogu_anadolu: [4, 12, 13, 23, 24, 25, 30, 36, 44, 49, 62, 65, 75, 76]
+    guneydogu_anadolu: [2, 21, 27, 47, 56, 63, 72, 73, 79]
+  coordinates: il merkezi (yaklaşık)
+  generated: "2026-11-29"
+cities:
+  - {name: Adana, plate: 1, lat: 37.0017, lon: 35.3289, distance_km: 357, aliases: [Seyhan, Çukurova, Yüreğir, Sarıçam, Ceyhan, Kozan]}
+  - {name: Adıyaman, plate: 2, lat: 37.7636, lon: 38.2773, distance_km: 695, aliases: [Kahta]}
+  - {name: Afyonkarahisar, plate: 3, lat: 38.7569, lon: 30.5433, distance_km: 226, aliases: [Afyon]}
+  - {name: Ağrı, plate: 4, lat: 39.7191, lon: 43.0503, distance_km: 1111, aliases: [Doğubayazıt, Patnos]}
+  - {name: Amasya, plate: 5, lat: 40.6533, lon: 35.8331, distance_km: 509, aliases: [Merzifon]}
+  - {name: Ankara, plate: 6, lat: 39.9208, lon: 32.8541, distance_km: 259, aliases: [Çankaya, Keçiören, Yenimahalle, Etimesgut, Sincan, Mamak, Altındağ, Pursaklar, Polatlı, Elmadağ, Kahramankazan, Çubuk, Beypazarı]}
+  - {name: Antalya, plate: 7, lat: 36.8841, lon: 30.7056, distance_km: 271, aliases: [Muratpaşa, Konyaaltı, Kepez, Alanya, Manavgat, Serik, Döşemealtı, Kumluca, Finike, Gazipaşa]}
+  - {name: Artvin, plate: 8, lat: 41.1828, lon: 41.8183, distance_km: 1117, aliases: [Hopa]}
+  - {name: Aydın, plate: 9, lat: 37.8444, lon: 27.8458, distance_km: 527, aliases: [Efeler, Kuşadası, Nazilli, Didim, Söke]}
+  - {name: Balıkesir, plate: 10, lat: 39.6484, lon: 27.8826, distance_km: 550, aliases: [Altıeylül, Karesi, Bandırma, Ayvalık, Burhaniye, Gönen]}
+  - {name: Bilecik, plate: 11, lat: 40.1426, lon: 29.9793, distance_km: 433, aliases: [Bozüyük]}
+  - {name: Bingöl, plate: 12, lat: 38.8847, lon: 40.4939, distance_km: 875, aliases: []}
+  - {name: Bitlis, plate: 13, lat: 38.4011, lon: 42.1078, distance_km: 1066, aliases: [Tatvan]}
+  - {name: Bolu, plate: 14, lat: 40.7392, lon: 31.6089, distance_km: 455, aliases: []}
+  - {name: Burdur, plate: 15, lat: 37.7269, lon: 30.2889, distance_km: 295, aliases: [Bucak]}
+  - {name: Bursa, plate: 16, lat: 40.1826, lon: 29.0665, distance_km: 504, aliases: [Nilüfer, Osmangazi, Yıldırım, İnegöl, Gemlik, Mudanya, Mustafakemalpaşa, Gürsu, Kestel, Orhangazi, Karacabey]}
+  - {name: Çanakkale, plate: 17, lat: 40.1553, lon: 26.4142, distance_km: 741, aliases: [Biga, Gelibolu]}
+  - {name: Çankırı, plate: 18, lat: 40.6013, lon: 33.6134, distance_km: 354, aliases: []}
+  - {name: Çorum, plate: 19, lat: 40.5489, lon: 34.9533, distance_km: 419, aliases: []}
+  - {name: Denizli, plate: 20, lat: 37.7765, lon: 29.0864, distance_km: 409, aliases: [Pamukkale, Merkezefendi]}
+  - {name: Diyarbakır, plate: 21, lat: 37.9144, lon: 40.2306, distance_km: 887, aliases: [Bağlar, Kayapınar, Ergani]}
+  - {name: Edirne, plate: 22, lat: 41.6771, lon: 26.5557, distance_km: 908, aliases: [Keşan, Uzunköprü]}
+  - {name: Elazığ, plate: 23, lat: 38.6748, lon: 39.2225, distance_km: 738, aliases: []}
+  - {name: Erzincan, plate: 24, lat: 39.7464, lon: 39.4914, distance_km: 746, aliases: []}
+  - {name: Erzurum, plate: 25, lat: 39.9043, lon: 41.2679, distance_km: 932, aliases: [Yakutiye, Palandöken, Aziziye]}
+  - {name: Eskişehir, plate: 26, lat: 39.7767, lon: 30.5206, distance_km: 337, aliases: [Tepebaşı, Odunpazarı]}
+  - {name: Gaziantep, plate: 27, lat: 37.0662, lon: 37.3833, distance_km: 574, aliases: [Antep, Şahinbey, Şehitkamil, Nizip]}
+  - {name: Giresun, plate: 28, lat: 40.9128, lon: 38.3895, distance_km: 779, aliases: []}
+  - {name: Gümüşhane, plate: 29, lat: 40.4603, lon: 39.4814, distance_km: 850, aliases: []}
+  - {name: Hakkari, plate: 30, lat: 37.5744, lon: 43.7408, distance_km: 1265, aliases: [Yüksekova]}
+  - {name: Hatay, plate: 31, lat: 36.2025, lon: 36.1606, distance_km: 553, aliases: [Antakya, İskenderun, Dörtyol, Defne, Reyhanlı]}
+  - {name: Isparta, plate: 32, lat: 37.7648, lon: 30.5566, distance_km: 266, aliases: []}
+  - {name: Mersin, plate: 33, lat: 36.8121, lon: 34.6415, distance_km: 350, aliases: [İçel, Tarsus, Erdemli, Silifke, Mezitli, Toroslar]}
+  - {name: İstanbul, plate: 34, lat: 41.0082, lon: 28.9784, distance_km: 676, aliases: [Kadıköy, Üsküdar, Beşiktaş, Şişli, Bakırköy, Pendik, Kartal, Maltepe, Ataşehir, Ümraniye, Esenyurt, Beylikdüzü, Avcılar, Küçükçekmece, Başakşehir, Bağcılar, Bahçelievler, Sarıyer, Beykoz, Tuzla, Sultanbeyli, Sancaktepe, Çekmeköy, Esenler, Güngören, Zeytinburnu, Eyüpsultan, Gaziosmanpaşa, Sultangazi, Kağıthane, Beyoğlu, Bayrampaşa, Büyükçekmece, Silivri, Çatalca, Arnavutköy, Şile]}
+  - {name: İzmir, plate: 35, lat: 38.4192, lon: 27.1287, distance_km: 557, aliases: [Karşıyaka, Bornova, Buca, Konak, Çiğli, Bayraklı, Gaziemir, Karabağlar, Balçova, Narlıdere, Menemen, Torbalı, Menderes, Urla, Çeşme, Aliağa, Ödemiş, Tire, Bergama]}
+  - {name: Kars, plate: 36, lat: 40.6013, lon: 43.0975, distance_km: 1134, aliases: [Sarıkamış]}
+  - {name: Kastamonu, plate: 37, lat: 41.3887, lon: 33.7827, distance_km: 460, aliases: [Tosya]}
+  - {name: Kayseri, plate: 38, lat: 38.7225, lon: 35.4875, distance_km: 302, aliases: [Melikgazi, Kocasinan, Talas, Develi]}
+  - {name: Kırklareli, plate: 39, lat: 41.7351, lon: 27.2252, distance_km: 885, aliases: [Lüleburgaz, Babaeski]}
+  - {name: Kırşehir, plate: 40, lat: 39.1458, lon: 34.1606, distance_km: 255, aliases: []}
+  - {name: Kocaeli, plate: 41, lat: 40.7654, lon: 29.9408, distance_km: 566, aliases: [İzmit, Gebze, Darıca, Körfez, Gölcük, Kartepe, Başiskele, Derince, Dilovası, Çayırova]}
+  - {name: Konya, plate: 42, lat: 37.8746, lon: 32.4932, distance_km: 0, aliases: [Selçuklu, Meram, Karatay, Akşehir, Beyşehir, Seydişehir, Karapınar, Cihanbeyli, Ilgın, Kulu, Çumra, Kadınhanı, Sarayönü, Bozkır, Konya Ereğli]}
+  - {name: Kütahya, plate: 43, lat: 39.4242, lon: 29.9833, distance_km: 323, aliases: [Tavşanlı]}
+  - {name: Malatya, plate: 44, lat: 38.3552, lon: 38.3095, distance_km: 641, aliases: [Battalgazi]}
+  - {name: Manisa, plate: 45, lat: 38.6191, lon: 27.4289, distance_km: 537, aliases: [Yunusemre, Şehzadeler, Akhisar, Turgutlu, Salihli]}
+  - {name: Kahramanmaraş, plate: 46, lat: 37.5753, lon: 36.9228, distance_km: 555, aliases: [Maraş, K.Maraş, Onikişubat, Dulkadiroğlu, Elbistan]}
+  - {name: Mardin, plate: 47, lat: 37.3212, lon: 40.7245, distance_km: 906, aliases: [Kızıltepe, Artuklu, Midyat]}
+  - {name: Muğla, plate: 48, lat: 37.2153, lon: 28.3636, distance_km: 536, aliases: [Bodrum, Fethiye, Marmaris, Milas, Menteşe, Dalaman, Ortaca, Datça]}
+  - {name: Muş, plate: 49, lat: 38.7432, lon: 41.5064, distance_km: 985, aliases: []}
+  - {name: Nevşehir, plate: 50, lat: 38.6247, lon: 34.7142, distance_km: 223, aliases: [Ürgüp, Avanos]}
+  - {name: Niğde, plate: 51, lat: 37.9698, lon: 34.6766, distance_km: 240, aliases: []}
+  - {name: Ordu, plate: 52, lat: 40.9862, lon: 37.8797, distance_km: 737, aliases: [Altınordu, Ünye, Fatsa]}
+  - {name: Rize, plate: 53, lat: 41.0255, lon: 40.5177, distance_km: 990, aliases: []}
+  - {name: Sakarya, plate: 54, lat: 40.7806, lon: 30.4033, distance_km: 528, aliases: [Adapazarı, Serdivan, Erenler, Hendek, Akyazı]}
+  - {name: Samsun, plate: 55, lat: 41.2867, lon: 36.3300, distance_km: 590, aliases: [Atakum, İlkadım, Canik, Bafra, Çarşamba]}
+  - {name: Siirt, plate: 56, lat: 37.9274, lon: 41.9420, distance_km: 1073, aliases: []}
+  - {name: Sinop, plate: 57, lat: 42.0264, lon: 35.1551, distance_km: 630, aliases: []}
+  - {name: Sivas, plate: 58, lat: 39.7505, lon: 37.0150, distance_km: 498, aliases: []}
+  - {name: Tekirdağ, plate: 59, lat: 40.9781, lon: 27.5115, distance_km: 807, aliases: [Çorlu, Çerkezköy, Süleymanpaşa, Ergene, Kapaklı]}
+  - {name: Tokat, plate: 60, lat: 40.3139, lon: 36.5544, distance_km: 559, aliases: [Turhal, Erbaa]}
+  - {name: Trabzon, plate: 61, lat: 41.0027, lon: 39.7168, distance_km: 911, aliases: [Ortahisar, Akçaabat]}
+  - {name: Tunceli, plate: 62, lat: 39.1062, lon: 39.5483, distance_km: 869, aliases: []}
+  - {name: Şanlıurfa, plate: 63, lat: 37.1674, lon: 38.7955, distance_km: 712, aliases: [Urfa, Eyyübiye, Haliliye, Karaköprü, Siverek, Viranşehir]}
+  - {name: Uşak, plate: 64, lat: 38.6823, lon: 29.4082, distance_km: 338, aliases: []}
+  - {name: Van, plate: 65, lat: 38.5012, lon: 43.3730, distance_km: 1201, aliases: [İpekyolu, Tuşba, Erciş]}
+  - {name: Yozgat, plate: 66, lat: 39.8200, lon: 34.8044, distance_km: 368, aliases: [Sorgun]}
+  - {name: Zonguldak, plate: 67, lat: 41.4564, lon: 31.7987, distance_km: 531, aliases: [Karadeniz Ereğli, Kdz. Ereğli, Çaycuma]}
+  - {name: Aksaray, plate: 68, lat: 38.3687, lon: 34.0370, distance_km: 147, aliases: []}
+  - {name: Bayburt, plate: 69, lat: 40.2552, lon: 40.2249, distance_km: 871, aliases: []}
+  - {name: Karaman, plate: 70, lat: 37.1811, lon: 33.2150, distance_km: 118, aliases: [Ermenek]}
+  - {name: Kırıkkale, plate: 71, lat: 39.8468, lon: 33.5153, distance_km: 249, aliases: [Yahşihan]}
+  - {name: Batman, plate: 72, lat: 37.8812, lon: 41.1351, distance_km: 986, aliases: []}
+  - {name: Şırnak, plate: 73, lat: 37.5181, lon: 42.4545, distance_km: 1076, aliases: [Cizre, Silopi]}
+  - {name: Bartın, plate: 74, lat: 41.6344, lon: 32.3375, distance_km: 550, aliases: []}
+  - {name: Ardahan, plate: 75, lat: 41.1105, lon: 42.7022, distance_km: 1153, aliases: []}
+  - {name: Iğdır, plate: 76, lat: 39.9237, lon: 44.0450, distance_km: 1255, aliases: []}
+  - {name: Yalova, plate: 77, lat: 40.6550, lon: 29.2769, distance_km: 572, aliases: [Çiftlikköy]}
+  - {name: Karabük, plate: 78, lat: 41.2061, lon: 32.6204, distance_km: 481, aliases: [Safranbolu]}
+  - {name: Kilis, plate: 79, lat: 36.7184, lon: 37.1212, distance_km: 609, aliases: []}
+  - {name: Osmaniye, plate: 80, lat: 37.0742, lon: 36.2478, distance_km: 446, aliases: [Kadirli]}
+  - {name: Düzce, plate: 81, lat: 40.8438, lon: 31.1565, distance_km: 501, aliases: []}

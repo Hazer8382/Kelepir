@@ -1,0 +1,243 @@
+{
+ "item": "ext_arabam.text",
+ "group": "extension",
+ "gt": "ext_arabam",
+ "variant": "text",
+ "tag": null,
+ "note": "sayfa.txt",
+ "started_at": "2026-11-30T00:08:48+03:00",
+ "wall_s": 20.5,
+ "request": {
+  "files": [],
+  "file_classes": {},
+  "text_chars": 870,
+  "prompt_chars": 1162,
+  "prompt_sha": "be74cecc61497076",
+  "system_prompt": "src/kelepir/ai/prompts/extract.md",
+  "schema_sha": "3ab8c6d1aad44ff1",
+  "model": "opus",
+  "max_turns": 8,
+  "timeout_s": 180
+ },
+ "result": {
+  "subtype": "success",
+  "is_error": false,
+  "num_turns": 2,
+  "duration_ms": 20100,
+  "usage": {
+   "input": 2,
+   "output": 2529,
+   "cache_read": 13065,
+   "cache_creation": 1387,
+   "web_search": 0
+  },
+  "cost_usd_client_estimate": 0.06429699999999999,
+  "permission_denials": 0,
+  "denied_tools": [],
+  "schema_errors": []
+ },
+ "error": null,
+ "pii_leaks": [],
+ "output": {
+  "gorseller": [],
+  "platform": {
+   "deger": "arabam",
+   "guven": 0.95
+  },
+  "ilan_no": {
+   "deger": "45794833",
+   "guven": 0.95
+  },
+  "baslik": {
+   "deger": "Renault Megane 1.3 TCe Touch EDC 2020",
+   "guven": 0.9
+  },
+  "fiyat_metni": {
+   "deger": "1.095.000 TL",
+   "guven": 0.9
+  },
+  "aciklama": {
+   "deger": null,
+   "guven": 0
+  },
+  "alanlar": {
+   "marka": {
+    "deger": "Renault",
+    "guven": 0.85
+   },
+   "seri": {
+    "deger": "Megane",
+    "guven": 0.85
+   },
+   "model": {
+    "deger": "1.3 TCe Touch",
+    "guven": 0.7
+   },
+   "motor": {
+    "deger": "1.3 TCe",
+    "guven": 0.85
+   },
+   "paket": {
+    "deger": "Touch",
+    "guven": 0.85
+   },
+   "yil": {
+    "deger": "2020",
+    "guven": 0.75
+   },
+   "ilk_tescil_yili": {
+    "deger": null,
+    "guven": 0
+   },
+   "km": {
+    "deger": "92.400 km",
+    "guven": 0.95
+   },
+   "vites": {
+    "deger": "Yarı Otomatik",
+    "guven": 0.95
+   },
+   "yakit": {
+    "deger": "Benzin",
+    "guven": 0.95
+   },
+   "kasa_tipi": {
+    "deger": null,
+    "guven": 0
+   },
+   "renk": {
+    "deger": null,
+    "guven": 0
+   },
+   "kimden": {
+    "deger": null,
+    "guven": 0
+   },
+   "sehir": {
+    "deger": null,
+    "guven": 0
+   },
+   "ilce": {
+    "deger": null,
+    "guven": 0
+   },
+   "agir_hasar_kayitli": {
+    "deger": null,
+    "guven": 0
+   },
+   "tramer_metni": {
+    "deger": "Tramer: 8.750 TL.",
+    "guven": 0.9
+   },
+   "ilan_tarihi": {
+    "deger": null,
+    "guven": 0
+   },
+   "plaka_uyruk": {
+    "deger": null,
+    "guven": 0
+   },
+   "motor_gucu": {
+    "deger": null,
+    "guven": 0
+   },
+   "motor_hacmi": {
+    "deger": null,
+    "guven": 0
+   },
+   "cekis": {
+    "deger": null,
+    "guven": 0
+   },
+   "garanti": {
+    "deger": null,
+    "guven": 0
+   },
+   "takas": {
+    "deger": null,
+    "guven": 0
+   },
+   "arac_durumu": {
+    "deger": null,
+    "guven": 0
+   }
+  },
+  "hasar": [
+   {
+    "parca": "front_right_fender",
+    "durum": "painted",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.85,
+    "kanit": "Boya - Değişen: 'Boyalı: Sağ ön çamurluk.'"
+   },
+   {
+    "parca": "hood",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.6,
+    "kanit": "Gizli bölüm 'Expertiz Sonucu': 'Motor kaputu orijinal'"
+   },
+   {
+    "parca": "roof",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.6,
+    "kanit": "Gizli bölüm 'Expertiz Sonucu': 'tavan orijinal'"
+   }
+  ],
+  "hasar_ozeti": {
+   "deger": "Boyalı: Sağ ön çamurluk. Değişen: yok.",
+   "guven": 0.85
+  },
+  "tramer": {
+   "durum": "var",
+   "toplam_tl": 8750,
+   "kayitlar": [
+    {
+     "tutar_tl": 8750,
+     "yil": null,
+     "ay": null
+    }
+   ],
+   "parca_bazli": "gorunmuyor",
+   "kaynak": "ilan",
+   "guven": 0.9,
+   "kanit": "Boya - Değişen: 'Tramer: 8.750 TL.'"
+  },
+  "agir_hasar": {
+   "durum": "gorunmuyor",
+   "kaynak": "ilan",
+   "guven": 0,
+   "kanit": null
+  },
+  "lpg": {
+   "durum": "gorunmuyor",
+   "ipuclari": [],
+   "kaynak": "ilan",
+   "guven": 0,
+   "kanit": null
+  },
+  "ekspertiz": {
+   "var_mi": "gorunmuyor",
+   "firma": null,
+   "rapor_no": null,
+   "tarih": null,
+   "km": null,
+   "kontrol_edilemeyen": null,
+   "notlar": [],
+   "guven": 0.3
+  },
+  "ek_bulgular": [],
+  "sonuc_satirlari": [],
+  "uyarilar": [
+   "Okunacak görsel dosya yok; tüm veriler yalnız ek sayfa metninden alındı.",
+   "Marka/seri/model/yıl alan tablosunda yok, başlıktan alındı.",
+   "Kaput ve tavan için 'orijinal' bilgisi sayfadaki gizli/katlanmış 'Expertiz Sonucu' bölümünden geliyor; asıl rapor (ekspertiz-viewer bağlantısı) açılmadı ve doğrulanmadı.",
+   "'Şasi ve podye temiz' ifadesinde sağ/sol belirtilmediği için parça bazında yazılmadı.",
+   "Diğer parçaların durumu yazılmamış; orijinal kabul edilmedi."
+  ]
+ }
+}

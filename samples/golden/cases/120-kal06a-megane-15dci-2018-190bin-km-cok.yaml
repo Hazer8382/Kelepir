@@ -1,0 +1,43 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: '120'
+title: 'Kalibrasyon #6a: Megane 4 1.5 dCi EDC 2018, 190 bin km, temiz, raporsuz, 980.000 TL → ❌ km çok'
+why: 'Kullanıcı: ''Hayır, km çok''. Favori Megane 4''ün km sınırı 180 bin: sınırın üstü kesin ❌ (koordinatör (2)).'
+input:
+  channel: user_text
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-renault-megane-1.5-dci-touch-edc-1300000120/detay
+  listing_title: SAHİBİNDEN MEGANE 1.5 DCI TOUCH EDC 2018 190 BİN KM
+  make: Renault
+  model: Megane
+  version: 1.5 dCi Touch EDC
+  model_year: 2018
+  km: 190000
+  price_tl: 980000
+  fuel: Dizel
+  body: Sedan
+  color: Beyaz
+  description: Boyasız değişensiz, tramer yok. Ağır hasar kaydı yoktur.
+  damage: {default: orijinal, tramer_text: Yok, heavy_damage_text: Hayır}
+market: {p50_tl: 1059000, p25_tl: 1006000, p75_tl: 1112000, n: 12, confidence: medium, k_tl: 1175090, app_prior_tl: 1059000,
+  source: 'docs/kullanici-kalibrasyon.md #6; TSB 202611R3 MEGANE SEDAN TOUCH 1.5 DCI EDC 110 2018 = 1.175.090', calc: uygulama
+    önseli (190 bin km), calibration: uygulamanın önseliyle aynı (fark %0)}
+expect:
+  stops_at: null
+  category: ALINMAZ
+  rule_row: 10
+  hidden: false
+  favourite: true
+  auto_card: none
+  must_include_reasons:
+  - text_any: [km]
+  must_not_trigger:
+  - {category: ALINIR}
+  normalized: {price_status: nakit, gearbox_class: dct_dry, tier: P1}
+  notes: r = −%7,5 (✅ bandı) ama 190 bin km > favori sınırı 180 bin → ❌ 'km çok yüksek' (görünür ❌, gizli değil). Yama
+    olmadan U18 ile ✅ çıkar.
+  reject_reasons: []
+  call_questions_expected: false

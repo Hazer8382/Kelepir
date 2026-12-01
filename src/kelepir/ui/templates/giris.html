@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Giriş{% endblock %}
+{% block nav %}{% endblock %}
+{% block content %}
+<section class="box login">
+  <h1>Giriş</h1>
+  <p class="muted small">Kelepir Radar paneline uzaktan erişim parola ister. Parola, Ayarlar → Uzaktan erişim bölümünde kaydettiğiniz panel parolasıdır (en az 16 karakter).</p>
+  {% if error %}<div class="flash flash-error" role="alert">{{ error }}</div>{% endif %}
+  <form method="post" action="/giris" class="stack">
+    <input type="hidden" name="sonra" value="{{ next_url }}">
+    <label for="parola">Panel parolası</label>
+    <input id="parola" type="password" name="parola" autocomplete="current-password" required autofocus spellcheck="false" autocapitalize="off">
+    <button type="submit" class="primary">Giriş yap</button>
+  </form>
+  <p class="muted small">Oturum bu cihazda {{ session_days or 30 }} gün açık kalır; panelin üstündeki Çıkış ile kapatabilirsiniz. Parolayı unuttuysanız: panelin çalıştığı bilgisayarda <code>data/secrets.yaml</code> → <code>panel.token</code>.</p>
+</section>
+{% endblock %}

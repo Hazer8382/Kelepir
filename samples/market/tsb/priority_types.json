@@ -1,0 +1,2491 @@
+{
+ "source": {
+  "month": "2026-11",
+  "file": "202611R3.xlsx",
+  "sha256": "55e908b0251ee575fec77403701801b28d51c486f8837cfdd12659007b2fc88c",
+  "generated_at": "2026-11-29T21:44:59+03:00"
+ },
+ "note": "values: model yılı -> TL (TSB kasko değeri); 0 (değer yok) hücreler yazılmadı.",
+ "variants": [
+  {
+   "id": "corolla_hybrid",
+   "label": "Corolla 1.8 Hybrid (Sedan/HB/TS)",
+   "priority": "Ö1",
+   "plan_years": "2019–22",
+   "brand_codes": [
+    144
+   ],
+   "tsb_years": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "types": [
+    {
+     "brand_code": 144,
+     "type_code": 1281,
+     "key": "144-1281",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA 1.8 HYBRID VISION E-CVT",
+     "values": {
+      "2020": 1510089,
+      "2019": 1377440
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1282,
+     "key": "144-1282",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA 1.8 HYBRID DREAM E-CVT",
+     "values": {
+      "2022": 1721407,
+      "2021": 1573924,
+      "2020": 1499955,
+      "2019": 1481372
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1283,
+     "key": "144-1283",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA 1.8 HYBRID FLAME E-CVT",
+     "values": {
+      "2022": 1598196,
+      "2021": 1461271,
+      "2020": 1448925,
+      "2019": 1434438
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1284,
+     "key": "144-1284",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA 1.8 HYBRID FLAME X-PACK E-CVT",
+     "values": {
+      "2022": 1918975,
+      "2021": 1754569,
+      "2020": 1667912,
+      "2019": 1552249
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1285,
+     "key": "144-1285",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA 1.8 HYBRID PASSION E-CVT",
+     "values": {
+      "2020": 1603786,
+      "2019": 1592662
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1286,
+     "key": "144-1286",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA 1.8 HYBRID PASSION X-PACK E-CVT",
+     "values": {
+      "2022": 1947393,
+      "2021": 1780558,
+      "2020": 1687943,
+      "2019": 1667032
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1302,
+     "key": "144-1302",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA HB 1.8 HYBRID DREAM E-CVT",
+     "values": {
+      "2022": 2035422,
+      "2021": 1861045,
+      "2020": 1375785
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1303,
+     "key": "144-1303",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA HB 1.8 HYBRID DREAM X-PACK E-CVT",
+     "values": {
+      "2022": 1963013,
+      "2021": 1794837,
+      "2020": 1687139
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1304,
+     "key": "144-1304",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA HB 1.8 HYBRID FLAME E-CVT",
+     "values": {
+      "2022": 2180247,
+      "2021": 1993466,
+      "2020": 1562527
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1305,
+     "key": "144-1305",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA HB 1.8 HYBRID FLAME X-PACK E-CVT",
+     "values": {
+      "2022": 2270528,
+      "2021": 2076011,
+      "2020": 1709042
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1306,
+     "key": "144-1306",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA HB 1.8 HYBRID PASSION X-PACK E-CVT",
+     "values": {
+      "2021": 2235236,
+      "2020": 1736366
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1373,
+     "key": "144-1373",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA HYBRID 1.8 DREAM E-CVT FL",
+     "values": {
+      "2026": 2968000,
+      "2025": 1874470,
+      "2024": 1818236,
+      "2023": 1781872
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1374,
+     "key": "144-1374",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA HYBRID 1.8 DREAM X-PACK E-CVT FL",
+     "values": {
+      "2026": 3053000,
+      "2025": 1968193,
+      "2024": 1909148,
+      "2023": 1870966
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1375,
+     "key": "144-1375",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA HYBRID 1.8 FLAME X-PACK E-CVT FL",
+     "values": {
+      "2026": 3297000,
+      "2025": 2165013,
+      "2024": 2100062,
+      "2023": 2058062
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1376,
+     "key": "144-1376",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA HYBRID 1.8 PASSION X-PACK E-CVT FL",
+     "values": {
+      "2026": 3050000,
+      "2025": 2273263,
+      "2024": 2205066,
+      "2023": 2160964
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1379,
+     "key": "144-1379",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA HB 1.8 HYBRID FLAME E-CVT FL",
+     "values": {
+      "2026": 2960000,
+      "2025": 1911959,
+      "2024": 1816361,
+      "2023": 1780034
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1380,
+     "key": "144-1380",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA HB 1.8 HYBRID PASSIONX-PACK E-CVT FL",
+     "values": {
+      "2026": 2924000,
+      "2025": 2103156,
+      "2024": 1997998,
+      "2023": 1958038
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1395,
+     "key": "144-1395",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA TOURING SPORTS 1.8 HYBRID",
+     "values": {
+      "2019": 1565461
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1398,
+     "key": "144-1398",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA 1.8 HYBRID VISION PLUS E-CVT",
+     "values": {
+      "2024": 1727324
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1404,
+     "key": "144-1404",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA HB 1.8 HYBRID GR SPORT E-CVT",
+     "values": {
+      "2026": 3050000,
+      "2025": 2208313
+     }
+    }
+   ]
+  },
+  {
+   "id": "chr_hybrid",
+   "label": "C-HR 1.8 Hybrid",
+   "priority": "Ö1",
+   "plan_years": "2016–20",
+   "brand_codes": [
+    144
+   ],
+   "tsb_years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "types": [
+    {
+     "brand_code": 144,
+     "type_code": 1213,
+     "key": "144-1213",
+     "brand": "TOYOTA",
+     "type_name": "C-HR 1.8 HYBRID ADVANCE E-CVT",
+     "values": {
+      "2019": 1487258,
+      "2018": 1414322,
+      "2017": 1393705,
+      "2016": 1272699
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1214,
+     "key": "144-1214",
+     "brand": "TOYOTA",
+     "type_name": "C-HR 1.8 HYBRID DYNAMIC E-CVT",
+     "values": {
+      "2019": 1531928,
+      "2018": 1421885,
+      "2017": 1366692,
+      "2016": 1319711
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1215,
+     "key": "144-1215",
+     "brand": "TOYOTA",
+     "type_name": "C-HR 1.8 HYBRID DYNAMIC NAVI E-CVT",
+     "values": {
+      "2017": 1382987,
+      "2016": 1334641
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1216,
+     "key": "144-1216",
+     "brand": "TOYOTA",
+     "type_name": "C-HR 1.8 HYBRID DYNAMIC TECHNO E-CVT",
+     "values": {
+      "2019": 1560791,
+      "2018": 1453222,
+      "2017": 1395761,
+      "2016": 1347303
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1217,
+     "key": "144-1217",
+     "brand": "TOYOTA",
+     "type_name": "C-HR 1.8 HYBRID DYNAMIC TECHNO JBL E-CVT",
+     "values": {
+      "2018": 1468888,
+      "2017": 1412820,
+      "2016": 1362234
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1218,
+     "key": "144-1218",
+     "brand": "TOYOTA",
+     "type_name": "C-HR 1.8 HYBRID DYNAMIC PREMIUM E-CVT",
+     "values": {
+      "2019": 1595683,
+      "2018": 1481559,
+      "2017": 1428606,
+      "2016": 1378684
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1219,
+     "key": "144-1219",
+     "brand": "TOYOTA",
+     "type_name": "C-HR 1.8 HYBRID DYNAMIC PREMIUM JBL E-CVT",
+     "values": {
+      "2019": 1609024,
+      "2018": 1494020,
+      "2017": 1442951,
+      "2016": 1394303
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1220,
+     "key": "144-1220",
+     "brand": "TOYOTA",
+     "type_name": "C-HR 1.8 HYBRID DIAMOND E-CVT",
+     "values": {
+      "2019": 1683193,
+      "2018": 1639665,
+      "2017": 1445587,
+      "2016": 1347303
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1221,
+     "key": "144-1221",
+     "brand": "TOYOTA",
+     "type_name": "C-HR 1.8 HYBRID DIAMOND NAVI E-CVT",
+     "values": {
+      "2017": 1410961,
+      "2016": 1362234
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1222,
+     "key": "144-1222",
+     "brand": "TOYOTA",
+     "type_name": "C-HR 1.8 HYBRID DIAMOND PREMIUM E-CVT",
+     "values": {
+      "2019": 1611963,
+      "2018": 1496474,
+      "2017": 1432857,
+      "2016": 1384599
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1223,
+     "key": "144-1223",
+     "brand": "TOYOTA",
+     "type_name": "C-HR 1.8 HYBRID DIAMOND PREMIUM JBL E-CVT",
+     "values": {
+      "2019": 1617809,
+      "2018": 1506159,
+      "2017": 1451733,
+      "2016": 1401011
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1295,
+     "key": "144-1295",
+     "brand": "TOYOTA",
+     "type_name": "C-HR 1.8 HYBRID FLAME E-CVT",
+     "values": {
+      "2024": 1987395,
+      "2023": 1947647,
+      "2022": 1845512,
+      "2021": 1687402,
+      "2020": 1609881,
+      "2019": 1581748
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1296,
+     "key": "144-1296",
+     "brand": "TOYOTA",
+     "type_name": "C-HR 1.8 HYBRID PASSION E-CVT",
+     "values": {
+      "2024": 2208217,
+      "2023": 2150996,
+      "2022": 2075563,
+      "2021": 1963702,
+      "2020": 1739351,
+      "2019": 1619320
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1297,
+     "key": "144-1297",
+     "brand": "TOYOTA",
+     "type_name": "C-HR 1.8 HYBRID PASSION X-PACK E-CVT",
+     "values": {
+      "2023": 2500592,
+      "2022": 2200723,
+      "2021": 2012187,
+      "2020": 1845738,
+      "2019": 1636623
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1383,
+     "key": "144-1383",
+     "brand": "TOYOTA",
+     "type_name": "C-HR 1.8 (140) HYBRID PASSION E-CVT",
+     "values": {
+      "2026": 3112000,
+      "2025": 2324439,
+      "2024": 2208217,
+      "2023": 2164053
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1384,
+     "key": "144-1384",
+     "brand": "TOYOTA",
+     "type_name": "C-HR 1.8 (140) HYBRID PASSION X-SPORT E-CVT",
+     "values": {
+      "2026": 3419000,
+      "2025": 2440661,
+      "2024": 2318628,
+      "2023": 2272256
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1385,
+     "key": "144-1385",
+     "brand": "TOYOTA",
+     "type_name": "C-HR 1.8 (140) HYBRID PASSION X-STYLE E-CVT",
+     "values": {
+      "2025": 2513881,
+      "2024": 2388187,
+      "2023": 2340423
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1399,
+     "key": "144-1399",
+     "brand": "TOYOTA",
+     "type_name": "C-HR 1.8 (140) HYBRID FLAME E-CVT",
+     "values": {
+      "2026": 2859000,
+      "2025": 2091995,
+      "2024": 1987395
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1415,
+     "key": "144-1415",
+     "brand": "TOYOTA",
+     "type_name": "C-HR 1.8 (140) HYBRID GR SPORT E-CVT",
+     "values": {
+      "2026": 3577000,
+      "2025": 2639575
+     }
+    }
+   ]
+  },
+  {
+   "id": "auris_hybrid",
+   "label": "Auris 1.8 Hybrid (HB/TS)",
+   "priority": "Ö1",
+   "plan_years": null,
+   "brand_codes": [
+    144
+   ],
+   "tsb_years": [
+    2017,
+    2018
+   ],
+   "types": [
+    {
+     "brand_code": 144,
+     "type_code": 1257,
+     "key": "144-1257",
+     "brand": "TOYOTA",
+     "type_name": "AURIS 1.8 HYBRID E-CVT ACTIVE",
+     "values": {
+      "2018": 1131029,
+      "2017": 1088495
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1258,
+     "key": "144-1258",
+     "brand": "TOYOTA",
+     "type_name": "AURIS 1.8 HYBRID E-CVT ACTIVE SKYPACK",
+     "values": {
+      "2018": 1183230,
+      "2017": 1138466
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1259,
+     "key": "144-1259",
+     "brand": "TOYOTA",
+     "type_name": "AURIS 1.8 HYBRID E-CVT ADVANCE",
+     "values": {
+      "2018": 1185459,
+      "2017": 1136292
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1260,
+     "key": "144-1260",
+     "brand": "TOYOTA",
+     "type_name": "AURIS 1.8 HYBRID E-CVT ADVANCE SKYPACK",
+     "values": {
+      "2018": 1242157,
+      "2017": 1198414
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1261,
+     "key": "144-1261",
+     "brand": "TOYOTA",
+     "type_name": "AURIS 1.8 HYBRID E-CVT PREMIUM",
+     "values": {
+      "2018": 1260043,
+      "2017": 1220515
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1262,
+     "key": "144-1262",
+     "brand": "TOYOTA",
+     "type_name": "AURIS TS 1.8 HYBRID E-CVT ADVANCE SKYPACK",
+     "values": {
+      "2018": 1260251,
+      "2017": 1213076
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1263,
+     "key": "144-1263",
+     "brand": "TOYOTA",
+     "type_name": "AURIS TS 1.8 HYBRID E-CVT PREMIUM",
+     "values": {
+      "2018": 1279456,
+      "2017": 1236920
+     }
+    }
+   ]
+  },
+  {
+   "id": "prius_hybrid",
+   "label": "Prius 1.8 Hybrid",
+   "priority": "Ö1",
+   "plan_years": null,
+   "brand_codes": [
+    144
+   ],
+   "tsb_years": [
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018
+   ],
+   "types": [
+    {
+     "brand_code": 144,
+     "type_code": 745,
+     "key": "144-745",
+     "brand": "TOYOTA",
+     "type_name": "PRIUS 1.8 VVT-i HIBRID CVT ELEGANT",
+     "values": {
+      "2015": 1229440,
+      "2014": 1138627,
+      "2013": 1066086,
+      "2012": 953140
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 746,
+     "key": "144-746",
+     "brand": "TOYOTA",
+     "type_name": "PRIUS 1.8 VVT-i HIBRID CVT PREMIUM",
+     "values": {
+      "2015": 1261116,
+      "2014": 1173392,
+      "2013": 1093058,
+      "2012": 998248
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1126,
+     "key": "144-1126",
+     "brand": "TOYOTA",
+     "type_name": "PRIUS 1.8 HYBRID SYNERGY DRIVE ELEGANT",
+     "values": {
+      "2015": 1260043
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1127,
+     "key": "144-1127",
+     "brand": "TOYOTA",
+     "type_name": "PRIUS 1.8 HYBRID SYNERGY DRIVE PREMIUM",
+     "values": {
+      "2015": 1279456
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1180,
+     "key": "144-1180",
+     "brand": "TOYOTA",
+     "type_name": "PRIUS HYBRID 1.8 PREMIUM",
+     "values": {
+      "2018": 1394303,
+      "2017": 1354765,
+      "2016": 1319711
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1236,
+     "key": "144-1236",
+     "brand": "TOYOTA",
+     "type_name": "PRIUS HYBRID 1.8 ADVANCE",
+     "values": {
+      "2018": 1421885,
+      "2017": 1377137
+     }
+    }
+   ]
+  },
+  {
+   "id": "corolla_cross_hybrid",
+   "label": "Corolla Cross 1.8 Hybrid",
+   "priority": "ek",
+   "plan_years": null,
+   "brand_codes": [
+    144
+   ],
+   "tsb_years": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "types": [
+    {
+     "brand_code": 144,
+     "type_code": 1361,
+     "key": "144-1361",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA CROSS 1.8 HYBRID FLAME E-CVT",
+     "values": {
+      "2025": 2179088,
+      "2024": 2113716,
+      "2023": 2071441,
+      "2022": 1984596
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1362,
+     "key": "144-1362",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA CROSS 1.8 HYBRID FLAME X-PACK E-CVT",
+     "values": {
+      "2025": 2331625,
+      "2024": 2261676,
+      "2023": 2216442,
+      "2022": 2043524
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1363,
+     "key": "144-1363",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA CROSS 1.8 HYBRID PASSION E-CVT",
+     "values": {
+      "2025": 2421210,
+      "2024": 2348573,
+      "2023": 2301602,
+      "2022": 2188649
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1364,
+     "key": "144-1364",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA CROSS 1.8 HYBRID PASSION X-PACK E-CVT",
+     "values": {
+      "2025": 2663330,
+      "2024": 2583430,
+      "2023": 2531761,
+      "2022": 2348039
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1412,
+     "key": "144-1412",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA CROSS 1.8 HYBRID FLAME E-CVT FL",
+     "values": {
+      "2026": 3413000,
+      "2025": 2421210
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1413,
+     "key": "144-1413",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA CROSS 1.8 HYBRID PASSION E-CVT FL",
+     "values": {
+      "2026": 3515000,
+      "2025": 2690233
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1414,
+     "key": "144-1414",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA CROSS 1.8 HYB.PASSIONX-PACK E-CVT FL",
+     "values": {
+      "2026": 4293000,
+      "2025": 2959255
+     }
+    }
+   ]
+  },
+  {
+   "id": "corolla_16_mds_e210",
+   "label": "Corolla 1.6 Multidrive S (E210)",
+   "priority": "Ö1",
+   "plan_years": "2019–20",
+   "brand_codes": [
+    144
+   ],
+   "tsb_years": [
+    2019,
+    2020
+   ],
+   "types": [
+    {
+     "brand_code": 144,
+     "type_code": 1270,
+     "key": "144-1270",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA 1.6 VISION MULTIDRIVE S",
+     "values": {
+      "2020": 1205230,
+      "2019": 1147163
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1272,
+     "key": "144-1272",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA 1.6 DREAM MULTIDRIVE S",
+     "values": {
+      "2020": 1303558,
+      "2019": 1264663
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1274,
+     "key": "144-1274",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA 1.6 FLAME MULTIDRIVE S",
+     "values": {
+      "2020": 1250604,
+      "2019": 1228245
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1276,
+     "key": "144-1276",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA 1.6 FLAME X-PACK MULTIDRIVE S",
+     "values": {
+      "2020": 1343492,
+      "2019": 1308517
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1278,
+     "key": "144-1278",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA 1.6 PASSION MULTIDRIVE S",
+     "values": {
+      "2020": 1419758,
+      "2019": 1386200
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1280,
+     "key": "144-1280",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA 1.6 PASSION X-PACK MULTIDRIVE S",
+     "values": {
+      "2020": 1497850,
+      "2019": 1433849
+     }
+    }
+   ]
+  },
+  {
+   "id": "corolla_16_mds_e170",
+   "label": "Corolla 1.6 Multidrive S (E170, eski kasa)",
+   "priority": "Ö2",
+   "plan_years": "2013–18",
+   "brand_codes": [
+    144
+   ],
+   "tsb_years": [
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018
+   ],
+   "types": [
+    {
+     "brand_code": 144,
+     "type_code": 1066,
+     "key": "144-1066",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA 1.6 ACTIVE MULTIDRIVE S",
+     "values": {
+      "2018": 1116126,
+      "2017": 1041504,
+      "2016": 981868,
+      "2015": 905043,
+      "2014": 824512,
+      "2013": 768616
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1068,
+     "key": "144-1068",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA 1.6 ADVANCE MULTIDRIVE S",
+     "values": {
+      "2018": 1165858,
+      "2017": 1084409,
+      "2016": 1069178,
+      "2015": 926153,
+      "2014": 889448,
+      "2013": 842832
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1070,
+     "key": "144-1070",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA 1.6 PREMIUM MULTIDRIVE S",
+     "values": {
+      "2018": 1177787,
+      "2017": 1103426,
+      "2016": 1013740,
+      "2015": 964849,
+      "2014": 882535,
+      "2013": 824663
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1079,
+     "key": "144-1079",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA 1.6 TOUCH MULTIDRIVE S",
+     "values": {
+      "2018": 1128790,
+      "2017": 1054188,
+      "2016": 981122,
+      "2015": 905986,
+      "2014": 824779,
+      "2013": 765211
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1225,
+     "key": "144-1225",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA 1.6 PREMIUM 50. YIL MULDIDRIVE S",
+     "values": {
+      "2018": 1260043,
+      "2017": 1185578
+     }
+    },
+    {
+     "brand_code": 144,
+     "type_code": 1227,
+     "key": "144-1227",
+     "brand": "TOYOTA",
+     "type_name": "COROLLA 1.6 PREMIUM 50. YIL MULTIDRIVE S NAVI",
+     "values": {
+      "2018": 1272699,
+      "2017": 1198140
+     }
+    }
+   ]
+  },
+  {
+   "id": "megane4_13tce_edc",
+   "label": "Megane 4 1.3 TCe EDC",
+   "priority": "Ö1",
+   "plan_years": "2019+",
+   "brand_codes": [
+    122,
+    123
+   ],
+   "tsb_years": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "types": [
+    {
+     "brand_code": 122,
+     "type_code": 1210,
+     "key": "122-1210",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "MEGANE SEDAN JOY 1.3 TCE EDC 140",
+     "values": {
+      "2020": 1233635,
+      "2019": 1208963
+     }
+    },
+    {
+     "brand_code": 122,
+     "type_code": 1212,
+     "key": "122-1212",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "MEGANE SEDAN TOUCH 1.3 TCE EDC 140",
+     "values": {
+      "2020": 1297923,
+      "2019": 1269409
+     }
+    },
+    {
+     "brand_code": 122,
+     "type_code": 1214,
+     "key": "122-1214",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "MEGANE SEDAN ICON 1.3 TCE EDC 140",
+     "values": {
+      "2020": 1451005,
+      "2019": 1332883
+     }
+    },
+    {
+     "brand_code": 122,
+     "type_code": 1243,
+     "key": "122-1243",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "MEGANE SEDAN JOY 1.3 TCE EDC 140 FAZ2",
+     "values": {
+      "2024": 1544823,
+      "2023": 1329520,
+      "2022": 1302929,
+      "2021": 1250812
+     }
+    },
+    {
+     "brand_code": 122,
+     "type_code": 1246,
+     "key": "122-1246",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "MEGANE SEDAN ICON 1.3 TCE EDC 140 FAZ2",
+     "values": {
+      "2026": 2349000,
+      "2025": 1955001,
+      "2024": 1857251,
+      "2023": 1634655,
+      "2022": 1601963,
+      "2021": 1537883
+     }
+    },
+    {
+     "brand_code": 122,
+     "type_code": 1249,
+     "key": "122-1249",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "MEGANE SEDAN TOUCH 1.3 TCE EDC 140 FAZ2",
+     "values": {
+      "2026": 2199000,
+      "2025": 1746649,
+      "2024": 1659316,
+      "2023": 1477243,
+      "2022": 1447701,
+      "2021": 1389791
+     }
+    },
+    {
+     "brand_code": 122,
+     "type_code": 1252,
+     "key": "122-1252",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "MEGANE SEDAN JOY COMFORT 1.3 TCE EDC 140 FAZ2",
+     "values": {
+      "2024": 1576350,
+      "2023": 1369404,
+      "2022": 1342017,
+      "2021": 1288335
+     }
+    },
+    {
+     "brand_code": 122,
+     "type_code": 1256,
+     "key": "122-1256",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "MEGANE SEDAN JOY PLUS 1.3 TCE EDC 140",
+     "values": {
+      "2022": 1328987
+     }
+    },
+    {
+     "brand_code": 123,
+     "type_code": 2186,
+     "key": "123-2186",
+     "brand": "RENAULT",
+     "type_name": "MEGANE HB TOUCH 1.3 TCE 140 EDC",
+     "values": {
+      "2020": 1250578,
+      "2019": 1148359
+     }
+    },
+    {
+     "brand_code": 123,
+     "type_code": 2187,
+     "key": "123-2187",
+     "brand": "RENAULT",
+     "type_name": "MEGANE HB ICON 1.3 TCE 140 EDC",
+     "values": {
+      "2019": 1240229
+     }
+    }
+   ]
+  },
+  {
+   "id": "megane4_15dci_edc",
+   "label": "Megane 4 1.5 dCi EDC",
+   "priority": "Ö1",
+   "plan_years": "2016–19",
+   "brand_codes": [
+    122,
+    123
+   ],
+   "tsb_years": [
+    2016,
+    2017,
+    2018,
+    2019
+   ],
+   "types": [
+    {
+     "brand_code": 122,
+     "type_code": 1155,
+     "key": "122-1155",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "MEGANE SEDAN JOY 1.5 DCI EDC 110",
+     "values": {
+      "2019": 1171489,
+      "2018": 1124629,
+      "2017": 1068398,
+      "2016": 1014978
+     }
+    },
+    {
+     "brand_code": 122,
+     "type_code": 1158,
+     "key": "122-1158",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "MEGANE SEDAN TOUCH 1.5 DCI EDC 110",
+     "values": {
+      "2019": 1224051,
+      "2018": 1175090,
+      "2017": 1116334,
+      "2016": 1060518
+     }
+    },
+    {
+     "brand_code": 122,
+     "type_code": 1161,
+     "key": "122-1161",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "MEGANE SEDAN ICON 1.5 DCI EDC 110",
+     "values": {
+      "2019": 1360927,
+      "2018": 1306490,
+      "2017": 1241166,
+      "2016": 1179106
+     }
+    },
+    {
+     "brand_code": 122,
+     "type_code": 1200,
+     "key": "122-1200",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "MEGANE SEDAN JOY PLUS 1.5 DCI EDC 110",
+     "values": {
+      "2019": 1139657,
+      "2018": 1094069
+     }
+    },
+    {
+     "brand_code": 123,
+     "type_code": 2107,
+     "key": "123-2107",
+     "brand": "RENAULT",
+     "type_name": "MEGANE HB JOY 1.5 DCI EDC 110",
+     "values": {
+      "2018": 1071901,
+      "2017": 1018304,
+      "2016": 967392
+     }
+    },
+    {
+     "brand_code": 123,
+     "type_code": 2110,
+     "key": "123-2110",
+     "brand": "RENAULT",
+     "type_name": "MEGANE HB TOUCH 1.5 DCI EDC 110",
+     "values": {
+      "2018": 1119995,
+      "2017": 1063996,
+      "2016": 1010796
+     }
+    },
+    {
+     "brand_code": 123,
+     "type_code": 2113,
+     "key": "123-2113",
+     "brand": "RENAULT",
+     "type_name": "MEGANE HB ICON 1.5 DCI EDC 110",
+     "values": {
+      "2018": 1245235,
+      "2017": 1182975,
+      "2016": 1123826
+     }
+    },
+    {
+     "brand_code": 123,
+     "type_code": 2114,
+     "key": "123-2114",
+     "brand": "RENAULT",
+     "type_name": "MEGANE HB GT LINE 1.5 EDC 110",
+     "values": {
+      "2017": 1242124,
+      "2016": 1180017
+     }
+    },
+    {
+     "brand_code": 123,
+     "type_code": 2142,
+     "key": "123-2142",
+     "brand": "RENAULT",
+     "type_name": "MEGANE HB TOUCHROME 1.5 DCI EDC 110",
+     "values": {
+      "2017": 1063890
+     }
+    }
+   ]
+  },
+  {
+   "id": "megane4_15bluedci_edc",
+   "label": "Megane 4 1.5 Blue dCi EDC",
+   "priority": "Ö1",
+   "plan_years": "2019–21",
+   "brand_codes": [
+    122,
+    123
+   ],
+   "tsb_years": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "types": [
+    {
+     "brand_code": 122,
+     "type_code": 1211,
+     "key": "122-1211",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "MEGANE SEDAN JOY 1.5 BLUEDCI EDC 115",
+     "values": {
+      "2020": 1239829,
+      "2019": 1215033
+     }
+    },
+    {
+     "brand_code": 122,
+     "type_code": 1213,
+     "key": "122-1213",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "MEGANE SEDAN TOUCH 1.5 BLUEDCI EDC 115",
+     "values": {
+      "2020": 1281053,
+      "2019": 1255434
+     }
+    },
+    {
+     "brand_code": 122,
+     "type_code": 1215,
+     "key": "122-1215",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "MEGANE SEDAN ICON 1.5 BLUEDCI EDC 115",
+     "values": {
+      "2020": 1414315,
+      "2019": 1386027
+     }
+    },
+    {
+     "brand_code": 122,
+     "type_code": 1244,
+     "key": "122-1244",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "MEGANE SEDAN JOY 1.5 BLUEDCI EDC 115 FAZ2",
+     "values": {
+      "2023": 1477451,
+      "2022": 1447902,
+      "2021": 1389986
+     }
+    },
+    {
+     "brand_code": 122,
+     "type_code": 1245,
+     "key": "122-1245",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "MEGANE SEDAN TOUCH 1.5 BLUEDCI EDC 115 FAZ2",
+     "values": {
+      "2025": 1942247,
+      "2024": 1845134,
+      "2023": 1664926,
+      "2022": 1631629,
+      "2021": 1566361
+     }
+    },
+    {
+     "brand_code": 122,
+     "type_code": 1247,
+     "key": "122-1247",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "MEGANE SEDAN ICON 1.5 BLUEDCI EDC 115 FAZ2",
+     "values": {
+      "2026": 2699000,
+      "2025": 2212025,
+      "2024": 1990822,
+      "2023": 1794756,
+      "2022": 1758860,
+      "2021": 1688509
+     }
+    },
+    {
+     "brand_code": 122,
+     "type_code": 1253,
+     "key": "122-1253",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "MEGANE SEDAN JOY COMFORT 1.5 BLUEDCI EDC 115",
+     "values": {
+      "2022": 1476859,
+      "2021": 1417783
+     }
+    }
+   ]
+  },
+  {
+   "id": "clio5_13tce_edc",
+   "label": "Clio 5 1.3 TCe EDC",
+   "priority": "Ö1",
+   "plan_years": "2020",
+   "brand_codes": [
+    122,
+    123
+   ],
+   "tsb_years": [
+    2019,
+    2020
+   ],
+   "types": [
+    {
+     "brand_code": 122,
+     "type_code": 1218,
+     "key": "122-1218",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "CLIO HB ICON 1.3 TCE EDC 130",
+     "values": {
+      "2019": 1169764
+     }
+    },
+    {
+     "brand_code": 122,
+     "type_code": 1229,
+     "key": "122-1229",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "CLIO ICON 1.3 TCE EDC 130",
+     "values": {
+      "2020": 1216649
+     }
+    },
+    {
+     "brand_code": 122,
+     "type_code": 1232,
+     "key": "122-1232",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "CLIO TOUCH 1.3 TCE EDC 130",
+     "values": {
+      "2020": 1114173
+     }
+    },
+    {
+     "brand_code": 122,
+     "type_code": 1255,
+     "key": "122-1255",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "CLIO RS LINE 1.3 TCE EDC 130",
+     "values": {
+      "2020": 1268963
+     }
+    }
+   ]
+  },
+  {
+   "id": "clio5_10tce_xtronic",
+   "label": "Clio 5 1.0 TCe X-Tronic",
+   "priority": "Ö1",
+   "plan_years": "2020–24",
+   "brand_codes": [
+    122,
+    123
+   ],
+   "tsb_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "types": [
+    {
+     "brand_code": 122,
+     "type_code": 1222,
+     "key": "122-1222",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "CLIO JOY 1.0 TCE X-TRONIC 100",
+     "values": {
+      "2020": 1028891
+     }
+    },
+    {
+     "brand_code": 122,
+     "type_code": 1225,
+     "key": "122-1225",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "CLIO TOUCH 1.0 TCE XTRONIC 100",
+     "values": {
+      "2020": 1102318
+     }
+    },
+    {
+     "brand_code": 122,
+     "type_code": 1228,
+     "key": "122-1228",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "CLIO ICON 1.0 TCE X-TRONIC 100",
+     "values": {
+      "2020": 1173392
+     }
+    },
+    {
+     "brand_code": 122,
+     "type_code": 1236,
+     "key": "122-1236",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "CLIO JOY 1.0 TCE X-TRONIC 90",
+     "values": {
+      "2023": 1167248,
+      "2022": 1108886,
+      "2021": 1064530
+     }
+    },
+    {
+     "brand_code": 122,
+     "type_code": 1239,
+     "key": "122-1239",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "CLIO TOUCH 1.0 TCE X-TRONIC 90",
+     "values": {
+      "2023": 1223703,
+      "2022": 1162518,
+      "2021": 1116019
+     }
+    },
+    {
+     "brand_code": 122,
+     "type_code": 1240,
+     "key": "122-1240",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "CLIO ICON 1.0 TCE X-TRONIC 90",
+     "values": {
+      "2023": 1272363,
+      "2022": 1208743,
+      "2021": 1160396
+     }
+    },
+    {
+     "brand_code": 122,
+     "type_code": 1254,
+     "key": "122-1254",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "CLIO RS LINE 1.0 TCE X-TRONIC 100",
+     "values": {
+      "2021": 1272144,
+      "2020": 1208537
+     }
+    },
+    {
+     "brand_code": 122,
+     "type_code": 1259,
+     "key": "122-1259",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "CLIO EQUILIBRE 1.0 TCE X-TRONIC 90",
+     "values": {
+      "2024": 1297684,
+      "2023": 1226434
+     }
+    },
+    {
+     "brand_code": 122,
+     "type_code": 1260,
+     "key": "122-1260",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "CLIO EVOLUTION 1.0 TCE X-TRONIC 90",
+     "values": {
+      "2026": 1750000,
+      "2025": 1437877,
+      "2024": 1365983,
+      "2023": 1245639
+     }
+    },
+    {
+     "brand_code": 122,
+     "type_code": 1261,
+     "key": "122-1261",
+     "brand": "RENAULT (OYAK)",
+     "type_name": "CLIO TECHNO ESPRIT ALPINE 1.0 TCE X-TRONIC 90",
+     "values": {
+      "2025": 1533545,
+      "2024": 1456868,
+      "2023": 1356368
+     }
+    }
+   ]
+  },
+  {
+   "id": "egea_16_etorq_at",
+   "label": "Egea 1.6 E-torQ otomatik",
+   "priority": "Ö1",
+   "plan_years": "2015–19",
+   "brand_codes": [
+    100
+   ],
+   "tsb_years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019
+   ],
+   "types": [
+    {
+     "brand_code": 100,
+     "type_code": 1146,
+     "key": "100-1146",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA SEDAN URBAN 1.6 E-TORQ 110 AT6",
+     "values": {
+      "2019": 980120,
+      "2018": 892356,
+      "2017": 860718,
+      "2016": 826130
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1147,
+     "key": "100-1147",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA SEDAN LOUNGE 1.6 E-TORQ 110 AT6",
+     "values": {
+      "2018": 963743,
+      "2017": 929573,
+      "2016": 892221,
+      "2015": 856533
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1165,
+     "key": "100-1165",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA HB URBAN PLUS 1.6 E-TORQ 110 AT6",
+     "values": {
+      "2019": 953214,
+      "2018": 874506,
+      "2017": 843505,
+      "2016": 809611
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1167,
+     "key": "100-1167",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA HB LOUNGE PLUS 1.6 E-TORQ 110 AT6",
+     "values": {
+      "2019": 1050919,
+      "2018": 964143,
+      "2017": 929963,
+      "2016": 892598
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1169,
+     "key": "100-1169",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA S.WAGON URBAN PLUS 1.6 E-TORQ 110 AT6",
+     "values": {
+      "2019": 1009525,
+      "2018": 919129,
+      "2017": 886540,
+      "2016": 850913
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1171,
+     "key": "100-1171",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA S.WAGON LOUNGE PLUS 1.6 E-TORQ 110 AT6",
+     "values": {
+      "2019": 1090287,
+      "2018": 992656,
+      "2017": 957461,
+      "2016": 918989
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1174,
+     "key": "100-1174",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA HATCBACK EASY PLUS 1.6 E-TORQ 110 AT",
+     "values": {
+      "2019": 870546,
+      "2018": 792589,
+      "2017": 760360
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1182,
+     "key": "100-1182",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA SEDAN LOUNGE PLUS 1.6 E-TORQ 110 AT6",
+     "values": {
+      "2019": 1058528,
+      "2018": 963743,
+      "2017": 929573
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1251,
+     "key": "100-1251",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA SEDAN MIRROR 1.6 E-TORQ 110 AT6",
+     "values": {
+      "2019": 1037358,
+      "2018": 944468
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1256,
+     "key": "100-1256",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA HB MIRROR 1.6 E-TORQ 110 AT6",
+     "values": {
+      "2019": 1029897,
+      "2018": 944859
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1259,
+     "key": "100-1259",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA S.WAGON MIRROR 1.6 E-TORQ 110 AT6",
+     "values": {
+      "2019": 1068479,
+      "2018": 972801
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1263,
+     "key": "100-1263",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA SEDAN URBAN PLUS 1.6 E-TORQ 110 AT6",
+     "values": {
+      "2019": 972276
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1268,
+     "key": "100-1268",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA HB STREET 1.6 E-TORQ 110 AT6",
+     "values": {
+      "2019": 905555
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1270,
+     "key": "100-1270",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA HB S-DESIGN 1.6 E-TORQ 110 AT6",
+     "values": {
+      "2019": 1008877
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1272,
+     "key": "100-1272",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA S.WAGON S-DESIGN 1.6 E-TORQ 110 AT6",
+     "values": {
+      "2019": 1035770
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1275,
+     "key": "100-1275",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA HB SPORT 1.6 E-TORQ 110 AT6",
+     "values": {
+      "2019": 1071933
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1278,
+     "key": "100-1278",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA SEDAN EASY 1.6 E-TORQ 110 AT6",
+     "values": {
+      "2019": 912231
+     }
+    }
+   ]
+  },
+  {
+   "id": "egea_16_mj120_dct",
+   "label": "Egea 1.6 Multijet 120 DCT",
+   "priority": "Ö2",
+   "plan_years": "2016–20",
+   "brand_codes": [
+    100
+   ],
+   "tsb_years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020
+   ],
+   "types": [
+    {
+     "brand_code": 100,
+     "type_code": 1158,
+     "key": "100-1158",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA SEDAN URBAN 1.6 M.JET 120 DCT",
+     "values": {
+      "2019": 1026793,
+      "2018": 934846,
+      "2017": 901707,
+      "2016": 865472
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1159,
+     "key": "100-1159",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA SEDAN LOUNGE 1.6 M.JET 120 DCT",
+     "values": {
+      "2018": 989443,
+      "2017": 954365,
+      "2016": 936833
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1163,
+     "key": "100-1163",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA SEDAN COMFORT 1.6 M.JET 120 DCT",
+     "values": {
+      "2018": 888105,
+      "2017": 856617,
+      "2016": 822195
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1164,
+     "key": "100-1164",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA HB EASY PLUS 1.6 M.JET 120 DCT",
+     "values": {
+      "2017": 792040,
+      "2016": 760218
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1166,
+     "key": "100-1166",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA HB URBAN PLUS 1.6 M.JET 120 DCT",
+     "values": {
+      "2019": 1000873,
+      "2018": 918233,
+      "2017": 885677,
+      "2016": 850089
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1168,
+     "key": "100-1168",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA HB LOUNGE PLUS 1.6 M.JET 120 DCT",
+     "values": {
+      "2019": 1100960,
+      "2018": 1010054,
+      "2017": 974247,
+      "2016": 935099
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1170,
+     "key": "100-1170",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA S.WAGON URBAN PLUS 1.6 M.JET 120 DCT",
+     "values": {
+      "2019": 1059999,
+      "2018": 965080,
+      "2017": 930868,
+      "2016": 893461
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1172,
+     "key": "100-1172",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA S.WAGON LOUNGE PLUS 1.6 M.JET 120 DCT",
+     "values": {
+      "2019": 1144799,
+      "2018": 1042286,
+      "2017": 1005336,
+      "2016": 964938
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1184,
+     "key": "100-1184",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA SEDAN LOUNGE PLUS 1.6 M.JET 120 DCT",
+     "values": {
+      "2019": 1108936,
+      "2018": 1009634,
+      "2017": 973841
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1189,
+     "key": "100-1189",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA SEDAN EASY 1.6 M.JET 120 DCT",
+     "values": {
+      "2019": 950639,
+      "2018": 860060
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1254,
+     "key": "100-1254",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA SEDAN MIRROR 1.6 M.JET 120 DCT",
+     "values": {
+      "2019": 1086759,
+      "2018": 989443
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1258,
+     "key": "100-1258",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA HB MIRROR 1.6 M.JET 120 DCT",
+     "values": {
+      "2019": 1078941,
+      "2018": 989852
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1261,
+     "key": "100-1261",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA S.WAGON MIRROR 1.6 M.JET 120 DCT",
+     "values": {
+      "2019": 1121901,
+      "2018": 1021442
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1266,
+     "key": "100-1266",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA SEDAN URBAN PLUS 1.6 M.JET 120 DCT",
+     "values": {
+      "2019": 1045386
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1271,
+     "key": "100-1271",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA HB S-DESIGN 1.6 M.JET 120 DCT",
+     "values": {
+      "2019": 1059326
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1274,
+     "key": "100-1274",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA S.WAGON S-DESIGN 1.6 M.JET 120 DCT",
+     "values": {
+      "2019": 1087559
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1276,
+     "key": "100-1276",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA HB SPORT 1.6 M.JET 120 DCT",
+     "values": {
+      "2019": 1018336
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1295,
+     "key": "100-1295",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA SEDAN EASY 1.6 M.JET 120 DCT E6D",
+     "values": {
+      "2020": 995983,
+      "2019": 960238
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1299,
+     "key": "100-1299",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA SEDAN URBAN PLUS 1.6 M.JET 120 DCT E6D",
+     "values": {
+      "2020": 1108638,
+      "2019": 1055840
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1303,
+     "key": "100-1303",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA SEDAN MIRROR 1.6 M.JET 120 DCT E6D",
+     "values": {
+      "2020": 1173380,
+      "2019": 997840
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1305,
+     "key": "100-1305",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA SEDAN LOUNGE PLUS 1.6 M.JET 120 DCT E6D",
+     "values": {
+      "2020": 1197326,
+      "2019": 1120023
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1310,
+     "key": "100-1310",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA HB URBAN PLUS 1.6 M.JET 120 DCT E6D",
+     "values": {
+      "2020": 1086464,
+      "2019": 1010880
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1313,
+     "key": "100-1313",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA HB MIRROR 1.6 M.JET 120 DCT E6D",
+     "values": {
+      "2020": 1149911,
+      "2019": 1071535
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1314,
+     "key": "100-1314",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA HB S-DESIGN 1.6 M.JET 120 DCT E6D",
+     "values": {
+      "2020": 1126911,
+      "2019": 1050106
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1315,
+     "key": "100-1315",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA HB SPORT 1.6 M.JET 120 DCT E6D",
+     "values": {
+      "2020": 1209299,
+      "2019": 1000055
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1316,
+     "key": "100-1316",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA S.WAGON URBAN PLUS 1.6 M.JET 120 DCT E6D",
+     "values": {
+      "2020": 1164070,
+      "2019": 1070599
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1317,
+     "key": "100-1317",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA S.WAGON MIRROR 1.6 .JET 120 DCT E6D",
+     "values": {
+      "2020": 1232046,
+      "2019": 1049189
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1318,
+     "key": "100-1318",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA S.WAGON S-DESIGN 1.6 M.JET 120 DCT E6D",
+     "values": {
+      "2020": 1207407,
+      "2019": 1098435
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1351,
+     "key": "100-1351",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA HB STREET 1.6 M.JET 120 DCT E6D",
+     "values": {
+      "2020": 995983,
+      "2019": 966106
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1365,
+     "key": "100-1365",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA SEDAN EASY PLUS 1.6 M.JET 120 DCT",
+     "values": {
+      "2018": 877259
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1371,
+     "key": "100-1371",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA HB LOUNGE PLUS 1.6 M.JET 120 DCT E6D",
+     "values": {
+      "2020": 1173380
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1373,
+     "key": "100-1373",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA HB LONG 1.6 120 DCT E6D",
+     "values": {
+      "2020": 1161645
+     }
+    }
+   ]
+  },
+  {
+   "id": "egea_16_mj130_dct",
+   "label": "Egea 1.6 Multijet 130 DCT",
+   "priority": "Ö1",
+   "plan_years": "2022+",
+   "brand_codes": [
+    100
+   ],
+   "tsb_years": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "types": [
+    {
+     "brand_code": 100,
+     "type_code": 1448,
+     "key": "100-1448",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA SEDAN LOUNGE PLUS 1.6 M.JET 130 E6D DCT",
+     "values": {
+      "2022": 1371801
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1449,
+     "key": "100-1449",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA SEDAN EASY 1.6 M.JET 130 DCT",
+     "values": {
+      "2024": 1329887,
+      "2023": 1209602,
+      "2022": 1130428
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1450,
+     "key": "100-1450",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA SEDAN URBAN 1.6 M.JET 130 DCT",
+     "values": {
+      "2024": 1465002,
+      "2023": 1332501,
+      "2022": 1245278
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1451,
+     "key": "100-1451",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA SEDAN LOUNGE 1.6 M.JET 130 DCT",
+     "values": {
+      "2024": 1582206,
+      "2023": 1439098,
+      "2022": 1344900
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1452,
+     "key": "100-1452",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA HB STREET 1.6 M.JET 130 DCT",
+     "values": {
+      "2022": 1107816
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1453,
+     "key": "100-1453",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA HB URBAN 1.6 M.JET DCT",
+     "values": {
+      "2022": 1220375
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1454,
+     "key": "100-1454",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA STATION WAGON URBAN 1.6 M.JET 130 DCT",
+     "values": {
+      "2022": 1307542
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1455,
+     "key": "100-1455",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA CROSS STREET 1.6 M.JET 130 DCT",
+     "values": {
+      "2024": 1358265,
+      "2023": 1295576,
+      "2022": 1210772
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1456,
+     "key": "100-1456",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA CROSS URBAN 1.6 M.JET 130 DCT",
+     "values": {
+      "2024": 1466919,
+      "2023": 1399224,
+      "2022": 1307636
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1457,
+     "key": "100-1457",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA CROSS LOUNGE 1.6 M.JET 130 DCT",
+     "values": {
+      "2024": 1586970,
+      "2023": 1513728,
+      "2022": 1414648
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1458,
+     "key": "100-1458",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA CROSS WAGON LOUNGE 1.6 M.JET 130 DCT",
+     "values": {
+      "2024": 1666317,
+      "2023": 1589413,
+      "2022": 1485380
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1471,
+     "key": "100-1471",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA CROSS WAGON URBAN 1.6 M.JET 130 DCT",
+     "values": {
+      "2024": 1542885,
+      "2023": 1471683,
+      "2022": 1375351
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1473,
+     "key": "100-1473",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA SEDAN EASY PLUS 1.6 M.JET 130 DCT",
+     "values": {
+      "2024": 1356485,
+      "2023": 1233794,
+      "2022": 1153039
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1476,
+     "key": "100-1476",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA CROSS STREET PLUS 1.6 M.JET 130 DCT",
+     "values": {
+      "2023": 1321486,
+      "2022": 1234989
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1480,
+     "key": "100-1480",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA SEDAN LIMITED 1.6 M.JET 130 DCT",
+     "values": {
+      "2024": 1632438,
+      "2023": 1484793
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1483,
+     "key": "100-1483",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA CROSS LIMITED 1.6 M.JET 130 DCT",
+     "values": {
+      "2024": 1631803,
+      "2023": 1556496
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1488,
+     "key": "100-1488",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA SEDAN EASY 1.6 M.JET 130 DCT GSR",
+     "values": {
+      "2026": 1950900,
+      "2025": 1407700,
+      "2024": 1337315
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1491,
+     "key": "100-1491",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA SEDAN URBAN 1.6 M.JET 130 DCT GSR",
+     "values": {
+      "2026": 2020900,
+      "2025": 1515182,
+      "2024": 1439423
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1493,
+     "key": "100-1493",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA SEDAN LOUNGE 1.6 M.JET 130 DCT GSR",
+     "values": {
+      "2026": 2090900,
+      "2025": 1599748,
+      "2024": 1519761
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1495,
+     "key": "100-1495",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA SEDAN LIMITED 1.6 M.JET 130 DCT GSR",
+     "values": {
+      "2025": 1611623,
+      "2024": 1531042
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1497,
+     "key": "100-1497",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA CROSS STREET 1.6 M.JET130DCTGSR TRAC+",
+     "values": {
+      "2026": 1990900,
+      "2025": 1575682,
+      "2024": 1496898
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1499,
+     "key": "100-1499",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA CROSS URBAN 1.6 M.JET 130DCTGSR TRAC+",
+     "values": {
+      "2026": 2026900,
+      "2025": 1628000,
+      "2024": 1546600
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1501,
+     "key": "100-1501",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA CROSS LOUNGE 1.6 M.JET 130DCTGSR TRAC+",
+     "values": {
+      "2026": 2062900,
+      "2025": 1677688,
+      "2024": 1593804
+     }
+    },
+    {
+     "brand_code": 100,
+     "type_code": 1503,
+     "key": "100-1503",
+     "brand": "TOFAS-FIAT",
+     "type_name": "EGEA CROSS LIMITED 1.6 M.JET 130DCTGSR TRAC+",
+     "values": {
+      "2026": 2099900,
+      "2025": 1731951,
+      "2024": 1645354
+     }
+    }
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "claim": "Clio 5 1.3 TCe EDC yalnız 2020 model",
+   "observed": "2019: 1 tip (CLIO HB ICON 1.3 TCE EDC 130, 1.170); 2020: 3 tip",
+   "verdict": "⚠️ Kısmen: 2019 model yılı da var"
+  },
+  {
+   "claim": "Egea 1.3 Multijet'in otomatiği yok",
+   "observed": "31 tip (2015–2024); otomatik/DCT etiketli: 0",
+   "verdict": "✅ Doğru"
+  },
+  {
+   "claim": "2021 model otomatik Egea yok",
+   "observed": "2021'de 40 tip, otomatik/DCT etiketli: 0. Etiketsiz '1.6 M.JET 130 E6D': 9 tip (2 tanesi 2022+ da var; o yıllarda ayrı DCT satırları da var → manuel). DCT: 2016–2020, 2022–2026; E-torQ AT: 2015–2019",
+   "verdict": "✅ Doğru"
+  },
+  {
+   "claim": "Corolla E210 1.6 yalnız 2019–2020",
+   "observed": "E210 paketleri (Vision/Dream/Flame/Passion) 1.6: 2019–2020; E170 paketleri: 2012–2018; 1.6 Corolla son yıl: 2020",
+   "verdict": "✅ Doğru"
+  },
+  {
+   "claim": "(ek) 2019 Clio EDC: Clio 4 (Asla) mı, Clio 5 (Ö1) mi?",
+   "observed": "2019 EDC'li Clio: Clio 4 (1.2 Turbo / 1.5 dCi) 8 tip, Clio 5 1.3 TCe 1 tip",
+   "verdict": "⚠️ Tuzak: yıl tek başına ayırmaz, motor bakılmalı"
+  },
+  {
+   "claim": "(ek) 2016 Megane: 3 mü 4 mü?",
+   "observed": "2016 değerli Megane: Megane 4 24 tip, Megane 3 8 tip (MEGANE HB GT-LINE 1.5 DCI 110 E5, MEGANE HB GT-LINE 1.5 DCI 110 EDC E5)",
+   "verdict": "⚠️ Tuzak: 2016'da ikisi de var"
+  },
+  {
+   "claim": "(ek) Clio 6 = 1.2 TCe EDC, 2025+ model",
+   "observed": "'1.2 TCE EDC' adlı Clio: 2 tip, yıllar 2025–2026",
+   "verdict": "✅ Doğru"
+  }
+ ]
+}

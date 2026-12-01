@@ -1,0 +1,113 @@
+{
+  "generated_at": "2026-11-29T21:44:58+03:00",
+  "tool": "scripts/market/tsb_snapshot.py",
+  "source": {
+    "month_list": "https://www.tsb.org.tr/InsuranceData/GetMonthList",
+    "archive": "https://www.tsb.org.tr/InsuranceData/GetInsuranceDataArchiveFile?Year=<y>&MonthId=<GetMonthList Id>",
+    "robots_txt": "404 (robots.txt yok: kısıt yok)",
+    "requests_this_run": 0
+  },
+  "jsonl_format": "{brand_code, type_code, key: 'brand_code-type_code', brand, type_name, values: {model_year: TL}}; 0 cells omitted; brands in scope only",
+  "brand_codes": {
+    "TOYOTA": 144,
+    "RENAULT": 123,
+    "RENAULT (OYAK)": 122,
+    "TOFAS-FIAT": 100,
+    "HONDA": 61,
+    "HYUNDAI": 177,
+    "KIA": 800,
+    "VOLKSWAGEN": 153,
+    "SKODA": 133,
+    "SEAT": 19,
+    "SUZUKI": 130,
+    "NISSAN": 107,
+    "DACIA": 445,
+    "FORD": 53,
+    "OPEL": 111,
+    "PEUGEOT": 114,
+    "CITROEN": 34
+  },
+  "brand_notes": [],
+  "files": [
+    {
+      "month": "2026-11",
+      "label": "Kasım 2026",
+      "file": "raw/202611R3.xlsx",
+      "rev": 3,
+      "bytes": 2200815,
+      "sha256": "55e908b0251ee575fec77403701801b28d51c486f8837cfdd12659007b2fc88c",
+      "encoding": "inlineStr",
+      "title_a1": "Kasım 2026",
+      "model_years": [
+        2026,
+        2025,
+        2024,
+        2023,
+        2022,
+        2021,
+        2020,
+        2019,
+        2018,
+        2017,
+        2016,
+        2015,
+        2014,
+        2013,
+        2012
+      ],
+      "rows_total": 28203,
+      "rows_with_values_total": 28203,
+      "rows_in_scope": 8790,
+      "values_in_scope": 20665,
+      "jsonl": "tsb_202611.jsonl",
+      "url": "https://www.tsb.org.tr/content/InsuranceExcelFiles/202611R3.xlsx",
+      "last_modified": "Sat, 28 Nov 2026 21:00:10 GMT",
+      "downloaded_at": "2026-11-29T21:32:38+03:00",
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "archive_query": {
+        "Year": 2026,
+        "MonthId": 11
+      }
+    },
+    {
+      "month": "2026-10",
+      "label": "Ekim 2026",
+      "file": "raw/202610R2.xlsx",
+      "rev": 2,
+      "bytes": 2196495,
+      "sha256": "3cc89b07e697ab65dd91071ae1ae6f48e861943abd61a81c6cea058bbc7cc089",
+      "encoding": "inlineStr",
+      "title_a1": "Ekim 2026",
+      "model_years": [
+        2026,
+        2025,
+        2024,
+        2023,
+        2022,
+        2021,
+        2020,
+        2019,
+        2018,
+        2017,
+        2016,
+        2015,
+        2014,
+        2013,
+        2012
+      ],
+      "rows_total": 28144,
+      "rows_with_values_total": 28144,
+      "rows_in_scope": 8771,
+      "values_in_scope": 20645,
+      "jsonl": "tsb_202610.jsonl",
+      "url": "https://www.tsb.org.tr/content/InsuranceExcelFiles/202610R2.xlsx",
+      "last_modified": "Sat, 28 Nov 2026 21:00:13 GMT",
+      "downloaded_at": "2026-11-29T21:32:43+03:00",
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "archive_query": {
+        "Year": 2026,
+        "MonthId": 1
+      }
+    }
+  ]
+}

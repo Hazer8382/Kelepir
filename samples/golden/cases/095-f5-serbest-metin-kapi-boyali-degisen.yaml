@@ -1,0 +1,57 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "095"
+title: "Yapıştırılan metin, şema yok: 'Sol ön kapı boyalı, sağ ön kapı değişen' (Corolla 1.8 Hybrid Dream 2021)"
+why: "Entegrasyonun bilinen boşluğu (docs/demo.md 2a: kapılar 'boya/değişen yok (beyan)' görünüyor). Serbest metindeki kapı beyanları hasar olgusu olmalı: boyalı kapı A, değişen kapı + B direği bilinmiyor → F2 → 📞 ARA."
+input:
+  channel: user_text
+  listing_title: "SAHİBİNDEN 2021 COROLLA 1.8 HYBRID DREAM 128 BİN KM"
+  make: Toyota
+  model: Corolla
+  version: "1.8 Hybrid Dream"
+  model_year: 2021
+  km: 128000
+  price_tl: 965000
+  fuel: Hibrit
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Beyaz
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  description: |
+    Kaput orijinal, tavan orijinal. Sol ön kapı boyalı, sağ ön kapı değişen; başka işlem yok.
+    Tramer 2024'te 18.500 TL. LPG yoktur. Bakımlar Toyota Plaza'da.
+  damage:
+    tramer_text: "18.500 TL (2024)"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1174000
+  p25_tl: 1115000
+  p75_tl: 1233000
+  p50_clean_tl: 1300000
+  dealer_p50_tl: 1300000
+  n: 12
+  confidence: medium
+  k_tl: 1573924
+  source: "priority_models.json / models.yaml price_hints 2021: otonomi Dream 128 bin km 1,299 M (bayi); TSB 202611R3 COROLLA 1.8 HYBRID DREAM E-CVT 2021 = 1.573.924"
+  calc: "bayi 1.300.000 × 0,95 (sahibinden) = 1.235.000 (temiz); boyalı kapı −%2,25, değişen kapı −%7,5 → 1.115.000 · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ARA
+  ai_pending: true
+  rule_row: 7
+  delivery: silent
+  must_include_reasons:
+    - {part: front_left_door}
+    - {severity: F2, part: b_pillar_right}
+  must_not_trigger:
+    - {severity: R}
+    - {category: ALINIR}
+  reject_reasons: []
+  call_questions_expected: true
+  must_ask:
+    - {text_any: ["b direği", "direk"], soft: true}
+  normalized: {price_status: nakit, gearbox_class: e_cvt, seller_type: private}
+  notes: 'Şema yok, bilgi yalnız açıklamada (kullanıcı metni yapıştırdı). Beklenen olgular (source listing): sol ön kapı boyalı (A, gerekçede görünür), sağ ön kapı değişen (A) → spec 6.1 ''door replaced + B-pillar unknown'' → F2 + ''Sağ B direği orijinal mi?'' (karar önerisi K5). ai.facts.facts_from_note aynı metni zaten bu olgulara çeviriyor; ilan yolu (normalize) çevirmiyor. Kaput/tavan beyanla orijinal, ağır hasar ''Hayır'', hibrit (LPG kapısı yok). r = 965.000/1.115.000 − 1 = −%13,5 (pay 5,5 puan), P = 1 → satır 7, sesli. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ARA (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

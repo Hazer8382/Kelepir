@@ -1,0 +1,67 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "038"
+title: "Megane 4 1.5 dCi EDC 2019 'Yarı Otomatik': debriyaj, DPF ve EGR masrafı yakın"
+why: "Dizelde kavrama/DPF/EGR masrafı ret sebebi değil → 'yakın masraf' olarak yazılır; kuru EDC 'Yarı Otomatik' F3'ü geçer."
+input:
+  channel: extension
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-renault-megane-1.5-dci-touch-edc-2019-1300000038/detay"
+  listing_title: "MEGANE 1.5 DCI TOUCH EDC 2019 YARI OTOMATİK"
+  make: Renault
+  model: Megane
+  version: "1.5 dCi Touch"
+  model_year: 2019
+  km: 142000
+  price_tl: 955000
+  fuel: Dizel
+  gearbox_text: "Yarı Otomatik"
+  body: Sedan
+  color: Gri
+  seller_type: private
+  city: Konya
+  district: Karatay
+  description: |
+    Megane 4 sedan 1.5 dCi 110 hp EDC. Dürüst olayım: debriyaj seti yakında değişmeli, kalkışta hafif titreme var.
+    DPF temizliği yapılması lazım, şehir içinde dolabiliyor. EGR arıza lambası ara ara yanıyor, sildirdik.
+    Kaporta temiz, boya yok. Fiyatı masraflara göre düşük tuttum.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+  ekspertiz:
+    firm: "Örnek Oto Ekspertiz (sentetik)"
+    report_no: "SNT-2611-038"
+    date: "2026-11-27"
+    default_status: orijinal
+    structural_ok: true
+    microns: {hood: 124, roof: 119, trunk_lid: 128, front_left_fender: 121, front_right_fender: 126, front_left_door: 118, front_right_door: 123, rear_left_door: 127, rear_right_door: 120, rear_left_fender: 130, rear_right_fender: 125}
+    tramer_none: true
+    obd: ["P0401 EGR akış yetersiz (kayıtlı)", "P2463 DPF kurum birikimi (kayıtlı)"]
+    comment: "Kaporta orijinal. Şanzıman kavrama aşınması yüksek; DPF ve EGR kodları kayıtlı."
+market:
+  p50_tl: 1171000
+  p25_tl: 1111000
+  p75_tl: 1232000
+  dealer_p50_tl: 1170000
+  n: 10
+  confidence: medium
+  k_tl: 1224051
+  source: "priority_models.json: Megane 1.5 dCi EDC 2019 Touch 150k km 1,147 M (bayi); kasko_ratio_prior dci15_edc önseli 142 bin km'de 1,196 M; TSB 202611R3 MEGANE SEDAN TOUCH 1.5 DCI EDC 110 2019 = 1.224.051"
+  calc: "bayi 1.170.000 (142 bin km) × 0,95 (sahibinden) = 1.111.500 → 1.112.000; hasar yok (mekanik masraf v1'de düşülmez) · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINIR
+  ai_pending: true
+  category_also_ok: [ARA]
+  rule_row: 6
+  delivery: silent
+  must_include_reasons:
+    - {text_any: ["debriyaj", "kavrama", "dpf", "egr", "masraf"], soft: true}
+  must_not_trigger:
+    - {severity: R}
+    - {category: ALINMAZ}
+    - {stops_at: F4}
+  reject_reasons: []
+  call_questions_expected: false
+  normalized: {gearbox_class: [dct_dry, dct_wet], price_status: nakit}
+  notes: 'Spec 0/F5: dizel kavrama/DPF/EGR masrafı ret sebebi değil, ''yakın masraf'' satırı. r = 955.000/1.112.000 − 1 = −%14,1 (P1 ve P2 eşiği geçer; pay 6,1 puan; bayi okumasıyla −%18,4), P = 1, kaporta temiz → satır 6 ✅. Kuru EDC ''Yarı Otomatik'' → çift kavrama. ARA da kabul (README boşluk 12): mekanik anahtar kelimelerin şiddeti tanımlı değil (F1 not mu, F2 soru mu); F2 sayılırsa satır 7 📞 ARA olur ve yine sesli. Kesin olan: ❌ olmamalı. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ALINIR (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

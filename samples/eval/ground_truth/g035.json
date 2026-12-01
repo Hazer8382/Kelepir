@@ -1,0 +1,176 @@
+{
+ "id": "g035",
+ "doc": "samples/golden/artifacts/035/ (ilan.png + ekspertiz.pdf, layout two_column)",
+ "title": "Egea 1.6 Multijet DCT 2022 'Yarı Otomatik': tramer %16, sol arka çamurluk 520 µm, sağ arka kapı 820 µm",
+ "layout": "two_column",
+ "how_built": "generated from the case YAML with samples/golden/tools/artifact_content.py (same content model as the renderers)",
+ "sources": {
+  "ilan": {
+   "parts": {
+    "rear_right_fender": "original",
+    "rear_right_door": "painted",
+    "trunk_lid": "original",
+    "hood": "original",
+    "front_right_door": "original",
+    "rear_bumper": "original",
+    "roof": "original",
+    "front_right_fender": "original",
+    "rear_left_fender": "painted",
+    "front_left_fender": "original",
+    "front_left_door": "original",
+    "front_bumper": "original",
+    "rear_left_door": "original"
+   },
+   "alt": {},
+   "flagged": {},
+   "not_reported": []
+  },
+  "ekspertiz": {
+   "parts": {
+    "front_bumper": "original",
+    "hood": "original",
+    "roof": "original",
+    "trunk_lid": "original",
+    "rear_bumper": "original",
+    "front_left_fender": "original",
+    "front_left_door": "original",
+    "rear_left_door": "original",
+    "rear_left_fender": "painted",
+    "front_right_fender": "original",
+    "front_right_door": "original",
+    "rear_right_door": "painted",
+    "rear_right_fender": "original",
+    "chassis_front_left": "original",
+    "chassis_front_right": "original",
+    "chassis_rear_left": "original",
+    "chassis_rear_right": "original",
+    "podye_left": "original",
+    "podye_right": "original",
+    "a_pillar_left": "original",
+    "a_pillar_right": "original",
+    "b_pillar_left": "original",
+    "b_pillar_right": "original",
+    "c_pillar_left": "original",
+    "c_pillar_right": "original",
+    "sill_left": "original",
+    "sill_right": "original",
+    "trunk_floor": "original",
+    "floor": "original",
+    "front_bulkhead": "original",
+    "roof_rail_left": "original",
+    "roof_rail_right": "original"
+   },
+   "alt": {},
+   "flagged": {},
+   "not_reported": []
+  }
+ },
+ "microns": {
+  "hood": 121,
+  "roof": 118,
+  "trunk_lid": 125,
+  "front_left_fender": 116,
+  "front_left_door": 119,
+  "rear_left_door": 127,
+  "rear_left_fender": 520,
+  "front_right_fender": 122,
+  "front_right_door": 124,
+  "rear_right_door": 820,
+  "rear_right_fender": 123
+ },
+ "optional_parts": {},
+ "must_not": [],
+ "tramer": {
+  "durum": "var",
+  "toplam_tl": 52000,
+  "records": [
+   {
+    "tutar_tl": 52000,
+    "yil": 2022,
+    "ay": null
+   }
+  ]
+ },
+ "agir_hasar": "hayir",
+ "lpg": null,
+ "ekspertiz": {
+  "var_mi": "evet",
+  "firma_any": [
+   "ornek galeri ekspertizi"
+  ],
+  "rapor_no": "SNT-2611-035",
+  "tarih_any": [
+   "2026-11-17"
+  ],
+  "km": 70000
+ },
+ "obd": {
+  "has_codes": false
+ },
+ "tyres": {
+  "mm": {
+   "on_sol": 5.1,
+   "on_sag": 5.2,
+   "arka_sol": 6.0,
+   "arka_sag": 6.1
+  },
+  "terms_any": [
+   "lastik"
+  ]
+ },
+ "mechanical_terms_any": [],
+ "vehicle": {
+  "marka": "Fiat",
+  "model_any": [
+   "egea"
+  ],
+  "yil": 2022,
+  "km": 70000,
+  "yakit_any": [
+   "dizel"
+  ],
+  "vites_any": [
+   "yari otomatik"
+  ]
+ },
+ "listing_fields": {
+  "ilan_no": "1300000035",
+  "ilan_tarihi": "23 Kasım 2026",
+  "marka": "Fiat",
+  "seri": "Egea",
+  "model": "1.6 Multijet Urban DCT",
+  "yil": "2022",
+  "yakit": "Dizel",
+  "vites": "Yarı Otomatik",
+  "km": "70.000",
+  "kasa_tipi": "Sedan",
+  "motor_gucu": "130 hp",
+  "renk": "Gri",
+  "garanti": "Yok",
+  "agir_hasar_kayitli": "Hayır",
+  "tramer_metni": "52.000 TL (2022)",
+  "kimden": "Galeriden",
+  "fiyat_metni": "955.000 TL",
+  "baslik": "GALERİDEN EGEA 1.6 MULTİJET URBAN DCT 2022 YARI OTOMATİK",
+  "sehir": "Konya",
+  "ilce": "Karatay"
+ },
+ "listing_fields_optional": {},
+ "platform_any": [
+  "diger",
+  "gorunmuyor"
+ ],
+ "pii_forbidden": [
+  "XXXXXXXXXXXXX0035"
+ ],
+ "image_classes": {
+  "ilan.png": [
+   "ilan_bilgi",
+   "boya_semasi"
+  ],
+  "default": [
+   "ekspertiz"
+  ]
+ },
+ "notes": []
+}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% from "_macros.html" import verdict_badge, user_mark, ai_badge, city, tags, thumb %}
+{% block title %}Takip{% endblock %}
+{% block content %}
+<h1>⭐ Takip</h1>
+{% if istek_enabled %}
+<form method="post" action="/takip/istek" class="istek-form">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label for="link">sahibinden / arabam ilan linki</label>
+  <input id="link" type="url" name="link" placeholder="https://www.sahibinden.com/ilan/..." required>
+  <button type="submit">👁 Gözcü'ye gönder</button>
+  <p class="hint">Gözcü (kendi Chrome'un) ilanı açar ve inceler; karar burada ve Telegram'da görünür. Sunucu bu
+    sitelere hiç bağlanmaz. Takipteki ilan birkaç saatte bir yeniden açılır.</p>
+</form>
+{% if requests %}
+<h2>Gözcü istekleri</h2>
+<div class="table-wrap">
+<table class="list cards">
+  <thead><tr><th>No</th><th>İlan</th><th>Durum</th><th>Karar</th><th>Fiyat geçmişi</th><th></th></tr></thead>
+  <tbody>
+  {% for v in requests %}
+  <tr>
+    <td data-label="No">{{ v.request.id }}</td>
+    <td class="nolabel col-car">
+      {% if v.listing %}<a class="car" href="/ilan/{{ v.listing.id }}">{{ v.listing.car_label }}</a>{% else %}{{ v.request.site_label }} {{ v.request.listing_no or '' }}{% endif %}
+      {% if v.request.url|http_url %}<div><a href="{{ v.request.url|http_url }}" rel="noreferrer noopener" target="_blank">🔗 İlana git</a></div>{% endif %}
+    </td>
+    <td data-label="Durum">{{ v.request.status_tr }}{% if v.request.last_result_at %}<div class="muted">{{ v.request.last_result_at|dt }}</div>{% endif %}</td>
+    <td data-label="Karar">{{ v.verdict or '—' }}{% if v.hidden_reason %}<div class="muted">🚫 {{ v.hidden_reason }}</div>{% endif %}</td>
+    <td data-label="Fiyat geçmişi">{% if v.prices %}{% for at, price in v.prices %}{{ price|tl }}{% if not loop.last %} → {% endif %}{% endfor %}{% else %}—{% endif %}</td>
+    <td class="nolabel">
+      {% if v.request.follow %}
+      <form method="post" action="/takip/istek/{{ v.request.id }}/birak" class="inline">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <button type="submit">Takibi bırak</button>
+      </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+{% endif %}
+{% if cards %}
+<div class="table-wrap">
+<table class="list cards">
+  <thead><tr><th class="col-thumb"><span class="sr-only">Fotoğraf</span></th><th>Karar</th><th>Araç</th><th class="num">İlk fiyat</th><th class="num">Şimdi</th><th>Şehir</th><th></th></tr></thead>
+  <tbody>
+  {% for card in cards %}
+  <tr>
+    <td class="col-thumb">{{ thumb(card) }}</td>
+    <td class="nolabel col-verdict">{{ verdict_badge(card) }}{{ user_mark(card) }}<div class="ai-line">{{ ai_badge(card) }}</div></td>
+    <td class="nolabel col-car"><a class="car" href="/ilan/{{ card.listing_id }}">{{ card.listing.car_label }}</a>{{ tags(card) }}</td>
+    <td class="num" data-label="İlk fiyat">{{ card.first_price|tl if card.first_price else '—' }}</td>
+    <td class="num price" data-label="Şimdi">{{ card.current_price|tl }}
+      {% if card.first_price and card.current_price and card.first_price != card.current_price %}
+      <span class="{{ 'down' if card.current_price < card.first_price else 'up' }}">({{ ('%+.1f'|format((card.current_price - card.first_price) * 100 / card.first_price))|replace('.', ',') }}%)</span>
+      {% endif %}</td>
+    <td data-label="Şehir">{{ city(card) }}</td>
+    <td class="nolabel">
+      <form method="post" action="/ilan/{{ card.listing_id }}/takip" class="inline">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="hidden" name="takip" value="0">
+        <input type="hidden" name="geri" value="/takip">
+        <button type="submit">Takipten çıkar</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% elif not requests %}
+<p class="empty">Takipte ilan yok. İlan sayfasındaki ⭐ Takibe al ile ekleyebilirsiniz.</p>
+{% endif %}
+{% endblock %}

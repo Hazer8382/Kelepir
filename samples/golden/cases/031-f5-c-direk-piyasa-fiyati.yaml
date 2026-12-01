@@ -1,0 +1,71 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "031"
+title: "Corolla 1.8 Hybrid Dream 2022: aynı küçük C direği boyası, iyi fiyat ama 'çok ucuz' değil"
+why: "030'un karşılığı: X kusuru var, fiyat eşiğin altında (r −%13) ve bütçeye iner, ama temiz p50'ye göre −%22'ye ulaşmaz → ✅ olamaz, ❌ ALINMAZ (spec §0: C/D direk işlemi yalnız fiyat istisnai düşükse)."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.8-hybrid-dream-2022-1300000031/detay"
+  listing_title: "COROLLA 1.8 HYBRID DREAM 2022 105.000 KM"
+  make: Toyota
+  model: Corolla
+  version: "1.8 Hybrid Dream"
+  model_year: 2022
+  km: 105000
+  price_tl: 1185000
+  fuel: Hibrit
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Siyah
+  seller_type: private
+  city: Konya
+  district: Karatay
+  description: |
+    Dream paket, bakımları tam. Ekspertizde sol C direğinde ufak lokal boya yazıyor, başka işlem yok.
+    2024'te 18.000 TL tramer (arka tampon). Pazarlık payı az.
+  damage:
+    default: orijinal
+    tramer_text: "18.000 TL (2024)"
+    heavy_damage_text: "Hayır"
+  ekspertiz:
+    firm: "Örnek Oto Ekspertiz (sentetik)"
+    report_no: "SNT-2611-031"
+    date: "2026-11-21"
+    default_status: orijinal
+    structural_ok: true
+    parts:
+      - {part: c_pillar_left, status: lokal_boyali}
+    microns: {hood: 95, roof: 91, trunk_lid: 98, front_left_fender: 96, front_right_fender: 100, front_left_door: 92, front_right_door: 97, rear_left_door: 99, rear_right_door: 95, rear_left_fender: 103, rear_right_fender: 98, c_pillar_left: 205}
+    tramer_records:
+      - {amount_tl: 18000, year: 2024, note: "arka tampon"}
+    bolt_on_only: true
+    obd: []
+market:
+  p50_tl: 1434000
+  p25_tl: 1363000
+  p75_tl: 1505000
+  p50_clean_tl: 1451000
+  dealer_p50_tl: 1450000
+  n: 14
+  confidence: medium
+  k_tl: 1721407
+  source: "030 ile aynı piyasa varsayımı"
+  calc: "bayi 1.450.000 × 0,95 (sahibinden) = 1.378.000 (temiz); C direği lokal −%1,125 → 1.362.000 · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: RISKLI_UCUZ
+  inceleme: true
+  inceleme_reason_any: ['sol C direği lokal boyalı']
+  rule_row: 4
+  delivery: silent
+  hidden: false
+  auto_card: none
+  must_include_reasons:
+    - {severity: X, part: c_pillar_left, text_any: ["c direği"]}
+  must_not_trigger:
+    - {severity: R}
+    - {category: ALINMAZ}
+    - {category: ALINIR}
+  reject_reasons: []
+  call_questions_expected: false
+  notes: 'r_temiz = 1.185.000/1.378.000 − 1 = −%14,0 > −%22 → satır 4 yok (pay 8 puan; bayi okumasıyla −%18,3). r = −%13,0 ≤ −%8 ve P = 1 (gereken %2,95 < %5) olsa da X kapıyı kapatır: spec §0 ''tek istisna küçük C/D direk işlemi, fiyat istisnai düşükse'' → satır 5–9''a gidemez (decision.py da ''yalnız X → satır 4 ya da 10''). Satır 10 ❌ ALINMAZ. Tramer 18.000 (2024) ×1,65 / 1,721 M = %1,7 → A. 2026-11-30 (U15 + U17): istisna sınırı kullanıcının kuralına göre ''piyasanın en az %15 altı'' (eskiden −%22) ve piyasa sahibinden −%5 düşülmeden: r_temiz = 1.185.000/1.451.000 − 1 = −%18,3 ≤ −%15 → satır 4 ⚠️ RİSKLİ AMA UCUZ (görünür, sessiz kart). Fiyat %15''e ulaşmasaydı C direği işlemi gizlenirdi (Elenenler). U25 (30.11.2026 akşam, İnceleme): sol C direği lokal boyalı → ''🔍 İnceleme'', kararı kullanıcı tek tıkla verir (kategori ARA, kart yok); kuralların sonucu rule_category = RISKLI_UCUZ.'

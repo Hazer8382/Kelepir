@@ -1,0 +1,52 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "075"
+title: "Clio 5 1.0 TCe X-Tronic Touch 2022, galeri, Trabzon (853 km): r −%11"
+why: "Uzaklık eşiği sıkılaştırır (spec 6.5): > 600 km → +6 puan → P1 eşiği −%14. Konya'da ✅ olacak fiyat burada yetmez → ❌ (satır 10)."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-renault-clio-1.0-tce-touch-x-tronic-trabzon-1300000075/detay"
+  listing_title: "GALERİDEN CLIO 1.0 TCE TOUCH X-TRONIC 2022"
+  make: Renault
+  model: Clio
+  version: "1.0 TCe Touch X-Tronic"
+  model_year: 2022
+  km: 80000
+  price_tl: 1015000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: "Hatchback/5"
+  color: Gri
+  seller_type: gallery
+  seller_text: Galeriden
+  city: Trabzon
+  district: Ortahisar
+  description: |
+    Galerimizden Clio Touch X-Tronic, boyasız, tramer yok, LPG yok. Noterde satış, takas olur.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1140000
+  p25_tl: 1085000
+  p75_tl: 1195000
+  dealer_p50_tl: 1140000
+  n: 14
+  confidence: medium
+  k_tl: 1162518
+  app_prior_tl: 1187000
+  calibration: "U23 (30.11.2026): 1.0 motorlu araç F1'de elenir (kalibrasyon #3 ve X-Tronic azami fiyatı geçersiz); piyasa yeniden tipik istek fiyatı (U17)"
+  source: "verify_valuation_market.json: 2022 Touch X-Tronic 62,7 bin km 1,169 M, 133 bin km 1,056 M (bayi); TSB 202611R3 CLIO TOUCH 1.0 TCE X-TRONIC 90 2022 = 1.162.518"
+  calc: "galeri: satıcı farkı 0 → 1.140.000 (80 bin km); hasar yok"
+expect:
+  stops_at: F1
+  category: null
+  hidden: true
+  reject_reasons:
+  - step: F1
+    code_any: ['x_engine_10_litre', 'x_clio_xtronic_10']
+    text_any: ['1.0']
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  notes: 'U23 (30.11.2026, kullanıcı): 1.0 litre motorlu araç alınmaz → F1''de elenir (gizli, Elenenler; AI ve kart yok). Vaka silinmedi; U23 öncesi beklenti: ALINMAZ satır 10. Eski not: r = 1.015.000/1.140.000 − 1 = −%11,0. P1 eşiği −%8, Trabzon (config/cities.yaml 853 km > 600) +6 → −%14: eşik 3,0 puan farkla geçilmez → satır 6–8 yok (satır 8 de ''price qualifies'' ister), güven orta → satır 10 ❌. Konya''da olsaydı −%8 eşiği 3 puan farkla geçilir ve ✅ olurdu. Galeri: satıcı farkı yok, iki okuma aynı. 2026-11-30: uzaklık en fazla +2 puan (U17) ve hiçbir metinde görünmez (U21); bayi piyasasıyla U17 bantları bu aracı ✅ yapardı. Kullanıcı kalibrasyonu (#3) Clio X-Tronic''i önselin × 0,78''i değerliyor → piyasa 926.000, r = +%9,6, uzaklıkla +%11,6 > +%10 → ❌ ''pahalı'' (görünür).'

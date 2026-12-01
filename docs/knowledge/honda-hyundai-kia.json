@@ -1,0 +1,4179 @@
+{
+  "group": "Honda Civic / Hyundai / Kia",
+  "updated": "2026-11-29",
+  "language": "tr",
+  "scope": "Civic 1.6 otomatik (FB7 5AT, FC5 CVT, Eco=LPG ret); Hyundai/Kia: Elantra AD ve Cerato YD 1.6 MPI 6AT, i20 1.4 (GB 4AT, BC3 6AT), Bayon 1.4 6AT, Stonic 1.4 AT, Sportage 1.6 GDI 6AT ve 1.6 T-GDI DCT, 1.6 CRDi kuru DCT, ix35 ve Tucson 1.6.",
+  "summary_md": "docs/knowledge/honda-hyundai-kia.md",
+  "market_key_format": "typical_ask_tl / tsb_kasko_nov2026_tl: 'YYYY' -> [min, max] TL. TSB = Kasım 2026, dosya 202611R3. İlan örnekleri yalnız galeri stoklarından (otosor) ve repo araştırmasından; sahibinden/arabam kullanılmadı.",
+  "cost_method": "Kasım 2026 TL, kaba aralık; cost_independent_tl = özel servis + muadil parça, cost_authorized_tl = yetkili + OEM; cost_tl_min/max ikisinin uçları. Yetkili işçilik: Hyundai TR Eylül 2026 tavsiye 3.600 TL+KDV/saat (=4.320 TL), Kia/Honda için vekil. Özel işçilik: eleman.net Nisan 2026 iş başı ortalamaları x~1,1 (debriyaj seti 10-15 bin, zincir seti 10-17 bin, DPF temizlik 7,5-11 bin, klima gazı 3-4 bin). Kuru DCT kiti: TR'de bulunan tek veri LuK 7 ileri (VW DQ200) 24-30 bin TL -> Hyundai/Kia için 30-55 bin varsayıldı. Motor revizyonu: 2024 forum anekdotu x~1,6. Komple otomatik ünite referansı: GM 6T30 154.795 TL (cimri). Periyodik bakım fiyatları resmi (Hyundai Eylül 2026, Kia Kasım 2026); Honda fiyat yayımlamıyor -> tahmin. Confidence alanı 'düşük' olanlar tek kaynak/varsayım.",
+  "labour_rates": {
+    "hyundai_authorized_2026_09": "3.600 TL + KDV / saat (içten yanmalı), 4.400 TL + KDV (elektrikli)",
+    "source": "https://www.hyundai.com/content/dam/hyundai/downloads/tr/tr/periyodik-bakim-fiyatlari/periyodik-bakim-tablosu-eylul-2026.pdf"
+  },
+  "warranty": {
+    "hyundai": "5 yıl / 100.000 km (hangisi önce), ikinci sahibe devredilir; aşınan parça ve kavrama hariç; onaysız LPG kapsam dışı. Kaynak: https://www.hyundai.com/tr/tr/satis-sonrasi/hyundai-sahibi-olmak/neden-hyundai-yetkili-servisi/garanti.html",
+    "kia": "2 yıl yasal + Kia özel garantisi 5 yıl / 150.000 km, devredilir; fren/debriyaj balatası hariç; LPG kapsam dışı. Kaynak: https://www.kia.com/tr/kia-sahipleri/garanti-ve-geri-cagirma/kia-garantisi.html",
+    "note": "Bugünkü koşullar; 2020-2022 satışlarında farklı olabilir -> yetkili serviste şasi ile garanti bitiş tarihi ve km teyidi."
+  },
+  "global_rules": [
+    "Civic: paket adında 'ECO' = fabrika LPG -> F4 ret (FB7, FC5 ve 2021+ 1.5 '129 ECO'). 2012 'LPG HAZIR' -> LPG takılı mı sor.",
+    "Civic FC5'te LPG'siz otomatik yalnız Elegance/Executive (OV, NAVI) ve 2019+ '4D ELEGANCE OV'; 'Premium/Dream otomatik' FC5 = Eco ya da veri hatası.",
+    "Civic HB 'I-SHIFT' = tek kavramalı robotize -> manuel sayılır (galeri 'Otomatik' yazıyor).",
+    "Elantra AD 2016-2018: benzinli otomatik yalnız 'STYLE OV'; 'Elite/Elite Plus/Style Plus otomatik' = 1.6 CRDi kuru DCT.",
+    "Cerato YD: TSB'de yalnız MY2016-2018 (benzinli OV 2016-2017); 2013-2015 benzinli otomatik = veri hatası bayrağı.",
+    "Bayon: MY2021'de Jump AT yok.",
+    "Hyundai/Kia 1.4 MPI ilanlarında 'DCT' yazabilir; motor 1.4 MPI/DPI ise tork konvertörlü otomatik say. 1.0 T-GDI ve 1.6 T-GDI/CRDi + DCT = kuru DCT.",
+    "TSB 'OV' yalnız 'otomatik' demektir; vites tipini motor + yıl tablosundan çıkar (i20 GB'de 4AT, i20 FL 2023+'da 6AT).",
+    "Stonic/Rio '1.4 DPI' = 1.4 benzinli (MPI ailesi).",
+    "Sportage 2013 satırları 'SPORTAGE 1.6 (135) ...' (GDI yazmaz); QL '(132)' = 1.6 GDI 6AT, '(177)' = T-GDI DCT."
+  ],
+  "recall_howto": [
+    "Hyundai: hyundai.com/tr -> Satış Sonrası -> 'Gönüllü Geri Çağırma Sorgulama' (https://www.hyundai.com/tr/tr/satis-sonrasi/geri-cagirma-kampanyasi.html) ya da yetkili servis (şasi no).",
+    "Kia: 'Geri Çağırma Sorgulama' formu aksiyonsorgulama.kia.com.tr (https://www.kia.com/tr/kia-sahipleri/garanti-ve-geri-cagirma/geri-cagirmalar.html); Kia İletişim 0850 222 5 524.",
+    "Honda: honda.com.tr -> Honda Sahipleri -> 'Gönüllü Geri Çağırma' (https://www.honda.com.tr/otomobil/honda-sahipleri/gonullu-geri-cagirma); Honda hesabına telefonla giriş gerekir -> satıcıdan ya da yetkili servisten sorgulat.",
+    "e-Devlet: 'Otomotiv Gönüllü Geri Çağırma' (Sanayi ve Teknoloji Bakanlığı) - kimlik doğrulamalı (https://www.turkiye.gov.tr/sanayi-otomotiv-gonullu-geri-cagirma-4581); satıcıya sorgulatıp ekran görüntüsü iste (başkasının aracının sorgulanıp sorgulanamadığı doğrulanmadı).",
+    "Şasi no (VIN, 17 hane): ruhsatta, ön cam köşesinde, sürücü B direği etiketinde.",
+    "Yurt dışı geri çağırmalar (ABD NHTSA, AB Safety Gate) TR'yi otomatik kapsamaz; listedeki 'TR kapsamı bilinmiyor' kayıtları için şasi ile sorulmalı."
+  ],
+  "paint_priors": "Honda/Japon fabrika boyası ~80-110 µm; Kore 90-140 µm (docs/research/damage_expert.json, düşük güven). Civic'te kaput taş izi rötuşu sık -> kural gereği ALINMAZ.",
+  "variants": [
+    {
+      "key": "honda/civic/fb7/1.6-i-vtec-at5/2012-2016",
+      "make": "Honda",
+      "model": "Civic Sedan",
+      "generation": "FB7 (9. nesil), Gebze üretimi; 2015 sonu makyaj ('Facelift')",
+      "engine": "1.6 i-VTEC 125 PS benzinli, atmosferik, zincirli",
+      "gearbox": "5 ileri tork konvertörlü otomatik (TSB 'OV')",
+      "gearbox_type": "torque_converter",
+      "years": "MY2012-2016 (2016'da FC5 ile birlikte satıldı)",
+      "valid_model_years": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016
+      ],
+      "fuel": "benzin",
+      "tsb_names": [
+        "CIVIC SEDAN 1.6 (125) DREAM|PREMIUM|ELEGANCE OV (Y)",
+        "CIVIC SEDAN 1.6 125 ELEGANCE SMART OV / EXECUTIVE (SMART) OV / BLACK EDITION OV",
+        "CIVIC SEDAN 1.6 DREAM|PREMIIUM|ELEGANCE OV (Y) (yalnız 2012)"
+      ],
+      "packages": "Dream (taban), Premium, Elegance (en yaygın), Elegance Smart, Executive, Black Edition.",
+      "not_this": [
+        "Adında 'ECO' geçen her satır = fabrika LPG -> Asla.",
+        "2012 'ELEGANCE (OV) LPG HAZIR/HAZIRLIK' = LPG'ye hazır motor; LPG takılı mı mutlaka sor (takılıysa ALINMAZ).",
+        "CIVIC HB 1.4/1.8 I-SHIFT = tek kavramalı robotize -> manuel sayılır (otosor'da 2012 HB 1.4 i-Shift 'Otomatik' diye 829.000 TL).",
+        "2016'da iki kasa var: '(Y)' ya da ilan başlığında 'Facelift' = FB7; diğer 2016 satırları FC5."
+      ],
+      "issues": [
+        {
+          "title": "Klima kompresörü manyetik kavrama arızası (soğutmama, gürültü)",
+          "scope": "kasa",
+          "years": "tüm FB (yaş)",
+          "severity": "orta",
+          "check": "Klima 10 dk en soğuk: kompresör devreye girip çıkmalı, çıkış ~5-8°C; kompresör değişim faturası sor.",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 80000,
+          "cost_independent_tl": [
+            6000,
+            35000
+          ],
+          "cost_authorized_tl": [
+            45000,
+            80000
+          ],
+          "cost_basis": "Yalnız kavrama/bobin 6-12 bin; muadil kompresör + gaz (3,4-4,5 bin) + işçilik 18-35 bin; OEM yetkili 45-80 bin. Yetkili: OEM parça + saat x 4.320 TL (Hyundai TR Eylül 2026 tavsiye 3.600 TL+KDV; Kia/Honda için vekil). Özel: eleman.net Nisan 2026 iş başı işçilik x~1,1 + muadil parça. Tahmin.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/honda-civic/fb-makyajli/1-6-i-vtec/kronik-sorunlar",
+            "https://www.eleman.net/is-rehberi/maaslar-ve-ucretler/oto-servis-iscilik-ucretleri-ne-kadar-h20670",
+            "https://www.hyundai.com/content/dam/hyundai/downloads/tr/tr/periyodik-bakim-fiyatlari/periyodik-bakim-tablosu-eylul-2026.pdf"
+          ]
+        },
+        {
+          "title": "Yumuşak boya: kaputta taş izi, vernik kalkması -> kaput rötuşu/boyası sık",
+          "scope": "kasa",
+          "years": "tüm FB",
+          "severity": "orta",
+          "check": "Kaput/tavan mikron (Honda fabrika ~80-110 µm); kaputta lokal boya/rötuş = kural gereği ALINMAZ.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_independent_tl": null,
+          "cost_authorized_tl": null,
+          "cost_basis": "Maliyet değil eleme konusu: bu modelde uygun ilan oranını düşürür.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/honda-civic/fb-makyajli/1-6-i-vtec/kronik-sorunlar",
+            "docs/research/damage_expert.json"
+          ]
+        },
+        {
+          "title": "ATF ihmali -> 2-3 geçişinde kayma/vuruntu (Honda paralel milli 5AT temiz yağ ister)",
+          "scope": "varyant",
+          "years": "yüksek km",
+          "severity": "orta",
+          "check": "Yağ çubuğu: kırmızı-pembe normal, kahve/yanık kokulu kötü; 1-2-3 yumuşak, 2->1 inişte sert vuruş yok.",
+          "cost_tl_min": 4000,
+          "cost_tl_max": 160000,
+          "cost_independent_tl": [
+            4000,
+            120000
+          ],
+          "cost_authorized_tl": [
+            120000,
+            160000
+          ],
+          "cost_basis": "ATF (Honda DW-1, 2-3 kez boşalt-doldur) 4-12 bin; özel revizyon/çıkma 60-120 bin; yetkili yeni ünite 120-160 bin. ATF/adaptasyon: işçilik + 4-5 L yağ (tahmin). Revizyon/çıkma: komple yeni otomatik ünite referansı GM 6T30 154.795 TL (cimri, 2026) -> özel revizyon/çıkma 60-120 bin, yetkili yeni ünite 120-180 bin (tahmin).",
+          "confidence": "düşük",
+          "sources": [
+            "docs/research/c_d_segment.json",
+            "https://www.cimri.com/oto-sanziman/en-ucuz-chevrolet-6t30-cruze-otomatik-komple-gm-sanziman-fiyatlari,2533326416"
+          ]
+        },
+        {
+          "title": "Yaş kaynaklı: motor/şanzıman takozu, ön süspansiyon burçları",
+          "scope": "varyant",
+          "years": "10-14 yaş",
+          "severity": "düşük",
+          "check": "D'de frende rölantide titreşim; R<->D geçişinde tık; bozuk yolda ön takım sesi.",
+          "cost_tl_min": 4000,
+          "cost_tl_max": 18000,
+          "cost_independent_tl": [
+            4000,
+            9000
+          ],
+          "cost_authorized_tl": [
+            9000,
+            18000
+          ],
+          "cost_basis": "Muadil takoz + 1-2 saat işçilik; yetkili OEM. Yetkili: OEM parça + saat x 4.320 TL (Hyundai TR Eylül 2026 tavsiye 3.600 TL+KDV; Kia/Honda için vekil). Özel: eleman.net Nisan 2026 iş başı işçilik x~1,1 + muadil parça. Tahmin.",
+          "confidence": "düşük",
+          "sources": [
+            "docs/research/c_d_segment.json"
+          ]
+        },
+        {
+          "title": "Supap boşluğu vida ayarlı; LPG'li kullanılmış motorda supap/yuva aşınması",
+          "scope": "varyant",
+          "years": "tümü",
+          "severity": "düşük",
+          "check": "Soğukta tık tık supap sesi; LPG geçmişi (varsa zaten ALINMAZ).",
+          "cost_tl_min": 3000,
+          "cost_tl_max": 9000,
+          "cost_independent_tl": [
+            3000,
+            6000
+          ],
+          "cost_authorized_tl": [
+            6000,
+            9000
+          ],
+          "cost_basis": "1-2 saat işçilik + conta. Yetkili: OEM parça + saat x 4.320 TL (Hyundai TR Eylül 2026 tavsiye 3.600 TL+KDV; Kia/Honda için vekil). Özel: eleman.net Nisan 2026 iş başı işçilik x~1,1 + muadil parça. Tahmin.",
+          "confidence": "düşük",
+          "sources": [
+            "docs/research/c_d_segment.json"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Takata ön yolcu hava yastığı şişiricisi (nem/sıcaklıkla bozunma, patlama riski)",
+          "scope": "ABD 19.11.2026, kampanya 26V765000: 2012-2013 Civic (belirli şişiriciler)",
+          "applies": "2012-2013 FB7",
+          "turkey": "TR kapsamı bilinmiyor (Türkiye üretimi farklı tedarik olabilir)",
+          "check": "Honda hesabı (honda.com.tr 'Gönüllü Geri Çağırma'), yetkili servis (şasi no) ya da e-Devlet.",
+          "sources": [
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=honda&model=civic&modelYear=2013",
+            "https://www.honda.com.tr/otomobil/honda-sahipleri/gonullu-geri-cagirma"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "Frende P->R, P->D (soğuk ve sıcak)",
+          "normal": "<=1 sn, yumuşak; vuruntu yok."
+        },
+        {
+          "check": "Hafif ve orta gazla 1->5",
+          "normal": "Kayma, devir fırlaması yok; 2->1 inişte sert vuruş yok."
+        },
+        {
+          "check": "ATF çubuğu (FB7'de var)",
+          "normal": "Kırmızı-pembe, yanık koku yok."
+        },
+        {
+          "check": "D'de frende rölanti",
+          "normal": "Direksiyon/koltukta belirgin titreşim yok (takoz)."
+        },
+        {
+          "check": "Kaput/tavan mikron",
+          "normal": "Honda fabrika ~80-110 µm; rötuş/lokal boya yok."
+        },
+        {
+          "check": "LPG izi",
+          "normal": "Ruhsatta LPG yok; stepne yuvasında tank, ikinci dolum ağzı, LPG anahtarı yok. Varsa ALINMAZ."
+        },
+        {
+          "check": "Klima 10 dk en soğuk",
+          "normal": "Kompresör düzenli devreye girer; çıkış havası ~5-8°C."
+        },
+        {
+          "check": "Beyin taraması",
+          "normal": "Motor/şanzıman kodu yok; km tutarlı."
+        }
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım",
+          "interval": "10.000 km / 12 ay (Honda TR)",
+          "cost_tl_min": 10000,
+          "cost_tl_max": 28000,
+          "note": "Honda TR fiyat yayımlamıyor. Küçük ~10-16 bin, büyük (buji+filtreler+fren hidroliği) ~18-28 bin; Hyundai Elantra 1.6 (15.549-21.846) ve Kia Cerato 1.6 (16.553-26.061) yetkili tablolarından türetildi (tahmin)."
+        },
+        {
+          "item": "Otomatik şanzıman yağı (Honda DW-1)",
+          "interval": "40.000-60.000 km",
+          "cost_tl_min": 4000,
+          "cost_tl_max": 12000,
+          "note": "2-3 kez boşalt-doldur önerilir (tahmin)."
+        },
+        {
+          "item": "Buji (iridyum)",
+          "interval": "~100.000 km",
+          "cost_tl_min": 3000,
+          "cost_tl_max": 8000,
+          "note": "tahmin."
+        },
+        {
+          "item": "Zincir",
+          "interval": "planlı değişim yok; soğukta şakırtı varsa",
+          "cost_tl_min": 15000,
+          "cost_tl_max": 45000,
+          "note": "tahmin."
+        }
+      ],
+      "seller_questions": [
+        "Araç 'Eco' mu? Hiç LPG takıldı ya da söküldü mü, ruhsatta yazıyor mu?",
+        "Kaputta boya ya da taş izi rötuşu var mı?",
+        "Şanzıman yağı en son kaç km'de değişti, fatura var mı?",
+        "Klima soğutuyor mu, kompresör değişti mi?",
+        "Motor takozları değişti mi?",
+        "Yetkili servis kaydı var mı? Geri çağırma (hava yastığı) işlemleri yapıldı mı?",
+        "Kaçıncı sahibi, taksi/kiralık geçmişi var mı?"
+      ],
+      "liquidity": "çok yüksek",
+      "market": {
+        "typical_ask_tl": {
+          "2012": [
+            950000,
+            1160000
+          ],
+          "2013": [
+            950000,
+            1150000
+          ],
+          "2014": [
+            1000000,
+            1200000
+          ],
+          "2015": [
+            1050000,
+            1240000
+          ],
+          "2016": [
+            1100000,
+            1250000
+          ]
+        },
+        "typical_ask_basis": "otosor (galeri stoku, 29.11.2026): 2012 Dream 76 bin km 1.160.000; 2015 Elegance 217 bin 1.239.900; 2016 Elegance Facelift 152 bin 1.125.000. Diğer yıllar TSB x1,15-1,35 (Japon primi; c_d_segment.json) tahmini.",
+        "tsb_kasko_nov2026_tl": {
+          "2012": [
+            721800,
+            875791
+          ],
+          "2013": [
+            768974,
+            888212
+          ],
+          "2014": [
+            815118,
+            969696
+          ],
+          "2015": [
+            888240,
+            1019128
+          ],
+          "2016": [
+            941549,
+            1059087
+          ]
+        },
+        "in_band_note": "Tüm yıllar bantta; 1,15 M hedefi için 2013-2015 ve 150 bin km+ gerekir.",
+        "traps": [
+          "Eco (LPG) adı başlıkta olmayabilir: paket adında 'Eco' ve ruhsat yakıt alanına bak.",
+          "Kaput taş izi rötuşu çok yaygın -> kural gereği ret.",
+          "HB i-Shift 'otomatik' diye ilanda: manuel sayılır."
+        ],
+        "sources": [
+          "https://www.otosor.com.tr/araclar/otomobil/honda-civic",
+          "https://www.otosor.com.tr/araclar/otomobil/honda-civic?page=2",
+          "docs/research/verify_c_d_segment.json",
+          "TSB Kasım 2026 kasko listesi (dosya 202611R3; ayna: https://www.sigortaninsesi.com/arac/kasko-degeri/honda?yil=2015)"
+        ]
+      },
+      "plan_group": "P2",
+      "suggested_group": "P2",
+      "verdict": "P2 - katılıyorum: LPG'siz, kaputu orijinal FB7 otomatik bu bütçenin en rahat Japon sedanı; ama Eco ve kaput rötuşu yüzünden uygun ilan az.",
+      "disagreement": "Plan ile aynı. Not: models_shortlist.json Civic satırları 'Eco (fabrika LPG) dahil' diyor; kullanıcı kuralı (LPG asla) ve plan buna aykırı -> Eco elenmeli."
+    },
+    {
+      "key": "honda/civic/fc5/1.6-i-vtec-cvt/2016-2021",
+      "make": "Honda",
+      "model": "Civic Sedan",
+      "generation": "FC5 (10. nesil), Gebze üretimi; 2019 makyaj (TSB 'CIVIC 4D')",
+      "engine": "1.6 i-VTEC 125 PS benzinli, atmosferik",
+      "gearbox": "CVT (Honda; TSB 'OV')",
+      "gearbox_type": "cvt",
+      "years": "MY2016-2021 (bant içi pratikte 2016-2018)",
+      "valid_model_years": [
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021
+      ],
+      "fuel": "benzin",
+      "tsb_names": [
+        "CIVIC SEDAN ELEGANCE 1.6 (125) OV (2016-2019)",
+        "CIVIC SEDAN EXECUTIVE 1.6 (125) OV (2016-2019)",
+        "CIVIC SEDAN ELEGANCE 1.6 (125) OV NAVI (2018-2019)",
+        "CIVIC 4D ELEGANCE 1.6 125 OV (2019-2021)"
+      ],
+      "packages": "LPG'siz otomatik yalnız Elegance / Executive (NAVI). Premium ve Dream'in LPG'siz hali yalnız manuel.",
+      "not_this": [
+        "'ECO' = fabrika LPG -> Asla (ör. ECO PREMIUM/ELEGANCE/EXECUTIVE OV, 4D ... ECO).",
+        "'Premium otomatik' ya da 'Dream otomatik' FC5 = Eco'dur ya da veri hatası (TSB'de LPG'siz otomatik yok).",
+        "1.6 i-DTEC OV = dizel 9 ileri otomatik (listede yok -> Dikkat; 2018-2020 ilanlar 1,32-1,54 M).",
+        "1.5 VTEC Turbo (HB/Sedan) = bant dışı."
+      ],
+      "issues": [
+        {
+          "title": "Klima kondenseri delinmesi / gaz kaçağı",
+          "scope": "kasa",
+          "years": "2016-2020",
+          "severity": "orta",
+          "check": "10 dk en soğuk; kondenser önünde yağ lekesi/taş darbesi; değişim ve kaçak testi faturası sor.",
+          "cost_tl_min": 8000,
+          "cost_tl_max": 35000,
+          "cost_independent_tl": [
+            8000,
+            15000
+          ],
+          "cost_authorized_tl": [
+            20000,
+            35000
+          ],
+          "cost_basis": "Kondenser muadil/OEM + gaz dolumu (3,4-4,5 bin) + 1-2 saat. Yetkili: OEM parça + saat x 4.320 TL (Hyundai TR Eylül 2026 tavsiye 3.600 TL+KDV; Kia/Honda için vekil). Özel: eleman.net Nisan 2026 iş başı işçilik x~1,1 + muadil parça. Tahmin.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/honda-civic/fc/1-6-i-vtec/kronik-sorunlar",
+            "https://www.araclo.com/vehicles/honda-civic/kronik-sorunlar",
+            "https://www.eleman.net/is-rehberi/maaslar-ve-ucretler/oto-servis-iscilik-ucretleri-ne-kadar-h20670"
+          ]
+        },
+        {
+          "title": "CVT bakımsızlığı -> kalkışta ve 20-40 km/s hafif gazda titreme, vuruntu",
+          "scope": "varyant",
+          "years": "yüksek km",
+          "severity": "orta",
+          "check": "20-40 km/s hafif gazda titreme yok; HCF-2 değişim kaydı (40-60 bin km); şanzıman hata kodu yok.",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 200000,
+          "cost_independent_tl": [
+            6000,
+            140000
+          ],
+          "cost_authorized_tl": [
+            150000,
+            200000
+          ],
+          "cost_basis": "CVT yağı (HCF-2) 6-14 bin; özel revizyon/çıkma 70-140 bin; yetkili yeni ünite 150-200 bin (tahmin).",
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/blog/honda-civic-1.6-i-vtec-fc5-alinir-mi-sorunlar-yakit-tuketimi-ve-yorumlar-2026",
+            "https://techinfo.honda.com/rjanisis/pubs/OM/AH/A30A2424IOM/enu/details/131244047-13794.html"
+          ]
+        },
+        {
+          "title": "Multimedya ekranı donma / yeniden başlama, Bluetooth-CarPlay kopması",
+          "scope": "kasa",
+          "years": "tüm FC",
+          "severity": "düşük",
+          "check": "15 dk telefon bağlı kullan; yazılım güncelleme kaydı sor.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 45000,
+          "cost_independent_tl": [
+            0,
+            15000
+          ],
+          "cost_authorized_tl": [
+            15000,
+            45000
+          ],
+          "cost_basis": "Yazılım 0-3 bin; ikinci el/yeni ünite (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/honda-civic/fc/1-6-i-vtec/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Yakıt kapağı kilit motoru arızası",
+          "scope": "kasa",
+          "years": "tüm FC",
+          "severity": "düşük",
+          "check": "Kumandayla birkaç kez kilitle/aç, kapağı dene.",
+          "cost_tl_min": 2000,
+          "cost_tl_max": 6000,
+          "cost_independent_tl": [
+            2000,
+            4000
+          ],
+          "cost_authorized_tl": [
+            4000,
+            6000
+          ],
+          "cost_basis": "tahmin.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/honda-civic/fc/1-6-i-vtec/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Yumuşak boya: kaput taş izi/rötuş",
+          "scope": "kasa",
+          "years": "tüm FC",
+          "severity": "orta",
+          "check": "Kaput mikron; rötuş/lokal boya = ALINMAZ.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_independent_tl": null,
+          "cost_authorized_tl": null,
+          "cost_basis": "Eleme konusu.",
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/honda-civic/kronik-sorunlar",
+            "docs/research/damage_expert.json"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Bijon somunları fabrikada yetersiz sıkılmış (teker gevşeyebilir)",
+          "scope": "AB, Şubat 2026: 2017-2021 üretim Civic (UK'de 46.152 araç)",
+          "applies": "2017-2021 üretim",
+          "turkey": "Türkiye listede yok; Gebze üretimi Avrupa'ya da gitti -> şasi no ile sor",
+          "check": "Honda hesabı / yetkili servis.",
+          "sources": [
+            "https://www.cnbce.com/otomotiv/japon-otomotiv-devinden-avrupada-acil-durum-yuz-binlerce-civic-geri-cagiriliyor-honda-civic-honda-civic-ariza-honda-civic-geri-cagirma-h25415"
+          ]
+        },
+        {
+          "title": "Alçak basınç yakıt pompası (Denso) arızası -> stop, yeniden çalışmama",
+          "scope": "ABD 20V314000 / 21V215000 / 23V858000 (2016-2019 Civic Sedan dahil); araclo: AB HB/Type R 2018-2019",
+          "applies": "2016-2019",
+          "turkey": "TR kapsamı bilinmiyor",
+          "check": "Şasi no ile yetkili servis.",
+          "sources": [
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=honda&model=civic&modelYear=2018",
+            "https://www.araclo.com/vehicles/honda-civic/fc/1-6-i-vtec/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Elektrikli direksiyon tork sensörü mıknatısı yerinden çıkabilir (tam kilitte ters destek)",
+          "scope": "ABD 18V663000: 2017-2018 Civic",
+          "applies": "2017-2018",
+          "turkey": "TR kapsamı bilinmiyor",
+          "check": "Şasi no ile sor.",
+          "sources": [
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=honda&model=civic&modelYear=2017"
+          ]
+        },
+        {
+          "title": "Sağ aks mili ısıl işlem hatası",
+          "scope": "ABD 17V706000: 2017 Civic Sedan/Coupe",
+          "applies": "2017",
+          "turkey": "TR kapsamı bilinmiyor",
+          "check": "Şasi no ile sor.",
+          "sources": [
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=honda&model=civic&modelYear=2017"
+          ]
+        },
+        {
+          "title": "Ön yolcu oturma sensörü (hava yastığı)",
+          "scope": "ABD 26V332000 (05/2026): 2016-2022 Civic",
+          "applies": "2016-2021",
+          "turkey": "TR kapsamı bilinmiyor",
+          "check": "Şasi no ile sor.",
+          "sources": [
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=honda&model=civic&modelYear=2016"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "CVT: kalkış ve 20-40 km/s hafif gaz",
+          "normal": "Titreme/tırtıklanma yok; 'lastik bant' hissi normal, vuruntu değil."
+        },
+        {
+          "check": "CVT: sabit 80-100 km/s ve hafif yokuş",
+          "normal": "Devir sabit, kayma hissi yok."
+        },
+        {
+          "check": "Beyin taraması",
+          "normal": "CVT/motor kodu yok."
+        },
+        {
+          "check": "Klima 10 dk en soğuk + kondenser görsel",
+          "normal": "Çıkış ~5-8°C; kondenserde yağ izi yok."
+        },
+        {
+          "check": "Kaput/tavan mikron",
+          "normal": "Honda ~80-110 µm; rötuş yok."
+        },
+        {
+          "check": "LPG izi",
+          "normal": "Ruhsatta LPG yok; stepne yuvasında tank, ikinci dolum ağzı, LPG anahtarı yok. Varsa ALINMAZ."
+        },
+        {
+          "check": "Multimedya, kamera, park sensörü 15 dk",
+          "normal": "Donma/yeniden başlama yok."
+        }
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım",
+          "interval": "10.000 km / 12 ay (Honda TR)",
+          "cost_tl_min": 10000,
+          "cost_tl_max": 28000,
+          "note": "FB7 ile aynı tahmin; Honda fiyat listesi yayımlanmıyor."
+        },
+        {
+          "item": "CVT yağı (Honda HCF-2, başka yağ karıştırılmaz)",
+          "interval": "40.000-60.000 km (forum/servis pratiği; resmi TR aralığı bulunamadı)",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 14000,
+          "note": "tahmin."
+        },
+        {
+          "item": "Buji (iridyum)",
+          "interval": "~100.000 km",
+          "cost_tl_min": 3000,
+          "cost_tl_max": 8000,
+          "note": "tahmin."
+        }
+      ],
+      "seller_questions": [
+        "Araç Eco (LPG) mu? 'Premium otomatik' ise Eco'dur.",
+        "CVT yağı hiç değişti mi, kaç km'de?",
+        "Klima kondenseri değişti mi, gaz eksiltiyor mu?",
+        "Ekran donuyor mu, yazılım güncellendi mi?",
+        "Kaputta boya/rötuş var mı?",
+        "Geri çağırmalar (bijon, yakıt pompası) yapıldı mı?",
+        "Kaçıncı sahibi, filo/kiralık geçmişi?"
+      ],
+      "liquidity": "çok yüksek",
+      "market": {
+        "typical_ask_tl": {
+          "2016": [
+            1150000,
+            1300000
+          ],
+          "2017": [
+            1215000,
+            1400000
+          ],
+          "2018": [
+            1220000,
+            1500000
+          ],
+          "2019": [
+            1450000,
+            1650000
+          ],
+          "2021": [
+            1500000,
+            1600000
+          ]
+        },
+        "typical_ask_basis": "otosor 29.11.2026: 2017 Executive 216 bin km 1.329.900; 2021 Elegance 121 bin 1.548.750; verify_c_d_segment.json: 2018 Elegance 177 bin 1.220.000. Eco referansı: 2017 Eco 217 bin 1.215.000; 2018 Eco 123-150 bin 1,42-1,55 M. 2016 ve 2019 TSB'den tahmin.",
+        "tsb_kasko_nov2026_tl": {
+          "2016": [
+            1075262,
+            1108943
+          ],
+          "2017": [
+            1139789,
+            1175463
+          ],
+          "2018": [
+            1208164,
+            1246010
+          ],
+          "2019": [
+            1308694,
+            1473252
+          ],
+          "2020": [
+            1491466,
+            1491466
+          ],
+          "2021": [
+            1500259,
+            1500259
+          ]
+        },
+        "in_band_note": "Yalnız 2016-2018, 150-220 bin km; 2019+ bant dışı. 1,15 M için ~180 bin km+ ve pazarlık gerekir.",
+        "traps": [
+          "FC5 ilanlarının büyük kısmı Eco (otosor'daki 24 Civic ilanının 10'u Eco).",
+          "2016 FB7 Facelift ile FC5 karıştırılır (fiyat ve vites farklı).",
+          "i-DTEC (dizel 9AT) ve 1.5 Turbo bant dışı."
+        ],
+        "sources": [
+          "https://www.otosor.com.tr/araclar/otomobil/honda-civic",
+          "https://www.otosor.com.tr/araclar/otomobil/honda-civic?page=2",
+          "docs/research/verify_c_d_segment.json",
+          "TSB Kasım 2026 kasko listesi (dosya 202611R3; ayna: https://www.sigortaninsesi.com/arac/kasko-degeri/honda?yil=2018)"
+        ]
+      },
+      "plan_group": "P2",
+      "suggested_group": "P2",
+      "verdict": "P2 - katılıyorum: yalnız 2016-2018, Eco olmayan Elegance/Executive; bantta olanlar yüksek km'li.",
+      "disagreement": "Plan 2012-18 diyor; FC5 için doğru (2019-21 bant dışı). Eco'yu dahil eden models_shortlist.json ile çelişki -> Eco ele."
+    },
+    {
+      "key": "honda/civic/fb7-fc5/1.6-i-vtec-eco-lpg/2012-2021",
+      "make": "Honda",
+      "model": "Civic Sedan 'Eco' (fabrika LPG)",
+      "generation": "FB7 ve FC5",
+      "engine": "1.6 i-VTEC 125 PS benzin + fabrika LPG",
+      "gearbox": "5AT (FB7) / CVT (FC5)",
+      "gearbox_type": "torque_converter|cvt",
+      "years": "MY2013-2021 (2012'de 'LPG HAZIR' satırları); 2021+ 1.5 '129 ECO' da LPG",
+      "valid_model_years": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021
+      ],
+      "fuel": "benzin + LPG",
+      "tsb_names": [
+        "CIVIC SEDAN 1.6 125 ELEGANCE|PREMIUM|DREAM|EXECUTIVE ECO (SMART) (OV)",
+        "CIVIC SEDAN ECO PREMIUM|ELEGANCE|EXECUTIVE 1.6 (125) (OV) (NAVI)",
+        "CIVIC 4D DREAM|ELEGANCE|EXECUTIVE ECO 1.6 125 (OV)",
+        "CIVIC SEDAN 1.6 125 ELEGANCE (OV) LPG HAZIR(LIK) (2012)",
+        "CIVIC SEDAN 1.5 129 ECO AT ... (2021+, bant dışı)"
+      ],
+      "packages": "Eco Dream/Premium/Elegance/Executive.",
+      "not_this": [],
+      "issues": [
+        {
+          "title": "Fabrika LPG - kullanıcı kuralı: LPG asla",
+          "scope": "varyant",
+          "years": "tümü",
+          "severity": "yüksek",
+          "check": "Paket adında ECO; ruhsat yakıt 'Benzin/LPG'; bagajda/stepne yuvasında tank; LPG anahtarı.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_independent_tl": null,
+          "cost_authorized_tl": null,
+          "cost_basis": "Maliyet değil eleme konusu. LPG'si sökülmüş Eco da ALINMAZ (supap/yuva geçmişi bilinmez).",
+          "confidence": "yüksek",
+          "sources": [
+            "TSB Kasım 2026 kasko listesi (dosya 202611R3; ayna: https://www.sigortaninsesi.com/arac/kasko-degeri/honda?yil=2017)",
+            "docs/research/c_d_segment.json"
+          ]
+        }
+      ],
+      "recalls": [],
+      "checks": [
+        {
+          "check": "Eco tespiti",
+          "normal": "Paket adında ECO yok; ruhsatta LPG yok. Varsa F4'te ALINMAZ."
+        }
+      ],
+      "maintenance": [],
+      "seller_questions": [
+        "Araç Eco mu, ruhsatta LPG yazıyor mu?",
+        "LPG söküldüyse ne zaman, ruhsattan düşüldü mü?",
+        "Ruhsatın yakıt satırının fotoğrafını atar mısınız?",
+        "Bagajda/stepne yuvasında tank ya da tank izi var mı?",
+        "Paket adı tam olarak ne (Elegance mı, Eco Elegance mı)?"
+      ],
+      "liquidity": "yüksek",
+      "market": {
+        "typical_ask_tl": {},
+        "typical_ask_basis": "otosor 29.11.2026'da 24 Civic ilanının 10'u Eco; fiyatları LPG'siz eşdeğerine yakın (2017 Eco 217 bin 1.215.000; 2018 Eco 1,42-1,55 M).",
+        "tsb_kasko_nov2026_tl": {
+          "2016": [
+            960639,
+            1297444
+          ],
+          "2017": [
+            1050665,
+            1365732
+          ],
+          "2018": [
+            1113686,
+            1434018
+          ]
+        },
+        "in_band_note": "Elenir.",
+        "traps": [
+          "Başlıkta 'Eco' yazmayabilir; paket ve ruhsat yakıt alanı esas."
+        ],
+        "sources": [
+          "https://www.otosor.com.tr/araclar/otomobil/honda-civic",
+          "https://www.otosor.com.tr/araclar/otomobil/honda-civic?page=2"
+        ]
+      },
+      "plan_group": "Asla",
+      "suggested_group": "Asla",
+      "verdict": "Asla - katılıyorum (fabrika LPG).",
+      "disagreement": "models_shortlist.json Civic satırları Eco'yu 'izinli' sayıyor; plan ve kullanıcı kuralı ile çelişki. Doğrusu: Eco = F4'te ele."
+    },
+    {
+      "key": "hyundai/elantra/ad/1.6-mpi-at6/2016-2020",
+      "make": "Hyundai",
+      "model": "Elantra",
+      "generation": "AD (6. nesil) 2016-2018; makyaj 2019-2020 (TSB 'ELANTRA FL')",
+      "engine": "1.6 MPI / D-CVVT 128 PS benzinli (Gamma), zincirli",
+      "gearbox": "6 ileri tork konvertörlü otomatik (A6GF1 ailesi; TSB 'OV')",
+      "gearbox_type": "torque_converter",
+      "years": "MY2016-2020",
+      "valid_model_years": [
+        2016,
+        2017,
+        2018,
+        2019,
+        2020
+      ],
+      "fuel": "benzin",
+      "tsb_names": [
+        "ELANTRA 1.6 D-CVVT STYLE OV (2016-2018)",
+        "ELANTRA FL 1.6 MPI STYLE PLUS|ELITE|ELITE PLUS OV (2019-2020)"
+      ],
+      "packages": "2016-2018 benzinli otomatik yalnız Style; makyajlıda Style Plus / Elite / Elite Plus.",
+      "not_this": [
+        "2016-2018 'Elite / Elite Plus / Style Plus otomatik' = 1.6 CRDi DCT (dizel, kuru DCT) -> Dikkat.",
+        "ELANTRA SPORT 1.6 T-GDI DCT (2017) -> Dikkat.",
+        "2021+ CN7 1.6 MPI CVT -> bant dışı (TSB 1,44 M+).",
+        "MD (2011-2015) 1.6 D-CVVT OV -> eski kasa, bant altı/kenarı."
+      ],
+      "issues": [
+        {
+          "title": "Katalizör dağılıp tozu silindire kaçıyor -> silindir çizilmesi, yağ yakma (Gamma MPI)",
+          "scope": "motor",
+          "years": "yüksek km",
+          "severity": "yüksek",
+          "check": "Bakım arası yağ ekleme; soğukta vuruntu/mavi duman; P0420; şüphede kompresyon/endoskop.",
+          "cost_tl_min": 12000,
+          "cost_tl_max": 320000,
+          "cost_independent_tl": [
+            12000,
+            200000
+          ],
+          "cost_authorized_tl": [
+            40000,
+            320000
+          ],
+          "cost_basis": "Katalizör muadil 12-30 bin / OEM 40-70 bin (tahmin); silindir hasarında motor: 2024 forum anekdotu (usta 60-80 bin, yetkili 150-200 bin TL) x~1,6 (2024 ortası -> Kasım 2026 TÜFE varsayımı). Çıkma motor alternatifi 80-180 bin (tahmin).",
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/hyundai-elantra/kronik-sorunlar",
+            "https://www.r10.net/off-topic/4134223-araba-bozuldu-tavsiyeleriniz-lazim.html"
+          ]
+        },
+        {
+          "title": "Zincir ve gergi aşınması",
+          "scope": "motor",
+          "years": "80-200 bin km",
+          "severity": "orta",
+          "check": "Soğuk çalıştırmada ilk 2-5 sn metalik şakırtı; zincir seti değişim kaydı.",
+          "cost_tl_min": 15000,
+          "cost_tl_max": 60000,
+          "cost_independent_tl": [
+            15000,
+            35000
+          ],
+          "cost_authorized_tl": [
+            35000,
+            60000
+          ],
+          "cost_basis": "araclo 2026 zincirli triger seti 12-32 bin (parça+işçilik) x1,1; yetkili OEM set + 6-8 saat x 4.320 TL. Tahmin.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/hyundai-elantra/kronik-sorunlar",
+            "https://www.eleman.net/is-rehberi/maaslar-ve-ucretler/oto-servis-iscilik-ucretleri-ne-kadar-h20670"
+          ]
+        },
+        {
+          "title": "6AT sert/gecikmeli geçiş, devir fırlaması; TCC solenoidi (P0741/P0743), yağ sıcaklık sensörü (P0711-13)",
+          "scope": "şanzıman",
+          "years": "tümü",
+          "severity": "orta",
+          "check": "2-3/3-4'te flare yok; 60-80 km/s'de devir dalgalanmaz; GDS'de kod/adaptasyon; doğru yağ (SP-IV).",
+          "cost_tl_min": 1500,
+          "cost_tl_max": 180000,
+          "cost_independent_tl": [
+            1500,
+            120000
+          ],
+          "cost_authorized_tl": [
+            35000,
+            180000
+          ],
+          "cost_basis": "Adaptasyon sıfırlama/öğrenme 1,5-5 bin; TCC solenoidi/valf 15-35 bin; ATF/adaptasyon: işçilik + 4-5 L yağ (tahmin). Revizyon/çıkma: komple yeni otomatik ünite referansı GM 6T30 154.795 TL (cimri, 2026) -> özel revizyon/çıkma 60-120 bin, yetkili yeni ünite 120-180 bin (tahmin).",
+          "confidence": "düşük",
+          "sources": [
+            "https://www.vehicleservicepros.com/service-repair/underhood/article/21189506/a-little-more-about-the-6-speed-from-korea",
+            "https://www.cimri.com/oto-sanziman/en-ucuz-chevrolet-6t30-cruze-otomatik-komple-gm-sanziman-fiyatlari,2533326416"
+          ]
+        },
+        {
+          "title": "Elektrikli direksiyon (MDPS) kolon yatağı/kaplin sesi",
+          "scope": "kasa",
+          "years": "tüm AD",
+          "severity": "düşük",
+          "check": "Duran araçta direksiyonu tam sağ-sol çevir: hırıltı/tık yok.",
+          "cost_tl_min": 3000,
+          "cost_tl_max": 60000,
+          "cost_independent_tl": [
+            3000,
+            8000
+          ],
+          "cost_authorized_tl": [
+            30000,
+            60000
+          ],
+          "cost_basis": "Kaplin/yatak özel 3-8 bin; yetkili komple kolon 30-60 bin (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/hyundai-elantra/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Multimedya ekranı donma/kararma, geri görüş kamerası",
+          "scope": "kasa",
+          "years": "2016-2018",
+          "severity": "düşük",
+          "check": "15 dk ekran, radyo, kamera.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 45000,
+          "cost_independent_tl": [
+            0,
+            15000
+          ],
+          "cost_authorized_tl": [
+            15000,
+            45000
+          ],
+          "cost_basis": "Yazılım ya da ünite (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/hyundai-elantra/kronik-sorunlar"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "MDPS konnektörü hasarı (direksiyon desteği kaybı)",
+          "scope": "ABD 17V213000: 2017 Elantra",
+          "applies": "2017",
+          "turkey": "TR kapsamı bilinmiyor (TR araçları Kore üretimi)",
+          "check": "Hyundai 'Gönüllü Geri Çağırma Sorgulama' ya da yetkili servis (şasi no).",
+          "sources": [
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=hyundai&model=elantra&modelYear=2017",
+            "https://www.hyundai.com/tr/tr/satis-sonrasi/geri-cagirma-kampanyasi.html"
+          ]
+        },
+        {
+          "title": "Fren servosu arızası (fren desteği kaybı)",
+          "scope": "ABD 17V063000: 2017 Elantra",
+          "applies": "2017",
+          "turkey": "TR kapsamı bilinmiyor",
+          "check": "Şasi no ile sor.",
+          "sources": [
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=hyundai&model=elantra&modelYear=2017"
+          ]
+        },
+        {
+          "title": "Sürücü hava yastığı şişiricisi (conta/2. kademe)",
+          "scope": "ABD 16V956000 ve 16V232000: 2017 Elantra",
+          "applies": "2016-2017 üretim",
+          "turkey": "TR kapsamı bilinmiyor",
+          "check": "Şasi no ile sor.",
+          "sources": [
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=hyundai&model=elantra&modelYear=2017"
+          ]
+        },
+        {
+          "title": "Arka sağ bijon / alt rotil cıvatası yetersiz sıkma",
+          "scope": "ABD 19V720000 ve 19V721000: 2020 Elantra",
+          "applies": "2020",
+          "turkey": "TR kapsamı bilinmiyor",
+          "check": "Şasi no ile sor.",
+          "sources": [
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=hyundai&model=elantra&modelYear=2020"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "Frende P->R ve P->D (soğuk ve sıcak)",
+          "normal": "<=1 sn içinde yumuşak tık; vuruntu/gecikme yok."
+        },
+        {
+          "check": "Hafif gazla 1->6",
+          "normal": "Yumuşak geçiş; 2-3 ve 3-4'te devir fırlaması (flare) yok."
+        },
+        {
+          "check": "60-80 km/s sabit hafif gaz",
+          "normal": "Devir sabit; dalgalanma/titreme yok (tork konvertör kilitleme)."
+        },
+        {
+          "check": "Kickdown",
+          "normal": "~1 sn içinde vites düşer, sarsıntı yok."
+        },
+        {
+          "check": "Beyin taraması (GDS/OBD)",
+          "normal": "Şanzıman kodu yok (özellikle P0741/P0743 TCC, P0711-P0713 yağ sıcaklık sensörü)."
+        },
+        {
+          "check": "ATF seviyesi/rengi (çubuk yok, yan tapadan)",
+          "normal": "Yağ 50-60°C'de tapadan ince akar; yanık koku yok."
+        },
+        {
+          "check": "Soğuk çalıştırma",
+          "normal": "İlk saniyelerde zincir şakırtısı ya da piston vuruntusu yok."
+        },
+        {
+          "check": "Direksiyon tam tur (duran araç)",
+          "normal": "Hırıltı/tık yok."
+        },
+        {
+          "check": "LPG izi",
+          "normal": "Ruhsatta LPG yok; stepne yuvasında tank, ikinci dolum ağzı, LPG anahtarı yok. Varsa ALINMAZ."
+        },
+        {
+          "check": "Kaput/tavan/direk boya ölçümü",
+          "normal": "Kaput orijinal (Kore fabrika boyası ~90-140 µm, düşük güven). Kaput boyalı/rötuşlu = ALINMAZ."
+        },
+        {
+          "check": "Multimedya, kamera, park sensörü 15 dk",
+          "normal": "Donma/yeniden başlama yok."
+        }
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (yetkili, KDV dahil, Eylül 2026)",
+          "interval": "15.000 km / 1 yıl",
+          "cost_tl_min": 15549,
+          "cost_tl_max": 21846,
+          "note": "15/30/45/60/75/90/105/120 bin: 15.549 / 17.145 / 15.549 / 21.846 / 15.981 / 18.441 / 15.981 / 21.846 TL. Otomatikte şanzıman yağı ayrıca fiyat farkı yaratabilir."
+        },
+        {
+          "item": "Otomatik şanzıman yağı (SP-IV; boşalt-doldur 4-5 L, tam dolum ~7,8 L)",
+          "interval": "60.000-90.000 km ('ömürlük' denmesine rağmen)",
+          "cost_tl_min": 5000,
+          "cost_tl_max": 12000,
+          "note": "tahmin."
+        },
+        {
+          "item": "Zincir seti",
+          "interval": "planlı değil; ses varsa (genelde 150 bin+)",
+          "cost_tl_min": 15000,
+          "cost_tl_max": 60000,
+          "note": "tahmin."
+        }
+      ],
+      "official_service_prices_tl": {
+        "15000": 15549,
+        "30000": 17145,
+        "45000": 15549,
+        "60000": 21846,
+        "75000": 15981,
+        "90000": 18441,
+        "105000": 15981,
+        "120000": 21846
+      },
+      "seller_questions": [
+        "Şanzıman yağı hiç değişti mi, kaç km'de, fatura var mı?",
+        "Bakım arasında yağ ekleniyor mu? Soğukta motor sesi var mı?",
+        "Araç filo/kiralık/taksi çıkışlı mı, kaçıncı sahibi?",
+        "Hiç LPG takıldı mı ya da söküldü mü? Ruhsatta kayıt var mı?",
+        "Bakımlar yetkili serviste mi yapıldı? Servis kayıtlarını şasi no ile gösterebilir misiniz?",
+        "Geri çağırma/kampanya işlemleri yapıldı mı?",
+        "Kaputta boya/rötuş var mı?"
+      ],
+      "liquidity": "yüksek",
+      "market": {
+        "typical_ask_tl": {
+          "2016": [
+            900000,
+            1050000
+          ],
+          "2017": [
+            950000,
+            1100000
+          ],
+          "2018": [
+            1050000,
+            1200000
+          ],
+          "2019": [
+            1100000,
+            1300000
+          ],
+          "2020": [
+            1150000,
+            1350000
+          ]
+        },
+        "typical_ask_basis": "Galeri stokunda AD yok (otosor'da 4 Elantra, hepsi 2013-2015 MD). Aralıklar TSB x1,0-1,15 tahmini (c_d_segment.json); repo: otonomi 2018 18 bin km 1,415 M (düşük km uç örnek).",
+        "tsb_kasko_nov2026_tl": {
+          "2016": [
+            881965,
+            881965
+          ],
+          "2017": [
+            946979,
+            946979
+          ],
+          "2018": [
+            1047915,
+            1047915
+          ],
+          "2019": [
+            1074622,
+            1354442
+          ],
+          "2020": [
+            1101932,
+            1371029
+          ]
+        },
+        "in_band_note": "2016-2020 hepsi bantta; 1,15 M için 2016-2018 ya da yüksek km'li 2019.",
+        "traps": [
+          "2016-2018 'Elite otomatik' = dizel DCT.",
+          "Sonradan LPG çok yaygın (ALINMAZ).",
+          "Taban Style donanımı fakir; Elite Plus fiyatı şişirir."
+        ],
+        "sources": [
+          "https://www.otosor.com.tr/araclar/otomobil/hyundai-elantra",
+          "docs/research/c_d_segment.json",
+          "docs/research/models_shortlist.json",
+          "TSB Kasım 2026 kasko listesi (dosya 202611R3; ayna: https://www.sigortaninsesi.com/arac/kasko-degeri/hyundai?yil=2018)"
+        ]
+      },
+      "plan_group": "P2",
+      "suggested_group": "P2",
+      "verdict": "P2 - katılıyorum: Japonlardan ucuz, basit MPI + klasik 6AT; yağ tüketimi ve LPG kontrolü şart.",
+      "disagreement": null
+    },
+    {
+      "key": "kia/cerato/yd/1.6-mpi-at6/2016-2017",
+      "make": "Kia",
+      "model": "Cerato Sedan",
+      "generation": "YD (3. nesil) makyajlı",
+      "engine": "1.6 MPI 130 PS benzinli (Gamma), zincirli",
+      "gearbox": "6 ileri tork konvertörlü otomatik (TSB 'OV')",
+      "gearbox_type": "torque_converter",
+      "years": "MY2016-2017 (TSB 202611R3'te 2013-2015 Cerato satırı hiç yok)",
+      "valid_model_years": [
+        2016,
+        2017
+      ],
+      "fuel": "benzin",
+      "tsb_names": [
+        "CERATO COMFORT 1.6 130 OV (2016)",
+        "CERATO CONCEPT 1.6 130 OV (2017)",
+        "CERATO CONCEPT TECHNO 1.6 130 OV (2017)"
+      ],
+      "packages": "Comfort, Concept, Concept Techno.",
+      "not_this": [
+        "'1.6 DIZEL 136 DCT' (2016-2018) = kuru DCT -> Dikkat (galerideki Cerato otomatiklerin hepsi bu).",
+        "2013-2015 'Cerato otomatik' -> TSB'de yok: yıl/ruhsat hatası ya da eski kasa; teyit et.",
+        "2012 TD Cerato 1.6 OV -> eski kasa, bant altı.",
+        "BD Cerato 1.6 128 AT (2022+) -> bant dışı."
+      ],
+      "issues": [
+        {
+          "title": "Katalizör dağılması -> silindir çizilmesi, yağ yakma (Gamma MPI)",
+          "scope": "motor",
+          "years": "yüksek km",
+          "severity": "yüksek",
+          "check": "Yağ ekleme geçmişi; soğukta vuruntu; P0420; şüphede kompresyon/endoskop.",
+          "cost_tl_min": 12000,
+          "cost_tl_max": 320000,
+          "cost_independent_tl": [
+            12000,
+            200000
+          ],
+          "cost_authorized_tl": [
+            40000,
+            320000
+          ],
+          "cost_basis": "Elantra AD ile aynı motor. 2024 forum anekdotu (usta 60-80 bin, yetkili 150-200 bin TL) x~1,6 (2024 ortası -> Kasım 2026 TÜFE varsayımı). Çıkma motor alternatifi 80-180 bin (tahmin).",
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/hyundai-elantra/kronik-sorunlar",
+            "https://www.r10.net/off-topic/4134223-araba-bozuldu-tavsiyeleriniz-lazim.html"
+          ]
+        },
+        {
+          "title": "Zincir/gergi aşınması",
+          "scope": "motor",
+          "years": "80-200 bin km",
+          "severity": "orta",
+          "check": "Soğukta ilk saniyelerde şakırtı.",
+          "cost_tl_min": 15000,
+          "cost_tl_max": 60000,
+          "cost_independent_tl": [
+            15000,
+            35000
+          ],
+          "cost_authorized_tl": [
+            35000,
+            60000
+          ],
+          "cost_basis": "Elantra AD ile aynı. Tahmin.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/hyundai-elantra/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "6AT sert/gecikmeli geçiş, TCC solenoidi",
+          "scope": "şanzıman",
+          "years": "tümü",
+          "severity": "orta",
+          "check": "Elantra AD ile aynı test.",
+          "cost_tl_min": 1500,
+          "cost_tl_max": 180000,
+          "cost_independent_tl": [
+            1500,
+            120000
+          ],
+          "cost_authorized_tl": [
+            35000,
+            180000
+          ],
+          "cost_basis": "ATF/adaptasyon: işçilik + 4-5 L yağ (tahmin). Revizyon/çıkma: komple yeni otomatik ünite referansı GM 6T30 154.795 TL (cimri, 2026) -> özel revizyon/çıkma 60-120 bin, yetkili yeni ünite 120-180 bin (tahmin).",
+          "confidence": "düşük",
+          "sources": [
+            "https://www.vehicleservicepros.com/service-repair/underhood/article/21189506/a-little-more-about-the-6-speed-from-korea"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Hava yastığı kontrol ünitesi (ACU) kapağı devreye temas -> hava yastığı devre dışı",
+          "scope": "ABD 22V031000: 2017-2018 Forte (Cerato'nun ABD adı)",
+          "applies": "2017",
+          "turkey": "TR kapsamı bilinmiyor",
+          "check": "aksiyonsorgulama.kia.com.tr ya da yetkili servis (şasi no).",
+          "sources": [
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=kia&model=forte&modelYear=2017",
+            "https://www.kia.com/tr/kia-sahipleri/garanti-ve-geri-cagirma/geri-cagirmalar.html"
+          ]
+        },
+        {
+          "title": "Bagaj içten açma mandalı hasarı",
+          "scope": "ABD 21V622000: 2016-2018 Forte",
+          "applies": "2016-2017",
+          "turkey": "TR kapsamı bilinmiyor",
+          "check": "Şasi no ile sor.",
+          "sources": [
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=kia&model=forte&modelYear=2016"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "Frende P->R ve P->D (soğuk ve sıcak)",
+          "normal": "<=1 sn içinde yumuşak tık; vuruntu/gecikme yok."
+        },
+        {
+          "check": "Hafif gazla 1->6",
+          "normal": "Yumuşak geçiş; 2-3 ve 3-4'te devir fırlaması (flare) yok."
+        },
+        {
+          "check": "60-80 km/s sabit hafif gaz",
+          "normal": "Devir sabit; dalgalanma/titreme yok (tork konvertör kilitleme)."
+        },
+        {
+          "check": "Kickdown",
+          "normal": "~1 sn içinde vites düşer, sarsıntı yok."
+        },
+        {
+          "check": "Beyin taraması (GDS/OBD)",
+          "normal": "Şanzıman kodu yok (özellikle P0741/P0743 TCC, P0711-P0713 yağ sıcaklık sensörü)."
+        },
+        {
+          "check": "ATF seviyesi/rengi (çubuk yok, yan tapadan)",
+          "normal": "Yağ 50-60°C'de tapadan ince akar; yanık koku yok."
+        },
+        {
+          "check": "LPG izi",
+          "normal": "Ruhsatta LPG yok; stepne yuvasında tank, ikinci dolum ağzı, LPG anahtarı yok. Varsa ALINMAZ."
+        },
+        {
+          "check": "Kaput/tavan/direk boya ölçümü",
+          "normal": "Kaput orijinal (Kore fabrika boyası ~90-140 µm, düşük güven). Kaput boyalı/rötuşlu = ALINMAZ."
+        }
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (Kia tavsiye, KDV dahil, Kasım 2026)",
+          "interval": "15.000 km / 1 yıl",
+          "cost_tl_min": 16553,
+          "cost_tl_max": 26061,
+          "note": "15/30/45/60/75/90/105/120/135/150 bin: 16.553 / 17.405 / 16.925 / 26.061 / 16.553 / 17.777 / 16.553 / 26.061 / 16.553 / 23.277 TL. Kia FAN ile yaşa göre %30'a kadar indirim olabilir."
+        },
+        {
+          "item": "Otomatik şanzıman yağı (SP-IV)",
+          "interval": "60.000-90.000 km",
+          "cost_tl_min": 5000,
+          "cost_tl_max": 12000,
+          "note": "tahmin."
+        }
+      ],
+      "official_service_prices_tl": {
+        "15000": 16553,
+        "30000": 17405,
+        "45000": 16925,
+        "60000": 26061,
+        "75000": 16553,
+        "90000": 17777,
+        "105000": 16553,
+        "120000": 26061,
+        "135000": 16553,
+        "150000": 23277
+      },
+      "seller_questions": [
+        "Şanzıman yağı hiç değişti mi, kaç km'de, fatura var mı?",
+        "Bakım arasında yağ ekleniyor mu? Soğukta motor sesi var mı?",
+        "Araç filo/kiralık/taksi çıkışlı mı, kaçıncı sahibi?",
+        "Hiç LPG takıldı mı ya da söküldü mü? Ruhsatta kayıt var mı?",
+        "Bakımlar yetkili serviste mi yapıldı? Servis kayıtlarını şasi no ile gösterebilir misiniz?",
+        "Geri çağırma/kampanya işlemleri yapıldı mı?",
+        "Kaputta boya/rötuş var mı?"
+      ],
+      "liquidity": "düşük",
+      "market": {
+        "typical_ask_tl": {
+          "2016": [
+            950000,
+            1100000
+          ],
+          "2017": [
+            980000,
+            1150000
+          ]
+        },
+        "typical_ask_basis": "Benzinli otomatik galeri ilanı yok; aralık TSB x1,0-1,15 tahmini. Dizel DCT galeri ilanları: 2016-2017, 140-184 bin km, 1.039.900-1.170.000 (otosor).",
+        "tsb_kasko_nov2026_tl": {
+          "2016": [
+            970427,
+            970427
+          ],
+          "2017": [
+            993211,
+            1006495
+          ]
+        },
+        "in_band_note": "Bantta ama çok nadir.",
+        "traps": [
+          "'Cerato otomatik' ilanlarının çoğu dizel DCT.",
+          "Sonradan LPG."
+        ],
+        "sources": [
+          "https://www.otosor.com.tr/araclar/otomobil/kia-cerato",
+          "TSB Kasım 2026 kasko listesi (dosya 202611R3; ayna: https://www.sigortaninsesi.com/arac/kasko-degeri/kia?yil=2016)",
+          "docs/research/c_d_segment.json"
+        ]
+      },
+      "plan_group": "P2",
+      "suggested_group": "P2",
+      "verdict": "P2 - katılıyorum, ama nadir; Elantra AD ile aynı mekanik.",
+      "disagreement": "Önceki araştırma (c_d_segment.json, models_shortlist.json) yılları 2013/2014-2017 diyordu; TSB 202611R3'te Cerato yalnız MY2016-2018 (benzinli OV 2016-2017) -> 2013-2015 benzinli otomatik = veri hatası bayrağı."
+    },
+    {
+      "key": "hyundai/i20/gb/1.4-mpi-at4/2014-2020",
+      "make": "Hyundai",
+      "model": "i20 (HB; Active ve Coupe dahil)",
+      "generation": "GB, İzmit üretimi; makyaj 2018-2020 (TSB 'I20 FL')",
+      "engine": "1.4 MPI 100 PS benzinli (Kappa ailesi), zincirli",
+      "gearbox": "4 ileri tork konvertörlü otomatik (TSB 'OV')",
+      "gearbox_type": "torque_converter",
+      "years": "MY2014-2020",
+      "valid_model_years": [
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020
+      ],
+      "fuel": "benzin",
+      "tsb_names": [
+        "I20 1.4 MPI JUMP|STYLE|ELITE (PANORAMA)(SMART) OV (2014-2018)",
+        "I20 FL 1.4 MPI JUMP|STYLE|ELITE ... OV (2018-2020)",
+        "I20 ACTIVE (FL) 1.4 MPI ELIT(E) (SMART) OV; I20 COUPE 1.4 MPI (PANORAMIK) OV"
+      ],
+      "packages": "Jump (filo), Style, Elite, Panorama/Smart; Active ve Coupe.",
+      "not_this": [
+        "1.0 T-GDI DCT (FL 2018-2020) = kuru DCT -> Dikkat.",
+        "1.4 CRDi = manuel.",
+        "2012-2014 'I20 1.4 CVVT ... OV' = eski kasa PB (bant altı)."
+      ],
+      "issues": [
+        {
+          "title": "Arka kaliper sıkışması -> fren ve el freni etkisi azalır",
+          "scope": "kasa",
+          "years": "tüm GB",
+          "severity": "orta",
+          "check": "Yokuşta el freni tutuyor mu; arka disk aşınması/ısınması; servis kaydında arka kaliper bakımı.",
+          "cost_tl_min": 1500,
+          "cost_tl_max": 25000,
+          "cost_independent_tl": [
+            1500,
+            12000
+          ],
+          "cost_authorized_tl": [
+            12000,
+            25000
+          ],
+          "cost_basis": "Kaliper bakımı 1,5-4 bin; muadil kaliper çifti 5-12 bin; yetkili OEM (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/hyundai-i20/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Kappa 1.4: zincir gergisi aşınması (80-120 bin), yüksek km'de yağ tüketimi (150 bin+)",
+          "scope": "motor",
+          "years": "yüksek km",
+          "severity": "orta",
+          "check": "Soğukta şakırtı; bakım arası yağ ekleme.",
+          "cost_tl_min": 12000,
+          "cost_tl_max": 50000,
+          "cost_independent_tl": [
+            12000,
+            30000
+          ],
+          "cost_authorized_tl": [
+            30000,
+            50000
+          ],
+          "cost_basis": "Zincir seti; tahmin.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/hyundai-i20/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "4 ileri: otoyolda yüksek devir ve yakıt (karakter, arıza değil)",
+          "scope": "şanzıman",
+          "years": "tümü",
+          "severity": "düşük",
+          "check": "120 km/s'de devir yüksek; kabul edilebilir mi kullanıcıya sor.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_independent_tl": null,
+          "cost_authorized_tl": null,
+          "cost_basis": "Maliyet yok.",
+          "confidence": "orta",
+          "sources": [
+            "docs/research/b_segment_suv.json"
+          ]
+        },
+        {
+          "title": "Far/stop/sinyal lambası arızası, far içi buğu",
+          "scope": "kasa",
+          "years": "tüm GB",
+          "severity": "düşük",
+          "check": "Tüm lambaları dene.",
+          "cost_tl_min": 1000,
+          "cost_tl_max": 15000,
+          "cost_independent_tl": [
+            1000,
+            8000
+          ],
+          "cost_authorized_tl": [
+            8000,
+            15000
+          ],
+          "cost_basis": "tahmin.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/hyundai-i20/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Filo/kiralık çıkışı (özellikle Jump): yüksek km, yorgun iç trim",
+          "scope": "varyant",
+          "years": "tümü",
+          "severity": "orta",
+          "check": "km/yıl, servis kaydı, kiralama geçmişi.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_independent_tl": null,
+          "cost_authorized_tl": null,
+          "cost_basis": "Fiyat ve pazarlık konusu.",
+          "confidence": "orta",
+          "sources": [
+            "docs/research/b_segment_suv.json"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Bilinen 1.4 MPI geri çağırması yok",
+          "scope": "araclo: makyajlı GB'de fren vakum hortumu geri çağırması yalnız 1.0 T-GDI'da",
+          "applies": "1.0 T-GDI FL",
+          "turkey": "-",
+          "check": "Yine de Hyundai 'Gönüllü Geri Çağırma Sorgulama' ile şasi kontrolü.",
+          "sources": [
+            "https://www.araclo.com/vehicles/hyundai-i20/kronik-sorunlar",
+            "https://www.hyundai.com/tr/tr/satis-sonrasi/geri-cagirma-kampanyasi.html"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "Frende P->R, P->D",
+          "normal": "<=1 sn, yumuşak."
+        },
+        {
+          "check": "1->4 geçişleri ve kickdown",
+          "normal": "Kayma/flare yok; 4 ileri olduğu için geçişler seyrek ve devir yüksek - normal."
+        },
+        {
+          "check": "El freni yokuşta",
+          "normal": "Aracı tutar; arka tekerlerde sürtünme sesi yok."
+        },
+        {
+          "check": "Soğuk çalıştırma",
+          "normal": "Zincir şakırtısı yok."
+        },
+        {
+          "check": "LPG izi",
+          "normal": "Ruhsatta LPG yok; stepne yuvasında tank, ikinci dolum ağzı, LPG anahtarı yok. Varsa ALINMAZ."
+        },
+        {
+          "check": "Kaput/tavan/direk boya ölçümü",
+          "normal": "Kaput orijinal (Kore fabrika boyası ~90-140 µm, düşük güven). Kaput boyalı/rötuşlu = ALINMAZ."
+        },
+        {
+          "check": "Klima 10 dk en soğuk",
+          "normal": "Kompresör düzenli devreye girer; çıkış havası ~5-8°C."
+        }
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (yetkili, KDV dahil, Eylül 2026)",
+          "interval": "15.000 km / 1 yıl",
+          "cost_tl_min": 12981,
+          "cost_tl_max": 15731,
+          "note": "GB 2015-2018: 13.271 / 14.867 / 13.271 / 15.299 / 13.703 / 15.299 / 13.703 / 15.731; GB FL 2018-2020: 12.981 / 14.577 / 12.981 / 15.009 / 13.413 / 15.009 / 13.413 / 15.441 (15-120 bin km)."
+        },
+        {
+          "item": "Otomatik şanzıman yağı (4AT)",
+          "interval": "~60.000 km",
+          "cost_tl_min": 4000,
+          "cost_tl_max": 9000,
+          "note": "tahmin."
+        }
+      ],
+      "official_service_prices_tl": {
+        "GB_2015_2018": {
+          "15000": 13271,
+          "30000": 14867,
+          "45000": 13271,
+          "60000": 15299,
+          "75000": 13703,
+          "90000": 15299,
+          "105000": 13703,
+          "120000": 15731
+        },
+        "GB_FL_2018_2020": {
+          "15000": 12981,
+          "30000": 14577,
+          "45000": 12981,
+          "60000": 15009,
+          "75000": 13413,
+          "90000": 15009,
+          "105000": 13413,
+          "120000": 15441
+        }
+      },
+      "seller_questions": [
+        "Şanzıman yağı hiç değişti mi, kaç km'de, fatura var mı?",
+        "Bakım arasında yağ ekleniyor mu? Soğukta motor sesi var mı?",
+        "Araç filo/kiralık/taksi çıkışlı mı, kaçıncı sahibi?",
+        "Hiç LPG takıldı mı ya da söküldü mü? Ruhsatta kayıt var mı?",
+        "Bakımlar yetkili serviste mi yapıldı? Servis kayıtlarını şasi no ile gösterebilir misiniz?",
+        "Arka fren/el freni tamir gördü mü?",
+        "Kaputta boya/rötuş var mı?"
+      ],
+      "liquidity": "çok yüksek",
+      "market": {
+        "typical_ask_tl": {
+          "2015": [
+            850000,
+            1150000
+          ],
+          "2016": [
+            850000,
+            1150000
+          ],
+          "2017": [
+            900000,
+            1190000
+          ],
+          "2018": [
+            950000,
+            1100000
+          ],
+          "2019": [
+            980000,
+            1130000
+          ],
+          "2020": [
+            1000000,
+            1150000
+          ]
+        },
+        "typical_ask_basis": "otosor 29.11.2026: 2018 1.4 MPI Style 87 bin km 1.079.000. Repo (otonomi, models_shortlist.json): 2015 94 bin 1,149 M; 2016-2017 0,765-1,19 M. Diğerleri TSB +/-%10 (b_segment_suv.json tahmini 2018-20 0,95-1,15 M).",
+        "tsb_kasko_nov2026_tl": {
+          "2014": [
+            655595,
+            762221
+          ],
+          "2015": [
+            807249,
+            898119
+          ],
+          "2016": [
+            852164,
+            972011
+          ],
+          "2017": [
+            900141,
+            1026164
+          ],
+          "2018": [
+            874009,
+            1066978
+          ],
+          "2019": [
+            944493,
+            1072584
+          ],
+          "2020": [
+            954174,
+            1094624
+          ]
+        },
+        "in_band_note": "2016-2020 bantta; 2014-2015 çoğu bant altı (hiç bakılmaz).",
+        "traps": [
+          "1.0 T-GDI DCT ile karışır.",
+          "Jump = filo çıkışı olabilir.",
+          "2014 PB/GB karışıklığı."
+        ],
+        "sources": [
+          "https://www.otosor.com.tr/araclar/otomobil/hyundai-i20",
+          "docs/research/b_segment_suv.json",
+          "docs/research/verify_b_segment_suv.json",
+          "TSB Kasım 2026 kasko listesi (dosya 202611R3; ayna: https://www.sigortaninsesi.com/arac/kasko-degeri/hyundai?yil=2018)"
+        ]
+      },
+      "plan_group": "P2",
+      "suggested_group": "P2",
+      "verdict": "P2 - katılıyorum: bütçedeki en ucuz sağlam otomatik; 4 ileri otoyolda yorar.",
+      "disagreement": null
+    },
+    {
+      "key": "hyundai/i20/bc3/1.4-mpi-at6/2020-2024",
+      "make": "Hyundai",
+      "model": "i20 (HB)",
+      "generation": "BC3, İzmit üretimi; makyaj 2023-2024 (TSB 'I20 FL')",
+      "engine": "1.4 MPI 100 PS benzinli (Kappa), zincirli",
+      "gearbox": "6 ileri tork konvertörlü otomatik (TSB '6AT'; makyajlıda 'OV')",
+      "gearbox_type": "torque_converter",
+      "years": "MY2020-2024",
+      "valid_model_years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "fuel": "benzin",
+      "tsb_names": [
+        "I20 1.4 MPI 100 JUMP|STYLE|STYLE DESIGN|STYLE PLUS|ELITE|ELITE PLUS 6AT (2020-2023)",
+        "I20 FL 1.4 MPI 100 JUMP|STYLE|ELITE (LIMITED EDITION) OV (2023-2024)"
+      ],
+      "packages": "Jump (filo ağırlıklı), Style, Style Plus/Design, Elite, Elite Plus.",
+      "not_this": [
+        "1.0 T-GDI (48V) DCT = kuru DCT -> Dikkat.",
+        "1.2 MPI = manuel.",
+        "Satıcı 1.4 MPI için 'DCT' yazabilir -> motora göre sınıfla."
+      ],
+      "issues": [
+        {
+          "title": "Yakıt pompası pervanesi şişip gövdeye sürtünüyor -> güç kaybı, motor durması (geri çağırma 51DT07)",
+          "scope": "kasa",
+          "years": "01.04.2021-03.12.2022 üretim",
+          "severity": "yüksek",
+          "check": "Şasi no ile kampanya yapılmış mı; yapılmamışsa önce servise.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 25000,
+          "cost_independent_tl": [
+            0,
+            25000
+          ],
+          "cost_authorized_tl": [
+            0,
+            25000
+          ],
+          "cost_basis": "Kampanyada ücretsiz; kampanya dışı pompa 10-25 bin (tahmin).",
+          "confidence": "yüksek",
+          "sources": [
+            "https://car-recalls.eu/recall/hyundai-bayon-2021-2022-fuel-pump/",
+            "https://shiftdelete.net/en/hyundai-turkiye-is-recalling-bayon-models"
+          ]
+        },
+        {
+          "title": "eCall (acil çağrı) yazılımı şasi numarasını yanlış işliyor (geri çağırma)",
+          "scope": "kasa",
+          "years": "2020-2021",
+          "severity": "orta",
+          "check": "Şasi no ile kampanya kontrolü.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 0,
+          "cost_independent_tl": [
+            0,
+            0
+          ],
+          "cost_authorized_tl": [
+            0,
+            0
+          ],
+          "cost_basis": "Kampanya, ücretsiz.",
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/hyundai-i20/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Korna aniden çalışmıyor",
+          "scope": "kasa",
+          "years": "tüm BC3",
+          "severity": "düşük",
+          "check": "Birkaç kez korna çal; korna değişim kaydı.",
+          "cost_tl_min": 1000,
+          "cost_tl_max": 6000,
+          "cost_independent_tl": [
+            1000,
+            4000
+          ],
+          "cost_authorized_tl": [
+            2000,
+            6000
+          ],
+          "cost_basis": "tahmin.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/hyundai-i20/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Multimedya/park sensörü yazılım hataları",
+          "scope": "kasa",
+          "years": "tüm BC3",
+          "severity": "düşük",
+          "check": "15 dk ekran, telefon, sensör.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 3000,
+          "cost_independent_tl": [
+            0,
+            3000
+          ],
+          "cost_authorized_tl": [
+            0,
+            3000
+          ],
+          "cost_basis": "Yazılım.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/hyundai-i20/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Kappa 1.4 zincir gergisi / yüksek km'de yağ tüketimi",
+          "scope": "motor",
+          "years": "yüksek km",
+          "severity": "orta",
+          "check": "Soğuk şakırtı; yağ ekleme.",
+          "cost_tl_min": 12000,
+          "cost_tl_max": 50000,
+          "cost_independent_tl": [
+            12000,
+            30000
+          ],
+          "cost_authorized_tl": [
+            30000,
+            50000
+          ],
+          "cost_basis": "tahmin.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/hyundai-i20/kronik-sorunlar"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Yakıt pompası pervanesi (Hyundai 51DT07; Safety Gate 40/2025, SR/03401/25)",
+          "scope": "AB 03.10.2025; dünya geneli 181.726 araç; üretim 01.04.2021-03.12.2022; VIN NLHBN51GAMZ053804 - NLHBR81HANZ251607",
+          "applies": "i20, i20 N, Bayon (İzmit üretimi)",
+          "turkey": "Türkiye'de Ağustos 2025 gönüllü geri çağırma (Bayon için haberleştirildi)",
+          "check": "Hyundai 'Gönüllü Geri Çağırma Sorgulama', yetkili servis (şasi no) ya da e-Devlet 'Otomotiv Gönüllü Geri Çağırma'.",
+          "sources": [
+            "https://car-recalls.eu/recall/hyundai-bayon-2021-2022-fuel-pump/",
+            "https://shiftdelete.net/en/hyundai-turkiye-is-recalling-bayon-models",
+            "https://www.hyundai.com/tr/tr/satis-sonrasi/geri-cagirma-kampanyasi.html",
+            "https://www.turkiye.gov.tr/sanayi-otomotiv-gonullu-geri-cagirma-4581"
+          ]
+        },
+        {
+          "title": "eCall yazılımı",
+          "scope": "araclo (kaynaksız)",
+          "applies": "2020-2021",
+          "turkey": "-",
+          "check": "Şasi no ile sor.",
+          "sources": [
+            "https://www.araclo.com/vehicles/hyundai-i20/kronik-sorunlar"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "Frende P->R ve P->D (soğuk ve sıcak)",
+          "normal": "<=1 sn içinde yumuşak tık; vuruntu/gecikme yok."
+        },
+        {
+          "check": "Hafif gazla 1->6",
+          "normal": "Yumuşak geçiş; 2-3 ve 3-4'te devir fırlaması (flare) yok."
+        },
+        {
+          "check": "60-80 km/s sabit hafif gaz",
+          "normal": "Devir sabit; dalgalanma/titreme yok (tork konvertör kilitleme)."
+        },
+        {
+          "check": "Kickdown",
+          "normal": "~1 sn içinde vites düşer, sarsıntı yok."
+        },
+        {
+          "check": "Beyin taraması (GDS/OBD)",
+          "normal": "Şanzıman kodu yok (özellikle P0741/P0743 TCC, P0711-P0713 yağ sıcaklık sensörü)."
+        },
+        {
+          "check": "Garanti",
+          "normal": "Hyundai bugünkü koşul 5 yıl / 100.000 km, devredilir; servisten şasi ile bitiş tarihi/km teyidi (2020-22 satış koşulu farklı olabilir)."
+        },
+        {
+          "check": "LPG izi",
+          "normal": "Ruhsatta LPG yok; stepne yuvasında tank, ikinci dolum ağzı, LPG anahtarı yok. Varsa ALINMAZ."
+        },
+        {
+          "check": "Kaput/tavan/direk boya ölçümü",
+          "normal": "Kaput orijinal (Kore fabrika boyası ~90-140 µm, düşük güven). Kaput boyalı/rötuşlu = ALINMAZ."
+        },
+        {
+          "check": "Multimedya, kamera, park sensörü 15 dk",
+          "normal": "Donma/yeniden başlama yok."
+        }
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (yetkili, KDV dahil, Eylül 2026)",
+          "interval": "15.000 km / 1 yıl",
+          "cost_tl_min": 12849,
+          "cost_tl_max": 15309,
+          "note": "12.849 / 14.445 / 12.849 / 14.877 / 13.281 / 14.877 / 13.281 / 15.309 TL (15-120 bin km)."
+        },
+        {
+          "item": "Otomatik şanzıman yağı",
+          "interval": "60.000-90.000 km",
+          "cost_tl_min": 5000,
+          "cost_tl_max": 10000,
+          "note": "tahmin."
+        }
+      ],
+      "official_service_prices_tl": {
+        "15000": 12849,
+        "30000": 14445,
+        "45000": 12849,
+        "60000": 14877,
+        "75000": 13281,
+        "90000": 14877,
+        "105000": 13281,
+        "120000": 15309
+      },
+      "seller_questions": [
+        "Şanzıman yağı hiç değişti mi, kaç km'de, fatura var mı?",
+        "Bakım arasında yağ ekleniyor mu? Soğukta motor sesi var mı?",
+        "Araç filo/kiralık/taksi çıkışlı mı, kaçıncı sahibi?",
+        "Hiç LPG takıldı mı ya da söküldü mü? Ruhsatta kayıt var mı?",
+        "Bakımlar yetkili serviste mi yapıldı? Servis kayıtlarını şasi no ile gösterebilir misiniz?",
+        "Yakıt pompası geri çağırması (2021-22 üretim) yapıldı mı?",
+        "Garanti ne zaman bitiyor (tarih + km)?"
+      ],
+      "liquidity": "çok yüksek",
+      "market": {
+        "typical_ask_tl": {
+          "2020": [
+            1050000,
+            1390000
+          ],
+          "2021": [
+            970000,
+            1200000
+          ],
+          "2022": [
+            1050000,
+            1320000
+          ],
+          "2023": [
+            1020000,
+            1300000
+          ]
+        },
+        "typical_ask_basis": "otosor 29.11.2026: 2021 Jump 96 bin km 1.100.000 ve 105 bin 969.900; 2022 Jump 60 bin 1.049.900; 2023 Jump 88 bin 1.165.000. Repo (otonomi): 2023 Jump 87-189 bin 1,02-1,11 M; 2020 1,25-1,39 M.",
+        "tsb_kasko_nov2026_tl": {
+          "2020": [
+            965399,
+            1269115
+          ],
+          "2021": [
+            1039342,
+            1384312
+          ],
+          "2022": [
+            1139490,
+            1297173
+          ],
+          "2023": [
+            1273600,
+            1508181
+          ],
+          "2024": [
+            1291045,
+            1468342
+          ]
+        },
+        "in_band_note": "2021-2023 Jump net bantta (0,97-1,17 M); Style/Elite 2022+ bant kenarı.",
+        "traps": [
+          "Jump = filo, yüksek km.",
+          "1.0 T-GDI DCT ile karışır.",
+          "2021-22 yakıt pompası kampanyası."
+        ],
+        "sources": [
+          "https://www.otosor.com.tr/araclar/otomobil/hyundai-i20",
+          "docs/research/models_shortlist.json",
+          "docs/research/verify_b_segment_suv.json",
+          "TSB Kasım 2026 kasko listesi (dosya 202611R3; ayna: https://www.sigortaninsesi.com/arac/kasko-degeri/hyundai?yil=2022)",
+          "https://www.hyundai.com/tr/tr/satis-sonrasi/hyundai-sahibi-olmak/neden-hyundai-yetkili-servisi/garanti.html"
+        ]
+      },
+      "plan_group": "P2",
+      "suggested_group": "P2",
+      "verdict": "P2 - katılıyorum: bu grubun en iyi fiyat/risk adayı (2021-23 Jump 0,97-1,17 M); garanti kalanına bak.",
+      "disagreement": null
+    },
+    {
+      "key": "hyundai/bayon/bc3/1.4-mpi-at6/2021-2024",
+      "make": "Hyundai",
+      "model": "Bayon (küçük SUV)",
+      "generation": "BC3 tabanlı, İzmit üretimi",
+      "engine": "1.4 MPI 100 PS benzinli (Kappa), zincirli",
+      "gearbox": "6 ileri tork konvertörlü otomatik (TSB 'AT')",
+      "gearbox_type": "torque_converter",
+      "years": "MY2021-2024 (2021'de Jump AT yok)",
+      "valid_model_years": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "fuel": "benzin",
+      "tsb_names": [
+        "BAYON 1.4 MPI JUMP AT (2022-2024)",
+        "BAYON 1.4 MPI STYLE|STYLE DESIGN|ELITE AT (2021-2024)"
+      ],
+      "packages": "Jump (taban/filo), Style, Style Design, Elite.",
+      "not_this": [
+        "2021 Jump AT TSB'de yok -> veri hatası.",
+        "1.0 T-GDI DCT = kuru DCT -> Dikkat; zaten bant dışı (1,40-1,61 M).",
+        "İlan başlığında 1.4 MPI için 'DCT' yazılabilir."
+      ],
+      "issues": [
+        {
+          "title": "Yakıt pompası pervanesi (geri çağırma 51DT07; TR Ağustos 2025)",
+          "scope": "kasa",
+          "years": "01.04.2021-03.12.2022 üretim",
+          "severity": "yüksek",
+          "check": "Şasi no ile kampanya kontrolü.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 25000,
+          "cost_independent_tl": [
+            0,
+            25000
+          ],
+          "cost_authorized_tl": [
+            0,
+            25000
+          ],
+          "cost_basis": "Kampanyada ücretsiz; dışında 10-25 bin (tahmin).",
+          "confidence": "yüksek",
+          "sources": [
+            "https://car-recalls.eu/recall/hyundai-bayon-2021-2022-fuel-pump/",
+            "https://shiftdelete.net/en/hyundai-turkiye-is-recalling-bayon-models"
+          ]
+        },
+        {
+          "title": "BC3 ortak: korna, multimedya/sensör yazılımı",
+          "scope": "kasa",
+          "years": "tümü",
+          "severity": "düşük",
+          "check": "i20 BC3 ile aynı.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 6000,
+          "cost_independent_tl": [
+            0,
+            4000
+          ],
+          "cost_authorized_tl": [
+            0,
+            6000
+          ],
+          "cost_basis": "tahmin.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/hyundai-i20/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Kappa 1.4 zincir gergisi / yağ tüketimi",
+          "scope": "motor",
+          "years": "yüksek km",
+          "severity": "orta",
+          "check": "Soğuk şakırtı; yağ ekleme.",
+          "cost_tl_min": 12000,
+          "cost_tl_max": 50000,
+          "cost_independent_tl": [
+            12000,
+            30000
+          ],
+          "cost_authorized_tl": [
+            30000,
+            50000
+          ],
+          "cost_basis": "tahmin.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/hyundai-i20/kronik-sorunlar"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Yakıt pompası pervanesi (51DT07)",
+          "scope": "AB 03.10.2025; üretim 01.04.2021-03.12.2022",
+          "applies": "Bayon, i20",
+          "turkey": "TR: Hyundai Türkiye Ağustos 2025'te Bayon için ücretsiz değişim başlattı (belirli üretim aralığı)",
+          "check": "Hyundai sorgu sayfası / yetkili servis / e-Devlet.",
+          "sources": [
+            "https://car-recalls.eu/recall/hyundai-bayon-2021-2022-fuel-pump/",
+            "https://shiftdelete.net/en/hyundai-turkiye-is-recalling-bayon-models",
+            "https://www.hyundai.com/tr/tr/satis-sonrasi/geri-cagirma-kampanyasi.html",
+            "https://www.turkiye.gov.tr/sanayi-otomotiv-gonullu-geri-cagirma-4581"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "Frende P->R ve P->D (soğuk ve sıcak)",
+          "normal": "<=1 sn içinde yumuşak tık; vuruntu/gecikme yok."
+        },
+        {
+          "check": "Hafif gazla 1->6",
+          "normal": "Yumuşak geçiş; 2-3 ve 3-4'te devir fırlaması (flare) yok."
+        },
+        {
+          "check": "60-80 km/s sabit hafif gaz",
+          "normal": "Devir sabit; dalgalanma/titreme yok (tork konvertör kilitleme)."
+        },
+        {
+          "check": "Kickdown",
+          "normal": "~1 sn içinde vites düşer, sarsıntı yok."
+        },
+        {
+          "check": "Beyin taraması (GDS/OBD)",
+          "normal": "Şanzıman kodu yok (özellikle P0741/P0743 TCC, P0711-P0713 yağ sıcaklık sensörü)."
+        },
+        {
+          "check": "Garanti",
+          "normal": "5 yıl / 100.000 km (bugünkü koşul, devredilir) - kalan süreyi servisten teyit et."
+        },
+        {
+          "check": "LPG izi",
+          "normal": "Ruhsatta LPG yok; stepne yuvasında tank, ikinci dolum ağzı, LPG anahtarı yok. Varsa ALINMAZ."
+        },
+        {
+          "check": "Kaput/tavan/direk boya ölçümü",
+          "normal": "Kaput orijinal (Kore fabrika boyası ~90-140 µm, düşük güven). Kaput boyalı/rötuşlu = ALINMAZ."
+        }
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (yetkili, KDV dahil, Eylül 2026)",
+          "interval": "15.000 km / 1 yıl",
+          "cost_tl_min": 12849,
+          "cost_tl_max": 15309,
+          "note": "i20 BC3 ile aynı satır."
+        },
+        {
+          "item": "Otomatik şanzıman yağı",
+          "interval": "60.000-90.000 km",
+          "cost_tl_min": 5000,
+          "cost_tl_max": 10000,
+          "note": "tahmin."
+        }
+      ],
+      "official_service_prices_tl": {
+        "15000": 12849,
+        "30000": 14445,
+        "45000": 12849,
+        "60000": 14877,
+        "75000": 13281,
+        "90000": 14877,
+        "105000": 13281,
+        "120000": 15309
+      },
+      "seller_questions": [
+        "Şanzıman yağı hiç değişti mi, kaç km'de, fatura var mı?",
+        "Bakım arasında yağ ekleniyor mu? Soğukta motor sesi var mı?",
+        "Araç filo/kiralık/taksi çıkışlı mı, kaçıncı sahibi?",
+        "Hiç LPG takıldı mı ya da söküldü mü? Ruhsatta kayıt var mı?",
+        "Bakımlar yetkili serviste mi yapıldı? Servis kayıtlarını şasi no ile gösterebilir misiniz?",
+        "Yakıt pompası kampanyası yapıldı mı?",
+        "Garanti bitiş tarihi ve km?"
+      ],
+      "liquidity": "yüksek",
+      "market": {
+        "typical_ask_tl": {
+          "2021": [
+            1300000,
+            1380000
+          ],
+          "2022": [
+            1195000,
+            1480000
+          ],
+          "2023": [
+            1205000,
+            1480000
+          ]
+        },
+        "typical_ask_basis": "otosor 29.11.2026: 2022 Jump 147,5 bin km 1.195.000; 2021 Style 55,8 bin 1.335.000; 2023 Jump 59,9 bin 1.394.750; Style/Elite 1,48-1,58 M. Repo (otonomi): 2023 Jump 89 bin 1,205 M.",
+        "tsb_kasko_nov2026_tl": {
+          "2021": [
+            1319675,
+            1436184
+          ],
+          "2022": [
+            1246995,
+            1507288
+          ],
+          "2023": [
+            1293399,
+            1488295
+          ],
+          "2024": [
+            1302948,
+            1499280
+          ]
+        },
+        "in_band_note": "Yalnız yüksek km'li Jump (ve ucuz Style) bantta; 1,15 M için %4-15 pazarlık.",
+        "traps": [
+          "'DCT' yazan 1.4 MPI ilanlar.",
+          "1.0 T-GDI DCT ile karışır."
+        ],
+        "sources": [
+          "https://www.otosor.com.tr/araclar/suv-and-pick-up/hyundai-bayon",
+          "docs/research/models_shortlist.json",
+          "docs/research/verify_b_segment_suv.json",
+          "TSB Kasım 2026 kasko listesi (dosya 202611R3; ayna: https://www.sigortaninsesi.com/arac/kasko-degeri/hyundai?yil=2023)"
+        ]
+      },
+      "plan_group": "P2",
+      "suggested_group": "P2",
+      "verdict": "P2 - katılıyorum: i20 BC3 mekaniği; bütçeye ancak yüksek km'li Jump girer.",
+      "disagreement": null
+    },
+    {
+      "key": "kia/stonic/yb/1.4-mpi-at/2018-2024",
+      "make": "Kia",
+      "model": "Stonic (küçük SUV)",
+      "generation": "YB tabanlı (Rio ile ortak)",
+      "engine": "1.4 MPI/DPI 100 PS benzinli (Kappa), zincirli",
+      "gearbox": "Tork konvertörlü otomatik (TSB 'OV'; 2021-23 Prestige 'AT'). Vites sayısı teyit edilemedi.",
+      "gearbox_type": "torque_converter",
+      "years": "MY2018-2024 (bant içi pratikte 2018-2023)",
+      "valid_model_years": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "fuel": "benzin",
+      "tsb_names": [
+        "STONIC COOL|ELEGANCE|ELEGANCE DESIGN PAKET|ELEGANCE KONFOR|BUSINESS 1.4 100 OV",
+        "STONIC PRESTIGE 1.4 100 AT (2021-2023)"
+      ],
+      "packages": "Cool (en yaygın), Elegance, Design Paket, Konfor, Business, Prestige.",
+      "not_this": [
+        "1.0 T-GDI 100/120 DCT = kuru DCT -> Dikkat.",
+        "1.25/1.2 MPI = manuel.",
+        "'1.4 DPI' (otosor yazımı) = aynı 1.4 benzinli.",
+        "TSB '2022 STONIC ELEGANCE KONFOR 1.0 100 AT' tuhaf satır -> DCT olabilir, teyit."
+      ],
+      "issues": [
+        {
+          "title": "Kappa 1.4: zincir gergisi aşınması, yüksek km'de yağ tüketimi",
+          "scope": "motor",
+          "years": "yüksek km",
+          "severity": "orta",
+          "check": "Soğuk şakırtı; yağ ekleme geçmişi.",
+          "cost_tl_min": 12000,
+          "cost_tl_max": 50000,
+          "cost_independent_tl": [
+            12000,
+            30000
+          ],
+          "cost_authorized_tl": [
+            30000,
+            50000
+          ],
+          "cost_basis": "i20 ile aynı motor ailesi; tahmin.",
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/hyundai-i20/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Bilinen kronik şanzıman/kasa sorunu az",
+          "scope": "varyant",
+          "years": "tümü",
+          "severity": "düşük",
+          "check": "Standart otomatik testi.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_independent_tl": null,
+          "cost_authorized_tl": null,
+          "cost_basis": "-",
+          "confidence": "orta",
+          "sources": [
+            "docs/research/b_segment_suv.json"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Bilinen geri çağırma bulunamadı",
+          "scope": "Avusturya HECU kampanya listelerinde Stonic yok",
+          "applies": "-",
+          "turkey": "-",
+          "check": "aksiyonsorgulama.kia.com.tr ile şasi kontrolü.",
+          "sources": [
+            "https://www.oeamtc.at/rueckrufaktionen/kia-probleme-mit-der-steuereinheit-des-bremssystems-hecu-77871825",
+            "https://www.kia.com/tr/kia-sahipleri/garanti-ve-geri-cagirma/geri-cagirmalar.html"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "Frende P->R ve P->D (soğuk ve sıcak)",
+          "normal": "<=1 sn içinde yumuşak tık; vuruntu/gecikme yok."
+        },
+        {
+          "check": "Hafif gazla 1->6",
+          "normal": "Yumuşak geçiş; 2-3 ve 3-4'te devir fırlaması (flare) yok."
+        },
+        {
+          "check": "60-80 km/s sabit hafif gaz",
+          "normal": "Devir sabit; dalgalanma/titreme yok (tork konvertör kilitleme)."
+        },
+        {
+          "check": "Kickdown",
+          "normal": "~1 sn içinde vites düşer, sarsıntı yok."
+        },
+        {
+          "check": "Beyin taraması (GDS/OBD)",
+          "normal": "Şanzıman kodu yok (özellikle P0741/P0743 TCC, P0711-P0713 yağ sıcaklık sensörü)."
+        },
+        {
+          "check": "Garanti",
+          "normal": "Kia 5 yıl / 150.000 km, devredilir (kavrama balatası vb. hariç) - 2022 araçta sürebilir; servisten teyit."
+        },
+        {
+          "check": "LPG izi",
+          "normal": "Ruhsatta LPG yok; stepne yuvasında tank, ikinci dolum ağzı, LPG anahtarı yok. Varsa ALINMAZ."
+        },
+        {
+          "check": "Kaput/tavan/direk boya ölçümü",
+          "normal": "Kaput orijinal (Kore fabrika boyası ~90-140 µm, düşük güven). Kaput boyalı/rötuşlu = ALINMAZ."
+        }
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (Kia tavsiye, KDV dahil, Kasım 2026)",
+          "interval": "15.000 km / 1 yıl",
+          "cost_tl_min": 18117,
+          "cost_tl_max": 36535,
+          "note": "18.117 / 20.457 / 18.117 / 29.514 / 18.117 / 20.457 / 18.117 / 29.514 / 18.117 / 36.535 TL (15-150 bin km)."
+        },
+        {
+          "item": "Otomatik şanzıman yağı",
+          "interval": "60.000-90.000 km",
+          "cost_tl_min": 5000,
+          "cost_tl_max": 10000,
+          "note": "tahmin."
+        }
+      ],
+      "official_service_prices_tl": {
+        "15000": 18117,
+        "30000": 20457,
+        "45000": 18117,
+        "60000": 29514,
+        "75000": 18117,
+        "90000": 20457,
+        "105000": 18117,
+        "120000": 29514,
+        "135000": 18117,
+        "150000": 36535
+      },
+      "seller_questions": [
+        "Şanzıman yağı hiç değişti mi, kaç km'de, fatura var mı?",
+        "Bakım arasında yağ ekleniyor mu? Soğukta motor sesi var mı?",
+        "Araç filo/kiralık/taksi çıkışlı mı, kaçıncı sahibi?",
+        "Hiç LPG takıldı mı ya da söküldü mü? Ruhsatta kayıt var mı?",
+        "Bakımlar yetkili serviste mi yapıldı? Servis kayıtlarını şasi no ile gösterebilir misiniz?",
+        "Garanti devam ediyor mu?",
+        "Kaputta boya/rötuş var mı?"
+      ],
+      "liquidity": "orta",
+      "market": {
+        "typical_ask_tl": {
+          "2019": [
+            1150000,
+            1300000
+          ],
+          "2020": [
+            1200000,
+            1340000
+          ],
+          "2021": [
+            1250000,
+            1350000
+          ],
+          "2022": [
+            1225000,
+            1400000
+          ],
+          "2023": [
+            1300000,
+            1400000
+          ]
+        },
+        "typical_ask_basis": "otosor 29.11.2026: 2020 Cool 98 bin km 1.229.000; 2022 Cool 128 bin 1.299.000, 52,8 bin 1.345.000, 59 bin 1.400.000; 2023 Cool 50 bin 1.329.950. Repo (otonomi): 2020 60-71 bin 1,249-1,335 M; 2022 50 bin 1,225 M.",
+        "tsb_kasko_nov2026_tl": {
+          "2018": [
+            933376,
+            1183904
+          ],
+          "2019": [
+            1001656,
+            1233961
+          ],
+          "2020": [
+            1140585,
+            1304954
+          ],
+          "2021": [
+            1163862,
+            1448741
+          ],
+          "2022": [
+            1187615,
+            1499671
+          ]
+        },
+        "in_band_note": "İlanlar 1,23-1,40 M; 1,15 M için %7-15 pazarlık gerekir.",
+        "traps": [
+          "1.0 T-GDI DCT ile karışır.",
+          "'1.4 DPI' adı."
+        ],
+        "sources": [
+          "https://www.otosor.com.tr/araclar/suv-and-pick-up/kia-stonic",
+          "docs/research/models_shortlist.json",
+          "TSB Kasım 2026 kasko listesi (dosya 202611R3; ayna: https://www.sigortaninsesi.com/arac/kasko-degeri/kia?yil=2020)",
+          "https://www.kia.com/tr/kia-sahipleri/garanti-ve-geri-cagirma/kia-garantisi.html",
+          "https://en.wikipedia.org/wiki/Kia_Stonic"
+        ]
+      },
+      "plan_group": "P2",
+      "suggested_group": "P2",
+      "verdict": "P2 - katılıyorum: basit ve sağlam; ilanlar bandın üst yarısında.",
+      "disagreement": null
+    },
+    {
+      "key": "kia/sportage/sl/1.6-gdi-at6/2013-2015",
+      "make": "Kia",
+      "model": "Sportage",
+      "generation": "SL (3. nesil) makyajlı",
+      "engine": "1.6 GDI 135 PS benzinli, direkt enjeksiyon (Gamma), zincirli",
+      "gearbox": "6 ileri tork konvertörlü otomatik (TSB 'OV')",
+      "gearbox_type": "torque_converter",
+      "years": "MY2013-2015",
+      "valid_model_years": [
+        2013,
+        2014,
+        2015
+      ],
+      "fuel": "benzin",
+      "tsb_names": [
+        "SPORTAGE 1.6 (135) PLUS OV (2013; 'GDI' yazmaz)",
+        "SPORTAGE 1.6 135 COMFORT OV (2014-2015)",
+        "SPORTAGE 1.6 GDI 135 CONCEPT PLUS OV / PREMIUM OV (2014-2015)"
+      ],
+      "packages": "Comfort, Concept Plus, Premium.",
+      "not_this": [
+        "2.0 CRDi OV = dizel, yaşlı/bant dışı.",
+        "1.7 CRDi = manuel."
+      ],
+      "issues": [
+        {
+          "title": "Silindir çizilmesi -> yağ tüketimi (GDI)",
+          "scope": "motor",
+          "years": "70 bin km+",
+          "severity": "yüksek",
+          "check": "Yağ ekleme geçmişi; soğukta vuruntu; egzozda yağlı is; endoskop/kompresyon.",
+          "cost_tl_min": 100000,
+          "cost_tl_max": 320000,
+          "cost_independent_tl": [
+            100000,
+            200000
+          ],
+          "cost_authorized_tl": [
+            200000,
+            320000
+          ],
+          "cost_basis": "2024 forum anekdotu (usta 60-80 bin, yetkili 150-200 bin TL) x~1,6 (2024 ortası -> Kasım 2026 TÜFE varsayımı). Çıkma motor alternatifi 80-180 bin (tahmin).",
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/kia-sportage/sl-makyajli/1-6-gdi/kronik-sorunlar",
+            "https://www.r10.net/off-topic/4134223-araba-bozuldu-tavsiyeleriniz-lazim.html"
+          ]
+        },
+        {
+          "title": "Emme supabı karbon birikimi",
+          "scope": "motor",
+          "years": "80-150 bin km",
+          "severity": "orta",
+          "check": "Rölantide titreme, tekleme, güç kaybı.",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 25000,
+          "cost_independent_tl": [
+            6000,
+            15000
+          ],
+          "cost_authorized_tl": [
+            15000,
+            25000
+          ],
+          "cost_basis": "Kimyasal/ceviz kabuğu temizliği (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/kia-sportage/sl-makyajli/1-6-gdi/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Yüksek basınç yakıt pompası / enjektör arızası",
+          "scope": "motor",
+          "years": "80-150 bin km",
+          "severity": "orta",
+          "check": "Zor çalışma, tekleme, arıza lambası.",
+          "cost_tl_min": 15000,
+          "cost_tl_max": 60000,
+          "cost_independent_tl": [
+            15000,
+            35000
+          ],
+          "cost_authorized_tl": [
+            25000,
+            60000
+          ],
+          "cost_basis": "Pompa ya da enjektör seti (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/kia-sportage/sl-makyajli/1-6-gdi/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Külbütör kapak contası sızıntısı",
+          "scope": "motor",
+          "years": "tümü",
+          "severity": "düşük",
+          "check": "Kapak kenarında yağ, sıcak motorda yanık yağ kokusu.",
+          "cost_tl_min": 3000,
+          "cost_tl_max": 10000,
+          "cost_independent_tl": [
+            3000,
+            7000
+          ],
+          "cost_authorized_tl": [
+            6000,
+            10000
+          ],
+          "cost_basis": "tahmin.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/kia-sportage/sl-makyajli/1-6-gdi/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "HECU (ABS/ESP) kısa devre -> motor bölmesinde yangın riski (geri çağırma)",
+          "scope": "kasa",
+          "years": "2010-2016 üretim",
+          "severity": "yüksek",
+          "check": "Şasi no ile kampanya; ABS lambası, yanık kokusu.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 70000,
+          "cost_independent_tl": [
+            0,
+            70000
+          ],
+          "cost_authorized_tl": [
+            0,
+            70000
+          ],
+          "cost_basis": "Kampanyada ücretsiz (sigorta değişimi); kampanya dışı modül 25-70 bin (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.oeamtc.at/rueckrufaktionen/kia-austausch-der-hecu-sicherung-78841201",
+            "https://www.oeamtc.at/rueckrufaktionen/kia-probleme-mit-der-steuereinheit-des-bremssystems-hecu-77871825",
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=kia&model=sportage&modelYear=2015",
+            "https://www.araclo.com/vehicles/kia-sportage/sl-makyajli/1-6-gdi/kronik-sorunlar"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "HECU sigortası değişimi (fren hidroliği sızıp devreyi kısa devre ediyor)",
+          "scope": "AB (ÖAMTC 2025): Sportage SLe üretim 12.03.2010-24.01.2014",
+          "applies": "2013 ve 2014 başı üretim",
+          "turkey": "TR kapsamı bilinmiyor",
+          "check": "aksiyonsorgulama.kia.com.tr / yetkili servis (şasi no).",
+          "sources": [
+            "https://www.oeamtc.at/rueckrufaktionen/kia-austausch-der-hecu-sicherung-78841201",
+            "https://www.oeamtc.at/rueckrufaktionen/kia-probleme-mit-der-steuereinheit-des-bremssystems-hecu-77871825",
+            "https://www.kia.com/tr/kia-sahipleri/garanti-ve-geri-cagirma/geri-cagirmalar.html"
+          ]
+        },
+        {
+          "title": "HECU kısa devre (yangın)",
+          "scope": "ABD 22V051000: 2014-2016 Sportage",
+          "applies": "2014-2015",
+          "turkey": "TR kapsamı bilinmiyor",
+          "check": "Şasi no ile sor.",
+          "sources": [
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=kia&model=sportage&modelYear=2014"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "Soğuk çalıştırma (motor gece soğumuş olmalı)",
+          "normal": "İlk 30-60 sn metalik vuruntu/şakırtı yok; mavi duman yok."
+        },
+        {
+          "check": "Egzoz ucu ve yağ çubuğu",
+          "normal": "Egzozda ıslak/yağlı is yok; son bakımdan beri yağ seviyesi belirgin düşmemiş (>=0,5 L/1.000 km şüpheli)."
+        },
+        {
+          "check": "Kompresyon testi ya da endoskop (şüphede)",
+          "normal": "Silindirler arası fark <=%10; endoskopta silindir duvarında dikey çizik yok."
+        },
+        {
+          "check": "Rölanti ve hafif yük",
+          "normal": "Titreme/tekleme yok (emme supabı karbonu ya da enjektör)."
+        },
+        {
+          "check": "Frende P->R ve P->D (soğuk ve sıcak)",
+          "normal": "<=1 sn içinde yumuşak tık; vuruntu/gecikme yok."
+        },
+        {
+          "check": "Hafif gazla 1->6",
+          "normal": "Yumuşak geçiş; 2-3 ve 3-4'te devir fırlaması (flare) yok."
+        },
+        {
+          "check": "60-80 km/s sabit hafif gaz",
+          "normal": "Devir sabit; dalgalanma/titreme yok (tork konvertör kilitleme)."
+        },
+        {
+          "check": "Kickdown",
+          "normal": "~1 sn içinde vites düşer, sarsıntı yok."
+        },
+        {
+          "check": "LPG izi",
+          "normal": "Ruhsatta LPG yok; stepne yuvasında tank, ikinci dolum ağzı, LPG anahtarı yok. Varsa ALINMAZ."
+        },
+        {
+          "check": "Kaput/tavan/direk boya ölçümü",
+          "normal": "Kaput orijinal (Kore fabrika boyası ~90-140 µm, düşük güven). Kaput boyalı/rötuşlu = ALINMAZ."
+        }
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (Kia tavsiye, KDV dahil, Kasım 2026)",
+          "interval": "15.000 km / 1 yıl",
+          "cost_tl_min": 19940,
+          "cost_tl_max": 35352,
+          "note": "19.940 / 20.792 / 20.312 / 26.394 / 19.940 / 21.536 / 19.940 / 26.394 / 20.312 / 35.352 TL (15-150 bin km)."
+        },
+        {
+          "item": "Otomatik şanzıman yağı",
+          "interval": "60.000-90.000 km",
+          "cost_tl_min": 5000,
+          "cost_tl_max": 12000,
+          "note": "tahmin."
+        },
+        {
+          "item": "Karbon temizliği (GDI)",
+          "interval": "ihtiyaca göre 80-150 bin km",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 25000,
+          "note": "tahmin."
+        }
+      ],
+      "official_service_prices_tl": {
+        "15000": 19940,
+        "30000": 20792,
+        "45000": 20312,
+        "60000": 26394,
+        "75000": 19940,
+        "90000": 21536,
+        "105000": 19940,
+        "120000": 26394,
+        "135000": 20312,
+        "150000": 35352
+      },
+      "seller_questions": [
+        "Son bakımdan beri kaç litre yağ eklendi?",
+        "Motor açıldı mı, silindir/piston işlemi oldu mu?",
+        "Enjektör ya da yüksek basınç pompası değişti mi?",
+        "Karbon temizliği yapıldı mı?",
+        "ABS/HECU geri çağırma işlemi yapıldı mı?",
+        "Şanzıman yağı hiç değişti mi?",
+        "Kaputta boya/rötuş, LPG var mı?"
+      ],
+      "liquidity": "yüksek",
+      "market": {
+        "typical_ask_tl": {
+          "2013": [
+            950000,
+            1150000
+          ],
+          "2014": [
+            965000,
+            1250000
+          ],
+          "2015": [
+            1050000,
+            1250000
+          ]
+        },
+        "typical_ask_basis": "otosor 29.11.2026: 2014 Concept Plus 231 bin km 965.000; Premium 188,5 bin 1.210.000; Premium 78 bin 1.249.999; Concept Plus 126 bin 1.248.750. Repo (otonomi): SL 0,91-1,24 M.",
+        "tsb_kasko_nov2026_tl": {
+          "2013": [
+            993043,
+            993043
+          ],
+          "2014": [
+            951805,
+            1087055
+          ],
+          "2015": [
+            996598,
+            1113785
+          ]
+        },
+        "in_band_note": "Bantta bol; ama 11-13 yaş ve 125-230 bin km.",
+        "traps": [
+          "GDI'ye LPG riskli (zaten ALINMAZ).",
+          "Yaşlı SUV'de alt takım/rot-balans."
+        ],
+        "sources": [
+          "https://www.otosor.com.tr/araclar/suv-and-pick-up/kia-sportage",
+          "docs/research/models_shortlist.json",
+          "TSB Kasım 2026 kasko listesi (dosya 202611R3; ayna: https://www.sigortaninsesi.com/arac/kasko-degeri/kia?yil=2014)"
+        ]
+      },
+      "plan_group": "P2",
+      "suggested_group": "Dikkat",
+      "verdict": "P2 yalnız yağ tüketimi kanıtla temizse (endoskop/kompresyon + bakım kaydı); aksi halde Dikkat.",
+      "disagreement": "Kısmi: 11-13 yaş + GDI yağ tüketimi/karbon/pompa riskleri (araclo) ve bant içi ilanların 125-231 bin km olması nedeniyle Dikkat'e yakın."
+    },
+    {
+      "key": "kia/sportage/ql/1.6-gdi-at6/2016-2018",
+      "make": "Kia",
+      "model": "Sportage",
+      "generation": "QL (4. nesil), makyaj 2018",
+      "engine": "1.6 GDI 132 PS benzinli (Gamma), zincirli",
+      "gearbox": "6 ileri tork konvertörlü otomatik (TSB 'OV')",
+      "gearbox_type": "torque_converter",
+      "years": "MY2016-2018",
+      "valid_model_years": [
+        2016,
+        2017,
+        2018
+      ],
+      "fuel": "benzin",
+      "tsb_names": [
+        "SPORTAGE COMFORT|CONCEPT|CONCEPT PLUS|PREMIUM 1.6 (132) OV (2016-2017)",
+        "SPORTAGE COOL|ELEGANCE|PRESTIGE 1.6 132 OV (2018)"
+      ],
+      "packages": "Comfort, Concept (Plus), Premium; 2018 Cool, Elegance, Prestige.",
+      "not_this": [
+        "'1.6 (177) DCT' / 'TURBO' = T-GDI kuru DCT -> Dikkat.",
+        "1.6 CRDi DCT (2018-2021) -> Dikkat ve bant dışı.",
+        "'SPORTAGE COOL 1.6 132' (2018-2021, OV yok) = manuel."
+      ],
+      "issues": [
+        {
+          "title": "GDI: silindir aşınması -> yağ tüketimi",
+          "scope": "motor",
+          "years": "70 bin km+",
+          "severity": "yüksek",
+          "check": "Yağ ekleme geçmişi, soğuk vuruntu, endoskop.",
+          "cost_tl_min": 100000,
+          "cost_tl_max": 320000,
+          "cost_independent_tl": [
+            100000,
+            200000
+          ],
+          "cost_authorized_tl": [
+            200000,
+            320000
+          ],
+          "cost_basis": "2024 forum anekdotu (usta 60-80 bin, yetkili 150-200 bin TL) x~1,6 (2024 ortası -> Kasım 2026 TÜFE varsayımı). Çıkma motor alternatifi 80-180 bin (tahmin).",
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/kia-sportage/ql/kronik-sorunlar",
+            "https://www.r10.net/off-topic/4134223-araba-bozuldu-tavsiyeleriniz-lazim.html"
+          ]
+        },
+        {
+          "title": "GDI: emme supabı karbonu; yüksek basınç pompası/enjektör",
+          "scope": "motor",
+          "years": "80-150 bin km",
+          "severity": "orta",
+          "check": "Rölanti titremesi, tekleme.",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 60000,
+          "cost_independent_tl": [
+            6000,
+            35000
+          ],
+          "cost_authorized_tl": [
+            15000,
+            60000
+          ],
+          "cost_basis": "Karbon temizliği 6-25 bin; pompa/enjektör 15-60 bin (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/kia-sportage/ql/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "ABS/ESP (HECU) modülü kısa devre -> yangın riski (geri çağırma)",
+          "scope": "kasa",
+          "years": "2016-2018",
+          "severity": "yüksek",
+          "check": "Şasi no ile kampanya kontrolü.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 70000,
+          "cost_independent_tl": [
+            0,
+            70000
+          ],
+          "cost_authorized_tl": [
+            0,
+            70000
+          ],
+          "cost_basis": "Kampanyada ücretsiz; dışında 25-70 bin (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/kia-sportage/ql/kronik-sorunlar",
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=kia&model=sportage&modelYear=2017"
+          ]
+        },
+        {
+          "title": "Ek ısıtıcı aşırı ısınma -> yangın riski (geri çağırma; klima yazılımı + soket kontrolü)",
+          "scope": "kasa",
+          "years": "2016-2018",
+          "severity": "yüksek",
+          "check": "Şasi no ile kampanya kontrolü.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 0,
+          "cost_independent_tl": [
+            0,
+            0
+          ],
+          "cost_authorized_tl": [
+            0,
+            0
+          ],
+          "cost_basis": "Kampanya.",
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/kia-sportage/ql/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Klima zayıf/aralıklı soğutma; multimedya donması; kapı/torpido tıkırtısı",
+          "scope": "kasa",
+          "years": "2016-2017",
+          "severity": "düşük",
+          "check": "Klima 15 dk; ekran 15 dk; bozuk yolda dinle.",
+          "cost_tl_min": 2000,
+          "cost_tl_max": 40000,
+          "cost_independent_tl": [
+            2000,
+            20000
+          ],
+          "cost_authorized_tl": [
+            5000,
+            40000
+          ],
+          "cost_basis": "tahmin.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/kia-sportage/ql/kronik-sorunlar"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "HECU kısa devre (sigorta + yazılım)",
+          "scope": "ABD 21V137000: 2017-2021 Sportage; araclo: 2016-2018 ABS/ESP geri çağırması",
+          "applies": "2016-2018",
+          "turkey": "TR kapsamı bilinmiyor",
+          "check": "aksiyonsorgulama.kia.com.tr / yetkili servis.",
+          "sources": [
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=kia&model=sportage&modelYear=2017",
+            "https://www.araclo.com/vehicles/kia-sportage/ql/kronik-sorunlar",
+            "https://www.kia.com/tr/kia-sahipleri/garanti-ve-geri-cagirma/geri-cagirmalar.html"
+          ]
+        },
+        {
+          "title": "Ek ısıtıcı aşırı ısınma",
+          "scope": "araclo (kaynaksız)",
+          "applies": "2016-2018",
+          "turkey": "-",
+          "check": "Şasi no ile sor.",
+          "sources": [
+            "https://www.araclo.com/vehicles/kia-sportage/ql/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Çeki demiri kablo modülü kısa devre (aksesuar)",
+          "scope": "ABD 22V703000: 2017-2022 Sportage",
+          "applies": "çeki demirli araçlar",
+          "turkey": "TR kapsamı bilinmiyor",
+          "check": "Şasi no ile sor.",
+          "sources": [
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=kia&model=sportage&modelYear=2018"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "Soğuk çalıştırma (motor gece soğumuş olmalı)",
+          "normal": "İlk 30-60 sn metalik vuruntu/şakırtı yok; mavi duman yok."
+        },
+        {
+          "check": "Egzoz ucu ve yağ çubuğu",
+          "normal": "Egzozda ıslak/yağlı is yok; son bakımdan beri yağ seviyesi belirgin düşmemiş (>=0,5 L/1.000 km şüpheli)."
+        },
+        {
+          "check": "Kompresyon testi ya da endoskop (şüphede)",
+          "normal": "Silindirler arası fark <=%10; endoskopta silindir duvarında dikey çizik yok."
+        },
+        {
+          "check": "Rölanti ve hafif yük",
+          "normal": "Titreme/tekleme yok (emme supabı karbonu ya da enjektör)."
+        },
+        {
+          "check": "Frende P->R ve P->D (soğuk ve sıcak)",
+          "normal": "<=1 sn içinde yumuşak tık; vuruntu/gecikme yok."
+        },
+        {
+          "check": "Hafif gazla 1->6",
+          "normal": "Yumuşak geçiş; 2-3 ve 3-4'te devir fırlaması (flare) yok."
+        },
+        {
+          "check": "60-80 km/s sabit hafif gaz",
+          "normal": "Devir sabit; dalgalanma/titreme yok (tork konvertör kilitleme)."
+        },
+        {
+          "check": "Kickdown",
+          "normal": "~1 sn içinde vites düşer, sarsıntı yok."
+        },
+        {
+          "check": "LPG izi",
+          "normal": "Ruhsatta LPG yok; stepne yuvasında tank, ikinci dolum ağzı, LPG anahtarı yok. Varsa ALINMAZ."
+        },
+        {
+          "check": "Kaput/tavan/direk boya ölçümü",
+          "normal": "Kaput orijinal (Kore fabrika boyası ~90-140 µm, düşük güven). Kaput boyalı/rötuşlu = ALINMAZ."
+        },
+        {
+          "check": "Klima 10 dk en soğuk",
+          "normal": "Kompresör düzenli devreye girer; çıkış havası ~5-8°C."
+        }
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (Kia tavsiye, KDV dahil, Kasım 2026)",
+          "interval": "15.000 km / 1 yıl",
+          "cost_tl_min": 18234,
+          "cost_tl_max": 34762,
+          "note": "18.234 / 20.574 / 18.234 / 28.725 / 18.234 / 20.574 / 18.234 / 28.725 / 18.234 / 34.762 TL (15-150 bin km)."
+        },
+        {
+          "item": "Otomatik şanzıman yağı",
+          "interval": "60.000-90.000 km",
+          "cost_tl_min": 5000,
+          "cost_tl_max": 12000,
+          "note": "tahmin."
+        },
+        {
+          "item": "Karbon temizliği (GDI)",
+          "interval": "ihtiyaca göre 80-150 bin km",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 25000,
+          "note": "tahmin."
+        }
+      ],
+      "official_service_prices_tl": {
+        "15000": 18234,
+        "30000": 20574,
+        "45000": 18234,
+        "60000": 28725,
+        "75000": 18234,
+        "90000": 20574,
+        "105000": 18234,
+        "120000": 28725,
+        "135000": 18234,
+        "150000": 34762
+      },
+      "seller_questions": [
+        "Son bakımdan beri yağ eklendi mi, kaç litre?",
+        "HECU/ABS ve ek ısıtıcı geri çağırmaları yapıldı mı?",
+        "Enjektör/pompa/karbon temizliği oldu mu?",
+        "Şanzıman yağı değişti mi?",
+        "Filo/kiralık geçmişi var mı?",
+        "Kaputta boya/rötuş, LPG var mı?"
+      ],
+      "liquidity": "yüksek",
+      "market": {
+        "typical_ask_tl": {
+          "2016": [
+            1250000,
+            1400000
+          ],
+          "2017": [
+            1260000,
+            1420000
+          ],
+          "2018": [
+            1300000,
+            1480000
+          ]
+        },
+        "typical_ask_basis": "otosor 29.11.2026: 2016 Concept Plus 137 bin km 1.385.750; 2017 Concept Plus 210 bin 1.259.750. 2018 TSB'den tahmin.",
+        "tsb_kasko_nov2026_tl": {
+          "2016": [
+            1216168,
+            1308660
+          ],
+          "2017": [
+            1233488,
+            1344415
+          ],
+          "2018": [
+            1281588,
+            1479563
+          ]
+        },
+        "in_band_note": "Bant kenarı; ancak yüksek km'li 2016-2017 bantta.",
+        "traps": [
+          "T-GDI DCT ve CRDi DCT ile karışır.",
+          "2018+ 'COOL 1.6 132' manuel."
+        ],
+        "sources": [
+          "https://www.otosor.com.tr/araclar/suv-and-pick-up/kia-sportage",
+          "TSB Kasım 2026 kasko listesi (dosya 202611R3; ayna: https://www.sigortaninsesi.com/arac/kasko-degeri/kia?yil=2017)"
+        ]
+      },
+      "plan_group": "P2",
+      "suggested_group": "P2",
+      "verdict": "P2 - katılıyorum (bant kenarı); GDI yağ tüketimi kontrolü şart.",
+      "disagreement": null
+    },
+    {
+      "key": "kia/sportage/ql/1.6-t-gdi-dct7/2015-2018",
+      "make": "Kia",
+      "model": "Sportage",
+      "generation": "QL (4. nesil)",
+      "engine": "1.6 T-GDI 177 PS turbo benzinli (Gamma)",
+      "gearbox": "7 ileri kuru çift kavramalı (DCT) + çift kütleli volan",
+      "gearbox_type": "dct_dry",
+      "years": "MY2015-2018 (çoğu 4x4 GT-Line)",
+      "valid_model_years": [
+        2015,
+        2016,
+        2017,
+        2018
+      ],
+      "fuel": "benzin",
+      "tsb_names": [
+        "SPORTAGE GT-LINE EXCLUSIVE|PRESTIGE 1.6 (177) DCT (2015-2017)",
+        "SPORTAGE PREMIUM 1.6 (177) DCT (2017)",
+        "SPORTAGE PRESTIGE TURBO 1.6 177 DCT (2018)"
+      ],
+      "packages": "GT-Line Exclusive / Prestige, Premium, Prestige Turbo.",
+      "not_this": [
+        "1.6 GDI 132 OV (6AT) ayrı varyant -> P2."
+      ],
+      "issues": [
+        {
+          "title": "Kuru DCT kavrama titremesi/aşınması (trafikte), gecikmeli kalkış",
+          "scope": "şanzıman",
+          "years": "şehirde 100-180 bin km",
+          "severity": "yüksek",
+          "check": "Trafikten sonra yokuşta 1. ve R kalkış; GDS kavrama aşınma/temas noktası; TCU güncellemesi.",
+          "cost_tl_min": 45000,
+          "cost_tl_max": 140000,
+          "cost_independent_tl": [
+            45000,
+            80000
+          ],
+          "cost_authorized_tl": [
+            90000,
+            140000
+          ],
+          "cost_basis": "TR'de bulunan tek kuru 7 ileri kavrama kiti fiyatı: LuK (VW DQ200) 24-30 bin TL (idefix). Hyundai/Kia kiti 30-55 bin varsayıldı; + özel işçilik 11-17 bin (eleman.net 'debriyaj seti' 10-15 bin x1,1) ya da yetkili 6-8 saat x 4.320 TL; gerekirse çift kütleli volan +15-35 bin. Repo: DQ200 kavrama 2026 servis teklifleri 18-65 bin (c_d_segment.json) ile tutarlı. Tahmin.",
+          "confidence": "düşük",
+          "sources": [
+            "https://gearsmagazine.com/magazine/the-d7gf1-and-d7uf1-a-closer-look-at-hyundai-kia-dcts/",
+            "https://www.carcomplaints.com/Hyundai/Kona/2018/tsbs/tsb-22-at-007h.shtml",
+            "https://www.idefix.com/marka/luk-20025588",
+            "docs/research/c_d_segment.json"
+          ]
+        },
+        {
+          "title": "DCT kavrama/vites aktüatörü, çift kütleli volan",
+          "scope": "şanzıman",
+          "years": "yüksek km",
+          "severity": "orta",
+          "check": "Rölantide tıkırtı; vites atlamama; kod.",
+          "cost_tl_min": 15000,
+          "cost_tl_max": 70000,
+          "cost_independent_tl": [
+            15000,
+            50000
+          ],
+          "cost_authorized_tl": [
+            30000,
+            70000
+          ],
+          "cost_basis": "Aktüatörler şanzıman sökülmeden değişir (Gears); fiyatlar tahmin.",
+          "confidence": "düşük",
+          "sources": [
+            "https://gearsmagazine.com/magazine/the-d7gf1-and-d7uf1-a-closer-look-at-hyundai-kia-dcts/"
+          ]
+        },
+        {
+          "title": "T-GDI: segman kaynaklı yağ tüketimi; erken ateşleme (LSPI) -> buji/piston hasarı",
+          "scope": "motor",
+          "years": "100 bin km+",
+          "severity": "yüksek",
+          "check": "Yağ ekleme geçmişi; motor yazılımı güncel mi; onaylı yağ kullanımı.",
+          "cost_tl_min": 100000,
+          "cost_tl_max": 320000,
+          "cost_independent_tl": [
+            100000,
+            200000
+          ],
+          "cost_authorized_tl": [
+            200000,
+            320000
+          ],
+          "cost_basis": "2024 forum anekdotu (usta 60-80 bin, yetkili 150-200 bin TL) x~1,6 (2024 ortası -> Kasım 2026 TÜFE varsayımı). Çıkma motor alternatifi 80-180 bin (tahmin).",
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/kia-sportage/ql/kronik-sorunlar",
+            "https://www.r10.net/off-topic/4134223-araba-bozuldu-tavsiyeleriniz-lazim.html"
+          ]
+        },
+        {
+          "title": "T-GDI: karbon; turbo yağ hattı kaçağı, wastegate",
+          "scope": "motor",
+          "years": "80-150 bin km",
+          "severity": "orta",
+          "check": "Turbo çevresinde yağ; güç kaybı.",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 70000,
+          "cost_independent_tl": [
+            6000,
+            40000
+          ],
+          "cost_authorized_tl": [
+            15000,
+            70000
+          ],
+          "cost_basis": "tahmin.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/kia-sportage/ql/kronik-sorunlar"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "QL ortak: HECU ve ek ısıtıcı",
+          "scope": "bkz. kia/sportage/ql/1.6-gdi-at6",
+          "applies": "2016-2018",
+          "turkey": "TR kapsamı bilinmiyor",
+          "check": "Şasi no ile sor.",
+          "sources": [
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=kia&model=sportage&modelYear=2017",
+            "https://www.araclo.com/vehicles/kia-sportage/ql/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Kardeş Tucson 7DCT: sıcakta gaza tekrar bas-bırak sonrası araç hareket etmeyebilir (TCU yazılımı)",
+          "scope": "ABD 16V628000: 2016 Tucson 7DCT",
+          "applies": "aynı şanzıman ailesi",
+          "turkey": "Sportage için kayıt bulunamadı",
+          "check": "TCU yazılım seviyesini servise sor.",
+          "sources": [
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=hyundai&model=tucson&modelYear=2016"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "Soğukta ve 15-20 dk şehir trafiğinden sonra 1. ve geri vitesle yokuş kalkışı",
+          "normal": "Kalkış/sürünme düzgün; titreme, sarsıntı, gecikme yok; 'şanzıman ısındı' uyarısı yok."
+        },
+        {
+          "check": "1->2->3 düşük hız geçişleri",
+          "normal": "Vuruntusuz, kesintisiz."
+        },
+        {
+          "check": "Rölantide dinle",
+          "normal": "Tıkırtı/zıngırtı yok (çift kütleli volan)."
+        },
+        {
+          "check": "GDS ile kavrama verisi",
+          "normal": "Öğrenilmiş temas noktası/aşınma değeri servis sınırında; aktüatör çubuk boyu fabrika 71,5-72,5 mm'den çok kısalmamış (kısalma = aşınma); kayıtlı kod yok."
+        },
+        {
+          "check": "TCU yazılımı",
+          "normal": "Titreme bülteni (TSB 22-AT-007H) güncellemesi yapılmış."
+        },
+        {
+          "check": "Soğuk çalıştırma (motor gece soğumuş olmalı)",
+          "normal": "İlk 30-60 sn metalik vuruntu/şakırtı yok; mavi duman yok."
+        },
+        {
+          "check": "Egzoz ucu ve yağ çubuğu",
+          "normal": "Egzozda ıslak/yağlı is yok; son bakımdan beri yağ seviyesi belirgin düşmemiş (>=0,5 L/1.000 km şüpheli)."
+        },
+        {
+          "check": "LPG izi",
+          "normal": "Ruhsatta LPG yok; stepne yuvasında tank, ikinci dolum ağzı, LPG anahtarı yok. Varsa ALINMAZ."
+        },
+        {
+          "check": "Kaput/tavan/direk boya ölçümü",
+          "normal": "Kaput orijinal (Kore fabrika boyası ~90-140 µm, düşük güven). Kaput boyalı/rötuşlu = ALINMAZ."
+        }
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (Kia tavsiye, KDV dahil, Kasım 2026; '1.6 benzinli otomatik' satırı)",
+          "interval": "15.000 km / 1 yıl",
+          "cost_tl_min": 18835,
+          "cost_tl_max": 34575,
+          "note": "18.835 / 21.175 / 18.835 / 29.543 / 26.735 / 21.175 / 18.835 / 29.543 / 18.835 / 34.575 TL (15-150 bin km)."
+        },
+        {
+          "item": "Kuru DCT kavrama",
+          "interval": "şehirde 100-180 bin km",
+          "cost_tl_min": 45000,
+          "cost_tl_max": 140000,
+          "note": "TR'de bulunan tek kuru 7 ileri kavrama kiti fiyatı: LuK (VW DQ200) 24-30 bin TL (idefix). Hyundai/Kia kiti 30-55 bin varsayıldı; + özel işçilik 11-17 bin (eleman.net 'debriyaj seti' 10-15 bin x1,1) ya da yetkili 6-8 saat x 4.320 TL; gerekirse çift kütleli volan +15-35 bin. Repo: DQ200 kavrama 2026 servis teklifleri 18-65 bin (c_d_segment.json) ile tutarlı. Tahmin."
+        }
+      ],
+      "official_service_prices_tl": {
+        "15000": 18835,
+        "30000": 21175,
+        "45000": 18835,
+        "60000": 29543,
+        "75000": 26735,
+        "90000": 21175,
+        "105000": 18835,
+        "120000": 29543,
+        "135000": 18835,
+        "150000": 34575
+      },
+      "seller_questions": [
+        "Kavrama değişti mi, kaç km'de?",
+        "Trafikte titreme ya da 'şanzıman ısındı' uyarısı oldu mu?",
+        "TCU/motor yazılımı güncellendi mi?",
+        "Yağ eksiltiyor mu?",
+        "4x4 kaplin bakımı yapıldı mı?"
+      ],
+      "liquidity": "orta",
+      "market": {
+        "typical_ask_tl": {
+          "2016": [
+            1350000,
+            1500000
+          ]
+        },
+        "typical_ask_basis": "otosor 29.11.2026: 2016 GT-Line Exclusive 4x4 187 bin km 1.370.000.",
+        "tsb_kasko_nov2026_tl": {
+          "2015": [
+            1317834,
+            1317834
+          ],
+          "2016": [
+            1435235,
+            1537568
+          ],
+          "2017": [
+            1449736,
+            1560444
+          ],
+          "2018": [
+            1657831,
+            1657831
+          ]
+        },
+        "in_band_note": "Neredeyse tamamı bant dışı; F2'de elenir.",
+        "traps": [
+          "'Benzinli otomatik' diye P2 sanılabilir."
+        ],
+        "sources": [
+          "https://www.otosor.com.tr/araclar/suv-and-pick-up/kia-sportage",
+          "TSB Kasım 2026 kasko listesi (dosya 202611R3; ayna: https://www.sigortaninsesi.com/arac/kasko-degeri/kia?yil=2016)"
+        ]
+      },
+      "plan_group": "P2",
+      "suggested_group": "Dikkat",
+      "verdict": "Dikkat: kuru DCT + turbo GDI; zaten çoğu bant dışı.",
+      "disagreement": "Plan P2 'Sportage 1.6 benzinli otomatik' diyor, bu T-GDI DCT'yi de kapsar. Aynı kuru 7DCT dizelde Dikkat sayılıyor -> P2 yalnız 1.6 GDI 6AT olmalı, T-GDI DCT Dikkat."
+    },
+    {
+      "key": "hyundai-kia/diesel/1.6-crdi-dct7/2015-2021",
+      "make": "Hyundai / Kia",
+      "model": "Elantra AD, Cerato YD (bantta); Tucson TL FL, Sportage QL FL (bant dışı)",
+      "generation": "U2 1.6 CRDi + 7DCT kullanan kasalar",
+      "engine": "1.6 CRDi (U2) 136 PS dizel, zincirli, DPF",
+      "gearbox": "7 ileri kuru çift kavramalı (DCT) + çift kütleli volan",
+      "gearbox_type": "dct_dry",
+      "years": "MY2015-2021 (Elantra/Cerato 2016-2018; Tucson/Sportage FL 2018-2021)",
+      "valid_model_years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021
+      ],
+      "fuel": "dizel",
+      "tsb_names": [
+        "ELANTRA 1.6 CRDI STYLE PLUS|ELITE|ELITE PLUS DCT (2016-2018)",
+        "CERATO COMFORT|CONCEPT|CONCEPT PLUS|CONCEPT TECHNO|PRESTIGE 1.6 DIZEL (136) DCT (2016-2018)",
+        "SPORTAGE ... 1.6 DIZEL 136 DCT (2018-2021)",
+        "TUCSON FL 1.6 CRDI ... DCT (2018-2020)"
+      ],
+      "packages": "-",
+      "not_this": [
+        "Eski 1.6 CRDi 'OV' (MD Elantra, Ceed JD 2012-2015) = tork konvertörlü 6AT (bu varyant değil)."
+      ],
+      "issues": [
+        {
+          "title": "Kuru DCT kavrama titremesi/aşınması",
+          "scope": "şanzıman",
+          "years": "şehirde 100-180 bin km",
+          "severity": "yüksek",
+          "check": "Trafik sonrası yokuş kalkışı; GDS kavrama verisi; TCU güncellemesi (TSB 22-AT-007H).",
+          "cost_tl_min": 45000,
+          "cost_tl_max": 140000,
+          "cost_independent_tl": [
+            45000,
+            80000
+          ],
+          "cost_authorized_tl": [
+            90000,
+            140000
+          ],
+          "cost_basis": "TR'de bulunan tek kuru 7 ileri kavrama kiti fiyatı: LuK (VW DQ200) 24-30 bin TL (idefix). Hyundai/Kia kiti 30-55 bin varsayıldı; + özel işçilik 11-17 bin (eleman.net 'debriyaj seti' 10-15 bin x1,1) ya da yetkili 6-8 saat x 4.320 TL; gerekirse çift kütleli volan +15-35 bin. Repo: DQ200 kavrama 2026 servis teklifleri 18-65 bin (c_d_segment.json) ile tutarlı. Tahmin.",
+          "confidence": "düşük",
+          "sources": [
+            "https://gearsmagazine.com/magazine/the-d7gf1-and-d7uf1-a-closer-look-at-hyundai-kia-dcts/",
+            "https://www.carcomplaints.com/Hyundai/Kona/2018/tsbs/tsb-22-at-007h.shtml",
+            "https://www.idefix.com/marka/luk-20025588",
+            "docs/research/c_d_segment.json"
+          ]
+        },
+        {
+          "title": "DCT aktüatörleri, çift kütleli volan",
+          "scope": "şanzıman",
+          "years": "yüksek km",
+          "severity": "orta",
+          "check": "Rölantide tıkırtı; vites atlamama; kod.",
+          "cost_tl_min": 15000,
+          "cost_tl_max": 70000,
+          "cost_independent_tl": [
+            15000,
+            50000
+          ],
+          "cost_authorized_tl": [
+            30000,
+            70000
+          ],
+          "cost_basis": "tahmin.",
+          "confidence": "düşük",
+          "sources": [
+            "https://gearsmagazine.com/magazine/the-d7gf1-and-d7uf1-a-closer-look-at-hyundai-kia-dcts/"
+          ]
+        },
+        {
+          "title": "U2: zincir uzaması",
+          "scope": "motor",
+          "years": "80-150 bin km",
+          "severity": "orta",
+          "check": "Soğuk çalıştırmada şakırtı.",
+          "cost_tl_min": 20000,
+          "cost_tl_max": 50000,
+          "cost_independent_tl": [
+            20000,
+            35000
+          ],
+          "cost_authorized_tl": [
+            35000,
+            50000
+          ],
+          "cost_basis": "tahmin.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/hyundai-elantra/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "U2: değişken kanatlı turbo (VGT) yapışması",
+          "scope": "motor",
+          "years": "100-180 bin km",
+          "severity": "orta",
+          "check": "Yokuşta tam gazda güç kesmesi/limp.",
+          "cost_tl_min": 25000,
+          "cost_tl_max": 70000,
+          "cost_independent_tl": [
+            25000,
+            45000
+          ],
+          "cost_authorized_tl": [
+            45000,
+            70000
+          ],
+          "cost_basis": "tahmin.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/hyundai-elantra/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "U2: EGR ve emme isi; DPF tıkanması (kısa yol)",
+          "scope": "motor",
+          "years": "80-130 bin km",
+          "severity": "orta",
+          "check": "OBD is yükü; düşük devirde zayıf çekiş.",
+          "cost_tl_min": 5000,
+          "cost_tl_max": 100000,
+          "cost_independent_tl": [
+            5000,
+            25000
+          ],
+          "cost_authorized_tl": [
+            40000,
+            100000
+          ],
+          "cost_basis": "EGR temizlik/valf 5-25 bin; DPF temizlik 8,5-12,5 bin (eleman.net 7,5-11 bin x1,1); DPF değişimi 40-100 bin (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/hyundai-elantra/kronik-sorunlar",
+            "https://www.eleman.net/is-rehberi/maaslar-ve-ucretler/oto-servis-iscilik-ucretleri-ne-kadar-h20670"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Kavrama titremesi servis bülteni (TCU yazılımı / çift kavrama değişimi)",
+          "scope": "Hyundai TSB 22-AT-007H (ABD)",
+          "applies": "7DCT'li modeller",
+          "turkey": "TR'de bülten durumu bilinmiyor",
+          "check": "TCU yazılım seviyesini servise sor.",
+          "sources": [
+            "https://www.carcomplaints.com/Hyundai/Kona/2018/tsbs/tsb-22-at-007h.shtml"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "Soğukta ve 15-20 dk şehir trafiğinden sonra 1. ve geri vitesle yokuş kalkışı",
+          "normal": "Kalkış/sürünme düzgün; titreme, sarsıntı, gecikme yok; 'şanzıman ısındı' uyarısı yok."
+        },
+        {
+          "check": "1->2->3 düşük hız geçişleri",
+          "normal": "Vuruntusuz, kesintisiz."
+        },
+        {
+          "check": "Rölantide dinle",
+          "normal": "Tıkırtı/zıngırtı yok (çift kütleli volan)."
+        },
+        {
+          "check": "GDS ile kavrama verisi",
+          "normal": "Öğrenilmiş temas noktası/aşınma değeri servis sınırında; aktüatör çubuk boyu fabrika 71,5-72,5 mm'den çok kısalmamış (kısalma = aşınma); kayıtlı kod yok."
+        },
+        {
+          "check": "TCU yazılımı",
+          "normal": "Titreme bülteni (TSB 22-AT-007H) güncellemesi yapılmış."
+        },
+        {
+          "check": "OBD: DPF is yükü ve son rejenerasyon km'si",
+          "normal": "Is yükü düşük; rejenerasyonlar seyrek (sık rejen = kısa yol kullanımı)."
+        },
+        {
+          "check": "Soğuk çalıştırma",
+          "normal": "İlk saniyelerde zincir şakırtısı yok."
+        },
+        {
+          "check": "Yokuşta tam gaz",
+          "normal": "Güç kesmesi/limp yok (VGT turbo)."
+        },
+        {
+          "check": "Rölanti",
+          "normal": "Düzgün; egzozda siyah duman yok (EGR/enjektör)."
+        },
+        {
+          "check": "Kaput/tavan/direk boya ölçümü",
+          "normal": "Kaput orijinal (Kore fabrika boyası ~90-140 µm, düşük güven). Kaput boyalı/rötuşlu = ALINMAZ."
+        }
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (yetkili, KDV dahil)",
+          "interval": "15.000 km / 1 yıl",
+          "cost_tl_min": 18335,
+          "cost_tl_max": 53302,
+          "note": "Elantra AD dizel (Hyundai Eylül 2026): 18.335 / 19.931 / 18.335 / 26.488 / 18.767 / 21.227 / 18.767 / 26.488. Cerato YD dizel oto (Kia Kasım 2026): 20.661 / 22.408 / 21.405 / 26.946 / 21.405 / 22.408 / 21.405 / 26.946 / 21.405 / 27.537. Sportage QL 1.6 dizel: 20.707 ... 120 bin 53.302."
+        },
+        {
+          "item": "Kuru DCT kavrama",
+          "interval": "şehirde 100-180 bin km",
+          "cost_tl_min": 45000,
+          "cost_tl_max": 140000,
+          "note": "TR'de bulunan tek kuru 7 ileri kavrama kiti fiyatı: LuK (VW DQ200) 24-30 bin TL (idefix). Hyundai/Kia kiti 30-55 bin varsayıldı; + özel işçilik 11-17 bin (eleman.net 'debriyaj seti' 10-15 bin x1,1) ya da yetkili 6-8 saat x 4.320 TL; gerekirse çift kütleli volan +15-35 bin. Repo: DQ200 kavrama 2026 servis teklifleri 18-65 bin (c_d_segment.json) ile tutarlı. Tahmin."
+        },
+        {
+          "item": "DPF temizliği",
+          "interval": "kullanıma göre",
+          "cost_tl_min": 8500,
+          "cost_tl_max": 12500,
+          "note": "eleman.net Nisan 2026 x1,1."
+        }
+      ],
+      "seller_questions": [
+        "Kavrama değişti mi, kaç km'de?",
+        "Trafikte titreme/'şanzıman ısındı' uyarısı oldu mu?",
+        "TCU yazılımı güncellendi mi?",
+        "DPF temizlendi/değişti mi, EGR?",
+        "Günlük kullanım şehir mi otoyol mu?",
+        "Zincir sesi var mı, değişti mi?"
+      ],
+      "liquidity": "orta",
+      "market": {
+        "typical_ask_tl": {
+          "2016": [
+            1039900,
+            1150000
+          ],
+          "2017": [
+            1085000,
+            1200000
+          ]
+        },
+        "typical_ask_basis": "otosor 29.11.2026: Cerato 2016 Comfort/Concept Plus DCT 159-184 bin km 1.039.900-1.150.000; 2017 Concept Techno 140 bin 1.170.000. Elantra CRDi DCT galeri ilanı yok.",
+        "tsb_kasko_nov2026_tl": {
+          "2016": [
+            1013257,
+            1117126
+          ],
+          "2017": [
+            1075321,
+            1241567
+          ],
+          "2018": [
+            1146512,
+            1354790
+          ]
+        },
+        "in_band_note": "Elantra/Cerato 2016-2018 bantta; Sportage/Tucson CRDi DCT (TSB 1,64-2,53 M) bant dışı.",
+        "traps": [
+          "'Elite otomatik' Elantra 2016-18 = bu varyant.",
+          "Kavrama/DPF yakın masraf olarak pazarlığa yazılmalı."
+        ],
+        "sources": [
+          "https://www.otosor.com.tr/araclar/otomobil/kia-cerato",
+          "TSB Kasım 2026 kasko listesi (dosya 202611R3; ayna: https://www.sigortaninsesi.com/arac/kasko-degeri/kia?yil=2017)",
+          "TSB Kasım 2026 kasko listesi (dosya 202611R3; ayna: https://www.sigortaninsesi.com/arac/kasko-degeri/hyundai?yil=2017)"
+        ]
+      },
+      "plan_group": "Dikkat",
+      "suggested_group": "Dikkat",
+      "verdict": "Dikkat - katılıyorum: kavrama/DPF/EGR ret sebebi değil, 'yakın masraf'; kavrama ölçümü olmadan ALINIR verilmemeli.",
+      "disagreement": null
+    },
+    {
+      "key": "hyundai/ix35/el/1.6-gdi-at6/2013-2015",
+      "make": "Hyundai",
+      "model": "ix35",
+      "generation": "EL/LM (TR'de 4x2 1.6 GDI otomatik)",
+      "engine": "1.6 GDI 135 PS benzinli (Gamma), zincirli",
+      "gearbox": "6 ileri tork konvertörlü otomatik (TSB 'OV')",
+      "gearbox_type": "torque_converter",
+      "years": "MY2013-2015",
+      "valid_model_years": [
+        2013,
+        2014,
+        2015
+      ],
+      "fuel": "benzin",
+      "tsb_names": [
+        "IX35 1.6 GDI STYLE OV",
+        "IX35 1.6 GDI ELITE OV",
+        "IX35 1.6 GDI DESIGN PACK OV (2015)"
+      ],
+      "packages": "Style, Elite, Design Pack.",
+      "not_this": [
+        "2.0 CRDi 4x4 OV = dizel, bant dışı/yaşlı.",
+        "6MT satırları manuel."
+      ],
+      "issues": [
+        {
+          "title": "GDI: yağ tüketimi, karbon, yüksek basınç pompası/enjektör",
+          "scope": "motor",
+          "years": "70-150 bin km",
+          "severity": "yüksek",
+          "check": "Sportage SL ile aynı motor; endoskop/kompresyon.",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 320000,
+          "cost_independent_tl": [
+            6000,
+            200000
+          ],
+          "cost_authorized_tl": [
+            15000,
+            320000
+          ],
+          "cost_basis": "Karbon 6-25 bin; pompa/enjektör 15-60 bin; motor: 2024 forum anekdotu (usta 60-80 bin, yetkili 150-200 bin TL) x~1,6 (2024 ortası -> Kasım 2026 TÜFE varsayımı). Çıkma motor alternatifi 80-180 bin (tahmin).",
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/kia-sportage/sl-makyajli/1-6-gdi/kronik-sorunlar",
+            "https://www.r10.net/off-topic/4134223-araba-bozuldu-tavsiyeleriniz-lazim.html"
+          ]
+        },
+        {
+          "title": "Yaş: alt takım/arka travers pası (kışın tuzlu yol), süspansiyon, direksiyon kaplin tıkırtısı",
+          "scope": "kasa",
+          "years": "11-13 yaş",
+          "severity": "orta",
+          "check": "Lift üstünde alt takım; düşük hızda direksiyon tıkırtısı.",
+          "cost_tl_min": 3000,
+          "cost_tl_max": 50000,
+          "cost_independent_tl": [
+            3000,
+            30000
+          ],
+          "cost_authorized_tl": [
+            10000,
+            50000
+          ],
+          "cost_basis": "tahmin.",
+          "confidence": "düşük",
+          "sources": [
+            "docs/research/models_shortlist.json",
+            "docs/research/b_segment_suv.json"
+          ]
+        },
+        {
+          "title": "ABS modülü kısa devre -> yangın riski",
+          "scope": "kasa",
+          "years": "ABD Tucson (ix35) 2010-2015",
+          "severity": "yüksek",
+          "check": "Şasi no ile kampanya.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 70000,
+          "cost_independent_tl": [
+            0,
+            70000
+          ],
+          "cost_authorized_tl": [
+            0,
+            70000
+          ],
+          "cost_basis": "Kampanyada ücretsiz; dışında 25-70 bin (tahmin).",
+          "confidence": "düşük",
+          "sources": [
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=hyundai&model=tucson&modelYear=2014",
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=hyundai&model=tucson&modelYear=2013"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "ABS modülü kısa devre (yangın)",
+          "scope": "ABD 22V056000: 2014-2015 Tucson; 23V651000: 2010-2013 Tucson (fren hidroliği sızıntısı)",
+          "applies": "2013-2015",
+          "turkey": "TR kapsamı bilinmiyor",
+          "check": "Hyundai sorgu sayfası / yetkili servis.",
+          "sources": [
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=hyundai&model=tucson&modelYear=2014",
+            "https://www.hyundai.com/tr/tr/satis-sonrasi/geri-cagirma-kampanyasi.html"
+          ]
+        },
+        {
+          "title": "Sürücü hava yastığı bağlantısı gevşeyebilir",
+          "scope": "ABD 14V245000: 2011-2014 Tucson",
+          "applies": "2013-2014",
+          "turkey": "TR kapsamı bilinmiyor",
+          "check": "Şasi no ile sor.",
+          "sources": [
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=hyundai&model=tucson&modelYear=2013"
+          ]
+        },
+        {
+          "title": "Yağ karteri sızıntısı",
+          "scope": "ABD 19V063000: 2011-2013 Tucson",
+          "applies": "2013",
+          "turkey": "TR kapsamı bilinmiyor (ABD motoru farklı)",
+          "check": "Şasi no ile sor.",
+          "sources": [
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=hyundai&model=tucson&modelYear=2013"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "Soğuk çalıştırma (motor gece soğumuş olmalı)",
+          "normal": "İlk 30-60 sn metalik vuruntu/şakırtı yok; mavi duman yok."
+        },
+        {
+          "check": "Egzoz ucu ve yağ çubuğu",
+          "normal": "Egzozda ıslak/yağlı is yok; son bakımdan beri yağ seviyesi belirgin düşmemiş (>=0,5 L/1.000 km şüpheli)."
+        },
+        {
+          "check": "Kompresyon testi ya da endoskop (şüphede)",
+          "normal": "Silindirler arası fark <=%10; endoskopta silindir duvarında dikey çizik yok."
+        },
+        {
+          "check": "Rölanti ve hafif yük",
+          "normal": "Titreme/tekleme yok (emme supabı karbonu ya da enjektör)."
+        },
+        {
+          "check": "Frende P->R ve P->D (soğuk ve sıcak)",
+          "normal": "<=1 sn içinde yumuşak tık; vuruntu/gecikme yok."
+        },
+        {
+          "check": "Hafif gazla 1->6",
+          "normal": "Yumuşak geçiş; 2-3 ve 3-4'te devir fırlaması (flare) yok."
+        },
+        {
+          "check": "60-80 km/s sabit hafif gaz",
+          "normal": "Devir sabit; dalgalanma/titreme yok (tork konvertör kilitleme)."
+        },
+        {
+          "check": "Kickdown",
+          "normal": "~1 sn içinde vites düşer, sarsıntı yok."
+        },
+        {
+          "check": "Alt takım (lift)",
+          "normal": "Arka travers ve bağlantılarda delici pas yok."
+        },
+        {
+          "check": "LPG izi",
+          "normal": "Ruhsatta LPG yok; stepne yuvasında tank, ikinci dolum ağzı, LPG anahtarı yok. Varsa ALINMAZ."
+        },
+        {
+          "check": "Kaput/tavan/direk boya ölçümü",
+          "normal": "Kaput orijinal (Kore fabrika boyası ~90-140 µm, düşük güven). Kaput boyalı/rötuşlu = ALINMAZ."
+        }
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (yetkili, KDV dahil, Eylül 2026)",
+          "interval": "15.000 km / 1 yıl",
+          "cost_tl_min": 13806,
+          "cost_tl_max": 16698,
+          "note": "13.806 / 15.402 / 13.806 / 16.266 / 14.238 / 16.266 / 14.238 / 16.698 TL (15-120 bin km)."
+        },
+        {
+          "item": "Otomatik şanzıman yağı",
+          "interval": "60.000-90.000 km",
+          "cost_tl_min": 5000,
+          "cost_tl_max": 12000,
+          "note": "tahmin."
+        }
+      ],
+      "official_service_prices_tl": {
+        "15000": 13806,
+        "30000": 15402,
+        "45000": 13806,
+        "60000": 16266,
+        "75000": 14238,
+        "90000": 16266,
+        "105000": 14238,
+        "120000": 16698
+      },
+      "seller_questions": [
+        "Son bakımdan beri yağ eklendi mi?",
+        "Motor/enjektör/pompa işlemi oldu mu?",
+        "ABS modülü geri çağırması yapıldı mı?",
+        "Altta pas/kaynak işlemi var mı?",
+        "Şanzıman yağı değişti mi?",
+        "Kaputta boya/rötuş, LPG var mı?"
+      ],
+      "liquidity": "orta",
+      "market": {
+        "typical_ask_tl": {
+          "2013": [
+            1000000,
+            1265000
+          ],
+          "2014": [
+            1009750,
+            1240000
+          ],
+          "2015": [
+            1100000,
+            1250000
+          ]
+        },
+        "typical_ask_basis": "otosor 29.11.2026: 2013 Elite 115 bin km 1.265.000; 2014 Elite 143-186 bin 1.115.000-1.239.900; 2014 Style 185 bin 1.009.750; 2015 Design Pack 140 bin 1.249.900.",
+        "tsb_kasko_nov2026_tl": {
+          "2013": [
+            904317,
+            1028000
+          ],
+          "2014": [
+            1078144,
+            1102318
+          ],
+          "2015": [
+            1089037,
+            1164152
+          ]
+        },
+        "in_band_note": "Bantta bol (1,01-1,27 M).",
+        "traps": [
+          "Yaşlı GDI; ilanlar kaskonun üstünde."
+        ],
+        "sources": [
+          "https://www.otosor.com.tr/araclar/suv-and-pick-up/hyundai-ix35",
+          "TSB Kasım 2026 kasko listesi (dosya 202611R3; ayna: https://www.sigortaninsesi.com/arac/kasko-degeri/hyundai?yil=2014)"
+        ]
+      },
+      "plan_group": "Dikkat",
+      "suggested_group": "Dikkat",
+      "verdict": "Dikkat - katılıyorum: yaş + GDI; yalnız yağ testi ve alt takım temizse.",
+      "disagreement": null
+    },
+    {
+      "key": "hyundai/tucson/tl/1.6-gdi-at6/2015-2018",
+      "make": "Hyundai",
+      "model": "Tucson",
+      "generation": "TL (3. nesil)",
+      "engine": "1.6 GDI 132 PS benzinli (Gamma)",
+      "gearbox": "6 ileri tork konvertörlü otomatik (TSB 'OV')",
+      "gearbox_type": "torque_converter",
+      "years": "MY2015-2018",
+      "valid_model_years": [
+        2015,
+        2016,
+        2017,
+        2018
+      ],
+      "fuel": "benzin",
+      "tsb_names": [
+        "TUCSON 1.6 GDI STYLE OV / STYLE PLUS OV (2015) / ELITE OV"
+      ],
+      "packages": "Style, Style Plus, Elite.",
+      "not_this": [
+        "1.6 T-GDI DCT ve 1.6 CRDi DCT ayrı (Dikkat, bant dışı).",
+        "'TUCSON 1.6 GDI STYLE' / 'FL 1.6 GDI STYLE' (OV yok) = manuel."
+      ],
+      "issues": [
+        {
+          "title": "GDI: yağ tüketimi, karbon, pompa/enjektör",
+          "scope": "motor",
+          "years": "70-150 bin km",
+          "severity": "yüksek",
+          "check": "Sportage QL GDI ile aynı.",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 320000,
+          "cost_independent_tl": [
+            6000,
+            200000
+          ],
+          "cost_authorized_tl": [
+            15000,
+            320000
+          ],
+          "cost_basis": "bkz. Sportage QL GDI.",
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/kia-sportage/ql/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "HECU korozyon/kısa devre -> yangın riski",
+          "scope": "kasa",
+          "years": "ABD 2016-2018",
+          "severity": "yüksek",
+          "check": "Şasi no ile kampanya.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 70000,
+          "cost_independent_tl": [
+            0,
+            70000
+          ],
+          "cost_authorized_tl": [
+            0,
+            70000
+          ],
+          "cost_basis": "Kampanyada ücretsiz.",
+          "confidence": "düşük",
+          "sources": [
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=hyundai&model=tucson&modelYear=2016"
+          ]
+        },
+        {
+          "title": "1.6 GDI bu gövde için zayıf (performans/yakıt)",
+          "scope": "varyant",
+          "years": "tümü",
+          "severity": "düşük",
+          "check": "Test sürüşünde sollama/yokuş.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_independent_tl": null,
+          "cost_authorized_tl": null,
+          "cost_basis": "Karakter.",
+          "confidence": "orta",
+          "sources": [
+            "docs/research/b_segment_suv.json"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "HECU korozyonu (yangın)",
+          "scope": "ABD 20V543000: 2016-2018 (ve 2019-2021) Tucson",
+          "applies": "2016-2018",
+          "turkey": "TR kapsamı bilinmiyor",
+          "check": "Hyundai sorgu sayfası / yetkili servis.",
+          "sources": [
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=hyundai&model=tucson&modelYear=2016",
+            "https://www.hyundai.com/tr/tr/satis-sonrasi/geri-cagirma-kampanyasi.html"
+          ]
+        },
+        {
+          "title": "Kaput ikincil kilidi yetersiz",
+          "scope": "ABD 16V348000: 2016 Tucson (üretim 19.05.2015-14.03.2016)",
+          "applies": "2015-2016 üretim",
+          "turkey": "TR kapsamı bilinmiyor",
+          "check": "Şasi no ile sor.",
+          "sources": [
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=hyundai&model=tucson&modelYear=2016"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "Soğuk çalıştırma (motor gece soğumuş olmalı)",
+          "normal": "İlk 30-60 sn metalik vuruntu/şakırtı yok; mavi duman yok."
+        },
+        {
+          "check": "Egzoz ucu ve yağ çubuğu",
+          "normal": "Egzozda ıslak/yağlı is yok; son bakımdan beri yağ seviyesi belirgin düşmemiş (>=0,5 L/1.000 km şüpheli)."
+        },
+        {
+          "check": "Kompresyon testi ya da endoskop (şüphede)",
+          "normal": "Silindirler arası fark <=%10; endoskopta silindir duvarında dikey çizik yok."
+        },
+        {
+          "check": "Rölanti ve hafif yük",
+          "normal": "Titreme/tekleme yok (emme supabı karbonu ya da enjektör)."
+        },
+        {
+          "check": "Frende P->R ve P->D (soğuk ve sıcak)",
+          "normal": "<=1 sn içinde yumuşak tık; vuruntu/gecikme yok."
+        },
+        {
+          "check": "Hafif gazla 1->6",
+          "normal": "Yumuşak geçiş; 2-3 ve 3-4'te devir fırlaması (flare) yok."
+        },
+        {
+          "check": "60-80 km/s sabit hafif gaz",
+          "normal": "Devir sabit; dalgalanma/titreme yok (tork konvertör kilitleme)."
+        },
+        {
+          "check": "Kickdown",
+          "normal": "~1 sn içinde vites düşer, sarsıntı yok."
+        },
+        {
+          "check": "LPG izi",
+          "normal": "Ruhsatta LPG yok; stepne yuvasında tank, ikinci dolum ağzı, LPG anahtarı yok. Varsa ALINMAZ."
+        },
+        {
+          "check": "Kaput/tavan/direk boya ölçümü",
+          "normal": "Kaput orijinal (Kore fabrika boyası ~90-140 µm, düşük güven). Kaput boyalı/rötuşlu = ALINMAZ."
+        }
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (yetkili, KDV dahil, Eylül 2026)",
+          "interval": "15.000 km / 1 yıl",
+          "cost_tl_min": 18381,
+          "cost_tl_max": 20841,
+          "note": "18.381 / 20.409 / 18.381 / 20.409 / 19.245 / 20.841 / 19.245 / 20.841 TL (15-120 bin km)."
+        }
+      ],
+      "official_service_prices_tl": {
+        "15000": 18381,
+        "30000": 20409,
+        "45000": 18381,
+        "60000": 20409,
+        "75000": 19245,
+        "90000": 20841,
+        "105000": 19245,
+        "120000": 20841
+      },
+      "seller_questions": [
+        "Yağ eksiltiyor mu?",
+        "HECU geri çağırması yapıldı mı?",
+        "Şanzıman yağı değişti mi?",
+        "Kaputta boya/rötuş, LPG var mı?",
+        "Filo geçmişi?"
+      ],
+      "liquidity": "yüksek",
+      "market": {
+        "typical_ask_tl": {
+          "2015": [
+            1200000,
+            1350000
+          ]
+        },
+        "typical_ask_basis": "Galeride 1.6 GDI OV ilanı görülmedi; 2015 Style OV için TSB x1,0-1,1 tahmini.",
+        "tsb_kasko_nov2026_tl": {
+          "2015": [
+            1213992,
+            1407860
+          ],
+          "2016": [
+            1409073,
+            1529567
+          ],
+          "2017": [
+            1449687,
+            1586809
+          ],
+          "2018": [
+            1518619,
+            1606413
+          ]
+        },
+        "in_band_note": "Yalnız 2015 Style OV yüksek km ile bant kenarında; diğerleri bant dışı.",
+        "traps": [
+          "Manuel 'STYLE' satırları otomatik sanılabilir."
+        ],
+        "sources": [
+          "https://www.otosor.com.tr/araclar/suv-and-pick-up/hyundai-tucson",
+          "TSB Kasım 2026 kasko listesi (dosya 202611R3; ayna: https://www.sigortaninsesi.com/arac/kasko-degeri/hyundai?yil=2015)"
+        ]
+      },
+      "plan_group": "Dikkat",
+      "suggested_group": "Dikkat",
+      "verdict": "Dikkat - katılıyorum; pratikte bütçe dışı.",
+      "disagreement": null
+    },
+    {
+      "key": "hyundai/tucson/tl/1.6-t-gdi-dct7/2015-2018",
+      "make": "Hyundai",
+      "model": "Tucson",
+      "generation": "TL (3. nesil)",
+      "engine": "1.6 T-GDI 177 PS turbo benzinli",
+      "gearbox": "7 ileri kuru çift kavramalı (DCT) + çift kütleli volan",
+      "gearbox_type": "dct_dry",
+      "years": "MY2015-2018 (çoğu 4x4)",
+      "valid_model_years": [
+        2015,
+        2016,
+        2017,
+        2018
+      ],
+      "fuel": "benzin",
+      "tsb_names": [
+        "TUCSON 1.6 T-GDI STYLE|ELITE|ELITE PLUS (RED PACK) DCT (4X4)",
+        "TUCSON FL 1.6 T-GDI ELITE (4X4) DCT (2018)"
+      ],
+      "packages": "Style, Elite, Elite Plus.",
+      "not_this": [
+        "'TUCSON 1.6 T-GDI STYLE/ELITE' (DCT yok) = manuel."
+      ],
+      "issues": [
+        {
+          "title": "Kuru DCT kavrama titremesi/aşınması; düşük hız tutukluğu",
+          "scope": "şanzıman",
+          "years": "şehirde 100-180 bin km",
+          "severity": "yüksek",
+          "check": "DCT testi; TCU yazılımı (ABD kampanya T1B, 16V628000).",
+          "cost_tl_min": 45000,
+          "cost_tl_max": 140000,
+          "cost_independent_tl": [
+            45000,
+            80000
+          ],
+          "cost_authorized_tl": [
+            90000,
+            140000
+          ],
+          "cost_basis": "TR'de bulunan tek kuru 7 ileri kavrama kiti fiyatı: LuK (VW DQ200) 24-30 bin TL (idefix). Hyundai/Kia kiti 30-55 bin varsayıldı; + özel işçilik 11-17 bin (eleman.net 'debriyaj seti' 10-15 bin x1,1) ya da yetkili 6-8 saat x 4.320 TL; gerekirse çift kütleli volan +15-35 bin. Repo: DQ200 kavrama 2026 servis teklifleri 18-65 bin (c_d_segment.json) ile tutarlı. Tahmin.",
+          "confidence": "düşük",
+          "sources": [
+            "https://gearsmagazine.com/magazine/the-d7gf1-and-d7uf1-a-closer-look-at-hyundai-kia-dcts/",
+            "https://www.carcomplaints.com/Hyundai/Kona/2018/tsbs/tsb-22-at-007h.shtml",
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=hyundai&model=tucson&modelYear=2016"
+          ]
+        },
+        {
+          "title": "T-GDI: yağ tüketimi, erken ateşleme, karbon, turbo",
+          "scope": "motor",
+          "years": "100 bin km+",
+          "severity": "yüksek",
+          "check": "Sportage T-GDI ile aynı.",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 320000,
+          "cost_independent_tl": [
+            6000,
+            200000
+          ],
+          "cost_authorized_tl": [
+            15000,
+            320000
+          ],
+          "cost_basis": "bkz. Sportage QL T-GDI.",
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/kia-sportage/ql/kronik-sorunlar"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "7DCT: sıcakta gaz pedalına tekrar bas-bırak sonrası araç hareket etmeyebilir (TCU yazılımı)",
+          "scope": "ABD 16V628000: 2016 Tucson (üretim 20.05.2015-31.05.2016)",
+          "applies": "2015-2016 üretim",
+          "turkey": "TR kapsamı bilinmiyor",
+          "check": "Hyundai sorgu sayfası / yetkili servis.",
+          "sources": [
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=hyundai&model=tucson&modelYear=2016",
+            "https://www.hyundai.com/tr/tr/satis-sonrasi/geri-cagirma-kampanyasi.html"
+          ]
+        },
+        {
+          "title": "HECU korozyonu (yangın)",
+          "scope": "ABD 20V543000: 2016-2018 Tucson",
+          "applies": "2016-2018",
+          "turkey": "TR kapsamı bilinmiyor",
+          "check": "Şasi no ile sor.",
+          "sources": [
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=hyundai&model=tucson&modelYear=2017"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "check": "Soğukta ve 15-20 dk şehir trafiğinden sonra 1. ve geri vitesle yokuş kalkışı",
+          "normal": "Kalkış/sürünme düzgün; titreme, sarsıntı, gecikme yok; 'şanzıman ısındı' uyarısı yok."
+        },
+        {
+          "check": "1->2->3 düşük hız geçişleri",
+          "normal": "Vuruntusuz, kesintisiz."
+        },
+        {
+          "check": "Rölantide dinle",
+          "normal": "Tıkırtı/zıngırtı yok (çift kütleli volan)."
+        },
+        {
+          "check": "GDS ile kavrama verisi",
+          "normal": "Öğrenilmiş temas noktası/aşınma değeri servis sınırında; aktüatör çubuk boyu fabrika 71,5-72,5 mm'den çok kısalmamış (kısalma = aşınma); kayıtlı kod yok."
+        },
+        {
+          "check": "TCU yazılımı",
+          "normal": "Titreme bülteni (TSB 22-AT-007H) güncellemesi yapılmış."
+        },
+        {
+          "check": "Soğuk çalıştırma (motor gece soğumuş olmalı)",
+          "normal": "İlk 30-60 sn metalik vuruntu/şakırtı yok; mavi duman yok."
+        },
+        {
+          "check": "Egzoz ucu ve yağ çubuğu",
+          "normal": "Egzozda ıslak/yağlı is yok; son bakımdan beri yağ seviyesi belirgin düşmemiş (>=0,5 L/1.000 km şüpheli)."
+        },
+        {
+          "check": "Kaput/tavan/direk boya ölçümü",
+          "normal": "Kaput orijinal (Kore fabrika boyası ~90-140 µm, düşük güven). Kaput boyalı/rötuşlu = ALINMAZ."
+        }
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (yetkili, KDV dahil, Eylül 2026)",
+          "interval": "15.000 km / 1 yıl",
+          "cost_tl_min": 19134,
+          "cost_tl_max": 26937,
+          "note": "19.134 / 21.162 / 19.134 / 21.594 / 26.937 / 21.594 / 19.998 / 21.594 TL (15-120 bin km)."
+        },
+        {
+          "item": "Kuru DCT kavrama",
+          "interval": "şehirde 100-180 bin km",
+          "cost_tl_min": 45000,
+          "cost_tl_max": 140000,
+          "note": "TR'de bulunan tek kuru 7 ileri kavrama kiti fiyatı: LuK (VW DQ200) 24-30 bin TL (idefix). Hyundai/Kia kiti 30-55 bin varsayıldı; + özel işçilik 11-17 bin (eleman.net 'debriyaj seti' 10-15 bin x1,1) ya da yetkili 6-8 saat x 4.320 TL; gerekirse çift kütleli volan +15-35 bin. Repo: DQ200 kavrama 2026 servis teklifleri 18-65 bin (c_d_segment.json) ile tutarlı. Tahmin."
+        }
+      ],
+      "official_service_prices_tl": {
+        "15000": 19134,
+        "30000": 21162,
+        "45000": 19134,
+        "60000": 21594,
+        "75000": 26937,
+        "90000": 21594,
+        "105000": 19998,
+        "120000": 21594
+      },
+      "seller_questions": [
+        "Kavrama değişti mi?",
+        "TCU yazılımı güncel mi?",
+        "Yağ eksiltiyor mu?",
+        "4x4 kaplin bakımı?",
+        "HECU geri çağırması yapıldı mı?"
+      ],
+      "liquidity": "yüksek",
+      "market": {
+        "typical_ask_tl": {
+          "2015": [
+            1550000,
+            1650000
+          ],
+          "2017": [
+            1700000,
+            1800000
+          ]
+        },
+        "typical_ask_basis": "otosor 29.11.2026: 2015 Elite Plus 4x4 129,6 bin km 1.590.000; 2017 Elite Plus 4x4 87 bin 1.755.000.",
+        "tsb_kasko_nov2026_tl": {
+          "2015": [
+            1345938,
+            1521094
+          ],
+          "2016": [
+            1442647,
+            1674549
+          ],
+          "2017": [
+            1531173,
+            1809037
+          ],
+          "2018": [
+            1556744,
+            1942546
+          ]
+        },
+        "in_band_note": "Bant dışı; F2'de elenir.",
+        "traps": [],
+        "sources": [
+          "https://www.otosor.com.tr/araclar/suv-and-pick-up/hyundai-tucson",
+          "TSB Kasım 2026 kasko listesi (dosya 202611R3; ayna: https://www.sigortaninsesi.com/arac/kasko-degeri/hyundai?yil=2016)"
+        ]
+      },
+      "plan_group": "Dikkat",
+      "suggested_group": "Dikkat",
+      "verdict": "Dikkat - katılıyorum; fiyatı bandın üstünde.",
+      "disagreement": null
+    }
+  ]
+}

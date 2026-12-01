@@ -1,0 +1,38 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "004"
+title: "Togg T10X V1 RWD, elektrikli"
+why: "Hem hariç marka (Togg) hem elektrikli: F1'de elenir."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-togg-t10x-v1-rwd-standart-menzil-1300000004/detay"
+  listing_title: "TOGG T10X V1 RWD STANDART MENZİL 2024 SAHİBİNDEN"
+  make: Togg
+  model: T10X
+  version: "V1 RWD Standart Menzil"
+  model_year: 2024
+  km: 41000
+  price_tl: 1295000
+  fuel: Elektrik
+  gearbox_text: Otomatik
+  body: SUV
+  color: Beyaz
+  seller_type: private
+  city: Konya
+  district: Meram
+  description: |
+    Togg T10X V1 standart menzil, 160 kW. Ev tipi şarj ünitesi hediye ⚡
+    Batarya sağlığı %97, tüm bakımlar yetkili serviste. Boyasız.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+expect:
+  stops_at: F1
+  reject_reasons:
+    - {step: F1, code_any: ["x_*"], text_any: ["marka", "elektrik"]}
+  category: null
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  normalized: {tier: X}
+  notes: "Plan ❌: Togg markası ve 'elektrikliler'. Hangisinin gerekçe olarak yazıldığı serbest; adım F1 olmalı."

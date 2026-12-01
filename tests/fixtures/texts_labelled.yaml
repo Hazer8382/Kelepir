@@ -1,0 +1,456 @@
+# Etiketli ilan metinleri — anahtar kelime motoru (spec 1.4, 5.5, 10; Phase 1b DoD: SIFIR yanlış R).
+# Owner: workstream A (normalize). Test: tests/test_normalize_labelled_set.py
+#
+# Her kayıt:
+#   id      benzersiz kimlik
+#   field   title | description (varsayılan description)
+#   text    gerçekçi ilan başlığı/açıklaması (kişisel veri yok)
+#   expect  aktif isabetlerin en yüksek seviyesi: R | F2 | F1 | info | none
+#           (info = seviyesiz bilgi isabeti; none = aktif isabet yok)
+#   groups  aktif olması beklenen gruplar (alt küme kontrolü)
+#   absent  aktif OLMAMASI gereken gruplar
+#   tags    kategori etiketleri (rapor için)
+# Kural: expect R olmayan hiçbir metinde aktif R isabeti olmamalı (yanlış R = 0).
+
+# ====================================================================== A. olumsuz kayıt ifadeleri
+- {id: a001, text: "Aracımızda ağır hasar kaydı bulunmamaktadır.", expect: info, groups: [seller_claim], absent: [heavy_damage], tags: [negation, boilerplate]}
+- {id: a002, text: "Ağır hasar kaydı yoktur.", expect: info, groups: [seller_claim], absent: [heavy_damage], tags: [negation]}
+- {id: a003, text: "Ağır Hasar Kayıtlı: Hayır", expect: info, groups: [seller_claim], absent: [heavy_damage], tags: [negation, table]}
+- {id: a004, text: "Ağır hasar kayıtlı değildir, tramer kaydı 4.250 TL.", expect: info, absent: [heavy_damage], tags: [negation]}
+- {id: a005, text: "Pert kaydı yoktur.", expect: none, tags: [negation]}
+- {id: a006, text: "Araç pert değildir, ilk sahibinden.", expect: none, tags: [negation]}
+- {id: a007, text: "Çekme belgesi yoktur, hurda kaydı yoktur.", expect: none, tags: [negation]}
+- {id: a008, text: "Sel hasarı yok, yangın hasarı yok.", expect: none, tags: [negation]}
+- {id: a009, text: "Pert, ağır hasar, çekme belgesi, sel hasarı yoktur.", expect: none, tags: [negation, list]}
+- {id: a010, text: "Ne pert ne de ağır hasar kaydı vardır.", expect: none, tags: [negation, ne_ne]}
+- {id: a011, text: "Aracın ne pert kaydı ne ağır hasar kaydı bulunmaktadır.", expect: none, tags: [negation, ne_ne]}
+- {id: a012, text: "Ağır hasarlı değildir.", expect: info, absent: [heavy_damage], tags: [negation]}
+- {id: a013, text: "Ağır hasar kaydı temiz, tramer 0.", expect: info, absent: [heavy_damage], tags: [negation]}
+- {id: a014, text: "Sel görmemiştir, yangın geçirmemiştir.", expect: none, tags: [negation, suffix]}
+- {id: a015, text: "Ağır hasar sorgusu temiz.", expect: none, tags: [inquiry]}
+- {id: a016, text: "Ağır hasar ve pert sorgusu yapılabilir.", expect: none, tags: [inquiry]}
+- {id: a017, text: "Ağır hasar kaydı varsa iade garantisi veriyoruz.", expect: none, tags: [conditional]}
+- {id: a018, text: "Ağır hasar kayıtlı çıkarsa paranız iade edilir.", expect: none, tags: [conditional]}
+- {id: a019, text: "Ağır hasar kaydı var mı? Yok.", expect: none, tags: [question]}
+- {id: a020, text: "Galerimizde ağır hasarlı, pert kayıtlı araç bulunmamaktadır.", expect: none, tags: [negation, boilerplate, list]}
+- {id: a021, text: "Ağır hasarlı araçlarla takas yapılmaz.", expect: none, tags: [trade_in, boilerplate]}
+- {id: a022, text: "Pert ve ağır hasarlı araçlar takasa alınmaz.", expect: none, tags: [trade_in, boilerplate]}
+- {id: a023, text: "Ekspertiz raporunda ağır hasar kaydı görünmüyor.", expect: none, tags: [negation, suffix]}
+- {id: a024, text: "Hasar kaydı yok, ağır hasar yok.", expect: none, tags: [negation]}
+- {id: a025, text: "Ağır hasar kaydı olmayan temiz araç.", expect: none, tags: [negation]}
+- {id: a026, text: "Ağır hasar: Hayır. Tramer: Yok.", expect: none, tags: [negation, table]}
+- {id: a027, text: "Ağır Hasarlı: Hayır", expect: info, absent: [heavy_damage], tags: [negation, table]}
+- {id: a028, text: "Ağır hasar kayıtlı mı diye soranlar için: hayır.", expect: none, tags: [question]}
+- {id: a029, text: "Hurda teşviki kapsamında değildir.", expect: none, tags: [trap]}
+- {id: a030, text: "Pert kayıtlı değil, çekme belgeli değil.", expect: none, tags: [negation]}
+- {id: a031, text: "Sel bölgesinden gelmedi, sel görmedi.", expect: none, tags: [negation, suffix]}
+- {id: a032, text: "Trafikten çekilmemiştir, muayenesi yeni.", expect: none, tags: [negation, suffix]}
+- {id: a033, text: "Ağır Hasar Kayıtlı\nHayır", expect: none, tags: [negation, table, newline]}
+- {id: a034, text: "Ağır Hasar Kayıtlı Belirtilmemiş", expect: none, tags: [unknown, table]}
+- {id: a035, text: "Hiçbir şekilde ağır hasar kaydı ya da pert kaydı yoktur.", expect: none, tags: [negation, list]}
+
+# ====================================================================== B. olumlu kayıt ifadeleri (R)
+- {id: b001, text: "Araç ağır hasar kayıtlıdır, onarımı yapıldı.", expect: R, groups: [heavy_damage], tags: [positive]}
+- {id: b002, text: "Ağır hasar kaydı vardır, fiyat ona göre ayarlandı.", expect: R, groups: [heavy_damage], tags: [positive]}
+- {id: b003, text: "Pert kayıtlı olduğu için fiyatı düşük.", expect: R, groups: [heavy_damage], tags: [positive]}
+- {id: b004, text: "Çekme belgelidir, tüm işlemleri yapılmıştır.", expect: R, groups: [heavy_damage], tags: [positive]}
+- {id: b005, text: "Sel hasarlı araçtır, ucuza veriyorum.", expect: R, groups: [flood_fire], tags: [positive]}
+- {id: b006, text: "Ağır Hasar Kayıtlı: Evet", expect: R, groups: [heavy_damage], tags: [positive, table]}
+- {id: b007, text: "Pertten çıkma, kaporta işlemleri yapıldı.", expect: R, groups: [heavy_damage], tags: [positive]}
+- {id: b008, text: "Hurda belgeli araçtır, parça olarak da satılabilir.", expect: R, groups: [heavy_damage], tags: [positive]}
+- {id: b009, text: "Yangın hasarlı, motor sağlam.", expect: R, groups: [flood_fire], tags: [positive]}
+- {id: b010, text: "ağır hasarlı araç, kaporta ve boya işlemleri tamamlandı", expect: R, groups: [heavy_damage], tags: [positive]}
+- {id: b011, text: "Trafikten çekilmiştir, yeniden muayene yapıldı.", expect: R, groups: [heavy_damage], tags: [positive]}
+- {id: b012, text: "Selden çıkma araç, motoru yenilendi.", expect: R, groups: [flood_fire, mechanical], tags: [positive]}
+- {id: b013, field: title, text: "AĞIR HASAR KAYITLI COROLLA 1.6", expect: R, groups: [heavy_damage], tags: [positive, title]}
+- {id: b014, text: "Pert kaydı mevcuttur ama kaporta tertemiz.", expect: R, groups: [heavy_damage], tags: [positive, but]}
+- {id: b015, text: "Airbag'ler açmış, değişti.", expect: R, groups: [airbag], tags: [positive]}
+- {id: b016, text: "Hava yastıkları patlamış, yenilendi.", expect: R, groups: [airbag], tags: [positive]}
+- {id: b017, text: "Ağır hasarlı, onarımlı, ucuz.", expect: R, groups: [heavy_damage], tags: [positive]}
+- {id: b018, text: "Araç çekme belgeli olarak satılıktır.", expect: R, groups: [heavy_damage], tags: [positive]}
+
+# ====================================================================== C. alt-dize ve bağlam tuzakları
+- {id: c001, text: "Ekspertiz raporu ilan fotoğraflarında mevcuttur.", expect: none, absent: [heavy_damage], tags: [trap, ekspertiz]}
+- {id: c002, text: "Galerimizde bulunan tüm araçlar ekspertiz garantilidir.", expect: none, tags: [trap, ekspertiz, boilerplate]}
+- {id: c003, text: "İstediğiniz yerde ekspertiz yaptırabilirsiniz.", expect: none, tags: [trap, ekspertiz]}
+- {id: c004, text: "Expertiz raporu var, Selçuklu'da görülebilir.", expect: none, tags: [trap, ekspertiz, selcuklu]}
+- {id: c005, text: "Selçuklu Bosna Hersek Mahallesi'nde, bireysel kullanım.", expect: none, absent: [flood_fire], tags: [trap, selcuklu]}
+- {id: c006, text: "Kişisel aracımdır, görsel olarak çok temiz.", expect: none, tags: [trap]}
+- {id: c007, text: "Direksiyon simidi deri, direksiyondan vites kulakçıkları var.", expect: none, absent: [structural], tags: [trap, direksiyon]}
+- {id: c008, text: "Direkt sahibinden, aracı yerinde görebilirsiniz.", expect: none, tags: [trap, direkt]}
+- {id: c009, text: "Şasi no ve motor no ile sorgulama yapabilirsiniz.", expect: none, absent: [structural], tags: [trap, sasi_no]}
+- {id: c010, text: "Şasi numarası ruhsatla uyumludur.", expect: none, tags: [trap, sasi_no]}
+- {id: c011, text: "Kredi kartına 12 taksit imkanı vardır.", expect: none, absent: [taxi_commercial], tags: [trap, taksit]}
+- {id: c012, text: "Taksitle satış yapılır, senet olur.", expect: none, tags: [trap, taksit]}
+- {id: c013, text: "Hafif ticari aracımla takas olur.", expect: none, tags: [trap]}
+- {id: c014, text: "Fiyatı sudan ucuz, kaçırmayın.", expect: none, tags: [trap]}
+- {id: c015, text: "Yangın tüpü, ilk yardım çantası ve reflektör mevcuttur.", expect: none, tags: [trap]}
+- {id: c016, text: "Acil fren destek sistemi ve şerit takip sistemi var.", expect: none, tags: [trap]}
+- {id: c017, text: "Manuel klima değil, otomatik klima.", expect: none, tags: [trap]}
+- {id: c018, text: "Lastikler 6 mm, yeni değişti.", expect: none, tags: [trap]}
+- {id: c019, text: "Station wagon kasa, Laureate paket.", expect: none, tags: [trap]}
+- {id: c020, text: "Selin Hanım'dan alındı, tek sahibi.", expect: none, tags: [trap]}
+- {id: c021, text: "Bagaj havuzu orijinal, stepne yerinde.", expect: none, tags: [trap]}
+- {id: c022, text: "Tavan döşemesi yenilendi.", expect: none, tags: [trap]}
+- {id: c023, text: "Ön panel ekranı büyük, dijital gösterge.", expect: none, tags: [trap]}
+- {id: c024, text: "Panoramik cam tavan, açılır tavan arızasız.", expect: none, tags: [trap]}
+- {id: c025, text: "Kasa tipi sedan, motor hacmi 1598 cc.", expect: none, tags: [trap]}
+- {id: c026, text: "Direğe sürtme yok, kaporta düzgün.", expect: none, tags: [trap]}
+- {id: c027, text: "Arka kaput boyalı, ön kaput orijinal.", expect: info, absent: [hood], tags: [trap, arka_kaput]}
+- {id: c028, text: "Bagaj kaputu boyalı.", expect: none, absent: [hood], tags: [trap, arka_kaput]}
+- {id: c029, text: "Kaputta taş izi rötuşu var, başka işlem yok.", expect: F2, groups: [hood], tags: [hood]}
+- {id: c030, text: "Direklerde sorun yok, kaporta temiz.", expect: none, tags: [trap]}
+- {id: c031, text: "Sel suyu almadı, garaj aracı.", expect: none, tags: [trap, negation]}
+- {id: c032, text: "Tramer kaydı 12.500 TL'dir.", expect: none, tags: [tramer]}
+- {id: c033, text: "Kaportası, şasisi, podyesi temiz.", expect: none, tags: [trap]}
+- {id: c034, text: "Kaza yapmamıştır, boya değişen yoktur.", expect: none, tags: [negation]}
+- {id: c035, text: "Motor no: Z13DTJ1234567, şasi no ruhsatta yazılı.", expect: none, tags: [trap, sasi_no]}
+- {id: c036, text: "Ekspertizde 'pert değil' ibaresi var.", expect: none, tags: [trap, ekspertiz, negation]}
+- {id: c037, text: "Rent a car hizmetimiz de mevcuttur.", expect: none, tags: [trap, boilerplate]}
+- {id: c038, text: "Leasing ile alım imkanı sunuyoruz.", expect: none, tags: [trap]}
+- {id: c039, text: "Şirket aracımız değildir, şahıs aracıdır.", expect: none, tags: [trap]}
+- {id: c040, text: "Selam, Konya Selçuklu'dayız, hafta sonu açığız.", expect: none, tags: [trap, selcuklu]}
+- {id: c041, text: "Expert görüşü alınabilir; eksper raporu mevcut.", expect: none, tags: [trap, ekspertiz]}
+- {id: c042, text: "Taksi durağının yanındayız, adres kolay.", expect: none, tags: [trap]}
+- {id: c043, text: "Muayene istasyonu Selçuklu'da, muayenesi yeni yapıldı.", expect: none, tags: [trap]}
+- {id: c044, text: "Pert'ten değil, kendi emeğimle aldım.", expect: none, tags: [negation]}
+
+# ====================================================================== D. LPG varyantları
+- {id: d001, text: "LPG'li, BRC sıralı sistem.", expect: R, groups: [lpg], tags: [lpg, positive]}
+- {id: d002, text: "Ruhsata işli LPG mevcuttur.", expect: R, groups: [lpg], tags: [lpg, positive]}
+- {id: d003, text: "Prins LPG takılı, ruhsatta işli.", expect: R, groups: [lpg], tags: [lpg, positive]}
+- {id: d004, text: "Landi Renzo LPG sistemi var.", expect: R, groups: [lpg], tags: [lpg, positive]}
+- {id: d005, text: "LPG yoktur.", expect: info, groups: [seller_claim], absent: [lpg], tags: [lpg, negation]}
+- {id: d006, text: "LPG'siz, benzinli araç.", expect: info, absent: [lpg], tags: [lpg, negation, suffix]}
+- {id: d007, text: "LPG'li araçlarla takas yapılmaz.", expect: none, tags: [lpg, trade_in, boilerplate]}
+- {id: d008, text: "LPG'li ve hasarlı araçlar takasa alınmaz.", expect: none, tags: [lpg, trade_in, boilerplate]}
+- {id: d009, text: "LPG söküldü, ruhsattan düşürüldü.", expect: R, groups: [lpg_removed], tags: [lpg, removed]}
+- {id: d010, text: "LPG iptal edildi, şu an sadece benzin.", expect: R, groups: [lpg_removed], tags: [lpg, removed]}
+- {id: d011, text: "Otogazlı, çok ekonomik.", expect: R, groups: [lpg], tags: [lpg, positive]}
+- {id: d012, field: title, text: "Clio 1.0 TCe ECO-G 100 Touch", expect: R, groups: [lpg], tags: [lpg, factory, title]}
+- {id: d013, field: title, text: "Astra 1.4 Bi-Fuel Enjoy", expect: R, groups: [lpg], tags: [lpg, factory, title]}
+- {id: d014, text: "LPG takılmamıştır, orijinal benzinli.", expect: info, absent: [lpg], tags: [lpg, negation]}
+- {id: d015, text: "LPG'ye uygun motor.", expect: none, tags: [lpg, neutral]}
+- {id: d016, text: "LPG takılabilir, altyapısı hazır.", expect: none, tags: [lpg, neutral]}
+- {id: d017, text: "LPG var mı diye soranlar için yok.", expect: none, tags: [lpg, question]}
+- {id: d018, text: "LPG tüpü stepne yerinde, sorunsuz çalışıyor.", expect: R, groups: [lpg], tags: [lpg, positive]}
+- {id: d019, text: "LPG hiç takılmadı.", expect: none, tags: [lpg, negation]}
+- {id: d020, text: "Benzin & LPG", expect: F2, groups: [lpg], tags: [lpg, weak]}
+- {id: d021, text: "Yakıt: LPG & Benzin, LPG ruhsata işli.", expect: R, groups: [lpg], tags: [lpg, positive]}
+- {id: d022, text: "LPG'si sökülmüştür.", expect: R, groups: [lpg_removed], tags: [lpg, removed]}
+- {id: d023, text: "LPG sistemi var ama kullanılmıyor.", expect: R, groups: [lpg], tags: [lpg, positive]}
+- {id: d024, text: "Araçta LPG yok, test edebilirsiniz.", expect: info, absent: [lpg], tags: [lpg, negation]}
+- {id: d025, field: title, text: "SAHİBİNDEN LPG'Lİ COROLLA", expect: R, groups: [lpg], tags: [lpg, title]}
+- {id: d026, text: "Tomasetto marka LPG, 2023'te taktırıldı.", expect: R, groups: [lpg], tags: [lpg, positive]}
+- {id: d027, text: "LPG ile ilgili sorunu yoktur.", expect: none, tags: [lpg, negation]}
+- {id: d028, text: "Stepnede LPG tüpü yoktur.", expect: none, tags: [lpg, negation]}
+- {id: d029, text: "LPG'li değildir.", expect: none, tags: [lpg, negation]}
+- {id: d030, text: "Hiç LPG'si olmadı.", expect: none, tags: [lpg, negation]}
+- {id: d031, text: "Takasa LPG'li araç kabul edilmez.", expect: none, tags: [lpg, trade_in, boilerplate]}
+- {id: d032, text: "LPG'li araç, takas olur.", expect: F2, groups: [lpg], tags: [lpg, ambiguous]}
+- {id: d033, text: "LPG söküldü mü diye sorarsanız: hiç takılmadı.", expect: none, tags: [lpg, question]}
+- {id: d034, text: "Atiker sıralı sistem, 2 yıllık.", expect: R, groups: [lpg], tags: [lpg, positive]}
+
+# ====================================================================== E. galeri kalıpları
+- {id: e001, text: "Galerimizde bulunan tüm araçlar ekspertiz garantilidir. Kredi kartına taksit imkanı. Takas olur.", expect: none, tags: [boilerplate]}
+- {id: e002, text: "Noter satışı yapılır, vekaletle satış yoktur.", expect: none, absent: [proxy_sale], tags: [boilerplate, negation]}
+- {id: e003, text: "Tüm araçlarımız ekspertiz raporlu olup ağır hasar kaydı bulunmamaktadır.", expect: info, absent: [heavy_damage], tags: [boilerplate]}
+- {id: e004, text: "LPG'li, hasarlı ve ağır hasar kayıtlı araçlarla takas yapılmaz.", expect: none, tags: [boilerplate, trade_in]}
+- {id: e005, text: "Aracımız yetkili servis bakımlıdır, km garantilidir.", expect: none, tags: [boilerplate]}
+- {id: e006, text: "Senetle satış, kredi imkanı, takas değerlendirilir.", expect: none, tags: [boilerplate]}
+- {id: e007, text: "Araç Konya Selçuklu'da galerimizdedir, randevu ile gösterilir.", expect: none, tags: [boilerplate, selcuklu]}
+- {id: e008, text: "Fiyatımız nakit fiyatıdır, takaslı satışta fiyat değişir.", expect: none, tags: [boilerplate, price]}
+- {id: e009, text: "Kapora alınarak araç rezerve edilir.", expect: info, groups: [scam_soft], absent: [scam_decisive], tags: [boilerplate, scam]}
+- {id: e010, text: "Hasarlı araç alımı yapılır.", expect: none, tags: [boilerplate]}
+- {id: e011, text: "Değişen ve boya yoktur, tramer 2.500 TL.", expect: none, tags: [boilerplate]}
+# K5 (2026-11-30): parçası yazılmayan boya sayısı güvenlik ağında F2 (rules.decision, bu kadar boyalı parça
+# biliniyorsa ya da metin kaput+tavanı orijinal diyorsa soruyu düşürür).
+- {id: e012, text: "Aracımızda değişen parça bulunmamaktadır, 2 parça lokal boyalıdır.", expect: F2, groups: [structural], tags: [boilerplate]}
+- {id: e013, text: "Sahibinden temiz aile aracı, ilk sahibinden.", expect: none, tags: [boilerplate]}
+- {id: e014, text: "Ağır hasar, pert, çekme, hurda kaydı yoktur; kilometre orijinaldir.", expect: info, groups: [seller_claim], absent: [heavy_damage, km_rollback], tags: [boilerplate, list]}
+- {id: e015, text: "Galeri ekspertiz raporu ile teslim edilir, istenirse bağımsız ekspertiz yaptırılabilir.", expect: none, tags: [boilerplate, ekspertiz]}
+- {id: e016, text: "Aracı görmeden kapora göndermeyiniz, dolandırıcılara dikkat!", expect: none, tags: [boilerplate, scam, negation]}
+- {id: e017, text: "Kapora istemiyoruz, araç noterde satılır.", expect: none, tags: [boilerplate, scam, negation]}
+- {id: e018, text: "Noter onayı için kapora talep edilmez.", expect: none, absent: [scam_decisive], tags: [boilerplate, scam, negation]}
+- {id: e019, text: "Güvenli kapora sistemi ile işlem yapılır.", expect: info, groups: [scam_decisive], tags: [scam]}
+- {id: e020, text: "Aracı yerinde görmeden ödeme yapmayınız, satış noterde güvenli ödeme sistemi ile.", expect: none, tags: [boilerplate, scam]}
+- {id: e021, text: "Fiyat son fiyattır, pazarlık payı yoktur.", expect: info, groups: [negotiation_firm], tags: [negotiation]}
+- {id: e022, text: "Acil satılık, tayin nedeniyle.", expect: info, groups: [motivated], tags: [motivated]}
+- {id: e023, text: "Acil değil, alıcısına hayırlı olsun.", expect: none, tags: [motivated, negation]}
+- {id: e024, text: "Takas olur, kredi olur, senet olur.", expect: none, tags: [boilerplate]}
+- {id: e025, text: "Vekaletle satılmaz, sadece noter satışı.", expect: none, tags: [boilerplate, negation]}
+- {id: e026, text: "Engelli raporlu kişilere uygun, el kumandası takılabilir.", expect: none, absent: [otv_exempt], tags: [trap]}
+- {id: e027, text: "Kurumsal firmadan, faturalı satış. KDV dahildir.", expect: none, tags: [boilerplate]}
+- {id: e028, text: "Rent a car çıkışlı değildir, ilk sahibinden.", expect: none, tags: [negation]}
+- {id: e029, text: "Hasar kayıtları, boya değişen bilgileri ekspertiz raporundadır.", expect: none, tags: [boilerplate]}
+- {id: e030, text: "Muayenesi 2027'ye kadar geçerli.", expect: none, tags: [boilerplate]}
+- {id: e031, text: "Takas için her marka araç değerlendirilir, LPG'li araç alınmaz.", expect: none, tags: [boilerplate, lpg, negation]}
+- {id: e032, text: "Ağır hasar kayıtlı, pert veya çekme belgeli araç almıyoruz.", expect: none, tags: [boilerplate, negation]}
+- {id: e033, text: "TRAMER ve ağır hasar sorgulaması alıcıya aittir.", expect: none, tags: [boilerplate, inquiry]}
+- {id: e034, text: "Ağır hasar kaydı sorgulatabilirsiniz, plaka mesajla verilir.", expect: none, tags: [boilerplate, inquiry]}
+- {id: e035, text: "Hatasız, boyasız, değişensiz, tramersiz.", expect: info, groups: [seller_claim], tags: [claim]}
+
+# ====================================================================== F. kaput / tavan
+- {id: f001, text: "Kaput boyalı.", expect: R, groups: [hood], tags: [hood]}
+- {id: f002, text: "Kaput boyalı, diğer parçalar orijinal.", expect: R, groups: [hood], tags: [hood]}
+- {id: f003, text: "Kaput boyalı, değişen yok.", expect: F2, groups: [hood], tags: [hood, ambiguous]}
+- {id: f004, text: "Sadece kaput lokal boyalı.", expect: R, groups: [hood], tags: [hood]}
+- {id: f005, text: "Kaput değişen, faturası mevcut.", expect: R, groups: [hood], tags: [hood]}
+- {id: f006, text: "Kaput orijinal, tavan orijinal.", expect: info, groups: [seller_claim], absent: [hood, roof], tags: [hood, roof, claim]}
+- {id: f007, text: "Kaput boyalı değil, orijinal.", expect: none, absent: [hood], tags: [hood, negation]}
+- {id: f008, text: "Kaput boyasız.", expect: info, absent: [hood], tags: [hood, claim]}
+- {id: f009, text: "Kaputta boya yok.", expect: info, absent: [hood], tags: [hood, claim]}
+- {id: f010, text: "Kaput hariç tüm parçalar orijinal.", expect: none, tags: [hood]}
+- {id: f011, text: "Kaput sökülüp takılmış.", expect: F2, groups: [hood], tags: [hood]}
+- {id: f012, text: "Kaputta boyasız göçük düzeltme yapıldı.", expect: F1, groups: [hood], tags: [hood, pdr]}
+- {id: f013, text: "Tavan boyalı, fiyat ona göre.", expect: R, groups: [roof], tags: [roof]}
+- {id: f014, text: "Tavanda dolu izleri var.", expect: F2, groups: [roof], tags: [roof, hail]}
+- {id: f015, text: "Dolu hasarı yoktur.", expect: none, tags: [roof, negation]}
+- {id: f016, text: "Cam tavan değişti, faturalı.", expect: F2, groups: [roof], tags: [roof]}
+- {id: f017, text: "Tavan değişen.", expect: R, groups: [roof], tags: [roof]}
+- {id: f018, text: "Tavan folyo kaplı (siyah).", expect: F2, groups: [roof], tags: [roof]}
+- {id: f019, text: "Tavan ve kaput orijinal, sağ çamurluk boyalı.", expect: info, absent: [hood, roof], tags: [hood, claim]}
+- {id: f020, text: "Motor kaputu boyalı, sol ön çamurluk değişen.", expect: R, groups: [hood], tags: [hood]}
+- {id: f021, text: "Kaputta lokal boya mevcuttur.", expect: R, groups: [hood], tags: [hood]}
+- {id: f022, text: "Kaput boyalı mı? Hayır, orijinal.", expect: none, absent: [hood], tags: [hood, question]}
+- {id: f023, text: "Kaput boyalı gibi görünüyor ama orijinaldir.", expect: F2, groups: [hood], tags: [hood, hedge]}
+- {id: f024, text: "Kaput boya koruma filmi ile kaplı.", expect: info, groups: [film_ppf], absent: [hood], tags: [hood, ppf]}
+- {id: f025, text: "Kaputta rötuş var.", expect: R, groups: [hood], tags: [hood]}
+- {id: f026, text: "Tavanı orijinal, kaputu orijinal.", expect: info, absent: [hood, roof], tags: [claim]}
+- {id: f027, text: "Ön kaput değişmiştir.", expect: R, groups: [hood], tags: [hood]}
+- {id: f028, text: "Kaput macunlu.", expect: R, groups: [hood], tags: [hood]}
+- {id: f029, text: "Kaputta rötuş mevcut değil.", expect: none, absent: [hood], tags: [hood, negation]}
+- {id: f030, text: "Boyalı parçalar: sol ön kapı. Kaput orijinal.", expect: info, absent: [hood], tags: [hood, list]}
+- {id: f031, text: "Orijinal parçalar: tavan, kaput. Boyalı parçalar: sol arka kapı.", expect: none, absent: [hood], tags: [hood, list, sentence]}
+- {id: f032, text: "Kaput, değişen yok, boyalı parça yok.", expect: none, absent: [hood], tags: [hood, list]}
+- {id: f033, text: "Tavanda boya yoktur, kaput temiz.", expect: info, absent: [hood, roof], tags: [roof, claim]}
+
+# ====================================================================== G. yapısal parçalar
+- {id: g001, text: "Şasi işlemli.", expect: R, groups: [structural], tags: [structural]}
+- {id: g002, text: "Sağ podye düzeltmeli.", expect: R, groups: [structural], tags: [structural]}
+- {id: g003, text: "Podye işlemli değildir.", expect: none, tags: [structural, negation]}
+- {id: g004, text: "Şasi, podye ve direkler orijinaldir.", expect: none, tags: [structural]}
+- {id: g005, text: "Orta direk işlemli.", expect: R, groups: [structural], tags: [structural]}
+- {id: g006, text: "Sol C direği lokal boyalı.", expect: X, groups: [structural], tags: [structural, c_pillar]}  # U15 istisnası
+- {id: g007, text: "A direği boyalı.", expect: R, groups: [structural], tags: [structural]}
+- {id: g008, text: "Kesme kaynak yoktur.", expect: none, tags: [structural, negation]}
+- {id: g009, text: "Bagaj havuzu işlemli.", expect: R, groups: [structural], tags: [structural]}
+- {id: g010, text: "Takla atmamıştır.", expect: none, tags: [structural, negation]}
+- {id: g011, text: "Takla atmış, tavan değişti.", expect: R, groups: [structural, roof], tags: [structural]}
+- {id: g012, text: "Şaside kaynak var.", expect: R, groups: [structural], tags: [structural]}
+- {id: g013, text: "Direklerde işlem yok.", expect: none, tags: [structural, negation]}
+- {id: g014, text: "Marşpiyel değişen.", expect: R, groups: [structural], tags: [structural]}
+- {id: g015, text: "Sağ marşpiyel boyalı.", expect: F2, groups: [structural], tags: [structural]}
+- {id: g016, text: "Ön panel değişen, podye orijinal.", expect: F2, groups: [structural], tags: [structural]}
+- {id: g017, text: "Kesme kaynak işlemi bulunmamaktadır.", expect: none, tags: [structural, negation]}
+- {id: g018, text: "Şasi kontrolü yapıldı, sorun yok.", expect: none, tags: [structural]}
+- {id: g019, text: "Göğüs sacı işlemli.", expect: R, groups: [structural], tags: [structural]}
+- {id: g020, text: "Podyede boya var.", expect: R, groups: [structural], tags: [structural]}
+- {id: g021, text: "Direk işlemli.", expect: F2, groups: [structural], tags: [structural]}
+- {id: g022, text: "Şasi işlemi yok, podyeler temiz.", expect: none, tags: [structural, negation]}
+- {id: g023, text: "Şase ucu düzeltmeli.", expect: R, groups: [structural], tags: [structural]}
+- {id: g024, text: "Taban işlemli değil.", expect: none, tags: [structural, negation]}
+- {id: g025, text: "Podye, şasi, direk işlemi yoktur.", expect: none, tags: [structural, negation, list]}
+
+# ====================================================================== H. taksi / filo / hukuki / ÖTV / MA / vekalet
+- {id: h001, text: "Taksiden çıkmadır.", expect: R, groups: [taxi_commercial], tags: [taxi]}
+- {id: h002, text: "Taksi değildir, hususi araç.", expect: none, tags: [taxi, negation]}
+- {id: h003, text: "Ticari plakalı, kullanımı temiz.", expect: R, groups: [taxi_commercial], tags: [taxi]}
+- {id: h004, text: "Ticari kullanım olmamıştır.", expect: none, tags: [taxi, negation]}
+- {id: h005, text: "Filo çıkışlı, bakımları zamanında yapıldı.", expect: F1, groups: [fleet_rental], tags: [fleet]}
+- {id: h006, text: "Rent a car çıkışlı araç.", expect: F1, groups: [fleet_rental], tags: [fleet]}
+- {id: h007, text: "Kiralama şirketinden çıkma.", expect: F1, groups: [fleet_rental], tags: [fleet]}
+- {id: h008, text: "Leasingden çıkma, faturalı.", expect: F1, groups: [fleet_rental], tags: [fleet]}
+- {id: h009, text: "MA plakalı araçtır.", expect: R, groups: [ma_plate], tags: [ma_plate]}
+- {id: h010, text: "Yabancı plakalı araç alımı yapılmamaktadır.", expect: none, tags: [ma_plate, negation]}
+- {id: h011, text: "Türkiye plakalı, yerli araç.", expect: none, tags: [ma_plate]}
+- {id: h012, text: "Mavi plaka değildir.", expect: none, tags: [ma_plate, negation]}
+- {id: h013, text: "ÖTV muafiyetli araç, 2019'da alındı.", expect: R, groups: [otv_exempt], tags: [otv]}
+- {id: h014, text: "Engelli raporuyla alınmış, 5 yılını doldurmuştur.", expect: F2, groups: [otv_exempt], tags: [otv, ambiguous]}
+- {id: h015, text: "ÖTV'siz alındı.", expect: R, groups: [otv_exempt], tags: [otv, suffix]}
+- {id: h016, text: "Vekaletle satılıktır.", expect: R, groups: [proxy_sale], tags: [proxy]}
+- {id: h017, text: "Vekaletle satış yapılır.", expect: R, groups: [proxy_sale], tags: [proxy]}
+- {id: h018, text: "Noterde satış, vekalet yok.", expect: none, tags: [proxy, negation]}
+- {id: h019, text: "Hacizli, rehinli araçlar alınmaz.", expect: none, tags: [legal, negation]}
+- {id: h020, text: "Haciz ve rehin yoktur.", expect: none, tags: [legal, negation]}
+- {id: h021, text: "Banka rehinli, kredi borcu var.", expect: F2, groups: [legal], tags: [legal]}
+- {id: h022, text: "Muayenesi yok, çekme belgesiyle satılır.", expect: F2, groups: [legal], absent: [heavy_damage], tags: [legal, trap]}
+- {id: h023, text: "Muayenesiz.", expect: F2, groups: [legal], tags: [legal]}
+- {id: h024, text: "Km düşürülmüştür, gösterge değişti.", expect: F2, groups: [km_rollback], tags: [km]}
+- {id: h025, text: "Km'si oynanmamıştır, TÜVTÜRK kayıtları mevcuttur.", expect: info, groups: [seller_claim], absent: [km_rollback], tags: [km, negation]}
+- {id: h026, text: "Engelli araç kullanımına uygundur.", expect: none, tags: [otv, trap]}
+- {id: h027, text: "Taksi plakası değil.", expect: none, tags: [taxi, negation]}
+- {id: h028, text: "Hacizsiz, rehinsiz, borçsuz.", expect: none, tags: [legal, suffix]}
+
+# ====================================================================== I. mekanik / motivasyon / pazarlık
+- {id: i001, text: "Motor revizyonlu, faturası var.", expect: F2, groups: [mechanical], tags: [mechanical]}
+- {id: i002, text: "Motor revizyonu yapılmadı, orijinal.", expect: none, tags: [mechanical, negation]}
+- {id: i003, text: "Şanzıman değişti, garantili.", expect: F2, groups: [mechanical], tags: [mechanical]}
+- {id: i004, text: "Şanzıman yağı değişti, bakımları yapıldı.", expect: none, tags: [mechanical, trap]}
+- {id: i005, text: "Mekatronik arızası giderildi.", expect: F2, groups: [mechanical], tags: [mechanical]}
+- {id: i006, text: "DPF temizlenmeli, debriyaj seti gelecek.", expect: F1, groups: [mechanical], tags: [mechanical, yakin_masraf]}
+- {id: i007, text: "Triger seti değişmeli.", expect: F1, groups: [mechanical], tags: [mechanical, yakin_masraf]}
+- {id: i008, text: "Yağ yakmaz, yağ eksiltmez.", expect: none, tags: [mechanical, negation]}
+- {id: i009, text: "Motor yağı yeni değişti.", expect: none, tags: [mechanical, trap]}
+- {id: i010, text: "Son fiyat, pazarlık yok.", expect: info, groups: [negotiation_firm], tags: [negotiation]}
+- {id: i011, text: "Pazarlık payı vardır.", expect: none, tags: [negotiation]}
+- {id: i012, text: "Borcum olduğu için acil satıyorum.", expect: info, groups: [motivated], tags: [motivated]}
+- {id: i013, text: "MTV borcu yoktur.", expect: none, tags: [motivated, trap]}
+- {id: i014, text: "Yurt dışına taşındığım için satılık.", expect: info, groups: [motivated], absent: [scam_soft], tags: [motivated]}
+- {id: i015, text: "Aracım yurt dışında, kargo ile teslim edilecektir.", expect: info, groups: [scam_soft], tags: [scam]}
+- {id: i016, text: "Yeni araç aldığım için satıyorum, acil değil.", expect: info, groups: [motivated], tags: [motivated]}
+- {id: i017, text: "Şanzıman revizyonu gerektirmez, sorunsuz.", expect: none, tags: [mechanical, negation]}
+
+# ====================================================================== J. dolandırıcılık kalıpları
+- {id: j001, text: "Aracı görmeden kapora gönderin, yerinizi ayırtalım.", expect: info, groups: [scam_decisive], tags: [scam]}
+- {id: j002, text: "Önce kapora alınır, sonra araç gösterilir.", expect: info, groups: [scam_decisive], tags: [scam]}
+- {id: j003, text: "Ödeme linki gönderilecektir.", expect: info, groups: [scam_decisive], tags: [scam]}
+- {id: j004, text: "Güvenli kapora sistemi ile ayırtabilirsiniz.", expect: info, groups: [scam_decisive], tags: [scam]}
+- {id: j005, text: "Noter onayı için kapora yatırmanız gerekir.", expect: info, groups: [scam_decisive], tags: [scam]}
+- {id: j006, text: "Sadece WhatsApp'tan yazın, arama yapmayın.", expect: info, groups: [scam_soft], tags: [scam]}
+- {id: j007, text: "Askerdeyim, aracı babam gösterecek.", expect: info, groups: [scam_soft], tags: [scam]}
+- {id: j008, text: "Kapora istemiyoruz.", expect: none, tags: [scam, negation]}
+- {id: j009, text: "Yurt dışındayım, araç çekici ile teslim edilir, ön ödeme gerekir.", expect: info, groups: [scam_soft], tags: [scam]}
+- {id: j010, text: "Param güvende linki ile ödeme yapabilirsiniz.", expect: info, groups: [scam_decisive], tags: [scam]}
+- {id: j011, text: "Bilgi için [yabancı telefon] numarasından ulaşın.", expect: info, groups: [scam_decisive], tags: [scam, pii]}
+
+# ====================================================================== K. başlıklar
+- {id: k001, field: title, text: "SAHİBİNDEN HATASIZ BOYASIZ COROLLA 1.6 DREAM", expect: info, groups: [seller_claim], tags: [title]}
+- {id: k002, field: title, text: "AĞIR HASAR KAYITLI DEĞİL TEMİZ MEGANE", expect: info, absent: [heavy_damage], tags: [title, negation]}
+- {id: k003, field: title, text: "PERT KAYITLI CLIO", expect: R, groups: [heavy_damage], tags: [title]}
+- {id: k004, field: title, text: "EGEA 1.6 MULTIJET DCT URBAN PLUS", expect: none, tags: [title]}
+- {id: k005, field: title, text: "ACİL SATILIK TAYİN NEDENİYLE", expect: info, groups: [motivated], tags: [title]}
+- {id: k006, field: title, text: "LPG'Lİ TEMİZ ARAÇ", expect: R, groups: [lpg], tags: [title, lpg]}
+- {id: k007, field: title, text: "LPG YOK BENZİNLİ", expect: info, absent: [lpg], tags: [title, lpg]}
+- {id: k008, field: title, text: "KAPUT BOYALI DİĞERLERİ ORJİNAL", expect: R, groups: [hood], tags: [title, hood]}
+- {id: k009, field: title, text: "2019 COROLLA 1.6 VISION MULTIDRIVE S EKSPERTİZLİ", expect: none, tags: [title, ekspertiz]}
+- {id: k010, field: title, text: "TAKSİDEN ÇIKMA DEĞİL", expect: none, tags: [title, negation]}
+- {id: k011, field: title, text: "SEL HASARLI UCUZ", expect: R, groups: [flood_fire], tags: [title]}
+- {id: k012, field: title, text: "ÇEKME BELGELİ ONARILMIŞ", expect: R, groups: [heavy_damage], tags: [title]}
+- {id: k013, field: title, text: "KAZASIZ TRAMERSİZ", expect: info, groups: [seller_claim], tags: [title, claim]}
+- {id: k014, field: title, text: "SELÇUKLU'DAN SAHİBİNDEN", expect: none, tags: [title, selcuklu]}
+- {id: k015, field: title, text: "STATION WAGON LAUREATE", expect: none, tags: [title]}
+- {id: k016, field: title, text: "MEGANE 1.5 DCI EDC TOUCH 2016", expect: none, tags: [title]}
+- {id: k017, field: title, text: "HATASIZ BOYASIZ AĞIR HASARSIZ PERTSİZ", expect: info, absent: [heavy_damage], tags: [title, suffix]}
+
+# ====================================================================== L. uzun gerçekçi açıklamalar
+- id: l001
+  text: |
+    Aracım 2019 model Corolla 1.6 Vision Multidrive S. 148.000 km, bakımları yetkili serviste yapıldı.
+    Kaput ve tavan orijinal, sağ ön çamurluk boyalı. Ağır hasar kaydı yoktur, tramer 2023 yılında 12.000 TL.
+    LPG yoktur. Takas olur, pazarlık payı vardır.
+  expect: info
+  absent: [heavy_damage, lpg, hood, roof]
+  tags: [long, clean]
+- id: l002
+  text: |
+    Galerimizden satılık Megane 1.5 dCi EDC Touch. Ekspertiz raporu fotoğraflarda.
+    Pert, ağır hasar, sel, çekme belgesi kaydı bulunmamaktadır. LPG'li ve hasarlı araçlarla takas yapılmaz.
+    Kredi kartına 9 taksit, senetle satış imkanı. Konya Selçuklu.
+  expect: none
+  tags: [long, boilerplate, clean]
+- id: l003
+  text: |
+    Egea 1.6 Multijet DCT. Kaput boyalı, sol arka kapı değişen. Tramer 34.500 TL.
+    Fiyat son fiyattır.
+  expect: R
+  groups: [hood, negotiation_firm]
+  tags: [long, hood]
+- id: l004
+  text: |
+    Araç pert kayıtlıdır, ağır hasar kaydı vardır. Onarımı yetkili serviste yapıldı, faturaları mevcuttur.
+    Fiyatı piyasanın altındadır.
+  expect: R
+  groups: [heavy_damage]
+  tags: [long, positive]
+- id: l005
+  text: |
+    Clio 1.0 TCe X-Tronic Joy. Boyasız, değişensiz, hatasız. Ağır hasar kaydı temiz.
+    Direksiyon simidi deri kaplandı. Ekspertiz yaptırabilirsiniz, şasi no ile sorgulayabilirsiniz.
+  expect: info
+  absent: [heavy_damage, structural]
+  tags: [long, clean, trap]
+- id: l006
+  text: |
+    LPG'li araçtır, BRC sıralı sistem ruhsata işlidir. Kaput orijinal, tavan orijinal.
+    Takas olmaz, vekaletle satış yoktur.
+  expect: R
+  groups: [lpg]
+  absent: [proxy_sale, hood]
+  tags: [long, lpg]
+- id: l007
+  text: |
+    Sahibinden temiz Auris 1.8 Hybrid. Tek sahibi, kadın kullandı. Ağır hasar kaydı, pert kaydı, çekme belgesi yoktur.
+    Sadece arka tampon boyalı. Tramer: Yok. Kaporta, şasi, podye, direkler orijinal.
+  expect: none
+  absent: [heavy_damage, structural]
+  tags: [long, clean]
+- id: l008
+  text: |
+    Rent a car çıkışlı Egea 1.4 Fire. Kilometresi düşük, servis bakımlı.
+    Ağır hasar kayıtlı değildir. Kapora ile yer ayırtılabilir.
+  expect: F1
+  groups: [fleet_rental, scam_soft]
+  absent: [heavy_damage]
+  tags: [long, fleet]
+- id: l009
+  text: |
+    Aracımız Selçuklu'da, ekspertiz garantili. Tavan değişen, kaput boyalı, fiyat ona göre düşük.
+  expect: R
+  groups: [roof, hood]
+  tags: [long, roof, hood]
+- id: l010
+  text: |
+    Bireysel kullanım, kişisel aracımdır. Muayene yeni yapıldı. Değişen yok, 2 parça boyalı (sağ çamurluk, arka tampon).
+    Ağır hasar: Hayır. LPG: Yok. Kilometre: 92.000.
+  expect: F2   # K5 sayı güvenlik ağı ('sağ çamurluk' ön/arka belirsiz; rules bilinen boyalı parçayla kapatır)
+  groups: [seller_claim, structural]
+  absent: [lpg, heavy_damage]
+  tags: [long, clean]
+- id: l011
+  text: |
+    ACİL SATILIK! Yurt dışına taşınıyorum. Araç temiz, ağır hasar kaydı yoktur. Son fiyat, pazarlık yok.
+  expect: info
+  groups: [motivated, negotiation_firm]
+  absent: [heavy_damage, scam_soft]
+  tags: [long, motivated]
+- id: l012
+  text: |
+    Ekspertiz raporunda şasi, podye ve direkler sorunsuz çıktı. Ağır hasar ve pert sorgusu temiz.
+    Yalnızca kaputta taş izi rötuşu vardır.
+  expect: F2
+  groups: [hood]
+  absent: [structural, heavy_damage]
+  tags: [long, hood]
+
+# ====================================================================== M. genel ifadeler / başka araçlar / koşul / söylenti
+- {id: m001, text: "Ağır hasar kayıtlı araçlar ekspertizde net olarak görünür, bizde öyle bir durum yok.", expect: none, tags: [generic, boilerplate]}
+- {id: m002, text: "Pert kayıtlı araç almak isteyenler aramasın.", expect: none, tags: [generic]}
+- {id: m003, text: "LPG'li araçlarımız da mevcuttur, sorunuz.", expect: none, tags: [generic, lpg, boilerplate]}
+- {id: m004, text: "Galerimizde LPG'li modeller de var.", expect: none, tags: [generic, lpg, boilerplate]}
+- {id: m005, text: "Kaput boyalı denmiş ama orijinal.", expect: F2, groups: [hood], tags: [hedge, hood]}
+- {id: m006, text: "Kaputu boyalı olsaydı bu fiyata vermezdim.", expect: none, tags: [conditional, hood]}
+- {id: m007, text: "Kaput boyalı olsa söylerdim.", expect: none, tags: [conditional, hood]}
+- {id: m008, text: "Sel hasarlı araçları tercih etmeyin.", expect: none, tags: [generic]}
+- {id: m009, text: "Vekaletle satış yapacak arkadaşlar rahatsız etmesin.", expect: F2, groups: [proxy_sale], tags: [ambiguous, proxy]}
+- {id: m010, text: "Taksiden çıkma araçlara benzemez, bakımlıdır.", expect: none, tags: [generic, taxi]}
+- {id: m011, text: "Tavanı boyalı araçlara dikkat edin.", expect: none, tags: [generic, roof]}
+- {id: m012, text: "Ağır hasar kaydı olan araçları almıyoruz.", expect: none, tags: [generic, boilerplate]}
+- {id: m013, text: "ÖTV muafiyetli araçlar için kredi imkanı.", expect: none, tags: [generic, otv]}
+- {id: m014, text: "Çekme belgeli araç arayanlar için değil.", expect: none, tags: [generic]}
+- {id: m015, text: "Hasarsız, tramersiz; ağır hasar kayıtlı falan değil.", expect: info, absent: [heavy_damage], tags: [negation, claim]}
+- {id: m016, text: "Ağır hasar kayıtlı olup olmadığını SBM'den sorgulayabilirsiniz.", expect: F2, groups: [heavy_damage], tags: [inquiry, ambiguous]}
+- {id: m017, text: "Ağır hasarlı araç alımı yapılır.", expect: none, tags: [generic, boilerplate]}
+- {id: m018, text: "Pert kayıtlı araç alınır, nakit ödenir.", expect: none, tags: [generic, boilerplate]}
+- {id: m019, text: "LPG'li araç satın almayın.", expect: none, tags: [generic, lpg]}
+- {id: m020, text: "Tavanı boyalıydı, sonra tamamen değiştirildi.", expect: R, groups: [roof], tags: [roof, positive]}
+- {id: m021, text: "Kaput boyalı olabilir, ekspertizde göreceğiz.", expect: F2, groups: [hood], tags: [hedge, hood]}
+- {id: m022, text: "Kaputu boyalı diye ucuz.", expect: R, groups: [hood], tags: [hood, positive]}
+- {id: m023, text: "Kaputta boya var mı bilmiyorum.", expect: none, tags: [question, hood]}
+- {id: m024, text: "Pert olmuş araçları alıp tamir ediyoruz.", expect: none, tags: [generic, boilerplate]}
+- {id: m025, text: "Ağır hasar kayıtlı araç satışımız yoktur.", expect: F2, groups: [heavy_damage], tags: [ambiguous, boilerplate]}
+- {id: m026, text: "MA plakalı araç da alınır.", expect: none, tags: [generic, ma_plate]}
+- {id: m027, text: "Pert kayıtlı bir araç, ona göre fiyatlandırıldı.", expect: R, groups: [heavy_damage], tags: [positive]}
+- {id: m028, text: "LPG'li araç kullanmadım.", expect: none, tags: [lpg, negation]}
+- {id: m029, text: "Kapora alınır, araç ayırtılır.", expect: info, groups: [scam_decisive], tags: [scam]}
+- {id: m030, text: "Ağır hasar kayıtlı ise iade ederim.", expect: none, tags: [conditional]}

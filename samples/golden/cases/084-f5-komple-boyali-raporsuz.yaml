@@ -1,0 +1,56 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "084"
+title: "Megane 4 1.5 Blue dCi EDC Touch 2020: 'Araç komple boyalı (renk değişimi)', şema ve rapor yok"
+why: "Spec 6.1 komple boya: rapor kaputu orijinal göstermiyorsa R (kaput da boyalı sayılır) → satır 1 ❌."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-renault-megane-1.5-blue-dci-touch-edc-2020-1300000084/detay"
+  listing_title: "MEGANE 1.5 BLUE DCI TOUCH EDC 2020 RENK DEĞİŞİMLİ"
+  make: Renault
+  model: Megane
+  version: "1.5 Blue dCi Touch"
+  model_year: 2020
+  km: 150000
+  price_tl: 960000
+  fuel: Dizel
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Siyah
+  seller_type: private
+  city: Konya
+  district: Karatay
+  description: |
+    Araç komple boyalı (renk değişimi yapıldı), değişen parça yok. Bakımları yeni, triger seti 140 binde değişti.
+  damage:
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 847000
+  p25_tl: 805000
+  p75_tl: 889000
+  p50_clean_tl: 1211000
+  dealer_p50_tl: 1210000
+  n: 10
+  confidence: medium
+  k_tl: 1281053
+  source: "024 ile aynı: Megane 1.5 Blue dCi EDC 2020 bayi 1,21 M (priority_models.json); TSB 202611R3 MEGANE SEDAN TOUCH 1.5 BLUEDCI EDC 115 2020 = 1.281.053"
+  calc: "bayi 1.210.000 × 0,95 (sahibinden) = 1.150.000 (temiz); komple boya: toplam hasar önseli tavanda (−%30) → 805.000 · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  category: ALINMAZ
+  rule_row: 1
+  delivery: silent
+  hidden: true
+  auto_card: none
+  must_include_reasons:
+    - {severity: R, code_any: ["desen_full_repaint*"], text_any: ["komple"]}
+  must_not_trigger:
+    - {category: ALINIR}
+    - {category: ARA}
+  reject_reasons: []
+  call_questions_expected: false
+  normalized: {price_status: nakit, seller_type: private}
+  notes: >-
+    'komple boyalı' → keywords.yaml komple_boyali (F2 + olgu full_repaint). Spec 6.1 komple boya satırı: rapor kaputu
+    orijinal gösterirse F2, aksi R → rapor yok → R (kaput dahil sayılır) → satır 1. Şema yok: kaput/tavan
+    bilinmiyor (F2) ama R önce gelir. Fiyat pahalı görünür (r = +%19); karar R'den gelir.

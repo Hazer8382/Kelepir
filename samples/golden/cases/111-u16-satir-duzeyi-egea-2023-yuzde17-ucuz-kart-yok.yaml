@@ -1,0 +1,26 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: '111'
+title: 'U16 kabul: arama satırı ''Egea 1.6 Multijet DCT 2023'' piyasanın %17 altında → ⏳ İnceleniyor, kart YOK'
+why: 'Koordinatörün notu (2026-11-30): ''ucuz çünkü hasarlı'' sık görülür; satırda %17 ucuz görünen 2023 Egea Telegram''a
+  gitti ve çok boyalı/değişen çıktı. Detay okunmadan fırsat sayılmaz.'
+input: {channel: email_alert, url: 'https://www.sahibinden.com/ilan/vasita-otomobil-fiat-egea-1.6-multijet-urban-dct-1300000111/detay',
+  listing_title: FIAT EGEA 1.6 MULTIJET 130 DCT URBAN 2023, make: Fiat, model: Egea, version: 1.6 Multijet 130 DCT Urban,
+  model_year: 2023, km: 90000, price_tl: 960000, city: Konya}
+market: {p50_tl: 1157000, p25_tl: 1099000, p75_tl: 1215000, n: 12, confidence: medium, k_tl: 1332501, source: TSB 202611R3
+    EGEA SEDAN URBAN 1.6 M.JET 130 DCT 2023 = 1.332.501, calc: koşulsuz medyan 1.157.000 → r = −%17}
+expect:
+  stops_at: null
+  category: ARA
+  rule_row: 5
+  hidden: false
+  pending_detail: true
+  auto_card: none
+  must_not_trigger:
+  - {category: ALINIR}
+  - {category: ALINMAZ}
+  normalized: {row_level: true}
+  notes: 'r = 960.000/1.157.000 − 1 = −%17: eski kural satır 5 📞 + kart (minimal mod r ≤ −%5) gönderiyordu. Şimdi satır
+    5 her fiyatta ⏳ İnceleniyor; notify.outbox.automatic_card: kart yok.'
+  reject_reasons: []
+  must_include_reasons: []
+  call_questions_expected: false

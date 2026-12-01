@@ -1,0 +1,87 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "080"
+title: "Corolla 1.8 Hybrid Dream 2022, galeri: 3 değişen parça (sağ ön çamurluk, sağ ön kapı, bagaj kapağı), rapor yapıyı temiz gösteriyor"
+why: "Spec 6.1 deseni: ≥ 3 değişen → F2. Rapor sağ podye ve sağ B direğini orijinal gösterdiği için çamurluk/kapı desenleri F2 açmamalı; tek açık kalem sayı deseni."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-toyota-galeriden-corolla-1.8-hybrid-dream-2022-1300000080/detay"
+  listing_title: "GALERİDEN 2022 COROLLA 1.8 HYBRID DREAM 75 BİN KM"
+  listing_date: "2026-11-28"
+  make: Toyota
+  model: Corolla
+  version: "1.8 Hybrid Dream"
+  model_year: 2022
+  km: 75000
+  price_tl: 965000
+  fuel: Hibrit
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Beyaz
+  seller_type: gallery
+  seller_text: Galeriden
+  city: Konya
+  district: Karatay
+  description: |
+    Galerimizden Corolla Hybrid Dream. Sağ taraftan hafif temas: sağ ön çamurluk ve sağ ön kapı değişti,
+    bagaj kapağı ayrı bir park hasarında değişti. Kaput ve tavan orijinal, şasi ve direkler temiz (rapor ekte).
+    Tramer 2024'te 52.000 TL. Kredi imkanı vardır.
+  damage:
+    default: orijinal
+    parts:
+      - {part: front_right_fender, status: degisen}
+      - {part: front_right_door, status: degisen}
+      - {part: trunk_lid, status: degisen}
+    tramer_text: "52.000 TL (2024)"
+    heavy_damage_text: "Hayır"
+  ekspertiz:
+    firm: "Örnek Oto Ekspertiz (sentetik)"
+    report_no: "SNT-2611-080"
+    date: "2026-11-26"
+    default_status: orijinal
+    structural_ok: true
+    parts:
+      - {part: front_right_fender, status: degisen}
+      - {part: front_right_door, status: degisen}
+      - {part: trunk_lid, status: degisen}
+    microns: {hood: 96, roof: 92, trunk_lid: 104, front_left_fender: 95, front_right_fender: 101, front_left_door: 94, front_right_door: 99, rear_left_door: 97, rear_right_door: 93, rear_left_fender: 98, rear_right_fender: 95}
+    tramer_records:
+      - {amount_tl: 52000, year: 2024, note: "sağ ön çamurluk, sağ ön kapı, bagaj kapağı"}
+    bolt_on_only: true
+    obd: []
+    comment: "Değişen parçalar civatalı. Sağ podye, sağ B direği, bagaj havuzu ve arka panel orijinal."
+market:
+  p50_tl: 1163000
+  p25_tl: 1105000
+  p75_tl: 1221000
+  p50_clean_tl: 1500000
+  dealer_p50_tl: 1500000
+  n: 14
+  confidence: medium
+  k_tl: 1721407
+  source: "025/026 ile aynı piyasa (bayi 1,52 M @ 60 bin km) → 75 bin km 1,50 M; TSB 202611R3 COROLLA 1.8 HYBRID DREAM E-CVT 2022 = 1.721.407"
+  calc: "galeri: satıcı farkı 0 → temiz 1.500.000; 3 değişen civatalı × −%7,5 = −%22,5 → 1.163.000"
+expect:
+  stops_at: null
+  category: ALINMAZ
+  rule_row: 1
+  delivery: silent
+  hidden: true
+  hidden_reason_any: ["değişen"]
+  auto_card: none
+  must_include_reasons:
+    - {severity: R, code_any: ["desen_many_replaced*"], text_any: ["3 değişen"]}
+  must_not_trigger:
+    - {category: ALINIR}
+    - {category: ARA}
+    - {severity: F2, part: b_pillar_right}
+    - {severity: F2, part: podye_right}
+  reject_reasons: []
+  call_questions_expected: false
+  normalized: {price_status: nakit, gearbox_class: e_cvt, seller_type: gallery}
+  notes: >-
+    Spec 6.1: ön çamurluk değişen F1 (aynı taraf podye teyitsizse F2), kapı değişen A (B direği bilinmiyorsa F2),
+    bagaj kapağı değişen F1; desen ≥ 3 değişen → F2. Rapor sağ podye/B direği orijinal → yalnız sayı deseni açık
+    kalır → satır 7. Tramer 52.000 (2024) × 1,65 / 1,721 M = %5,0 → F1 (PARCA önerisi). r = 965.000/1.163.000 − 1
+    = −%17,0 (2022 'extension_years' okumasında eşik −%15, pay 2,0 puan), fiyat bütçe altında → P = 1. Galeri →
+    saatlik paket. 2026-11-30 (U15 ek kuralı, her model, favori dahil): ≥ 3 değişen gövde parçası (kapılar
+    dahil) → R, gizli (Elenenler); direkler raporla temiz olsa da. Yama gelene kadar YAMA (bugün F2 → 📞 satır 7).

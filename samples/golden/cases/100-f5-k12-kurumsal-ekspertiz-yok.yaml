@@ -1,0 +1,51 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "100"
+title: "Otokoç Clio 5 1.0 TCe X-Tronic Touch 2022: temiz 13 parçalık özet, ekspertiz belgesi yok → rapor gelince"
+why: "K12 (2026-11-30 kabul; plan 'ekspertiz yoksa 📞 ARA'): ✅ için rapor kanıtı gerekir. Kurumsal boya/değişim özeti yalnız 13 gövde parçasını gösteriyor (direkler yok), rapor belgesi yok → 📞 ARA 'Ekspertiz raporu var mı?'; rapor gelince ✅."
+input:
+  channel: corporate
+  url: "https://www.otokocikinciel.com/ikinci-el/renault/clio/clio-1-0-tce-touch-x-tronic-2022-ok0000100"
+  listing_title: "RENAULT CLIO 1.0 TCE TOUCH X-TRONIC 2022"
+  make: Renault
+  model: Clio
+  version: "1.0 TCe Touch X-Tronic"
+  model_year: 2022
+  km: 75000
+  price_text: "985.000 TL"
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: "Hatchback/5"
+  color: Beyaz
+  seller_type: corporate_fixed
+  seller_text: "Otokoç İkinci El"
+  city: Konya
+  description: |
+    Bakımları yetkili serviste yapılmıştır. Boya/Değişim Özeti: tüm parçalar orijinal.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1140000
+  p25_tl: 1083000
+  p75_tl: 1197000
+  dealer_p50_tl: 1140000
+  n: 15
+  confidence: medium
+  k_tl: 1162518
+  app_prior_tl: 1193000
+  calibration: "U23 (30.11.2026): 1.0 motorlu araç F1'de elenir (kalibrasyon #3 ve X-Tronic azami fiyatı geçersiz); piyasa yeniden tipik istek fiyatı (U17)"
+  source: "041 ile aynı piyasa: Clio X-Tronic 2022 Touch 62–133k km bayi 1,055–1,17 M (priority_models.json); TSB 202611R3 CLIO TOUCH 1.0 TCE X-TRONIC 90 2022 = 1.162.518"
+  calc: "kurumsal sabit fiyat: satıcı farkı 0 → bayi 1.140.000 (75 bin km); hasar yok"
+expect:
+  stops_at: F1
+  category: null
+  hidden: true
+  reject_reasons:
+  - step: F1
+    code_any: ['x_engine_10_litre', 'x_clio_xtronic_10']
+    text_any: ['1.0']
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  notes: 'U23 (30.11.2026, kullanıcı): 1.0 litre motorlu araç alınmaz → F1''de elenir (gizli, Elenenler; AI ve kart yok). Vaka silinmedi; U23 öncesi beklenti: ARA satır 8. Eski not: r = 985.000/1.140.000 − 1 = −%13,6 ≤ P1 −%8 (pay 5,6 puan); kurumsal pazarlık %0–2 ama fiyat zaten 1.150.000 altında → P = 1. Kaput/tavan orijinal (kurumsal özet), ağır hasar Hayır, yakıt Benzin. K12: kurumsal özet yalnız 13 gövde parçasını kapsıyor (A/B direkleri yok) ve rapor belgesi yok → rapor kanıtı yok → satır 7 📞 ARA. Kurumsal satıcı → bildirim saatlik pakette (sesli 📞 yalnız sahibinden). 2026-11-30: U18 (K12''yi kısmen değiştirir) — kurumsal 13 parçalık özet kaput ve tavanı orijinal gösteriyor, direk sözü yok → rapor yokluğu F2 değil, ilk iş ''📄 Ekspertiz raporu iste''. Kalibrasyon (#3): piyasa kullanıcının Clio X-Tronic değeri 931.000 → r = +%5,8: +%5 sınırının 1 puan içinde ve başka her şey temiz (kurumsal özet temiz, tramer yok) → U17 sınır toleransıyla 📞 ''ara, teklif ver'' bandı (düşük öncelik değil), satır 8. U23: takip adımı (ekspertiz raporu) F1 sonucunu değiştiremeyeceği için kaldırıldı; not/rapor ile yeniden değerlendirme 029 vakasında kapsanıyor.'

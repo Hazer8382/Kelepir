@@ -1,0 +1,253 @@
+# Kelepir Radar — ilan fiyatı / TSB kasko değeri (K) önsel oranları. Sahibi: B (valuation).
+# Şema: kelepir.config.schemas.KaskoRatioPriorFile (+ extensions: src/kelepir/valuation/fair_value.py)
+#
+# ratio_p50   : 100.000 km'deki (reference_km) tipik ilan fiyatı / K oranı (bayi ilanlarından)
+# ratio_low/high: ilanların yaklaşık %10–%90 aralığı (fiyat bandının genişliği buradan gelir)
+# km_slope_per_10k: her 10 bin km için K cinsinden değişim (araştırma: ≈ -0,02); yüksek km'de
+#                 eğim extensions.km_segment_factors ile azalır (0-100k x1, 100-150k x0.6,
+#                 150-200k x0.4, 200k+ x0.25)
+# by_model_year: o model yılı için ratio_p50'yi değiştirir (Kasım 2026 TSB listesine göre)
+# prior_weight: önselin "sanal emsal" sayısı; 8 emsalde veri ile önsel yarı yarıya
+#
+# Anahtarlar: "<aile>.<varyant>" veya "<aile>". models.yaml başka anahtar kullansa da
+# extensions.match kuralları marka/model/motor kelimeleriyle doğru önseli bulur (ilk eşleşen).
+# Kaynaklar docs/research/*.json; oranlar 2026-11 bayi ilanları ile 202611R3 TSB değerlerinden.
+# Emsal biriktikçe veri önselin önüne geçer; bu değerler kalibrasyon için başlangıçtır.
+
+version: 1
+
+default:   # listede olmayan aileler; Otokoç örneklemi: medyan 0,87 (0,81–1,08), eski yıllar K'nın üstünde
+  ratio_p50: 0.87
+  ratio_low: 0.81
+  ratio_high: 1.08
+  km_slope_per_10k: -0.02
+  reference_km: 100000
+  prior_weight: 8
+  by_model_year: {2012: 1.30, 2013: 1.27, 2014: 1.22, 2015: 1.16, 2016: 1.10, 2017: 1.05, 2018: 1.00,
+                  2019: 0.95, 2020: 0.92, 2021: 0.90, 2022: 0.88, 2023: 0.89, 2024: 0.87, 2025: 0.83,
+                  2026: 0.78}
+  source: "valuation_market.json (Otokoç 26 ilan, 2020-2023: 0,81-1,08, medyan 0,87; -2 % K / 10 bin km); eski yıllar models_shortlist.json (E170 1,05-1,45x, Vitara ~1,3x); güncel model yılı verify_priority_models.json (%20-30 altı)"
+
+families:
+  # ------------------------------------------------------------------ Toyota
+  corolla_e210_sedan:            # varyant bilinmiyorsa (hibrit / 1.6 / 1.5 karışımı)
+    ratio_p50: 0.90
+    ratio_low: 0.76
+    ratio_high: 1.10
+    km_slope_per_10k: -0.013
+    source: "aşağıdaki üç varyantın karışımı"
+  corolla_e210_sedan.hybrid_18:
+    ratio_p50: 0.86
+    ratio_low: 0.76
+    ratio_high: 0.98
+    km_slope_per_10k: -0.012      # filo partileri km'den bağımsız fiyatlanıyor
+    source: "verify_valuation_market.json: Otokoç 2022 Hybrid Dream (K 1.721.407) 82-156 bin km 0,807-0,865; verify_priority_models.json: 2020 Dream 193 bin km 0,797, Corolla Hybrid kaskonun %15-30 altında; spec: K'nın ≈%15-30 altı"
+  corolla_e210_sedan.mds_16:
+    ratio_p50: 1.10
+    ratio_low: 0.98
+    ratio_high: 1.25
+    km_slope_per_10k: -0.012
+    source: "priority_models.json / models_shortlist.json: 2019-2020 1.6 Multidrive S ilanları 1,25-1,60 M (TSB 1,147-1,498 M); otosor 2020 Vision 170 bin km 1,285 M ≈ 1,07 (bayi)"
+  corolla_e210_sedan.mds_15:
+    ratio_p50: 0.91
+    ratio_low: 0.80
+    ratio_high: 1.00
+    km_slope_per_10k: -0.015
+    source: "priority_models.json: 2021-2022 1.5 MDS Dream 70-139 bin km 1,35-1,54 M (TSB 2022 Dream 1,446 M); verify: 2023 FL Dream 131 bin km 0,898"
+  corolla_e210_hb_ts.hybrid_18:
+    ratio_p50: 0.88
+    ratio_low: 0.75
+    ratio_high: 1.00
+    km_slope_per_10k: -0.013
+    source: "tahmini (az ilan); TSB HB değerleri dalgalı (verify_valuation_market.json)"
+  corolla_e170_sedan:
+    ratio_p50: 1.25
+    ratio_low: 1.05
+    ratio_high: 1.45
+    km_slope_per_10k: -0.015
+    by_model_year: {2013: 1.45, 2014: 1.35, 2015: 1.30}
+    source: "models_shortlist.json: E170 1.6 MDS ilan/kasko 1,05-1,45x (otosor/otonomi bayi ilanları)"
+  auris_e180.hybrid_18:
+    ratio_p50: 0.95
+    ratio_low: 0.85
+    ratio_high: 1.05
+    km_slope_per_10k: -0.013
+    source: "priority_models.json: tahmini ilan 1,05-1,30 M, TSB 2017-2018 1,088-1,279 M (nadir)"
+  auris_e180.mds_16:
+    ratio_p50: 1.22
+    ratio_low: 1.00
+    ratio_high: 1.40
+    km_slope_per_10k: -0.015
+    source: "models_shortlist.json: Auris 1.6 ilanları 1,12-1,43 M; TSB MDS 2015-2018 0,88-1,17 M"
+  chr_ax10.hybrid_18:
+    ratio_p50: 1.02
+    ratio_low: 0.90
+    ratio_high: 1.12
+    km_slope_per_10k: -0.015
+    source: "priority_models.json C-HR ilanları / 202611R3: 2017 Diamond 65 bin km 1,05; 2019 Dynamic 185 bin km 1,00; 2020 Flame 110 bin km 1,02"
+  yaris_xp130:
+    ratio_p50: 1.15
+    ratio_low: 1.00
+    ratio_high: 1.30
+    km_slope_per_10k: -0.015
+    source: "models_shortlist.json: Yaris ilanları 1,0-1,3 M; TSB 1.5 MDS 0,86-1,05 M, Hybrid 0,90-1,12 M"
+
+  # ------------------------------------------------------------------ Renault
+  megane4_sedan:
+    ratio_p50: 0.95
+    ratio_low: 0.83
+    ratio_high: 1.08
+    km_slope_per_10k: -0.017
+    source: "aşağıdaki varyantların karışımı"
+  megane4_sedan.tce13_edc:
+    ratio_p50: 0.95
+    ratio_low: 0.85
+    ratio_high: 1.06
+    km_slope_per_10k: -0.017
+    source: "priority_models.json / 202611R3: 2021 Joy (K 1.250.812) 35 bin km 1,10 ve 209 bin km 0,90; 2019-2023 Touch/Joy ilanları 100 bin km'ye çekilince medyan ≈0,95; Otokoç 2023 Touch 84-96 bin km 0,88-0,90"
+  megane4_sedan.bluedci15_edc:
+    ratio_p50: 0.95
+    ratio_low: 0.82
+    ratio_high: 1.08
+    km_slope_per_10k: -0.017
+    source: "priority_models.json: 2019-2021 Blue dCi EDC ilanları (150-240 bin km) 100 bin km'ye çekilince ≈0,83-1,08"
+  megane4_sedan.dci15_edc:
+    ratio_p50: 1.02
+    ratio_low: 0.90
+    ratio_high: 1.12
+    km_slope_per_10k: -0.017
+    source: "priority_models.json: 2016-2019 1.5 dCi EDC (kuru) ilanları, çoğu 150-270 bin km"
+  megane4_sedan.tce12_edc:
+    ratio_p50: 0.95
+    ratio_low: 0.85
+    ratio_high: 1.05
+    km_slope_per_10k: -0.017
+    source: "priority_models.json: 2018 Touch 168 bin km 0,89; 2019 Icon 125 bin km 1,00"
+  megane4_hb:
+    ratio_p50: 0.97
+    ratio_low: 0.85
+    ratio_high: 1.10
+    km_slope_per_10k: -0.017
+    source: "tahmini; ithal HB'nin TSB değeri sedandan düşük, ilanlar benzer"
+  clio5_hb:
+    ratio_p50: 0.95
+    ratio_low: 0.86
+    ratio_high: 1.03
+    km_slope_per_10k: -0.016
+    source: "aşağıdaki varyantların karışımı"
+  clio5_hb.xtronic_10:
+    ratio_p50: 0.95
+    ratio_low: 0.88
+    ratio_high: 1.03
+    km_slope_per_10k: -0.016
+    by_model_year: {2025: 0.88, 2026: 0.78}
+    source: "verify_valuation_market.json: 2022 Touch X-Tronic (K 1.162.518) 62,7 bin km 1,006, 133 bin km 0,908; verify_priority_models.json: Clio X-Tronic kaskonun %0-10 altı, 2026 Evolution 0,77-0,81; spec: ≈%0-10 altı"
+  clio5_hb.tce13_edc:
+    ratio_p50: 0.90
+    ratio_low: 0.80
+    ratio_high: 1.00
+    km_slope_per_10k: -0.016
+    source: "priority_models.json: Otokoç 2020 Touch 176 bin km 925.000 TL (K 1.114.173) = 0,83"
+  captur_mk2:
+    ratio_p50: 0.93
+    ratio_low: 0.83
+    ratio_high: 1.05
+    km_slope_per_10k: -0.016
+    source: "models_shortlist.json: 2020 Icon 80 bin km 1,31 M; TSB 2020 1,222-1,587 M"
+
+  # ------------------------------------------------------------------ Fiat (TOFAŞ)
+  egea:
+    ratio_p50: 0.92
+    ratio_low: 0.82
+    ratio_high: 1.05
+    km_slope_per_10k: -0.015
+    source: "aşağıdaki varyantların karışımı"
+  egea.mjet16_130_dct:
+    ratio_p50: 0.89
+    ratio_low: 0.82
+    ratio_high: 0.96
+    km_slope_per_10k: -0.015
+    source: "verify_valuation_market.json: 2022 Easy DCT (K 1.130.428) 97-139 bin km 0,867-0,885; verify_priority_models.json: Egea DCT kaskonun %13-15 altı; spec: ≈%13-15 altı"
+  egea.mjet16_120_dct:
+    ratio_p50: 0.93
+    ratio_low: 0.80
+    ratio_high: 1.03
+    km_slope_per_10k: -0.015
+    source: "priority_models.json: 2017-2020 120 DCT ilanları (100-275 bin km) 100 bin km'ye çekilince ≈0,77-1,06"
+  egea.etorq16_at6:
+    ratio_p50: 0.98
+    ratio_low: 0.85
+    ratio_high: 1.12
+    km_slope_per_10k: -0.015
+    source: "priority_models.json: tahmini ilan 0,70-1,00 M (TSB 0,76-1,09 M); otonomi 2018 Urban 184 bin km 1,025 M = 1,15 (bayi)"
+  egea.t4_15_hybrid:
+    ratio_p50: 0.90
+    ratio_low: 0.82
+    ratio_high: 1.00
+    km_slope_per_10k: -0.015
+    source: "priority_models.json: tahmini sedan 2022 0,95-1,12 M (TSB 1,079-1,278 M); Cross 2022 Lounge 80 bin km 0,93"
+  egea_cross:
+    ratio_p50: 1.00
+    ratio_low: 0.90
+    ratio_high: 1.10
+    km_slope_per_10k: -0.015
+    source: "verify_valuation_market.json: Cross Street Plus 1.6 DCT 66 bin km 1,053; Otokoç 2022 Cross Street 49-107 bin km 1,32-1,34 M (K 1,21 M)"
+
+  # ------------------------------------------------------------------ diğer (az kanıt)
+  vitara_ly:
+    ratio_p50: 1.30
+    ratio_low: 1.15
+    ratio_high: 1.45
+    km_slope_per_10k: -0.015
+    source: "models_shortlist.json: Vitara ilanları ≈1,3x TSB"
+  bayon:
+    ratio_p50: 0.92
+    ratio_low: 0.85
+    ratio_high: 1.02
+    km_slope_per_10k: -0.016
+    source: "models_shortlist.json: 2023 Jump 89 bin km 1,205 M (TSB 1,293 M)"
+
+damage_priors:   # sabit hasar etkileri (aile başına 30 detaylı satır birikene kadar), değerin oranı
+  painted_bolt_on: [-0.015, -0.03]
+  replaced_bolt_on: [-0.05, -0.10]
+  painted_rear_quarter: -0.05
+  roof_work: [-0.15, -0.25]
+
+seller_offsets:  # önseller bayi ilanlarından; sahibinden ilanlar ≈%5-10 düşük varsayıldı (doğrulanmadı)
+  corporate_fixed: 0.0
+  gallery: 0.0
+  private: -0.05
+  unknown: -0.025
+
+extensions:
+  km_segment_factors: [1.0, 1.0, 0.6, 0.4, 0.25]   # 0-50k, 50-100k, 100-150k, 150-200k, 200k+
+  typical_km_per_year: 17000                       # km bilinmiyorsa: yaş x yıllık km
+  match:   # ilk eşleşen kural kazanır; kelimeler Türkçe katlama + yazım birleştirme ile aranır
+    # Toyota
+    - {key: corolla_e210_hb_ts.hybrid_18, make: [Toyota], model: [Corolla], all: [hybrid], any: [hb, ts, wagon], none: [cross], years: {min: 2019, max: 2023}}
+    - {key: corolla_e210_sedan.hybrid_18, make: [Toyota], model: [Corolla], all: [hybrid], none: [cross], years: {min: 2019, max: 2022}}
+    - {key: corolla_e210_sedan.mds_16, make: [Toyota], model: [Corolla], all: ["1.6"], none: [cross], years: {min: 2019, max: 2020}}
+    - {key: corolla_e210_sedan.mds_15, make: [Toyota], model: [Corolla], all: ["1.5"], none: [cross], years: {min: 2021, max: 2026}}
+    - {key: corolla_e170_sedan, make: [Toyota], model: [Corolla], none: [cross, hybrid, hb], years: {min: 2013, max: 2018}}
+    - {key: auris_e180.hybrid_18, make: [Toyota], model: [Auris], all: [hybrid]}
+    - {key: auris_e180.mds_16, make: [Toyota], model: [Auris]}
+    - {key: chr_ax10.hybrid_18, make: [Toyota], model: [C-HR], years: {min: 2016, max: 2023}}
+    - {key: yaris_xp130, make: [Toyota], model: [Yaris], years: {min: 2014, max: 2020}}
+    # Renault
+    - {key: megane4_hb, make: [Renault], model: [Megane], any: [hb], years: {min: 2016, max: 2020}}
+    - {key: megane4_sedan.tce13_edc, make: [Renault], model: [Megane], all: ["1.3"], years: {min: 2019, max: 2026}}
+    - {key: megane4_sedan.bluedci15_edc, make: [Renault], model: [Megane], any: [Blue dCi], years: {min: 2019, max: 2026}}
+    - {key: megane4_sedan.dci15_edc, make: [Renault], model: [Megane], any: [dCi, diesel], years: {min: 2016, max: 2019}}
+    - {key: megane4_sedan.tce12_edc, make: [Renault], model: [Megane], all: ["1.2"], years: {min: 2016, max: 2019}}
+    - {key: clio5_hb.tce13_edc, make: [Renault], model: [Clio], all: ["1.3"], years: {min: 2019, max: 2020}}
+    - {key: clio5_hb.xtronic_10, make: [Renault], model: [Clio], any: ["1.0", X-Tronic], years: {min: 2020, max: 2026}}
+    - {key: captur_mk2, make: [Renault], model: [Captur], years: {min: 2020, max: 2024}}
+    # Fiat
+    - {key: egea_cross, make: [Fiat], model: [Egea], any: [cross]}
+    - {key: egea.t4_15_hybrid, make: [Fiat], model: [Egea], any: [hybrid, MHEV, "1.5"], years: {min: 2022, max: 2024}}
+    - {key: egea.etorq16_at6, make: [Fiat], model: [Egea], any: [E-Torq, petrol], years: {min: 2015, max: 2019}}
+    - {key: egea.mjet16_130_dct, make: [Fiat], model: [Egea], years: {min: 2021, max: 2026}}
+    - {key: egea.mjet16_120_dct, make: [Fiat], model: [Egea], years: {min: 2015, max: 2020}}
+    # diğer
+    - {key: vitara_ly, make: [Suzuki], model: [Vitara], years: {min: 2015, max: 2019}}
+    - {key: bayon, make: [Hyundai], model: [Bayon]}

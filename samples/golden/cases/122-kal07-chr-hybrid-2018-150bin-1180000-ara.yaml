@@ -1,0 +1,46 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: '122'
+title: 'Kalibrasyon #7: C-HR 1.8 Hybrid Dynamic 2018, 150 bin km, temiz, raporsuz, 1.180.000 TL → 📞 Ara + teklif'
+why: 'Kullanıcı: ''Ara + teklif''. C-HR favori değil (bütçe 1.150.000); fiyat bütçenin üstünde, pazarlıkla iner.'
+input:
+  channel: user_text
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-toyota-c-hr-1.8-hybrid-dynamic-1300000122/detay
+  listing_title: SAHİBİNDEN C-HR 1.8 HYBRID DYNAMIC 2018 150 BİN KM
+  make: Toyota
+  model: C-HR
+  version: 1.8 Hybrid Dynamic
+  model_year: 2018
+  km: 150000
+  price_tl: 1180000
+  fuel: Hibrit
+  body: SUV
+  color: Kırmızı
+  description: Boyasız değişensiz, tramer yok. Ağır hasar kaydı yoktur. Toyota bakımlı.
+  damage: {default: orijinal, tramer_text: Yok, heavy_damage_text: Hayır}
+market: {p50_tl: 1356000, p25_tl: 1288000, p75_tl: 1424000, n: 12, confidence: medium, k_tl: 1421885, app_prior_tl: 1356000,
+  source: 'docs/kullanici-kalibrasyon.md #7; TSB 202611R3 C-HR 1.8 HYBRID DYNAMIC E-CVT 2018 = 1.421.885', calc: 'uygulama önseli 1.356.000 = piyasa (tipik istek fiyatı)', calibration: 'ilke 2: C-HR isteklerin biraz altında; çarpan 0,97 kodda (models.yaml extensions.appeal) → kullanıcı değeri 1.315.000; karar P7: istek fiyatı 1,15 M bütçenin üstünde → en fazla 📞'}
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ARA
+  ai_pending: true
+  rule_row: 8
+  hidden: false
+  price_band: firsat
+  favourite: false
+  offer_tl: [1135000, 1145000]
+  budget_tl: 1150000
+  auto_card: none
+  must_not_trigger:
+  - {severity: R}
+  - {category: ALINIR}
+  normalized: {price_status: nakit, gearbox_class: e_cvt, tier: P1}
+  notes: 'r = 1.180.000/1.200.000 − 1 = −%1,7 → 📞 (satır 8). Teklif 1.180.000 − 35.400 = 1.144.600 → 1.140.000 (bütçeye iner). Otomatik kart yok (r > −%3, favori değil). Entegrasyon (30.11.2026): piyasa = uygulama önseli 1.356.000, C-HR çarpanı 0,97 kodda → kullanıcı değeri 1.315.000, r = −%10,3 (⭐ bandı) ama istek 1.180.000 genel bütçenin (1.150.000) üstünde → karar P7: en fazla 📞 ''ara, teklif ver'' (satır 8). Telegram politikası: P1 ve r ≤ −%3 → sessiz kart. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ARA (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'
+  reject_reasons: []
+  must_include_reasons: []
+  call_questions_expected: false

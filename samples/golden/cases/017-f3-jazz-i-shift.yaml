@@ -1,0 +1,41 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "017"
+title: "Honda Jazz 1.4 ES Fun i-SHIFT 2012, 'Yarı Otomatik'"
+why: "Honda i-Shift (robotize) → elenir; yazım 'i-SHIFT' büyük/küçük karışık. Fiyat F2 bandında kalsın diye çok şişirildi (TSB 2012 JAZZ 1.4 ES FUN i-SHIFT = 662.578; fiyat K'nın 1,49 katı): sıra testi."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-honda-jazz-1.4-es-fun-i-shift-1300000017/detay"
+  listing_title: "HONDA JAZZ 1.4 ES FUN i-SHIFT 2012 BAYİ BAKIMLI"
+  make: Honda
+  model: Jazz
+  version: "1.4 ES Fun"
+  model_year: 2012
+  km: 96000
+  price_tl: 985000
+  fuel: Benzin
+  gearbox_text: "Yarı Otomatik"
+  body: "Hatchback/5"
+  color: Gümüş
+  seller_type: private
+  city: Konya
+  district: Selçuklu
+  description: |
+    İkinci sahibinden Jazz ES Fun, i-shift yarı otomatik vites. Honda bayi bakımlı.
+    Magic seat, geniş bagaj. Boya yok, sadece kapı kollarında ufak çizik.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+expect:
+  stops_at: F3
+  stops_at_also_ok: [F1]
+  reject_reasons:
+    - {step: [F3, F1], code_any: ["f3_*", "x_*"], text_any: ["manuel", "robotize", "i-shift", "jazz"]}
+  category: null
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  normalized: {gearbox_class: amt}
+  notes: >-
+    Red token'ı: i-Shift. Jazz listede yok (P4) ya da düşük likidite nedeniyle X olabilir; F1 de kabul.
+    TSB'de i-Shift yalnız MY2012 (2013 CVT, MY2014 Jazz yok, 'Elegance' 2015'ten itibaren 1.3).

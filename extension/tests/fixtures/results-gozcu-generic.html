@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>500.000 TL - 1.300.000 TL arası otomatik araçlar - Test</title>
+  <!-- Synthetic card list of a used-car site (no real markup copied, no real host referenced). The
+       listing id ends the path (-541491), the pictures load lazily (data-src: 1x1 placeholders),
+       and the page carries signals that must NOT count as a wall while it shows rows:
+       an invisible reCAPTCHA badge, a hidden login box with a password field and an embedded
+       Turnstile widget, and the words "güvenlik doğrulaması" in a FAQ. External iframe hosts are
+       blocked in the test browser. -->
+  <style>
+    body { margin: 0; font-family: sans-serif; }
+    .cards { display: grid; grid-template-columns: repeat(2, 260px); gap: 12px; }
+    .car-card { border: 1px solid #ccc; padding: 6px; }
+    .car-card img { width: 120px; height: 90px; display: block; }
+    .login-box { display: none; }
+    .grecaptcha-badge { width: 256px; height: 60px; position: fixed; bottom: 14px; right: -186px; }
+    .grecaptcha-badge iframe { width: 256px; height: 60px; border: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav><a href="/tr">Ana sayfa</a> <a href="/tr/satilik-arac">Satılık araçlar</a></nav>
+    <div class="login-box"><form><input type="email" name="u"><input type="password" name="p">
+      <div class="cf-turnstile" data-sitekey="test-site-key"><input type="hidden" name="cf-turnstile-response" id="cf-chl-widget-test_response"></div>
+    </form></div>
+  </header>
+  <main>
+    <h1>Otomatik vitesli araçlar</h1>
+    <p>4 sonuç</p>
+    <div class="cards">
+      <div class="car-card">
+        <a href="/tr/ikinci-el/renault-clio-1-0-tce-joy-2021-541491">
+          <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="/tests/fixtures/files/gallery/thumbs/foto-01.png" alt="Renault Clio">
+          <h3>Renault Clio 1.0 TCe Joy X-Tronic</h3>
+        </a>
+        <div>2021 · 48.000 km · Beyaz</div>
+        <div>1.085.000 TL</div>
+        <div>Konya</div>
+      </div>
+      <div class="car-card">
+        <a href="/tr/ikinci-el/toyota-corolla-1-5-vision-2022-541492">
+          <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="/tests/fixtures/files/gallery/thumbs/foto-02.png" alt="Toyota Corolla">
+          <h3>Toyota Corolla 1.5 Vision Multidrive S</h3>
+        </a>
+        <div>2022 · 35.500 km · Gri</div>
+        <div>1.240.000 TL</div>
+        <div>Ankara</div>
+      </div>
+      <div class="car-card">
+        <a href="/tr/ikinci-el/fiat-egea-1-4-fire-urban-2020-541493">
+          <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="/tests/fixtures/files/gallery/thumbs/foto-03.png" alt="Fiat Egea">
+          <h3>Fiat Egea 1.6 Multijet Urban DCT</h3>
+        </a>
+        <div>2020 · 91.000 km · Siyah</div>
+        <div>965.000 TL</div>
+        <div>İzmir</div>
+      </div>
+      <div class="car-card">
+        <a href="/tr/ikinci-el/hyundai-i20-1-4-mpi-style-2021-541494">
+          <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="/tests/fixtures/files/gallery/thumbs/foto-04.png" alt="Hyundai i20">
+          <h3>Hyundai i20 1.4 MPI Style Otomatik</h3>
+        </a>
+        <div>2021 · 52.300 km · Kırmızı</div>
+        <div>1.010.000 TL</div>
+        <div>Konya</div>
+      </div>
+    </div>
+    <section class="faq">
+      <h2>Sık sorulanlar</h2>
+      <p>Ödeme adımında bankanız güvenlik doğrulaması isteyebilir.</p>
+    </section>
+  </main>
+  <div class="grecaptcha-badge">
+    <iframe src="https://www.google.com/recaptcha/api2/anchor?ar=1&amp;k=test-site-key&amp;size=invisible" title="reCAPTCHA"></iframe>
+  </div>
+  <footer><a href="/tr/kullanim-kosullari">Kullanım koşulları</a></footer>
+</body>
+</html>

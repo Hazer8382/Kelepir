@@ -1,0 +1,60 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "037"
+title: "Clio 5 1.0 TCe X-Tronic Joy 2023, r −%16: kaput belirtilmemiş, yakıt alanı yok, tramer bilgisi yok"
+why: "Eksik bilgi → 📞 ARA + kesin sorular (kaput, LPG, tramer); satıcı notu 'kaput orijinal, tramer 2023 12k, LPG yok' → ✅ (spec 10)."
+input:
+  channel: user_text
+  url: null
+  listing_title: "Clio 5 Joy X-Tronic 2023 temiz"
+  make: Renault
+  model: Clio
+  version: "1.0 TCe Joy X-Tronic"
+  model_year: 2023
+  km: 55000
+  price_tl: 955000
+  gearbox_text: Otomatik
+  body: "Hatchback/5"
+  color: Beyaz
+  seller_type: private
+  city: Konya
+  district: Selçuklu
+  description: |
+    Arkadaşımın aracı, Clio Joy X-Tronic 2023. Kapılar ve çamurluklar orijinal, tavan orijinal.
+    Bakımları servis. Detay için arayın.
+  damage:
+    parts:
+      - {part: hood, status: belirtilmemis}
+      - {part: roof, status: orijinal}
+      - {part: front_left_door, status: orijinal}
+      - {part: front_right_door, status: orijinal}
+      - {part: rear_left_door, status: orijinal}
+      - {part: rear_right_door, status: orijinal}
+      - {part: front_left_fender, status: orijinal}
+      - {part: front_right_fender, status: orijinal}
+      - {part: rear_left_fender, status: orijinal}
+      - {part: rear_right_fender, status: orijinal}
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1191000
+  p25_tl: 1132000
+  p75_tl: 1253000
+  dealer_p50_tl: 1190000
+  n: 12
+  confidence: medium
+  k_tl: 1167248
+  app_prior_tl: 1193000
+  calibration: "U23 (30.11.2026): 1.0 motorlu araç F1'de elenir (kalibrasyon #3 ve X-Tronic azami fiyatı geçersiz); piyasa yeniden tipik istek fiyatı (U17)"
+  source: "priority_models.json: Clio X-Tronic 2022 Touch 62–133 bin km 1,055–1,17 M (bayi); kasko_ratio_prior xtronic_10 önseli 55 bin km'de 1,193 M; TSB 202611R3 CLIO JOY 1.0 TCE X-TRONIC 90 2023 = 1.167.248"
+  calc: "bayi 1.190.000 (55 bin km) × 0,95 (sahibinden) = 1.130.500 → 1.131.000; kaput bilinmiyor (değer etkisi yok) · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: F1
+  category: null
+  hidden: true
+  reject_reasons:
+  - step: F1
+    code_any: ['x_engine_10_litre', 'x_clio_xtronic_10']
+    text_any: ['1.0']
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  notes: 'U23 (30.11.2026, kullanıcı): 1.0 litre motorlu araç alınmaz → F1''de elenir (gizli, Elenenler; AI ve kart yok). Vaka silinmedi; U23 öncesi beklenti: ARA satır 8. Eski not: Spec 10: ''kaput belirtilmemiş + r −%15 → ARA''. r = 955.000/1.131.000 − 1 = −%15,6 (pay 7,6 puan; bayi okumasıyla −%19,7), P = 1. Belirtilmemiş = bilinmiyor (asla orijinal değil) → kaput F2. Benzinli ve yakıt alanı yok → LPG bilinmiyor → kapı açık. Tramer bilinmiyor → ''teyit'' sorusu. Satır 7 📞 ARA, sesli. 2026-11-30 (U17 + kalibrasyon): piyasa = kullanıcının Clio X-Tronic değeri 931.000 → r = +%2,6 → 📞 ''ara, teklif ver'' bandı (satır 8, paket); kaput/LPG soruları yine sorulur. U23: takip adımı (satıcı notu) F1 sonucunu değiştiremeyeceği için kaldırıldı; not/rapor ile yeniden değerlendirme 029 vakasında kapsanıyor.'

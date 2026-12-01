@@ -1,0 +1,52 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "045"
+title: "C-HR 1.8 Hybrid Dynamic 2018, kurumsal (Toyota Xchange), piyasa fiyatında"
+why: "Öncelikli hibrit (her kasa) ama adil ve sabit fiyat → ❌ ALINMAZ; kurumsal kanal + e-CVT."
+input:
+  channel: corporate
+  url: "https://www.toyota.com.tr/ikinci-el/arac-detay.c-hr-1-8-hybrid-dynamic-2018-tx0000045"
+  listing_title: "Toyota C-HR 1.8 Hybrid Dynamic e-CVT 2018"
+  make: Toyota
+  model: C-HR
+  version: "1.8 Hybrid Dynamic e-CVT"
+  model_year: 2018
+  km: 128000
+  price_text: "1.295.000 TL"
+  fuel: Hibrit
+  gearbox_text: Otomatik
+  body: SUV
+  color: Kırmızı
+  seller_type: corporate_fixed
+  seller_text: "Toyota Xchange bayi"
+  city: Konya
+  description: |
+    Toyota onaylı ikinci el. Hibrit sistem kontrolünden geçti. Boya-değişen yok.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1380000
+  p25_tl: 1310000
+  p75_tl: 1450000
+  dealer_p50_tl: 1380000
+  n: 8
+  confidence: medium
+  k_tl: 1421885
+  source: "priority_models.json: C-HR 2017–2019 tahmini 1,35–1,55 M; TSB 202611R3 C-HR 1.8 HYBRID DYNAMIC E-CVT 2018 = 1.421.885"
+  calc: "kurumsal sabit fiyat: satıcı farkı 0 → 1.380.000 (128 bin km); hasar yok"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINMAZ
+  ai_pending: true
+  rule_row: 10
+  delivery: silent
+  must_not_trigger:
+    - {severity: R}
+    - {category: ALINIR}
+  reject_reasons: []
+  must_include_reasons: []
+  call_questions_expected: false
+  normalized: {price_status: nakit, gearbox_class: e_cvt, seller_type: corporate_fixed}
+  notes: 'r = 1.295.000/1.380.000 − 1 = −%6,2 > −%8 (P1; P3 sayılsa −%15) → eşik yok. Kurumsal pazarlık %0–2 → P(≤ 1,15 M) = 0. Satır 10 ❌ ALINMAZ. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ALINMAZ (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

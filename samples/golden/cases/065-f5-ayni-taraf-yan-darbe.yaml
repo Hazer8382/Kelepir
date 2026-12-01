@@ -1,0 +1,63 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "065"
+title: "Clio 5 1.3 TCe EDC Icon 2020: sol ön çamurluk + sol ön kapı + sol arka çamurluk boyalı (aynı taraf)"
+why: "Aynı tarafta ön çamurluk + kapı + arka çamurluk = yan darbe deseni → F2 (direk/marşpiyel işlemi olsaydı R) → 📞 ARA + direk/marşpiyel sorusu."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-renault-clio-1.3-tce-icon-edc-2020-1300000065/detay"
+  listing_title: "CLIO 1.3 TCE EDC ICON 2020 78 BİN KM"
+  make: Renault
+  model: Clio
+  version: "1.3 TCe EDC Icon"
+  model_year: 2020
+  km: 78000
+  price_tl: 1045000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: "Hatchback/5"
+  color: Mavi
+  seller_type: private
+  city: Konya
+  district: Selçuklu
+  description: |
+    Sol taraf sürtme nedeniyle boyandı: sol ön çamurluk, sol ön kapı ve sol arka çamurluk. Değişen yok.
+    Tramer yok, LPG yok. Ekspertiz yaptırmadım.
+  damage:
+    default: orijinal
+    parts:
+      - {part: front_left_fender, status: boyali}
+      - {part: front_left_door, status: boyali}
+      - {part: rear_left_fender, status: boyali}
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1250000
+  p25_tl: 1177000
+  p75_tl: 1327000
+  p50_clean_tl: 1262000
+  n: 10
+  confidence: medium
+  k_tl: 1216649
+  app_prior_tl: 1250000
+  source: "TSB 202611R3 CLIO ICON 1.3 TCE EDC 130 2020 = 1.216.649 (122-1229); kasko_ratio_prior clio5_hb.tce13_edc 1,005 @ 100 bin km (30.11.2026 kullanıcı kalibrasyonu, önceki 1,04)"
+  calc: "U23 (30.11.2026): piyasa = uygulamanın önseli (estimate_fair_value, emsalsiz): temiz K × 1,005, 78 bin km → 1.262.000; boyalı ön çamurluk ve kapı düşülmez (U17: 3 civatalı parçaya kadar piyasa normali), boyalı arka çamurluk −%1 → 1.250.000"
+  calibration: "önsel kullanıcıyla uyumlu (Clio 5 1.3 TCe 2020 −%3,4 kalibrasyonu önsele işlendi, 30.11.2026); fiyat 1.080.000'den 1.045.000'e indi (sesli 📞 payı)"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ARA
+  ai_pending: true
+  rule_row: 7
+  delivery: silent
+  must_include_reasons:
+    - {severity: F2, code_any: ["desen_same_side_cluster*"], text_any: ["yan darbe", "aynı taraf", "sol taraf"]}
+  must_not_trigger:
+    - {severity: R}
+    - {category: ALINIR}
+    - {category: ALINMAZ}
+  reject_reasons: []
+  call_questions_expected: true
+  must_ask:
+    - {text_any: ["direk", "marşpiyel", "marspiyel"], soft: true}
+  normalized: {price_status: nakit, gearbox_class: dct_wet, lpg: none}
+  notes: 'Spec 6.1 desenler: aynı taraf kümesi (ön çamurluk + kapı + arka çamurluk) → F2; direk/marşpiyel işlemiyle R. Rapor yok, direkler bilinmiyor → R değil, F2 soru. 3 boyalı parça → ayrıca F1 (favori Clio 5''te U19 ile düşer: 2 boyalı civatalı parça normal); arka çamurluk boyalı F1. r = 1.045.000/1.250.000 − 1 = −%16,4 (⭐ bandı; sesli 📞 eşiği settings loud_ara −%10''a 6,4 puan, K3''ün −%20''sine 3,6 puan), fiyat favori tavanı 1.170.000''in altında, P = 1 → satır 7 📞 ARA, sesli. U23 (30.11.2026): 1.0 motor F1''de elendiği için araç Clio 5 1.3 TCe EDC Icon 2020 yapıldı (eski: 1.0 TCe Icon X-Tronic 2023, 960.000 TL); beklenti aynı (aynı taraf yan darbe deseni F2 → satır 7 kapsamı korunuyor). U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ARA (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

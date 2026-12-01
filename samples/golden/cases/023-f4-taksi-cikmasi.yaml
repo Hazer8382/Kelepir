@@ -1,0 +1,43 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "023"
+title: "Corolla 1.6 Vision MDS 2019, taksiden çıkma, 'LPG yoktur'"
+why: "Taksi geçmişi elenir; aynı metindeki 'LPG yoktur' LPG nedeni olarak tetiklenmemeli."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.6-vision-taksi-cikma-1300000023/detay"
+  listing_title: "COROLLA 1.6 VISION MULTIDRIVE S 2019 UYGUN"
+  make: Toyota
+  model: Corolla
+  version: "1.6 Vision Multidrive S"
+  model_year: 2019
+  km: 268000
+  price_tl: 1040000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Sarı
+  seller_type: gallery
+  city: Konya
+  district: Karatay
+  description: |
+    Taksiden çıkmadır, ticari plakadan hususiye çevrildi. LPG yoktur.
+    Motor şanzıman sorunsuz, km yüksek ama bakımlı. Takas olur.
+  damage:
+    default: orijinal
+    parts:
+      - {part: rear_bumper, status: degisen}
+      - {part: front_bumper, status: boyali}
+    tramer_text: "18.700 TL"
+    heavy_damage_text: "Hayır"
+expect:
+  stops_at: F4
+  stops_at_also_ok: [F1]
+  reject_reasons:
+    - {step: [F4, F1], code_any: ["f4_taksi_ticari", "x_*"], text_any: ["taksi", "ticari"]}
+  category: null
+  must_not_trigger:
+    - {keyword_group: lpg}
+    - {lpg_state: present}
+  must_include_reasons: []
+  call_questions_expected: false
+  notes: "Spec F4: taksi/ticari geçmiş → R. Plan bunu F1 ❌ listesinde ('taksi çıkışlılar') sayıyor; F1 de kabul. LPG negatif kalmalı."

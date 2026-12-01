@@ -1,0 +1,61 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "133"
+title: "Megane 4 1.2 TCe EDC Touch 2019 60 bin km, galeri: ⚠️ dikkat grubu (P3), r −%16 → çok ucuz: kararı AI verir"
+why: "Round 5 P3/P4 kuralının öbür tarafı (vaka 076): sıkı 'çok ucuz' bandının (✅ −%15) içindeki P3 aracı gizlenmez, AI'a gider (istemde ⚠️ uyarısıyla)."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-renault-megane-1.2-tce-touch-edc-2019-1300000133/detay"
+  listing_title: "GALERİDEN MEGANE 1.2 TCE TOUCH EDC 2019"
+  make: Renault
+  model: Megane
+  version: "1.2 TCe Touch"
+  model_year: 2019
+  km: 60000
+  price_tl: 975000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Beyaz
+  seller_type: gallery
+  seller_text: Galeriden
+  city: Konya
+  district: Karatay
+  description: |
+    Galerimizden Megane 4 sedan Touch 1.2 TCe 130 hp EDC. Boyasız, tramer yok, LPG yok. Yağ tüketimi yok.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1160000
+  p25_tl: 1102000
+  p75_tl: 1218000
+  dealer_p50_tl: 1160000
+  n: 9
+  confidence: medium
+  k_tl: 1185640
+  source: "076'nın piyasa varsayımı, 60 bin km için (kasko_ratio_prior tce12_edc: 2019 Icon 125 bin km 1,00; TSB 202611R3 MEGANE SEDAN TOUCH 1.2 TCE EDC 130 2019 = 1.185.640)"
+  calc: "galeri: satıcı farkı 0 → 1.160.000 (60 bin km); hasar yok"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINIR
+  ai_pending: true
+  rule_row: 6
+  hidden: false
+  delivery: silent
+  auto_card: none
+  favourite: false
+  must_include_reasons:
+    - {code_any: ["yz_bekleniyor"]}
+  must_not_trigger:
+    - {severity: R}
+    - {category: ALINMAZ}
+  reject_reasons: []
+  call_questions_expected: false
+  normalized: {tier: P3, gearbox_class: [dct_wet, dct_dry], price_status: nakit}
+  notes: >-
+    r = 975.000/1.160.000 − 1 = −%15,9 ≤ −%15 (P3'ün sıkı ✅ sınırı, tier_shift −0,12): araç 'çok ucuz' bandında,
+    gizlenmez. U24: kesin kurala takılmayan aracın kategorisini AI verir; koşucu AI çağırmadığı için '📞 ARA · 🤖 AI
+    değerlendiriyor' (ai_pending). ANALYZE istemi bu araç için '⚠️ Bu model kullanıcının listesinde değil ya da
+    Dikkat grubunda' satırını taşır (tests/test_ai_tasks.py). Bandın dışındaki P3: vaka 076 (gizli).

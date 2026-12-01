@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card_table, unevaluated_list with context %}
+{% block title %}Panel{% endblock %}
+{% block content %}
+<h1>Son kararlar</h1>
+
+{% if unevaluated %}
+<section class="box unevaluated" aria-labelledby="degerlendirilemeyenler">
+  <h2 id="degerlendirilemeyenler">⚠️ Değerlendirilemeyenler <span class="group-count">· {{ unevaluated|length }}</span></h2>
+  <p class="muted small">Gelen ama okunamayan girdiler (ör. Claude kullanılamazken gönderilen ekran görüntüleri). Bağlantıya ve görsellere kendin bak, tekrar dene ya da kaldır.</p>
+  {{ unevaluated_list(unevaluated[:5]) }}
+  {% if unevaluated|length > 5 %}<p class="small"><a href="/degerlendirilemeyenler">Tümünü göster ({{ unevaluated|length }}) →</a></p>{% endif %}
+</section>
+{% endif %}
+
+<nav class="tabs" aria-label="Görünüm">
+  <a class="tab{% if not flt.view %} active{% endif %}" href="{{ panel_url(flt, gorunum=None, sayfa=None) }}">Tümü</a>
+  {% for key, label in VIEW_LABELS.items() %}
+  <a class="tab{% if flt.view == key %} active{% endif %}" href="{{ panel_url(flt, gorunum=key, sayfa=None) }}">{{ label }}</a>
+  {% endfor %}
+  <a class="tab{% if flt.days == RECENT_DAYS %} active{% endif %}" href="{{ panel_url(flt, gun=None if flt.days == RECENT_DAYS else RECENT_DAYS, sayfa=None) }}">Son {{ RECENT_DAYS }} gün</a>
+</nav>
+{% if flt.view == 'stok' %}<p class="muted small">Kurumsal kaynakların (Renew, Toyota, Otokoç, Ford, Otoshops, Intercity, Nissan) şu an satıştaki stoğu: ilk taramada bulunan ilanlar sessizce değerlendirilir, bildirim gelmez.</p>
+{% elif flt.view == 'yeni' %}<p class="muted small">İlk taramadan sonra gelen ilanlar: yeni kurumsal ilanlar, Gözcü, e-posta uyarıları, eklenti ve kendi gönderdiklerin.</p>{% endif %}
+
+<form method="get" action="/" class="filters" aria-label="Süzgeç ve sıralama">
+  {% if flt.view %}<input type="hidden" name="gorunum" value="{{ flt.view }}">{% endif %}
+  {% if selected %}<input type="hidden" name="kategori" value="{{ selected.value }}">{% endif %}
+  {% if selected_group %}<input type="hidden" name="grup" value="{{ selected_group }}">{% endif %}
+  <label>Kaynak
+    <select name="kaynak">
+      <option value="">Tüm kaynaklar</option>
+      <optgroup label="Kurumsal">
+        {% for key in CORPORATE_ORIGINS %}<option value="{{ key }}"{% if flt.origin == key %} selected{% endif %}>{{ ORIGIN_LABELS[key] }}</option>{% endfor %}
+      </optgroup>
+      <optgroup label="Diğer">
+        {% for key in ('kullanici', 'eklenti', 'eposta') %}<option value="{{ key }}"{% if flt.origin == key %} selected{% endif %}>{{ ORIGIN_LABELS[key] }}</option>{% endfor %}
+      </optgroup>
+    </select>
+  </label>
+  <label>Dönem
+    <select name="gun">
+      <option value="">Tümü</option>
+      {% for n in (3, 7, 15, 30) %}<option value="{{ n }}"{% if flt.days == n %} selected{% endif %}>Son {{ n }} gün</option>{% endfor %}
+    </select>
+  </label>
+  <label>Sırala
+    <select name="sirala">
+      {% for key, label in SORT_LABELS.items() %}<option value="{{ key }}"{% if flt.sort == key %} selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+  </label>
+  <button type="submit">Uygula</button>
+</form>
+
+<div class="chips">
+  <a class="chip{% if not selected and not selected_group %} active{% endif %}" href="{{ panel_url(flt, kategori=None, grup=None, sayfa=None) }}">Tümü ({{ total }})</a>
+  {% for g in VERDICT_GROUPS %}
+  <a class="chip chip-{{ g.key }}{% if selected_group == g.key %} active{% endif %}" href="{{ panel_url(flt, kategori=None, grup=g.key, sayfa=None) }}">{{ g.heading }} ({{ chips.get(g.key, 0) }})</a>
+  {% endfor %}
+</div>
+{% if result.pending %}<p class="muted small pending-line">⏳ Okunuyor: {{ result.pending }} ilan — yalnız arama satırı biliniyor; Gözcü ilan sayfasını açıp okuyunca karar verilir (okunmayan ilan listede gösterilmez).</p>{% endif %}
+
+{% if flt.grouped and cards %}
+<div class="groups">
+{% for g in result.groups %}
+<section class="verdict-group" aria-labelledby="grup-{{ g.key }}">
+  <h2 class="group-head group-{{ g.key }}" id="grup-{{ g.key }}">{{ g.heading }}{% if g.continued %} <span class="group-cont">(devamı)</span>{% endif %}{% if g.total is not none %} <span class="group-count">· {{ g.total }} ilan</span>{% endif %}</h2>
+  {% if g.hint %}<p class="muted small group-hint">{{ g.hint }}</p>{% endif %}
+  {{ card_table(g.cards, back=request.url.path ~ ('?' ~ request.url.query if request.url.query else '')) }}
+</section>
+{% endfor %}
+</div>
+{% else %}
+{{ card_table(cards, empty='Bu süzgeçle karar yok. Yeni analiz sayfasından ilan gönderebilir ya da süzgeci gevşetebilirsiniz.', back=request.url.path ~ ('?' ~ request.url.query if request.url.query else '')) }}
+{% endif %}
+
+{% if result.pages > 1 %}
+<nav class="pager" aria-label="Sayfalar">
+  {% if result.page > 1 %}<a class="button" href="{{ panel_url(flt, sayfa=result.page - 1) }}">‹ Önceki</a>{% endif %}
+  <span class="muted">Sayfa {{ result.page }} / {{ result.pages }} · {{ result.total }} ilan</span>
+  {% if result.page < result.pages %}<a class="button" href="{{ panel_url(flt, sayfa=result.page + 1) }}">Sonraki ›</a>{% endif %}
+</nav>
+{% endif %}
+<p class="muted small">Filtre 1–4'te elenen ve kesin kurala takılan ilanlar (kaput, tavan, direk, ağır hasar, LPG, şüpheli ilan …) burada görünmez: <a href="/elenenler">Elenenler</a>.</p>
+{% endblock %}

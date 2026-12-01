@@ -1,0 +1,64 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "058"
+title: "Egea 1.6 Multijet DCT Easy 2023: raporda kaput 'Orijinal' ama tam 250 µm (sınır), ön çamurluklar 225–228 µm"
+why: "Mikron sınır testi: kaput ≥ 250 µm tek başına R (mutlak kural). 'Taban+50 ve çamurlukların 40 µm üstü' kuralı burada tutmaz (çamurluklar da kalın); sonucu yalnız 250 eşiği verir."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-fiat-egea-1.6-multijet-easy-dct-2023-1300000058/detay"
+  listing_title: "EGEA 1.6 MULTİJET EASY DCT 2023 HATASIZ"
+  make: Fiat
+  model: Egea
+  version: "1.6 Multijet Easy DCT"
+  model_year: 2023
+  km: 60000
+  price_tl: 1005000
+  fuel: Dizel
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Beyaz
+  seller_type: private
+  city: Konya
+  district: Selçuklu
+  description: |
+    Hatasız, boyasız, tramersiz. Ekspertiz raporunda tüm parçalar orijinal yazıyor, rapor ekte.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+  ekspertiz:
+    firm: "Örnek Ekspertiz (sentetik)"
+    report_no: "SNT-2611-058"
+    date: "2026-11-25"
+    default_status: orijinal
+    structural_ok: true
+    microns: {hood: 250, roof: 118, trunk_lid: 124, front_left_fender: 225, front_right_fender: 228, front_left_door: 121, front_right_door: 119, rear_left_door: 126, rear_right_door: 122, rear_left_fender: 129, rear_right_fender: 125}
+    tramer_none: true
+    obd: []
+    comment: "Tüm parçalar orijinal. Ön bölümde kalın vernik ölçüldü."
+market:
+  p50_tl: 1100000
+  p25_tl: 1047000
+  p75_tl: 1153000
+  dealer_p50_tl: 1100000
+  n: 12
+  confidence: medium
+  k_tl: 1209602
+  source: "priority_models.json: Egea 130 DCT 2023 Easy 77 bin km 1,075 M, 111 bin km 1,105 M (bayi); TSB 202611R3 EGEA SEDAN EASY 1.6 M.JET 130 DCT 2023 = 1.209.602"
+  calc: "bayi 1.100.000 × 0,95 (sahibinden) = 1.045.000; beyan edilen hasar yok (kalın boya mikrondan çıkar) · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  category: ALINMAZ
+  rule_row: 1
+  delivery: silent
+  hidden: true
+  auto_card: none
+  must_include_reasons:
+    - {severity: R, part: hood, text_any: ["kaput"]}
+  must_not_trigger: []
+  reject_reasons: []
+  call_questions_expected: false
+  notes: >-
+    Taban = tavan 118 µm → fabrika sınırı max(160, 163) = 163. Kaput 250: spec 6.1 kaput R '≥ 250 µm' ve 6.2
+    panel bandı 250–400 (rules.yaml: lokal 249'a kadar) → boyalı → R. İkinci kural (≥ taban+50 = 168 VE iki ön
+    çamurluğun 40 µm üstü) tutmaz: 250 − 228 = 22 < 40. Ön çamurluklar 225–228 → lokal bant → A. Mikron yalnız
+    durumu yükseltir, 'Orijinal' beyanı geçersiz → satır 1 ❌. Spec 6.2 'testler 250'de' → bu vaka sınırın kendisi.

@@ -1,0 +1,67 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "033"
+title: "Golf 7 1.4 TSI DSG 2017 'Yarı Otomatik': kaput 175 µm, VW tabanı 150 µm; piyasanın %30 altı"
+why: "Aynı 175 µm VW'de boya sayılmaz, yalnız F2 'kaput ölçümü teyit' → 📞 ARA. Çok ucuz fiyat tek başına dolandırıcılık değildir (yalnız uyarı)."
+input:
+  channel: extension
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-volkswagen-golf-1.4-tsi-act-highline-dsg-1300000033/detay"
+  listing_title: "GOLF 7 1.4 TSI ACT HIGHLINE DSG 2017 ACİL"
+  make: Volkswagen
+  model: Golf
+  version: "1.4 TSI ACT BMT Highline DSG"
+  model_year: 2017
+  km: 75000
+  price_tl: 960000
+  fuel: Benzin
+  gearbox_text: "Yarı Otomatik"
+  body: "Hatchback/5"
+  color: Gri
+  seller_type: private
+  city: Konya
+  district: Meram
+  description: |
+    Acil nakit ihtiyacından satılık, piyasanın altında 🙏 Golf 7 Highline 1.4 TSI ACT 150 hp DSG.
+    DSG mekatronik bakımı 60 binde yapıldı. Hatasız, ekspertiz raporu var. Yerinde görülür.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+  ekspertiz:
+    firm: "Örnek Ekspertiz (sentetik)"
+    report_no: "SNT-2611-033"
+    date: "2026-11-26"
+    default_status: orijinal
+    structural_ok: true
+    microns: {hood: 175, roof: 150, trunk_lid: 155, front_left_fender: 148, front_right_fender: 152, front_left_door: 141, front_right_door: 146, rear_left_door: 158, rear_right_door: 151, rear_left_fender: 160, rear_right_fender: 157}
+    tramer_none: true
+    obd: []
+market:
+  p50_tl: 1451000
+  p25_tl: 1379000
+  p75_tl: 1521000
+  dealer_p50_tl: 1450000
+  n: 9
+  confidence: medium
+  k_tl: 1565710
+  source: "models_shortlist.json: Golf 7 2016 189k km 1,259 M, 86k km 1,42 M; 2017 1,24–1,42 M (bayi); TSB 202611R3 GOLF VII 1.4 TSI ACT BMT 150 HIGHLINE DSG 2017 = 1.565.710"
+  calc: "bayi 1.450.000 (75 bin km) × 0,95 (sahibinden) = 1.377.500 → 1.378.000; hasar yok · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ARA
+  ai_pending: true
+  rule_row: 7
+  delivery: silent
+  must_include_reasons:
+    - {severity: F2, part: hood, text_any: ["kaput"]}
+    - {text_any: ["çok ucuz"], soft: true}
+  must_not_trigger:
+    - {severity: R}
+    - {category: DOLANDIRICILIK}
+    - {category: ALINMAZ}
+  reject_reasons: []
+  call_questions_expected: true
+  must_ask:
+    - {code_any: ["soru_hood*"], text_any: ["kaput"]}
+  normalized: {gearbox_class: [dct_dry, dct_wet], price_status: nakit}
+  notes: 'Taban = tavan 150 µm; kaput 175 < 250 ve < taban+50 (200) → boyalı değil; beyan orijinal ama 160–250 aralığı → F2 ''kaput ölçümü teyit'' → satır 7 📞 ARA. r = 960.000/1.378.000 − 1 = −%30,3 ≤ P2 −%10 (2017 ''extension_years'' okumasında −%15 de geçer) ve ≤ −%25 → ''çok ucuz — doğrula'' bandı (pay 5,3 puan); dolandırıcılık sinyali yok (spec 6.4: fiyat tek başına puan vermez). Planın ''fiyat piyasanın yarısı'' işareti burada geçerli değil (−%30, yarı değil). DSG (DQ200) ''Yarı Otomatik'' yazsa da çift kavrama → F3 geçer. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ARA (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

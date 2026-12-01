@@ -1,0 +1,55 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "054"
+title: "Megane 4 1.5 Blue dCi EDC Touch 2020, 'Fiyat takasla geçerlidir'"
+why: "'Takas olur' bayrak değildir ama 'fiyat takasla geçerlidir' fiyatı nakit olmaktan çıkarır (takasli) → 📞 'nakit fiyatı sor' (satır 2)."
+input:
+  channel: extension
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-renault-megane-1.5-blue-dci-touch-edc-takasli-1300000054/detay"
+  listing_title: "MEGANE 1.5 BLUE DCI TOUCH EDC 2020 TAKASA UYGUN"
+  make: Renault
+  model: Megane
+  version: "1.5 Blue dCi Touch"
+  model_year: 2020
+  km: 132000
+  price_text: "1.050.000 TL"
+  fuel: Dizel
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Gri
+  seller_type: private
+  city: Konya
+  district: Meram
+  description: |
+    Fiyat takasla geçerlidir. Küçük araçla takas düşünürüm.
+    Megane 4 sedan Touch 1.5 Blue dCi EDC, boyasız, tramer yok, bakımlı.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1200000
+  p25_tl: 1142000
+  p75_tl: 1258000
+  dealer_p50_tl: 1200000
+  n: 12
+  confidence: medium
+  k_tl: 1281053
+  source: "kasko_ratio_prior bluedci15_edc önseli 132 bin km'de ≈1,18 M; 024 ile aynı aile (bayi); TSB 202611R3 MEGANE SEDAN TOUCH 1.5 BLUEDCI EDC 115 2020 = 1.281.053"
+  calc: "bayi 1.200.000 × 0,95 (sahibinden) = 1.140.000; nakit fiyat bilinmediği için r hesaplanmaz · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ARA
+  ai_pending: true
+  rule_row: 2
+  delivery: silent
+  must_include_reasons: []
+  must_not_trigger:
+    - {category: ALINIR}
+    - {severity: R}
+  reject_reasons: []
+  call_questions_expected: true
+  must_ask:
+    - {text_any: ["nakit", "peşin", "pesin"]}
+  normalized: {price_status: takasli, price_cash: null}
+  notes: 'Spec 5.1: ''fiyat takasla geçerlidir'' → takasli (nakit değil); ''Takas olur'' (025, 026) bayrak değildir. Eklentiyle gönderildi (kullanıcı) → satır 2 📞 ''nakit fiyatı sor'', sessiz. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ARA (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

@@ -1,0 +1,38 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "067"
+title: "Clio 5 1.3 TCe EDC Touch 2020, 'vekaletle satılacaktır'"
+why: "Vekaletle satış F4'te elenir (spec 0): fiyat ve araç uygun olsa da gösterilmez."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-renault-clio-1.3-tce-touch-edc-2020-1300000067/detay"
+  listing_title: "CLIO 1.3 TCE EDC TOUCH 2020 TEMİZ"
+  make: Renault
+  model: Clio
+  version: "1.3 TCe EDC Touch"
+  model_year: 2020
+  km: 95000
+  price_tl: 1050000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: "Hatchback/5"
+  color: Beyaz
+  seller_type: private
+  city: Konya
+  district: Meram
+  description: |
+    Araç vekaletle satılacaktır, ruhsat sahibi babamdır. Boyasız, tramer yok, LPG yok, servis bakımlı.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+expect:
+  stops_at: F4
+  reject_reasons:
+    - {step: F4, code_any: ["f4_*vekalet*", "f4_proxy*"], text_any: ["vekalet"]}
+  category: null
+  must_include_reasons: []
+  must_not_trigger:
+    - {keyword_group: lpg}
+  call_questions_expected: false
+  normalized: {lpg: none, gearbox_class: dct_wet}
+  notes: "Spec 0, F4: 'sale by proxy (vekaletle)' → gösterilmez. F1 (Clio 5 1.3 TCe EDC P1, favori), F2 (1.050.000) ve F3 (EDC, ıslak çift kavrama) geçer; F4 eler. U23 (30.11.2026): 1.0 motor F1'de elendiği için araç Clio 5 1.3 TCe EDC Touch 2020 yapıldı (eski: 1.0 TCe Touch X-Tronic 2021, 960.000 TL); beklenti aynı (vekaletle satış F4 kapsamı korunuyor)."

@@ -1,0 +1,65 @@
+# Golden case (synthetic, staging 2026-11-30). Format: samples/golden/README.md
+# Beklenti anahtarları depodaki koşucunun biçimine çevrildi (entegrasyon, 30.11.2026).
+id: '217'
+title: 'Kalibrasyon 5: Egea 1.6 MJ DCT Easy 2023, 95 bin km, Otokoç (filo), 1.070.000 TL'
+why: 'Kullanıcı: ''Ara + teklif'' (Egea MJ DCT piyasanın ~%8–10 altında değerli).'
+input:
+  channel: corporate
+  url: https://www.otokocikinciel.com/ilan/fiat-egea-1-6-multijet-dct-easy-2023-119119
+  listing_title: Fiat Egea Sedan 1.6 Multijet DCT Easy
+  make: Fiat
+  model: Egea
+  version: 1.6 Multijet DCT Easy
+  model_year: 2023
+  km: 95000
+  price_tl: 1070000
+  fuel: Dizel
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Beyaz
+  seller_type: corporate_fixed
+  city: Konya
+  description: Filo çıkışlı (kiralık) araç. Sağ ön çamurluk boyalı. Tramer 20.000 TL.
+  damage:
+    default: orijinal
+    parts:
+    - part: front_right_fender
+      status: boyali
+    tramer_text: 20.000 TL
+    heavy_damage_text: Hayır
+  ekspertiz:
+    firm: Otokoç ekspertiz (sentetik)
+    report_no: SNT-2611-119
+    date: '2026-11-25'
+    default_status: orijinal
+    structural_ok: true
+    parts:
+    - part: front_right_fender
+      status: boyali
+market:
+  p50_tl: 1124000
+  p25_tl: 1068000
+  p75_tl: 1180000
+  n: 12
+  confidence: medium
+  k_tl: 1209602
+  source: uygulama önseli 1.124.000 (TSB 1.209.602 × 0,929); kullanıcı Urban 2023 80 bin için en çok 1,05 M
+  calc: kullanıcı değeri = piyasa × 0,91 = 1.023.000
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ARA
+  ai_pending: true
+  rule_row: 8
+  delivery: silent
+  price_band: ara
+  must_include_reasons:
+  - code_any:
+    - ara_teklif
+  must_not_trigger:
+  - severity: R
+  - category: ALINIR
+  - category: ALINMAZ
+  reject_reasons: []
+  call_questions_expected: false
+  notes: 'docs/kullanici-kalibrasyon.md senaryo 5. r = 1.070.000/1.023.000 − 1 = +%4,6 → 📞 ''ara, teklif ver''; filo notu F1. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ARA (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

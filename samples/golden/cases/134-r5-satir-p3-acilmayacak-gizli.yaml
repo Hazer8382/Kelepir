@@ -1,0 +1,28 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: '134'
+title: 'Round 5: dikkat grubundaki modelin arama satırı (Megane 1.2 TCe, açılıp okunmayacak) → gizli, ⏳ de değil'
+why: 'Kullanıcı (30.11.2026 akşam): açılıp okunmayan ilan panelde/Telegramda ALINIR/ARA/ALINMAZ olarak asla görünmez.
+  Gözcü dikkat grubundaki (P3/P4) modelin ilanını açmaz: satır gizlenir (Elenenler), ''⏳ Okunuyor'' sayısına da girmez.'
+input: {channel: email_alert, url: 'https://www.sahibinden.com/ilan/vasita-otomobil-renault-megane-1.2-tce-touch-edc-1300000134/detay',
+  listing_title: RENAULT MEGANE 1.2 TCE TOUCH EDC 2019, make: Renault, model: Megane, version: 1.2 TCe Touch EDC,
+  model_year: 2019, km: 100000, price_tl: 1000000, city: Konya}
+market: {p50_tl: 1110000, p25_tl: 1055000, p75_tl: 1165000, n: 9, confidence: medium, k_tl: 1185640, source: '076 ile aynı
+    piyasa varsayımı', calc: 'satır düzeyi: koşulsuz medyan 1.110.000 → r = −%9,9'}
+expect:
+  stops_at: null
+  category: ALINMAZ
+  rule_row: 5
+  hidden: true
+  pending_detail: false
+  auto_card: none
+  must_include_reasons:
+  - code_any: [satir_listede_yok]
+  must_not_trigger:
+  - {category: ALINIR}
+  - {category: ARA}
+  normalized: {row_level: true, tier: P3}
+  notes: 'Round 5 (koordinatörün öncelik listesi #1): satır düzeyindeki ilan yalnız Gözcü ilan sayfasını açacaksa bekler
+    (''⏳ Okunuyor: N'' satırında sayılır, listede görünmez; vaka 110/111/208). Açılmayacaksa (model listesinde değil,
+    P3/P4, ya da beklemesi bitti) gizlenir; satırın fiyatı (r = −%9,9) karara girmez.'
+  reject_reasons: []
+  call_questions_expected: false

@@ -1,0 +1,253 @@
+﻿{
+    "summary":  "Note on method: the shared WebSearch budget ran out partway through. Facts about letgo, DOD, Borusan Next and Hyundai Promise therefore rest on fewer sources. Everything else comes from direct fetches made on 2026-11-29 or from search results gathered before the limit.\n\nA) arabam.com (owned by iLab since 2016). Plain HTTP polling does not work technically, and the site\u0027s terms forbid it. A plain GET to https://www.arabam.com/ikinci-el/otomobil/toyota-corolla from this machine\u0027s Istanbul IP returned HTTP 403 with \"cf-mitigated: challenge\". This is a Cloudflare managed challenge (Server: cloudflare, CF-RAY ...-IST, CSP pointing to challenges.cloudflare.com). From the same IP the homepage, /ikinci-el?days=1 and /sitemap/sitemap.xml were also challenged. Anthropic\u0027s fetcher got the homepage and /ikinci-el?days=1 once. That page showed 20 cards, \"19.606 Sonuç\", \"page=2...page=50\" links, and detail hrefs like /ilan/{galeriden|sahibinden}-satilik-{make-model-version}/{title-slug}/{8-digit ilanNo}. After that, every model path and detail page returned 403. Hosted scraper docs (Apify) say arabam returns 403 to datacenter IPs and they use Turkish residential proxies. That is circumvention, so the design should not rely on it.\n\nrobots.txt disallows /ikinci-el/arama* and almost every filter parameter: ?take=, ?sort=, ?minPrice=, ?maxPrice=, ?minYear=, ?maxYear=, ?gear, ?fuel=, ?minkm=, ?maxkm=, ?days=, ?city=, ?currency=, ?damagestatus=, \u0026membertype=. It blocks GPTBot, bingbot and meta-externalagent completely. The individual membership agreement (clause 6.2) forbids reaching listings \"belirli bir sayıda veya bütününe yönelik\", copying them, or moving them into other databases, and says the database is protected under Law 5846.\n\nThe official route is the \"Aramayı kaydet\" saved search with \"Bildirim almak istiyorum\" ticked. It sends e-mail or mobile alerts for new matching listings at intervals the user picks. Favourite lists can also send price-change alerts.\n\nURL grammar:\n- SEO path slugs, e.g. /ikinci-el/otomobil/toyota-corolla-benzin-otomatik, /renault-megane-dizel-otomatik, /toyota-corolla-1-8-hybrid-dream-hibrit-galeriden, /renault-megane-1-5-blue-dci-joy-dizel-yari-otomatik-sahibinden.\n- Seller sections: /ikinci-el/sahibinden, /galeriden, /yetkili-bayiden, /rent-a-car.\n- New listings: ?days=1 (24 h) and ?days=2 (48 h).\n- Paging: page=N; take=20 or 50.\n- Sort format is field.direction (observed: sort=km.asc). The token for date-descending is unknown.\n- Gearbox values are Manuel / Otomatik / Yarı Otomatik. EDC/DCT cars often appear as \"Yarı Otomatik\", so the filter must include that value and then drop AMTs by matching version text.\n\nDetail pages have a \"Boya, Değişen ve Tramer\" section. Each part is marked Orijinal / Boyalı / Lokal Boyalı / Değişmiş / Belirtilmemiş (parts include Motor Kaputu, Tavan, Ön/Arka Tampon, fenders, doors, Arka Kaput). There is a \"Tramer tutarı\" field (\"41.000 TL\" / \"Tramer tutarı yok\" / \"Belirtilmemiş\"), a \"Boya-Değişen\" summary in the spec table, and JSON-LD for price, km and year. Phone numbers sit behind \"Telefonu Göster\", which needs a login. No public JSON API or __NEXT_DATA__ was found.\n\narabam runs its own \"arabam.com Oto Ekspertiz\" (about 97-98 locations in 50 cities). Online package prices run from 5,160 TL (Start) to 12,600 TL (Premium); mobile inspection is for corporate members only. Search results mention an \"ekspertizli\" filter. In 2019 arabam partnered with Otorapor and uploaded reports to listings.\n\nB) De-duplication. Under EİDS, plates have been mandatory in listings since 3 Feb 2025. arabam\u0027s and sahibinden\u0027s help pages both say the plate is shown when a galeri publishes the listing and hidden for owner or relative listings. An owner can authorize several galleries, so the same car can show up from more than one dealer. Otokoç and Renew also show full plates; Renew shows a VIN with the last 3 characters masked. A normalized plate is therefore the main key for dealer listings. Listing numbers only work within one platform. For owner listings without a plate, use a fuzzy composite (make, model, version, year, km, price, district, colour) plus photo pHash and text similarity. Cross-posting is common in practice; galeri software vendors advertise XML feeds to both sites. I found no measured share.\n\nC) Other sources:\n- **renewturkiye.com** (Renault\u0027s used-car platform, linked from renault.com.tr). About 881 listings, 456 of them Renault; 150-point check; warranty up to 24 months. One plain GET returns window.__remixContext JSON per car with: plaka, masked sasi, km, vites, satisfiyati, hasaradedi, hasartutari (tramer amount), ekspertizdosya (report PDF URL), per-panel eksper* codes, rehin/haciz (lien/seizure), yetkinumarasi. robots.txt allows the listing pages. Best technical value.\n- **otokocikinciel.com.** 1,165 listings across 23 brands. /sitemap/adverts.xml lists every advert, so finding new ones costs one request. Detail pages show \"Plaka No\" and a part-level Boya/Değişim summary but no tramer amount. 2022 Corolla 1.8 Hybrid cars cost 1.39-1.455M TL, above the cap.\n- **Spoticar TR.** 2,041 cars; 1,130 at or under 1.3M TL, 283 of them automatic. Mostly Fiat, and Egea stock is mostly manual. Warranty is 6 or 12 months. URL filters use filters[n][key]. Akamai blocked the PowerShell client.\n- **Xchange by Toyota** (toyota.com.tr/ikinci-el). Toyota-dealer stock with warranty packages (Driveline 6/12, Select 12). The list is rendered by a Toyota Europe JavaScript component backed by usc-webcomponents.toyota-europe.com/v1/api, so it needs a headless browser.\n- **VavaCars** (tr.vava.cars, Angular single-page app). Search pattern /buy/cars?makeModel=Toyota%23%3A%23Corolla. Fixed prices; claims a 3-month/5,000 km warranty and 14-day return.\n- **Carvak** (Kavak). 140 cars, fixed prices, Istanbul and Adana only.\n- **letgo.** Akamai challenge. About 60k car listings that largely overlap the two big sites.\n- **DOD and Borusan Next.** Both are on the EİDS integration list but blocked by Cloudflare.\n- **otoplus.** Still running, but tiny (73 automatic cars).\n- **arabasepeti.com.** A GoDaddy for-sale parked domain.\n- **Hyundai Promise.** No trace on hyundai.com/tr.\n- **Facebook Marketplace.** Not feasible: Meta\u0027s automated-collection terms require written permission, and it needs a login.\n\nRecommendation: besides sahibinden and arabam (both via their own saved-search alerts), add Renew, Otokoç, Xchange by Toyota and Spoticar. Poll them every 2-8 hours.",
+    "findings":  [
+                     {
+                         "topic":  "arabam.com access test (anti-bot)",
+                         "detail":  "2026-11-29 tests:\n- PowerShell GET from this machine (Istanbul) to https://www.arabam.com/ikinci-el/otomobil/toyota-corolla returned HTTP 403. Headers: Cf-Mitigated: challenge; Server: cloudflare; CF-RAY a6222a528d2da61b-IST; CSP allowing challenges.cloudflare.com; Accept-CH/Critical-CH asking for full client hints. In other words, a Cloudflare managed JS challenge.\n- The homepage, /ikinci-el?days=1 and /sitemap/sitemap.xml were also challenged from this IP.\n- WebFetch (remote infrastructure) got the homepage and /ikinci-el?days=1 once with real content: 20 cards, \u0027(19.606 Sonuç)\u0027, page links up to page=50, \u0027last updated 29 Kasım 2026 17:04\u0027.\n- Every model path (/ikinci-el/otomobil/toyota, /toyota-corolla, /otomobil?days=1, /ikinci-el/sahibinden) and every /ilan/ detail page tried returned 403, including the short form /ilan/45978009.\n- Apify actor docs say arabam returns 403 to datacenter IPs and default to Turkish residential proxies. That is circumvention and should not be used.",
+                         "confidence":  "high",
+                         "sources":  [
+                                         "https://www.arabam.com/ikinci-el/otomobil/toyota-corolla",
+                                         "https://www.arabam.com/ikinci-el?days=1",
+                                         "https://apify.com/rastriq/arabam-scraper.md",
+                                         "https://apify.com/tamgadev/arabam-scraper.md"
+                                     ]
+                     },
+                     {
+                         "topic":  "arabam.com robots.txt and Terms of Use",
+                         "detail":  "robots.txt (User-agent: *):\n- Disallows /panelim*, /ikinci-el/arama*, /sifir-km/arama*, /ilan/favori*.\n- Disallows filter parameters: /*?take=*, *?sort=*, *?minPrice=*, *?maxPrice=*, *?minYear=*, *?maxYear=*, *?gear*, *?fuel=*, *?minkm=*, *?maxkm=*, *?days=*, *?city=*, *?currency=*, *?bodytype=*, *?color=*, *?swap=*, *?damagestatus=*, *?searchText=*, *?view=*, *?photo=*, *\u0026membertype=*.\n- ?page= and /api/ are not listed.\n- MJ12bot, trendictionbot, bingbot, PetalBot, GPTBot and meta-externalagent are blocked from the whole site (Disallow: /).\n- Sitemap: https://www.arabam.com/sitemap/sitemap.xml.\n\nTerms: Bireysel Üyelik Sözleşmesi clause 6.2 lets members view listings only to read their content. It forbids attempts to reach listings in a set number or in their entirety, partial or full copying, republishing, transferring to other databases, and even linking. The database is described as protected under FSEK 5846.",
+                         "confidence":  "high",
+                         "sources":  [
+                                         "https://www.arabam.com/robots.txt",
+                                         "https://www.arabam.com/bireysel-uyelik-sozlesmesi",
+                                         "https://www.arabam.com/sozlesme-oncesi-bilgilendirme-formu"
+                                     ]
+                     },
+                     {
+                         "topic":  "arabam.com search URL structure and parameters",
+                         "detail":  "Path grammar: /ikinci-el/{category}/{make}-{model}[-{version}][-{city}][-{fuel}][-{gear}][-{sellerType}]. The order of slugs varies. Verified examples:\n- /ikinci-el/otomobil/toyota-corolla-benzin-otomatik\n- /ikinci-el/otomobil/toyota-corolla-1-6-benzin-galeriden\n- /ikinci-el/otomobil/toyota-corolla-1-8-hybrid-dream-hibrit-galeriden\n- /ikinci-el/otomobil/renault-megane-dizel-otomatik\n- /ikinci-el/otomobil/renault-megane-1-5-blue-dci-joy-dizel-yari-otomatik-sahibinden\n- /ikinci-el/otomobil/toyota-corolla-1-6-advance-ankara-benzin-otomatik-galeriden\n- price-drop pages: /ikinci-el/otomobil--fiyati-dusenler-galeriden\n- damaged-car category: /ikinci-el/hasarli-araclar\n\nSlug values seen:\n- fuel: benzin, dizel, hibrit, lpg-benzin\n- gear: otomatik, yari-otomatik (manual appears as \u0027duz\u0027 in otomobil-dizel-duz-istanbul)\n- seller: sahibinden, galeriden; yetkili-bayiden exists as a section\n\nSeller-type sections: /ikinci-el/sahibinden, /ikinci-el/galeriden, /ikinci-el/yetkili-bayiden, /ikinci-el/rent-a-car.\n\nQuery parameter names: from robots.txt and observed URLs: currency=TL, minPrice, maxPrice, minYear (also seen lowercase minyear), maxYear, minkm, maxkm, gear, fuel, city, bodytype, color, swap, damagestatus, days (1 = last 24 h, 2 = 48 h), tag, searchText, take (20 or 50), page, sort, view, membertype.\n- Sort format is field.direction (observed: /ikinci-el/otomobil?sort=km.asc\u0026take=50). The UI offers Fiyat/Yıl/Tarih ascending and descending; the exact token for newest-first is unknown.\n- One scraper reports skip/take do not move through results on their own; page=N does.\n- Pagination appeared capped at 50 pages (19,606 results showed only page=1..50).\n\nUntested URL built from these names: https://www.arabam.com/ikinci-el/otomobil/toyota-corolla-benzin-otomatik?currency=TL\u0026minPrice=900000\u0026maxPrice=1300000\u0026days=1\u0026take=50\u0026page=1\n\nSearch-engine title format, useful for parsing alerts: \u0027Sahibinden Toyota Corolla 1.8 Hybrid Flame X-Pack 2022 Model İstanbul 110.000 KM Gri (Metalik) - 45710672\u0027.",
+                         "confidence":  "medium",
+                         "sources":  [
+                                         "https://www.arabam.com/robots.txt",
+                                         "https://www.arabam.com/ikinci-el/otomobil/toyota-corolla-benzin-otomatik",
+                                         "https://www.arabam.com/ikinci-el/otomobil/renault-megane-1-5-blue-dci-joy-dizel-yari-otomatik-sahibinden",
+                                         "https://getdata.io/data-sources/100868-2-el-sat%C4%B1l%C4%B1k-araba-fiyatlar%C4%B1-ve-i-lanlar%C4%B1-arabam-com",
+                                         "https://raw.githubusercontent.com/ridvansevik/arabam-com-scraper/main/arabam_scraper.py",
+                                         "https://apify.com/seralifatih/turkish-automotive-intelligence-suite.md",
+                                         "https://www.arabam.com/ikinci-el/otomobil--fiyati-dusenler-galeriden"
+                                     ]
+                     },
+                     {
+                         "topic":  "arabam.com JSON availability / page technology",
+                         "detail":  "No public API exists, and no internal endpoint is documented anywhere I could find. I could not inspect live HTML because of Cloudflare.\n- An Apify actor\u0027s docs say detail pages contain JSON-LD with price, km and year.\n- The GitHub scraper ridvansevik/arabam-com-scraper (updated Jul 2026, Selenium) parses server-rendered table rows: tr.listing-list-item; td.listing-modelname h2; span.listing-price; td.listing-text.tac for date. It builds URLs as /ikinci-el/{category}?currency=TL\u0026minPrice=..\u0026maxPrice=..\u0026take=50\u0026page=N. A 2022 crawl referenced row anchors like #listing19155273.\n- No __NEXT_DATA__ was observed.\n- Mobile app endpoints: unknown.\n- Galeri phone numbers are often routed through the central number 0850 759 90 00, and the real number needs a login.",
+                         "confidence":  "low",
+                         "sources":  [
+                                         "https://apify.com/tamgadev/arabam-scraper.md",
+                                         "https://github.com/ridvansevik/arabam-com-scraper",
+                                         "https://raw.githubusercontent.com/ridvansevik/arabam-com-scraper/main/arabam_scraper.py",
+                                         "https://apify.com/seralifatih/turkish-automotive-intelligence-suite.md"
+                                     ]
+                     },
+                     {
+                         "topic":  "arabam.com listing detail fields (damage data)",
+                         "detail":  "Detail pages have a \u0027Boya, Değişen ve Tramer\u0027 section.\n- Per-part statuses: Orijinal, Boyalı, Lokal Boyalı, Değişmiş, Belirtilmemiş.\n- Parts include Ön Tampon, Motor Kaputu, Tavan, Arka Kaput, Arka Tampon, Sağ/Sol Ön/Arka Çamurluk, Sağ/Sol Ön/Arka Kapı.\n- A \u0027Tramer tutarı\u0027 line with values such as \u002741.000 TL\u0027, \u002760.000 TL\u0027, \u0027Tramer tutarı yok\u0027 or \u0027Belirtilmemiş\u0027.\n- The spec table also has a \u0027Boya-Değişen\u0027 text summary (e.g. \u0027Boyasız\u0027).\n\nSellers enter boya, değişen and tramer information themselves when posting (step 6 of the posting help), so it is self-declared, and descriptions sometimes contradict it.\n\nA \u0027damagestatus\u0027 filter parameter exists. Whether the page shows an \u0027Ağır Hasar Kayıtlı\u0027 field could not be confirmed.\n\nPlate: shown on listings published by a galeri, hidden on owner listings (EİDS rules).",
+                         "confidence":  "medium",
+                         "sources":  [
+                                         "https://www.arabam.com/ilan/sahibinden-satilik-renault-megane-1-5-dci-icon/ilk-sahibinden-acil-satilik/45794833",
+                                         "https://www.arabam.com/ilan/sahibinden-satilik-toyota-corolla-1-8-hybrid-flame-x-pack/sahibinden-toyota-corolla-1-8-hybrid-flame-x-pack-e-cvt-2022-model/45710672",
+                                         "https://www.arabam.com/yardim/ilan-ver",
+                                         "https://www.arabam.com/yardim/eids-bireysel"
+                                     ]
+                     },
+                     {
+                         "topic":  "arabam.com ekspertiz and damage-query products",
+                         "detail":  "arabam runs its own \u0027arabam.com Oto Ekspertiz\u0027 network.\n- Branch pages give 97 or 98 locations in about 50 cities; central number 0850 759 90 00.\n- Packages (list price, then online price): Start 6,450 → 5,160 TL; Avantaj 8,000 → 6,400; Plus 10,250 → 8,200; Full 11,000 → 8,800; Premium 15,750 → 12,600. Some packages add mechanical warranties of 1 month/1,000 km or 3 months/5,000 km.\n- Mobile inspection is for corporate members only. Corporate packages include free inspections.\n- The individual membership agreement also calls paid inspections at \u0027anlaşmalı ekspertiz noktaları\u0027 a partner service.\n- Discount campaign: 40% off for people who posted listings between 2 Sep and 2 Nov 2025; codes valid to 31 Dec 2025; now ended.\n- arabam\u0027s own SEO copy mentions a one-click \u0027ekspertizli\u0027 listings filter.\n- In 2019 arabam partnered with Otorapor for a free \u0027Temel Ekspertiz\u0027, and arabam uploaded the report to the listing. A forum post calls Otorapor an arabam affiliate; this is unverified.\n- \u0027Hasar Sorgulama\u0027 (damage history lookup) runs via Sigortam360 for vehicles insured since 2003 and is paid.",
+                         "confidence":  "high",
+                         "sources":  [
+                                         "https://arabam.com/oto-ekspertiz",
+                                         "https://www.arabam.com/oto-ekspertiz/subeler",
+                                         "https://www.arabam.com/blog/haberler/kampanyalar/ekspertiz-indirim/",
+                                         "https://www.arabam.com/hakkimizda/urun-ve-hizmetlerimiz",
+                                         "https://www.arabam.com/bireysel-uyelik-sozlesmesi",
+                                         "https://otoruyasi.com/arabam-comdan-ucretsiz-temel-ekspertiz-hizmeti/",
+                                         "https://forum.donanimhaber.com/arabam-com-da-ucretsiz-ilan-ver-ve-ucretsiz-otorapor-dam-detayli-ekspertiz-yaptir--120258571"
+                                     ]
+                     },
+                     {
+                         "topic":  "arabam.com saved-search notifications",
+                         "detail":  "From the web or app, \u0027Aramayı kaydet\u0027 stores the current filters. Ticking \u0027Bildirim almak istiyorum\u0027 sends an e-mail or mobile alert when a new matching vehicle is published, \u0027belirttiğiniz periyotlar dahilinde\u0027 (at intervals you set). The exact interval options and the e-mail format are unknown.\n\nSaved searches are managed under Kokpit \u003e \u0027Favorileri aramalarım\u0027. Favourite lists with notifications on send alerts when prices change.\n\nThe iOS app (v7.3.1, 4.4 stars from about 14k ratings) mentions favourite search criteria.\n\nThis is the ingestion path that fits the ToS.",
+                         "confidence":  "high",
+                         "sources":  [
+                                         "https://www.arabam.com/yardim/ilan-ara",
+                                         "https://apps.apple.com/tr/app/arabam-com/id369111943"
+                                     ]
+                     },
+                     {
+                         "topic":  "Plate visibility under EİDS (main de-duplication key)",
+                         "detail":  "Plate entry has been mandatory since 3 Feb 2025. EİDS authority checks have applied to all vehicle listings since 16 June 2025 per the Ministry (arabam\u0027s help page says 2 June 2025).\n\narabam\u0027s help page: when the owner or a 1st/2nd-degree relative posts, \u0027araç plakası ilanda gösterilmez\u0027; when a galeri posts, \u0027plaka numarası ilanda yer alır\u0027.\n\nsahibinden\u0027s help article 18249924986140 (quoted in search results; direct fetch returned 403) says the same: \u0027bir oto galerisi tarafından aracınızın ilanı yayınlanırsa plaka numaranız ilanda yer alır\u0027.\n\nAn owner can authorize several galleries for the same car via e-Devlet, so the same car can appear under multiple dealers.\n\nWhether sahibinden masks part of the plate is unknown.\n\nOtokoç 2. El (\u0027Plaka No\u0027 field) and Renew (JSON \u0027plaka\u0027) also show full plates.",
+                         "confidence":  "high",
+                         "sources":  [
+                                         "https://www.arabam.com/yardim/eids-bireysel",
+                                         "https://www.arabam.com/yardim/eids-kurumsal",
+                                         "https://yardim.sahibinden.com/hc/tr/articles/18249924986140-Bireysel-Kullan%C4%B1c%C4%B1lar-%C4%B0%C3%A7in-Motorlu-Kara-Ta%C5%9F%C4%B1t%C4%B1-%C4%B0lan%C4%B1-Yay%C4%B1nlama-%C4%B0zni-%C4%B0%C5%9Flemleri",
+                                         "https://ticaret.gov.tr/haberler/ticaret-bakanligindan-yeni-ve-zorunlu-uygulama-tum-tasit-ilanlarinda-eids-yetki-dogrulama-uygulamasi-basladi"
+                                     ]
+                     },
+                     {
+                         "topic":  "Cross-posting and other identifiers",
+                         "detail":  "Dealers commonly list on both sahibinden and arabam.\n- Galeri-software and website vendors advertise \u0027XML feed ile Sahibinden/Arabam.com\u0027a otomatik aktarım\u0027.\n- Spoticar dealers (e.g. Otokoç branches) and brand programs also run their own portals.\n- I found no quantitative cross-posting rate.\n\nIdentifiers:\n- Listing numbers are platform-specific (arabam: 8 digits, e.g. 45978009; sahibinden: about 10 digits). They cannot be matched across sites.\n- Plate: present on dealer listings; this is the best key.\n- VIN: not shown on arabam or sahibinden as far as found. Renew\u0027s JSON shows it with the last 3 characters masked.\n- Dealer authorization number: Renew JSON \u0027yetkinumarasi\u0027.\n- For owner listings: fuzzy match on make, model, version, year, exact km, price ±3%, district and colour, plus perceptual photo hash (owners reuse the same photos) and MinHash/SimHash on description text.\n- Phone numbers are gated behind login on both sites, so they are not usable.",
+                         "confidence":  "medium",
+                         "sources":  [
+                                         "https://www.zunapro.com/turkey/tr/otomotiv-web-sitesi-fiyatlari",
+                                         "https://www.arabam.com/yardim/eids-bireysel",
+                                         "https://apify.com/seralifatih/turkish-auto-dealer-intelligence"
+                                     ]
+                     },
+                     {
+                         "topic":  "Gearbox labelling pitfalls",
+                         "detail":  "arabam and Spoticar both use three gearbox values: Otomatik / Manuel / Yarı Otomatik. On arabam, many Megane 1.5 dCi EDC listings are tagged \u0027Yarı Otomatik\u0027. On Spoticar, Egea 1.6 Multijet DCT listings were labelled \u0027Manuel\u0027.\n\nSo the transmission filter should accept Otomatik and Yarı Otomatik, then classify by version text:\n- accept: EDC, DCT, X-Tronic, CVT, e-CVT, Multidrive S, AT, EAT\n- reject AMTs: Dualogic, Easy-R, Easytronic, MMT\n\nDo not trust the gearbox field alone.",
+                         "confidence":  "high",
+                         "sources":  [
+                                         "https://www.arabam.com/ikinci-el/otomobil/renault-megane-1-5-blue-dci-joy-dizel-yari-otomatik-sahibinden",
+                                         "https://www.spoticar.com.tr/ikinci-el-araclar/fiat/egea"
+                                     ]
+                     },
+                     {
+                         "topic":  "Renew Türkiye (Renault used-car program)",
+                         "detail":  "https://renewturkiye.com/ is linked from renault.com.tr. Marketplace of Renault dealers\u0027 used stock.\n- About 881 listings (sum of brand-filter counts): Renault 456, Dacia 90, Fiat 56, Opel 47, Toyota 18, Hyundai 29.\n- 150-point check (\u0027150 nokta kontrolü\u0027); warranty up to 24 months.\n- Listing URLs: /ilan/{slug}-{id}, e.g. /ilan/renault-megane-sedan-1.3-tce-joy-365345. Brand and city filters are path segments (/otomobil/renault, /otomobil/istanbul). One sort option is \u0027Önce En Yeni (Tarihe Göre)\u0027.\n- The site is Remix and server-rendered. A single GET embeds window.__remixContext → routeData[\u0027routes/otomobil\u0027].results.carList[].\n- Fields: id, anabayi/altbayi (dealer ids), km, marka, model, versiyon, renk, modelyili, yakit, vites, kasatipi, satisgarantisuresi, garantili, sehir, ilce, satisfiyati, satisfiyatimin (meaning unconfirmed), alissekli (e.g. \u0027SIFIR TAKAS\u0027), notertarihi, sasi (last 3 masked), plaka, rehin, haciz, hasaradedi, hasartutari (tramer total), ekspertizdosya (PDF URL on cdn.zugo.live), per-panel eksperOnkaputdiger/eksperTavandiger/... numeric codes (legend unknown), yetkinumarasi, markaStandartlarinaUygunGaranti, photos.\n- The JSON also contains a salesperson GSM number; drop it (KVKK).\n- robots.txt disallows only /login, /favorites, /profile, /car/compare.\n- Sample prices: 2023 Megane Sedan 1.3 TCe Joy, automatic, 131k km: 1,280,000 TL. 2022 Taliant X-Tronic, 57k km: 1,090,000 TL.",
+                         "confidence":  "high",
+                         "sources":  [
+                                         "https://renewturkiye.com/",
+                                         "https://renewturkiye.com/otomobil/renault",
+                                         "https://renewturkiye.com/robots.txt",
+                                         "https://www.renault.com.tr/"
+                                     ]
+                     },
+                     {
+                         "topic":  "Otokoç 2. El",
+                         "detail":  "https://www.otokocikinciel.com/ is backed by Otokoç Otomotiv.\n- 1,165 listings across 23 brands; 30 sales points.\n- Return right of 7 days/500 km per the FAQ (another page said 14 days). Legal warranty of 3 months/5,000 km for cars at or under 8 years and 160k km (individual buyers only). \u0027Tüm araçlar profesyonel ekspertiz süreçlerinden geçirilir\u0027.\n- \u0027Aramayı Kaydet\u0027 (saved search) requires an account.\n- Next.js App Router site. Brand pages: /ikinci-el/{brand}?page=N. Detail: /ilan/vasita-{body}-{make}-{model}-...-{id}.\n- /sitemap/adverts.xml lists all 1,165 advert URLs (no lastmod; IDs rise, e.g. 75958 posted 28.11.2026). Diffing it detects new listings with one request.\n- Detail pages expose \u0027Plaka No\u0027, km, İlan Tarihi, last service, and a \u0027Boya/Değişim Özeti\u0027 with JSON parts (partNameTR, damageNameTR e.g. \u0027Boyalı\u0027). No tramer amount or PDF was seen.\n- robots.txt disallows /api/ and /ilan-olustur; detail pages are allowed.\n- Toyota stock: 46 listings, mostly 2022 Corolla 1.8 Hybrid Dream e-CVT with 82-156k km at 1.39-1.455M TL (\u0027Kampanya\u0027). That is above the buyer\u0027s cap but useful as a market reference.",
+                         "confidence":  "high",
+                         "sources":  [
+                                         "https://www.otokocikinciel.com/",
+                                         "https://www.otokocikinciel.com/ikinci-el/toyota",
+                                         "https://www.otokocikinciel.com/sikca-sorulan-sorular",
+                                         "https://www.otokocikinciel.com/robots.txt",
+                                         "https://www.otokocikinciel.com/sitemap/adverts.xml",
+                                         "https://www.otokocikinciel.com/ilan/vasita-sedan-toyota-corolla-toyota-corolla-18-hybrid-dream-e-cvt-75958"
+                                     ]
+                     },
+                     {
+                         "topic":  "Stellantis Spoticar Türkiye",
+                         "detail":  "https://www.spoticar.com.tr/ has 2,041 vehicles from 100+ dealers, including Otokoç and Göral branches.\n- By brand: Fiat 670, Peugeot 326, Citroën 296, Opel 286, Renault 111, Toyota 29.\n- By gearbox: automatic 1,105 / manual 879 / semi-automatic 57.\n- At or under 1.3M TL: 1,130 cars, of which 283 automatic and 19 semi-automatic.\n- Egea: 193 listings, only 16 automatic plus 9 semi-automatic.\n- Warranty: \u0027Garanti CLASSIC 6 ay\u0027 or \u0027PLUS 12 ay\u0027, unlimited km; 100-point check. Listings say \u0027Finansman kullanılamıyor\u0027.\n- URL patterns: /ikinci-el-araclar?page=1\u0026sort=relevance\u0026filters[0][brand]=..\u0026filters[0][max_price]=1300000\u0026filters[0][max_km]=..\u0026filters[0][energy]=..\u0026filters[0][warranty]=plus. Model page: /ikinci-el-araclar/fiat/egea. Detail: /ikinci-el-araclar/{brand-model-spec-city}-{id}.\n- URL keys for gearbox and minimum price were not visible.\n- WebFetch could read the site; a plain PowerShell GET got HTTP 403 from AkamaiGHost. One page showed \u0027Arama tamamlanamadı\u0027, so the search backend can be flaky.",
+                         "confidence":  "high",
+                         "sources":  [
+                                         "https://www.spoticar.com.tr/",
+                                         "https://www.spoticar.com.tr/ikinci-el-araclar/fiat/egea",
+                                         "https://www.spoticar.com.tr/ikinci-el-araclar?page=1\u0026sort=relevance\u0026filters[0][max_price]=1300000"
+                                     ]
+                     },
+                     {
+                         "topic":  "Toyota used cars: Xchange by Toyota",
+                         "detail":  "Toyota Türkiye\u0027s program is \u0027Xchange by Toyota\u0027, branded \u0027Toyota Güvencesi\u0027, available on toyota.com.tr and at all Toyota Plazas.\n- Inventory: https://www.toyota.com.tr/ikinci-el; details at /ikinci-el/arac-detay.\n- Filters: brand, model, year, price, km, fuel, gearbox, body, colour, warranty, dealer location.\n- Warranty filter values: Distribütör Garantisi, Toyota Garanti ON, Garanti Spesiyal, Driveline 6, Driveline 12, Select 12.\n- Eligibility: Toyota cars up to 10 years and 200k km; other brands up to 8 years and 160k km. Driveline 6 = 6 months/10,000 km; Driveline 12 and Select = 12 months/25,000 km. Hybrid component coverage is not stated.\n- \u0027XNakit\u0027 is Toyota\u0027s buy-your-car service.\n- The list is rendered client-side by Toyota Europe\u0027s used-stock web component (car-filter-toyota JS; apiEndpoint https://usc-webcomponents.toyota-europe.com/v1/api). The component code has a Turkey-specific \u0027DamageHistory\u0027 (expertise) document badge.\n- Inventory count is unknown; the page showed 0 while loading. A guessed endpoint, /v1/car-filter/tr/tr?carFilter=used, returned 404, so a headless browser is needed.",
+                         "confidence":  "medium",
+                         "sources":  [
+                                         "https://www.toyota.com.tr/ikinci-el",
+                                         "https://www.toyota.com.tr/ikinci-el/garanti-uygulamalari",
+                                         "https://usc-webcomponents.toyota-europe.com/js/car-filter-toyota-58a6257.js"
+                                     ]
+                     },
+                     {
+                         "topic":  "VavaCars",
+                         "detail":  "Site: https://tr.vava.cars/ (www.vavacars.com.tr does not resolve).\n- Angular single-page app: polyfills-*.js / main-*.js, no server-rendered data, no __NEXT_DATA__.\n- Routes: /buy/cars, /buy/cars/:make/:model/:id, /sell, /finance. robots.txt allows everything.\n- sitemap.xml has 65 URLs, only make and model searches such as /buy/cars?makeModel=Toyota%23%3A%23Corolla, Renault%23%3A%23Clio, Renault%23%3A%23Megane, Fiat%23%3A%23Egea. No car detail URLs.\n- No listing API host was found in the main bundle; only analytics and Azure CDN hosts.\n- Fixed-price retailer. Claims (vendor and promo pages): 3 months/5,000 km warranty, 14 days/500 km return, 250-point inspection, no heavy-damage-record cars.\n- Inventory size is unknown. VavaCars publishes a market index (VavaAI: used prices +5% in H1 2026; about 3.45M used-car sales in H1 2026).\n- Not on the January 2026 EİDS integration list; probably because it sells its own stock (my inference).",
+                         "confidence":  "medium",
+                         "sources":  [
+                                         "https://tr.vava.cars/",
+                                         "https://tr.vava.cars/robots.txt",
+                                         "https://tr.vava.cars/sitemap.xml",
+                                         "https://kuponla.com/magaza/vavacars/vavacars-ihale-satilik-arac-ilanlari-ekspertiz-ucretsiz-eve-teslim-14-gun-iade-sertifikali/",
+                                         "https://www.ekonomidunya.com/vavacars-2026-ilk-yari-ikinci-el-arac-pazarini-degerlendirdi/110325"
+                                     ]
+                     },
+                     {
+                         "topic":  "Carvak (Kavak)",
+                         "detail":  "https://carvak.com/tr is Kavak\u0027s Turkish brand: Kavak logo and footer, Spanish \u0027asistente virtual de Kavak\u0027 chatbot, images on images.prd.kavak.io.\n- Sells its own certified stock at fixed prices; \u0027Etiket fiyatına %2\u0027ye varan takas indirimi\u0027 (trade-in discount); up to 7-day trial.\n- Only 140 cars, in Istanbul (Vialand AVM) and Adana.\n- Filters are path slugs: /tr/satilik-arac/otomatik, /1-milyon-tl-kadar, /{brand}/{model}. Default sort \u0027En son eklenenler\u0027; paging ?page=0..4. Detail: /tr/ikinci-el/{make-model-trim-body-year}?id=541499.\n- robots.txt allows everything; sitemaps at /tr/sitemap.xml and /tr/satilik-arac/sitemap.xml.\n- Samples: 2020 Megane 1.5 Blue dCi Touch, automatic, 148.6k km: 1,189,000 TL. 2017 Kadjar 1.5 dCi, automatic: 1,298,000 TL.",
+                         "confidence":  "high",
+                         "sources":  [
+                                         "https://carvak.com/",
+                                         "https://carvak.com/tr/satilik-arac",
+                                         "https://carvak.com/robots.txt"
+                                     ]
+                     },
+                     {
+                         "topic":  "letgo (cars), otoplus, arabasepeti",
+                         "detail":  "letgo:\n- PowerShell GETs to car pages and sitemaps returned an Akamai \u0027Challenge Validation\u0027 page (server AkamaiGHost, 1,899 bytes). WebFetch got empty bodies.\n- A search snippet shows \u002760.144 ilan bulundu\u0027 in İkinci El Araba (date unknown) with a \u0027Galerilerden 2. El Otomobil İlanları\u0027 section. Filters include tramer (hasar kaydı) and garanti.\n- robots.txt: \u0027User-agent: * Allow: /\u0027 but disallows /api/ and crawling of filter URLs (filter=*price_, *transmission_, *mileage_, *year_). It references an \u0027?otoplus=1\u0026filter=\u0027 car filter, which suggests otoplus inventory is integrated into letgo (inference).\n- letgo is on the EİDS integration list.\n\notoplus.com:\n- Still running (Next.js). Only 73-75 automatic cars, mostly in İzmir, İstanbul and Ankara. Slugs include \u0027sahibinden-...-ekspertizli\u0027; free inspection for sellers.\n- robots.txt disallows minPrice, maxPrice, transmissions and siralama parameters.\n\narabasepeti.com:\n- Redirects /lander → forsale.godaddy.com, i.e. a parked domain for sale. Defunct.",
+                         "confidence":  "medium",
+                         "sources":  [
+                                         "https://www.letgo.com/robots.txt",
+                                         "https://www.letgo.com/arabalar_c15706",
+                                         "https://www.otoplus.com/ikinci-el-otomatik-vites-araba",
+                                         "https://www.otoplus.com/robots.txt",
+                                         "https://www.arabasepeti.com/lander"
+                                     ]
+                     },
+                     {
+                         "topic":  "DOD (Doğuş), Borusan Next, Hyundai Promise, Facebook Marketplace",
+                         "detail":  "DOD and Borusan Next:\n- www.dod.com.tr and www.borusannext.com, including their robots.txt, returned a Cloudflare managed challenge (403, cf-mitigated: challenge) to both PowerShell and WebFetch.\n- Both appear on the Ministry\u0027s January 2026 list of platforms integrated with the EİDS Araç API (\u0027Dogus Otomotiv DOD\u0027, \u0027BorusanNext\u0027), so they host vehicle listings.\n- Inventory, warranty and pricing could not be verified (search budget used up).\n- My background knowledge, low confidence: both lean premium or VW-group.\n\nHyundai Promise:\n- www.hyundaipromise.com.tr does not resolve. The hyundai.com/tr homepage HTML contains no \u0027Promise\u0027 or \u0027ikinci el\u0027 link. No evidence of an active Turkish program.\n\nFacebook Marketplace:\n- Requires login; there is no listing search API.\n- Meta\u0027s Automated Data Collection Terms: \u0027You will not engage in Automated Data Collection without first obtaining Meta\u0027s express written permission\u0027.\n- Not feasible to monitor.",
+                         "confidence":  "medium",
+                         "sources":  [
+                                         "https://www.alomaliye.com/2026/01/27/tasit-ilanlarinda-eidsye-entegre-olan-firmalara-iliskin-duyuru/amp/",
+                                         "https://www.dod.com.tr/",
+                                         "https://www.borusannext.com/",
+                                         "https://www.facebook.com/apps/site_scraping_tos_terms.php"
+                                     ]
+                     },
+                     {
+                         "topic":  "EİDS-integrated vehicle listing platforms (who hosts listings)",
+                         "detail":  "The Ministry\u0027s EİDS Araç API firm list, republished 27 Jan 2026, names 55 firms. Relevant ones:\n- ARABAM COM, LETGO, SAHİBİNDEN\n- OTOKOC, Dogus Otomotiv DOD, BorusanNext\n- Toyota Türkiye Pazarlama ve Satış A.Ş., ALJ MOTORLU ARAÇLAR A.Ş., Dms-vario-Volvo\n- GALERİCİDEN, SAHIKIMDEN.com, Hemenalsat, and many small classifieds\n\nRenewturkiye, Spoticar, VavaCars and Carvak are not named. That snapshot may be outdated.\n\nNone of the small classifieds looked worth monitoring.",
+                         "confidence":  "medium",
+                         "sources":  [
+                                         "https://www.alomaliye.com/2026/01/27/tasit-ilanlarinda-eidsye-entegre-olan-firmalara-iliskin-duyuru/amp/"
+                                     ]
+                     },
+                     {
+                         "topic":  "Price competitiveness of fixed-price channels",
+                         "detail":  "Observed samples, not a systematic study:\n- Otokoç: 2022 Corolla 1.8 Hybrid Dream, 82-156k km, at 1.39-1.455M TL.\n- arabam galeri (search snippet): 2022 Corolla 1.8 Hybrid Flame X-Pack, 64k km, at 1.32M TL; 2021 Corolla 1.5 Dream, 110k km, at 1.285M TL (October 2026 snapshots).\n- Carvak and Renew Megane prices are at or slightly above typical marketplace asks.\n\nRetail and brand channels (VavaCars, Carvak, Otokoç, Spoticar, Renew, Toyota) look priced at or above market, in exchange for warranty and inspection. \u0027Kelepir\u0027 finds will mostly come from owner listings on sahibinden and arabam.\n\nThe legal warranty also applies: dealers must give 3 months/5,000 km on cars under 8 years and 160k km.",
+                         "confidence":  "low",
+                         "sources":  [
+                                         "https://www.otokocikinciel.com/ikinci-el/toyota",
+                                         "https://www.arabam.com/ilan/galeriden-satilik-toyota-corolla-1-8-hybrid-flame-x-pack/kokluoglu-2022-mdl-toyata-corolla-1-8-hybrid-flame-x-pack/42191034",
+                                         "https://carvak.com/tr/satilik-arac",
+                                         "https://antalyagazetesi.net.tr/vavacarstan-ikinci-elde-ucretsiz-garanti-uyarisi-2617/"
+                                     ]
+                     }
+                 ],
+    "recommendations":  [
+                            "Ranked source list (method; polling interval):\n(1) sahibinden.com: use its own saved-search alerts and parse the e-mails over IMAP every 2-5 minutes (method details are covered in the separate sahibinden research).\n(2) arabam.com: 5-8 saved searches with \u0027Bildirim almak istiyorum\u0027 ticked (one per priority model, plus a generic automatic/hybrid search at 900k-1.3M TL). Parse the alert e-mails over IMAP every 2-5 minutes. Enrich only on demand, from the page the user opens in their own browser (e.g. a small browser extension or bookmarklet that reads the \u0027Boya, Değişen ve Tramer\u0027 block and the plate). No unattended crawling.\n(3) renewturkiye.com: plain GET of the list page every 2 hours, parse window.__remixContext.carList, fetch new IDs only. Rich tramer, ekspertiz-PDF and plate data.\n(4) otokocikinciel.com: diff /sitemap/adverts.xml every 1-2 hours; fetch new detail pages only, for plate and part damage.\n(5) toyota.com.tr/ikinci-el (Xchange by Toyota): headless browser render, filtered to Toyota at or under 1.3M TL, 3 times a day.\n(6) spoticar.com.tr: filtered list (filters[0][max_price]=1300000 plus brand/model) 3 times a day; switch to a headless browser at most twice a day if Akamai blocks plain requests.\nOptional:\n(7) VavaCars: once a day on the makeModel pages for Corolla, Clio, Megane and Egea, headless.\n(8) Carvak: once a day on its default newest-first list or sitemap.\nSkip: letgo (Akamai, overlaps the big two), DOD and Borusan Next (Cloudflare, premium-focused), otoplus (tiny), arabasepeti (dead), Hyundai Promise (not found), Facebook Marketplace (Meta terms forbid it, login wall).",
+                            "Do not design around Cloudflare or Akamai challenges. That means no residential proxies, challenge solvers or stealth browsers for arabam, letgo, DOD or Borusan Next. arabam\u0027s ToS clause 6.2 and its robots.txt explicitly forbid systematic access, and the account or IP could be banned.",
+                            "Build the de-duplication key in this order:\n(a) normalized plate, uppercase with spaces removed, e.g. \u002734ABC123\u0027. Dealer listings on sahibinden, arabam, Otokoç and Renew all show it.\n(b) for owner listings, a composite of make, model, version, year, exact km, price ±3%, district and colour, plus perceptual hashes of the first 3 photos and SimHash of the description.\n(c) keep listing numbers per platform.",
+                            "Normalize transmission from version text, not from the gearbox field:\n- accept EDC, DCT, X-Tronic, CVT, e-CVT, Multidrive S, AT, EAT, Hybrid\n- reject Dualogic, Easy-R, Easytronic, MMT\nInclude \u0027Yarı Otomatik\u0027 in arabam and sahibinden saved searches. Spoticar labels some Egea DCTs as \u0027Manuel\u0027.",
+                            "Map damage data to the hard rules with source-specific parsers:\n- arabam per-part statuses: Orijinal / Boyalı / Lokal Boyalı / Değişmiş / Belirtilmemiş. Reject if Motor Kaputu is Boyalı, Lokal Boyalı or Değişmiş, or if Tavan is anything other than Orijinal.\n- arabam \u0027Tramer tutarı\u0027 text.\n- Renew hasartutari, hasaradedi and eksper* codes. The code legend is unknown, so validate it against the attached ekspertizdosya PDFs before trusting the codes.\n- Otokoç damageNameTR per part.\nTreat \u0027Belirtilmemiş\u0027 as unknown, never as clean.",
+                            "For shortlisted dealer cars, use the plate (shown on galeri listings) to run paid SBM/e-Devlet tramer and part queries before contacting the seller. Under the used-car trade regulation, dealers must also have an ekspertiz report for cars at or under 8 years and 160k km.",
+                            "Use the fixed-price channels (Otokoç, Renew, Spoticar, Toyota, VavaCars, Carvak) mainly as price references and as a safe fallback. Weight \u0027kelepir\u0027 scoring toward owner listings on sahibinden and arabam. Strip personal fields such as the salesperson GSM in Renew\u0027s JSON at ingestion (KVKK).",
+                            "Before building, have a human in a real browser record: arabam\u0027s newest-first sort token and saved-search notification frequency options; whether arabam alert e-mails include price, km and listing number; Renew\u0027s sort parameter; Spoticar\u0027s gearbox and min_price filter keys."
+                        ],
+    "critical_claims":  [
+                            "On 2026-11-29 a plain HTTP GET to https://www.arabam.com/ikinci-el/otomobil/toyota-corolla returned HTTP 403 with response header \u0027cf-mitigated: challenge\u0027 (Cloudflare managed challenge, CF-RAY ...-IST). From the same Istanbul IP the arabam homepage and /sitemap/sitemap.xml were also challenged, so unattended non-browser polling of arabam does not work.",
+                            "arabam.com\u0027s Bireysel Üyelik Sözleşmesi clause 6.2 (https://www.arabam.com/bireysel-uyelik-sozlesmesi) forbids accessing listings in bulk or systematically, copying them, or transferring them to other databases. Its robots.txt (https://www.arabam.com/robots.txt) disallows the search parameters ?sort=, ?take=, ?minPrice=, ?maxPrice=, ?minYear=, ?gear, ?fuel=, ?days= and the path /ikinci-el/arama*.",
+                            "arabam.com\u0027s saved search (\u0027Aramayı kaydet\u0027 with \u0027Bildirim almak istiyorum\u0027 ticked) sends an e-mail or mobile notification when a new matching listing is published, at user-chosen intervals (https://www.arabam.com/yardim/ilan-ara).",
+                            "Since 3 Feb 2025 plates are mandatory in Turkish vehicle listings. Both arabam.com (https://www.arabam.com/yardim/eids-bireysel) and sahibinden.com (help article 18249924986140) state that the plate appears in the listing when a galeri publishes it and is hidden when the owner or a close relative publishes it.",
+                            "arabam.com detail pages mark each body part in a \u0027Boya, Değişen ve Tramer\u0027 section as Orijinal, Boyalı, Lokal Boyalı, Değişmiş or Belirtilmemiş, and show a \u0027Tramer tutarı\u0027 line (e.g. \u002741.000 TL\u0027, \u0027Tramer tutarı yok\u0027, \u0027Belirtilmemiş\u0027). The data is entered by the seller.",
+                            "https://renewturkiye.com/otomobil/renault (456 Renault out of about 881 listings) embeds per-car JSON in window.__remixContext. The fields include plaka, sasi with the last 3 characters masked, hasaradedi, hasartutari, ekspertizdosya (PDF URL), per-panel eksper* codes and satisfiyati, and its robots.txt disallows only /login, /favorites, /profile and /car/compare.",
+                            "https://www.otokocikinciel.com/sitemap/adverts.xml listed all 1,165 active Otokoç 2. El adverts on 2026-11-29. Its detail pages show \u0027Plaka No\u0027 and a part-by-part \u0027Boya/Değişim Özeti\u0027, so detecting new listings costs one request per poll.",
+                            "Spoticar TR (https://www.spoticar.com.tr/) listed 2,041 cars, of which 1,130 were at or under 1.3M TL and 283 of those automatic. \u0027Xchange by Toyota\u0027 (https://www.toyota.com.tr/ikinci-el) renders its stock client-side through usc-webcomponents.toyota-europe.com/v1/api, and arabasepeti.com redirects to a GoDaddy for-sale parked page."
+                        ],
+    "open_questions":  [
+                           "What notification frequencies does arabam offer for saved searches (instant/daily/weekly)? Do the alert e-mails include listing number, price, km and link, so they can be parsed without opening the page?",
+                           "What is arabam\u0027s exact sort token for newest-first (the format is field.direction, e.g. km.asc; startedAt.desc is unverified)? Do arabam detail pages show an \u0027Ağır Hasar Kayıtlı\u0027 field?",
+                           "Does sahibinden show the full plate or a partly masked one on galeri listings? Does either site ever expose the VIN?",
+                           "How many cars does Xchange by Toyota have in stock, and which JSON endpoint under usc-webcomponents.toyota-europe.com/v1/api serves Turkish used stock? Check the Network tab in a real browser.",
+                           "What do Renew\u0027s eksper* numeric codes mean (values 1/5/8 were observed), and what does satisfiyatimin mean? Validate against several ekspertizdosya PDFs.",
+                           "Inventory size, pricing and damage data for VavaCars, DOD and Borusan Next could not be verified (SPA or Cloudflare blocks, and the search budget ran out).",
+                           "Do Renew, Otokoç, Spoticar and Toyota\u0027s terms of use restrict automated access? Their robots.txt files allow listing pages, but their ToS texts were not reviewed.",
+                           "Does Hyundai still run a used-car program in Turkey (e.g. under another name)? None was found on hyundai.com/tr."
+                       ]
+}

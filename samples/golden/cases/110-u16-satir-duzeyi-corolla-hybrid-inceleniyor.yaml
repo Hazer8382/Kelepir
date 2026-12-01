@@ -1,0 +1,29 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: '110'
+title: 'U16 kabul: yalnız arama satırı (Corolla 1.8 Hybrid Dream 2021, 1.240.000 TL) → ⏳ İnceleniyor, ❌ yok'
+why: '''ilanı açmadan alınmaz işaretlemişsin, nerden biliyorsun?'': satır düzeyindeki ilan detay okunana kadar ⏳ İnceleniyor;
+  fiyat ya da bilinmeyen hasar için ❌ verilmez, kart gitmez.'
+input: {channel: email_alert, url: 'https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.8-hybrid-dream-1300000110/detay',
+  listing_title: TOYOTA COROLLA 1.8 HYBRID DREAM 2021, make: Toyota, model: Corolla, version: 1.8 Hybrid Dream, model_year: 2021,
+  km: 95000, price_tl: 1240000, city: Konya}
+market: {p50_tl: 1330000, p25_tl: 1264000, p75_tl: 1396000, n: 12, confidence: medium, k_tl: 1573924, source: TSB 202611R3
+    COROLLA 1.8 HYBRID DREAM E-CVT 2021 = 1.573.924; satır düzeyi koşulsuz medyan, calc: 'koşulsuz medyan ~1.330.000
+    (r = −%6,8)'}
+expect:
+  stops_at: null
+  category: ARA
+  rule_row: 5
+  hidden: false
+  pending_detail: true
+  auto_card: none
+  must_include_reasons:
+  - code_any: [inceleniyor]
+    text_any: [İnceleniyor]
+  must_not_trigger:
+  - {category: ALINMAZ}
+  - {category: ALINIR}
+  normalized: {row_level: true}
+  notes: Satır 5 = ⏳ İnceleniyor (ARA + scores.extra.pending_detail). Gözcü detayı okuyunca (U20) ya da kullanıcı gönderince
+    tam karar verilir.
+  reject_reasons: []
+  call_questions_expected: false

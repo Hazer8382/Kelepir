@@ -1,0 +1,75 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "055"
+title: "Megane 4 1.3 TCe EDC Touch 2021: kaputta boyasız göçük (PDR) + sağ ön çamurluk değişen, rapor podyeyi orijinal gösteriyor"
+why: "Kaput PDR = F1 (kapı PDR'ye izin verir); ön çamurluk değişen + raporla teyitli podye = F1. İki F1 ✅'yi engellemez."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-renault-megane-1.3-tce-touch-edc-2021-1300000055/detay"
+  listing_title: "MEGANE 1.3 TCE TOUCH EDC 2021 SAHİBİNDEN"
+  make: Renault
+  model: Megane
+  version: "1.3 TCe Touch"
+  model_year: 2021
+  km: 80000
+  price_tl: 1010000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Gri
+  seller_type: private
+  city: Konya
+  district: Selçuklu
+  description: |
+    2024'te sağ önden hafif temas: sağ ön çamurluk değişti (orijinal parça), 21.000 TL tramer.
+    Kaputta boyasız göçük düzeltme yapıldı (küçük bir göçük), boya yok. LPG yok. Ekspertiz raporu ekte.
+  damage:
+    default: orijinal
+    parts:
+      - {part: front_right_fender, status: degisen}
+    tramer_text: "21.000 TL (2024)"
+    heavy_damage_text: "Hayır"
+  ekspertiz:
+    firm: "Örnek Oto Ekspertiz (sentetik)"
+    report_no: "SNT-2611-055"
+    date: "2026-11-26"
+    default_status: orijinal
+    structural_ok: true
+    parts:
+      - {part: hood, status: boyasiz_gocuk}
+      - {part: front_right_fender, status: degisen}
+    microns: {hood: 126, roof: 121, trunk_lid: 125, front_left_fender: 128, front_right_fender: 172, front_left_door: 119, front_right_door: 124, rear_left_door: 127, rear_right_door: 122, rear_left_fender: 130, rear_right_fender: 126}
+    tramer_records:
+      - {amount_tl: 21000, year: 2024, note: "sağ ön çamurluk"}
+    bolt_on_only: true
+    obd: []
+    comment: "Kaputta boyasız göçük düzeltme izleri. Sağ ön çamurluk değişen; sağ podye ve şasi uçları orijinal."
+market:
+  p50_tl: 1224000
+  p25_tl: 1163000
+  p75_tl: 1284000
+  p50_clean_tl: 1331000
+  dealer_p50_tl: 1330000
+  n: 11
+  confidence: medium
+  k_tl: 1389791
+  source: "kasko_ratio_prior tce13_edc: 2021 Joy (K 1.250.812) 35 bin km 1,10, 209 bin km 0,90; Touch için 80 bin km ≈1,33 M (bayi); TSB 202611R3 MEGANE SEDAN TOUCH 1.3 TCE EDC 140 FAZ2 2021 = 1.389.791"
+  calc: "bayi 1.330.000 × 0,95 (sahibinden) = 1.263.500 → temiz 1.264.000; değişen çamurluk −%7,5, kaput PDR −%0,45 → 1.163.000 · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINIR
+  inceleme: true
+  inceleme_reason_any: ['sağ ön çamurluk değişen']
+  rule_row: 6
+  delivery: silent
+  must_include_reasons:
+    - {severity: F1, part: hood}
+    - {severity: F1, part: front_right_fender}
+  must_not_trigger:
+    - {severity: R}
+    - {severity: X}
+    - {severity: F2}
+  reject_reasons: []
+  call_questions_expected: false
+  normalized: {price_status: nakit, gearbox_class: dct_wet, lpg: none}
+  notes: 'Spec 6.1: kaput PDR → F1 ve satır 6 kapısı ''kaput ve tavan orijinal/PDR'' → kapı açık. Ön çamurluk değişen → F1; ''değişen + aynı taraf podye teyitsiz'' F2 olurdu ama rapor sağ podyeyi orijinal gösteriyor (structural_ok: listelenmeyen yapısal parçalar orijinal) → F2 yok. Tramer 21.000 (2024) ×1,65 / K 1,390 M = %2,5 → A (ilan + rapor aynı kayıt; iki kez sayılsa %5,0 → F1, sonuç değişmez). r = 1.010.000/1.163.000 − 1 = −%13,2 ≤ −%8 (pay 5,2 puan; bayi okumasıyla −%24,1), P = 1, yakıt ''Benzin'' + ''LPG yok'' → satır 6 ✅, sesli. U25 (30.11.2026 akşam, İnceleme): sağ ön çamurluk değişen: kararı sen ver (kalibrasyon #4''te böyle bir Megane alındı) → ''🔍 İnceleme'', kararı kullanıcı tek tıkla verir (kategori ARA, kart yok); kuralların sonucu rule_category = ALINIR.'

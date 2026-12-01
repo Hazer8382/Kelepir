@@ -1,0 +1,67 @@
+# Golden case (synthetic, staging 2026-11-30). Format: samples/golden/README.md
+# Beklenti anahtarları depodaki koşucunun biçimine çevrildi (entegrasyon, 30.11.2026).
+id: '212'
+title: 'Corolla 1.8 Hybrid Dream 2020: sol C direğinde küçük lokal boya, çok ucuz'
+why: 'U15 tek istisna: arka direkte küçük lokal boya ve temiz piyasanın ≥ %15 altı → ⚠️ RİSKLİ AMA UCUZ (gösterilir).'
+input:
+  channel: user_text
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.8-hybrid-dream-c-direk-1300000114/detay
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  listing_title: COROLLA 1.8 HYBRID DREAM 2020
+  make: Toyota
+  model: Corolla
+  version: 1.8 Hybrid Dream
+  model_year: 2020
+  km: 130000
+  price_tl: 1050000
+  fuel: Hibrit
+  body: Sedan
+  color: Beyaz
+  description: Ekspertizde sol C direğinde küçük lokal boya çıktı. Başka işlem yok.
+  damage:
+    default: orijinal
+    tramer_text: Yok
+    heavy_damage_text: Hayır
+  ekspertiz:
+    firm: Örnek Oto Ekspertiz (sentetik)
+    report_no: SNT-2611-114
+    date: '2026-11-27'
+    default_status: orijinal
+    structural_ok: true
+    parts:
+    - part: c_pillar_left
+      status: lokal_boyali
+    tramer_none: true
+    comment: Sol C direğinde ~5 cm lokal boya; diğer yapısal parçalar orijinal.
+market:
+  p50_tl: 1331000
+  p25_tl: 1264000
+  p75_tl: 1398000
+  p50_clean_tl: 1331000
+  n: 12
+  confidence: medium
+  k_tl: 1499955
+  source: uygulama önseli (hybrid 2020 @130 bin km)
+  calc: temiz piyasa 1.331.000
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: RISKLI_UCUZ
+  inceleme: true
+  inceleme_reason_any: ['sol C direği lokal boyalı']
+  rule_row: 4
+  delivery: silent
+  hidden: false
+  favourite: true
+  must_include_reasons:
+  - severity: X
+    part: c_pillar_left
+  must_not_trigger:
+  - severity: R
+  reject_reasons: []
+  call_questions_expected: false
+  notes: 'r_temiz = 1.050.000/1.331.000 − 1 = −%21 ≤ −%15 → ⚠️ (kart sessiz). Aynı araç piyasa fiyatında olsa gizlenirdi. U25 (30.11.2026 akşam, İnceleme): sol C direği lokal boyalı → ''🔍 İnceleme'', kararı kullanıcı tek tıkla verir (kategori ARA, kart yok); kuralların sonucu rule_category = RISKLI_UCUZ.'

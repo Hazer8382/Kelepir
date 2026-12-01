@@ -1,0 +1,532 @@
+{
+ "item": "g027.combo",
+ "group": "golden",
+ "gt": "g027",
+ "variant": "combo",
+ "tag": null,
+ "note": "listing PNG + scanned report (app path for scans)",
+ "started_at": "2026-11-30T00:03:15+03:00",
+ "wall_s": 42.0,
+ "request": {
+  "files": [
+   "ilan.png",
+   "ekspertiz_s01.png"
+  ],
+  "file_classes": {
+   "ilan.png": "ilan",
+   "ekspertiz_s01.png": "ekspertiz"
+  },
+  "text_chars": 0,
+  "prompt_chars": 586,
+  "prompt_sha": "b9eac70eb4105a93",
+  "system_prompt": "src/kelepir/ai/prompts/extract.md",
+  "schema_sha": "3ab8c6d1aad44ff1",
+  "model": "opus",
+  "max_turns": 8,
+  "timeout_s": 180
+ },
+ "result": {
+  "subtype": "success",
+  "is_error": false,
+  "num_turns": 4,
+  "duration_ms": 41650,
+  "usage": {
+   "input": 4,
+   "output": 5691,
+   "cache_read": 27149,
+   "cache_creation": 6025,
+   "web_search": 0
+  },
+  "cost_usd_client_estimate": 0.1674658,
+  "permission_denials": 0,
+  "denied_tools": [],
+  "schema_errors": []
+ },
+ "error": null,
+ "pii_leaks": [],
+ "output": {
+  "gorseller": [
+   {
+    "dosya": "ilan.png",
+    "sinif": "ilan_bilgi",
+    "guven": 0.95
+   },
+   {
+    "dosya": "ekspertiz_s01.png",
+    "sinif": "ekspertiz",
+    "guven": 0.95
+   }
+  ],
+  "platform": {
+   "deger": "diger",
+   "guven": 0.7
+  },
+  "ilan_no": {
+   "deger": "1300000027",
+   "guven": 0.95
+  },
+  "baslik": {
+   "deger": "CLIO 1.0 TCE JOY X-TRONIC 2021 FIRSAT",
+   "guven": 0.95
+  },
+  "fiyat_metni": {
+   "deger": "965.000 TL",
+   "guven": 0.95
+  },
+  "aciklama": {
+   "deger": "Clio 5 Joy X-Tronic, şehir içi kullanıldı. Sol taraftan hafif temas oldu, sol ön kapı değişti, sol arka kapıda lokal boya var. Tavan dolu için boyandı. Motor şanzıman sıfır ayarında. Ekspertiz raporu fotoğraflarda, fiyat buna göre ayarlandı 👍",
+   "guven": 0.93
+  },
+  "alanlar": {
+   "marka": {
+    "deger": "Renault",
+    "guven": 0.95
+   },
+   "seri": {
+    "deger": "Clio",
+    "guven": 0.95
+   },
+   "model": {
+    "deger": "1.0 TCe Joy X-Tronic",
+    "guven": 0.95
+   },
+   "motor": {
+    "deger": "1.0 TCe",
+    "guven": 0.9
+   },
+   "paket": {
+    "deger": "Joy",
+    "guven": 0.9
+   },
+   "yil": {
+    "deger": "2021",
+    "guven": 0.95
+   },
+   "ilk_tescil_yili": {
+    "deger": null,
+    "guven": 0
+   },
+   "km": {
+    "deger": "112.000",
+    "guven": 0.95
+   },
+   "vites": {
+    "deger": "Otomatik",
+    "guven": 0.95
+   },
+   "yakit": {
+    "deger": "Benzin",
+    "guven": 0.95
+   },
+   "kasa_tipi": {
+    "deger": "Hatchback/5",
+    "guven": 0.95
+   },
+   "renk": {
+    "deger": "Mavi",
+    "guven": 0.95
+   },
+   "kimden": {
+    "deger": "Sahibinden",
+    "guven": 0.95
+   },
+   "sehir": {
+    "deger": "Konya",
+    "guven": 0.95
+   },
+   "ilce": {
+    "deger": "Meram",
+    "guven": 0.95
+   },
+   "agir_hasar_kayitli": {
+    "deger": "Hayır",
+    "guven": 0.95
+   },
+   "tramer_metni": {
+    "deger": "48.300 TL (2024)",
+    "guven": 0.95
+   },
+   "ilan_tarihi": {
+    "deger": "26 Kasım 2026",
+    "guven": 0.95
+   },
+   "plaka_uyruk": {
+    "deger": null,
+    "guven": 0
+   },
+   "motor_gucu": {
+    "deger": "90 hp",
+    "guven": 0.95
+   },
+   "motor_hacmi": {
+    "deger": null,
+    "guven": 0
+   },
+   "cekis": {
+    "deger": null,
+    "guven": 0
+   },
+   "garanti": {
+    "deger": "Yok",
+    "guven": 0.95
+   },
+   "takas": {
+    "deger": null,
+    "guven": 0
+   },
+   "arac_durumu": {
+    "deger": null,
+    "guven": 0
+   }
+  },
+  "hasar": [
+   {
+    "parca": "front_bumper",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.9,
+    "kanit": "İlan şeması: Orijinal listesi"
+   },
+   {
+    "parca": "hood",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.9,
+    "kanit": "İlan şeması: Orijinal listesi"
+   },
+   {
+    "parca": "roof",
+    "durum": "painted",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.9,
+    "kanit": "İlan şeması: Boyalı - Tavan"
+   },
+   {
+    "parca": "trunk_lid",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.9,
+    "kanit": "İlan şeması: Orijinal listesi"
+   },
+   {
+    "parca": "rear_bumper",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.9,
+    "kanit": "İlan şeması: Orijinal listesi"
+   },
+   {
+    "parca": "front_left_fender",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.9,
+    "kanit": "İlan şeması: Orijinal listesi"
+   },
+   {
+    "parca": "front_left_door",
+    "durum": "replaced",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.9,
+    "kanit": "İlan şeması: Değişen - Sol ön kapı"
+   },
+   {
+    "parca": "rear_left_door",
+    "durum": "local_painted",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.9,
+    "kanit": "İlan şeması: Lokal Boyalı - Sol arka kapı"
+   },
+   {
+    "parca": "rear_left_fender",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.9,
+    "kanit": "İlan şeması: Orijinal listesi"
+   },
+   {
+    "parca": "front_right_fender",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.9,
+    "kanit": "İlan şeması: Orijinal listesi"
+   },
+   {
+    "parca": "front_right_door",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.9,
+    "kanit": "İlan şeması: Orijinal listesi"
+   },
+   {
+    "parca": "rear_right_door",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.9,
+    "kanit": "İlan şeması: Orijinal listesi"
+   },
+   {
+    "parca": "rear_right_fender",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.9,
+    "kanit": "İlan şeması: Orijinal listesi"
+   },
+   {
+    "parca": "front_bumper",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.9,
+    "kanit": "Rapor s.1 kaporta tablosu: Orijinal X"
+   },
+   {
+    "parca": "hood",
+    "durum": "original",
+    "mikron": 105,
+    "kaynak": "ekspertiz",
+    "guven": 0.9,
+    "kanit": "Rapor s.1: Orijinal X, 105 µm"
+   },
+   {
+    "parca": "roof",
+    "durum": "painted",
+    "mikron": 285,
+    "kaynak": "ekspertiz",
+    "guven": 0.9,
+    "kanit": "Rapor s.1: Boyalı X, 285 µm; 'Tavan komple boyalı'"
+   },
+   {
+    "parca": "trunk_lid",
+    "durum": "original",
+    "mikron": 112,
+    "kaynak": "ekspertiz",
+    "guven": 0.9,
+    "kanit": "Rapor s.1: Orijinal X, 112 µm"
+   },
+   {
+    "parca": "rear_bumper",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.9,
+    "kanit": "Rapor s.1: Orijinal X"
+   },
+   {
+    "parca": "front_left_fender",
+    "durum": "original",
+    "mikron": 118,
+    "kaynak": "ekspertiz",
+    "guven": 0.9,
+    "kanit": "Rapor s.1: Orijinal X, 118 µm"
+   },
+   {
+    "parca": "front_left_door",
+    "durum": "replaced",
+    "mikron": 132,
+    "kaynak": "ekspertiz",
+    "guven": 0.9,
+    "kanit": "Rapor s.1: Değişen X, 132 µm"
+   },
+   {
+    "parca": "rear_left_door",
+    "durum": "local_painted",
+    "mikron": 240,
+    "kaynak": "ekspertiz",
+    "guven": 0.9,
+    "kanit": "Rapor s.1: Lokal Boyalı X, 240 µm"
+   },
+   {
+    "parca": "rear_left_fender",
+    "durum": "original",
+    "mikron": 121,
+    "kaynak": "ekspertiz",
+    "guven": 0.9,
+    "kanit": "Rapor s.1: Orijinal X, 121 µm"
+   },
+   {
+    "parca": "front_right_fender",
+    "durum": "original",
+    "mikron": 112,
+    "kaynak": "ekspertiz",
+    "guven": 0.9,
+    "kanit": "Rapor s.1: Orijinal X, 112 µm"
+   },
+   {
+    "parca": "front_right_door",
+    "durum": "original",
+    "mikron": 109,
+    "kaynak": "ekspertiz",
+    "guven": 0.9,
+    "kanit": "Rapor s.1: Orijinal X, 109 µm"
+   },
+   {
+    "parca": "rear_right_door",
+    "durum": "original",
+    "mikron": 115,
+    "kaynak": "ekspertiz",
+    "guven": 0.9,
+    "kanit": "Rapor s.1: Orijinal X, 115 µm"
+   },
+   {
+    "parca": "rear_right_fender",
+    "durum": "original",
+    "mikron": 108,
+    "kaynak": "ekspertiz",
+    "guven": 0.9,
+    "kanit": "Rapor s.1: Orijinal X, 108 µm"
+   },
+   {
+    "parca": "a_pillar_left",
+    "durum": "painted",
+    "mikron": 340,
+    "kaynak": "ekspertiz",
+    "guven": 0.85,
+    "kanit": "Rapor s.1 Direkler: 'İŞLEMLİ — Sol A direği: Boyalı'; 340 µm; eksper görüşü: 'Sol A direğinde boya/macun'"
+   },
+   {
+    "parca": "b_pillar_left",
+    "durum": "straightened",
+    "mikron": 410,
+    "kaynak": "ekspertiz",
+    "guven": 0.85,
+    "kanit": "Rapor s.1 Direkler: 'Sol B direği (orta direk): Düzeltme'; 410 µm; eksper görüşü: düzeltme ve boya"
+   },
+   {
+    "parca": "podye_left",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.75,
+    "kanit": "Rapor s.1 Şasi/Yapısal: Podye Orijinal (taraf belirtilmemiş)"
+   },
+   {
+    "parca": "podye_right",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.75,
+    "kanit": "Rapor s.1 Şasi/Yapısal: Podye Orijinal (taraf belirtilmemiş)"
+   },
+   {
+    "parca": "sill_left",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.75,
+    "kanit": "Rapor s.1: Marşpiyel Orijinal"
+   },
+   {
+    "parca": "sill_right",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.75,
+    "kanit": "Rapor s.1: Marşpiyel Orijinal"
+   },
+   {
+    "parca": "trunk_floor",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.75,
+    "kanit": "Rapor s.1: Bagaj havuzu / taban Orijinal"
+   },
+   {
+    "parca": "floor",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.75,
+    "kanit": "Rapor s.1: Bagaj havuzu / taban Orijinal"
+   },
+   {
+    "parca": "front_bulkhead",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.75,
+    "kanit": "Rapor s.1: Ön göğüs / tavan rayları Orijinal"
+   }
+  ],
+  "hasar_ozeti": {
+   "deger": "1 değişen (sol ön kapı), 1 boyalı (tavan), 1 lokal boyalı (sol arka kapı); ekspertizde sol A direği boyalı, sol B direği düzeltme",
+   "guven": 0.85
+  },
+  "tramer": {
+   "durum": "var",
+   "toplam_tl": 48300,
+   "kayitlar": [
+    {
+     "tutar_tl": 48300,
+     "yil": 2024,
+     "ay": null
+    }
+   ],
+   "parca_bazli": "yapisal_var",
+   "kaynak": "ekspertiz",
+   "guven": 0.9,
+   "kanit": "İlan: 'Tramer 48.300 TL (2024)'; rapor: '2024 — 48.300 TL (sol ön kapı, sol arka kapı)', 'PARCA sorgusu: yapısal / kaynaklı parça içeriyor'"
+  },
+  "agir_hasar": {
+   "durum": "hayir",
+   "kaynak": "ilan",
+   "guven": 0.95,
+   "kanit": "İlan tablosu: Ağır Hasar Kayıtlı: Hayır"
+  },
+  "lpg": {
+   "durum": "gorunmuyor",
+   "ipuclari": [],
+   "kaynak": "ilan",
+   "guven": 0.8,
+   "kanit": null
+  },
+  "ekspertiz": {
+   "var_mi": "evet",
+   "firma": "Örnek Ekspertiz Hizmetleri (sentetik)",
+   "rapor_no": "SNT-2611-027",
+   "tarih": "2026-11-22",
+   "km": 112000,
+   "kontrol_edilemeyen": null,
+   "notlar": [
+    "OBD: Kayıtlı hata kodu yok",
+    "Lastik: Sol ön 4,1 mm, Sağ ön 4,3 mm, Sol arka 5,0 mm, Sağ arka 5,2 mm",
+    "Direkler İŞLEMLİ — Sol A direği: Boyalı; Sol B direği (orta direk): Düzeltme",
+    "Şasi, podye, marşpiyel, bagaj havuzu/taban, ön göğüs/tavan rayları: Orijinal",
+    "PARCA sorgusu: yapısal / kaynaklı parça içeriyor",
+    "Eksper görüşü: Sol A direğinde boya/macun, sol B direğinde düzeltme ve boya tespit edildi. Tavan komple boyalı."
+   ],
+   "guven": 0.9
+  },
+  "ek_bulgular": [
+   {
+    "alan": "mechanical",
+    "evet_hayir": false,
+    "metin": "Kayıtlı hata kodu yok",
+    "kaynak": "ekspertiz",
+    "guven": 0.85,
+    "kanit": "Rapor s.1 OBD bölümü"
+   }
+  ],
+  "sonuc_satirlari": [],
+  "uyarilar": [
+   "İlan ve ekspertiz sentetik örnek olarak işaretlenmiş; platform logosu yok ('örnek ilan sitesi') → platform 'diger'.",
+   "İlan şeması direkleri göstermiyor; ekspertizde sol A direği boyalı (eksper görüşünde boya/macun) ve sol B direği düzeltme olarak geçiyor, ilan açıklamasında bunlardan söz edilmiyor.",
+   "Ekspertizde podye/marşpiyel için taraf belirtilmemiş; iki taraf da orijinal kabul edildi.",
+   "Ön/arka tampon için mikron değeri raporda yok.",
+   "Şasi numarası ve plaka maskeli, şemaya yazılmadı."
+  ]
+ }
+}

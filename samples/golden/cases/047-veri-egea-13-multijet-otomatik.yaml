@@ -1,0 +1,61 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "047"
+title: "Egea 1.3 Multijet Urban 2020 'Yarı Otomatik' (böyle bir otomatik hiç üretilmedi)"
+why: "İmkânsız varyant: veri hatası bayrağı + soru; sessizce düşmez, ✅ ALINIR olamaz (📞 ARA, ❌ ALINMAZ ya da F3)."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-fiat-egea-1.3-multijet-urban-yari-otomatik-1300000047/detay"
+  listing_title: "EGEA 1.3 MULTİJET URBAN 2020 YARI OTOMATİK FULL"
+  make: Fiat
+  model: Egea
+  version: "1.3 Multijet Urban"
+  model_year: 2020
+  km: 38000
+  price_tl: 955000
+  fuel: Dizel
+  gearbox_text: "Yarı Otomatik"
+  body: Sedan
+  color: Beyaz
+  seller_type: private
+  city: Konya
+  district: Selçuklu
+  description: |
+    Egea Urban 1.3 Multijet yarı otomatik, yakıt cimrisi, 38 bin km. Boyasız, tramer yok. Bakımları yeni.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1134000
+  p25_tl: 1079000
+  p75_tl: 1189000
+  dealer_p50_tl: 1134000
+  n: 10
+  confidence: medium
+  k_tl: 1108638
+  source: "Vites beyanına uyan okuma: Egea 1.6 Multijet 120 DCT 2020 (priority_models.json 1,03–1,115 M, 100 bin km üstü; kasko_ratio_prior mjet16_120_dct 38 bin km'de 1,134 M); TSB 202611R3 EGEA SEDAN URBAN PLUS 1.6 M.JET 120 DCT E6D 2020 = 1.108.638. Motor beyanına uyan okuma: 1.3 M.JET 95 E6D manuel 2020 (Easy 829.987 – Urban Plus 896.383)"
+  calc: "bayi 1.134.000 × 0,95 (sahibinden) = 1.077.000 (1.6 DCT okuması); hasar yok · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  stops_at_also_ok: [F3]
+  category: ARA
+  category_also_ok: [ALINMAZ]
+  must_include_reasons:
+    - {text_any: ["üretilmedi", "imkansız", "veri", "teyit", "1.3 multijet"], soft: true}
+  must_not_trigger:
+    - {category: ALINIR}
+    - {step: F5, severity: R}
+  reject_reasons: []
+  call_questions_expected: true
+  notes: >-
+    Plan ve priority_models.json: Egea 1.3 Multijet'in otomatiği hiç üretilmedi (TSB'de satır yok; models.yaml
+    impossible egea_13_multijet_auto). Spec/contracts: veri hataları F1'de elemez, bayrak + soru olur ve teyide
+    kadar ✅'yi engeller. Üç okuma da kabul (README boşluk 9): (1) fixture 1.6 DCT okumasıyla r = 955.000 /
+    1.077.000 − 1 = −%11,3 (aksi halde ✅'ye yeterdi) → veri hatası açık kalem → 📞 ARA 'vites/motor teyidi';
+    (2) spec 6.5 'en ucuz makul varyant' = 1.3 manuel (K 0,83–0,90 M) → p50 ≈ 0,80–0,85 M, r ≈ +%12…+%19 →
+    ❌ satır 10 (ilan 'listede yok' P4 sayılırsa da eşik −%15 geçilmez → satır 10); (3) varyant tablosu yalnız
+    manuel → F3. Değişmeyen koruma: asla ✅ değil. Fiyat 1.6 DCT okumasında
+    eşiği geçtiği için veri hatasını görmezden gelen uygulama ✅ verir ve FARK görünür.
+    2026-11-30 (R2c): models.yaml artık 'egea_manual_engines' ailesinde 1.3 Multijet 95'i yalnız manuel
+    varyant olarak tanıyor ve normalize ilanın 1.3 motorunu 1.6 tablolarına bağlamıyor → okuma (3), F3.
+    Vakadaki 'hiç R gerekçe olmasın' F5 için yazılmıştı (F3 elemesinin gerekçesi her zaman R): F5'e daraltıldı.

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "_macros.html" import unevaluated_list with context %}
+{% block title %}Değerlendirilemeyenler{% endblock %}
+{% block content %}
+<h1>Değerlendirilemeyenler</h1>
+<p class="muted small">Gelen ama değerlendirilemeyen girdiler (ör. Claude kullanılamazken gönderilen ekran görüntüleri, okunamayan bir Gözcü ilan sayfası); son 15 gün. Bağlantıya ve görsellere kendin bakabilir, tekrar deneyebilir ya da kaldırabilirsin.</p>
+{% if items %}
+{{ unevaluated_list(items) }}
+{% else %}
+<p class="empty">Değerlendirilemeyen girdi yok.</p>
+{% endif %}
+<p><a href="/">← Panel</a></p>
+{% endblock %}

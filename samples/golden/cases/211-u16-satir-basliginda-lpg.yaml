@@ -1,0 +1,28 @@
+# Golden case (synthetic, staging 2026-11-30). Format: samples/golden/README.md
+# Beklenti anahtarları depodaki koşucunun biçimine çevrildi (entegrasyon, 30.11.2026).
+id: '211'
+title: 'E-posta satırı başlığında LPG: Clio 1.3 TCe EDC Touch 2020 LPG''li'
+why: 'U16: satır düzeyinde nesnel ret (başlıkta LPG) yine geçerli → F4 (Elenenler).'
+input:
+  channel: email_alert
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-renault-clio-1.3-tce-edc-touch-lpgli-1300000113/detay
+  listing_title: Renault Clio 1.3 TCe EDC Touch LPG'li
+  make: Renault
+  model: Clio
+  version: 1.3 TCe EDC Touch
+  model_year: 2020
+  km: 90000
+  price_tl: 1010000
+  city: Konya
+expect:
+  stops_at: F4
+  hidden: true
+  reject_reasons:
+  - step: F4
+  must_not_trigger: []
+  call_questions_expected: false
+  notes: 'LPG başlıkta → F4 (spec 0); İnceleniyor değil, doğrudan Elenenler. U23 (30.11.2026): 1.0 motor F1''de
+    elendiği için satırdaki araç Clio 5 1.3 TCe EDC Touch 2020 yapıldı (eski: 1.0 TCe X-Tronic Touch 2021, 960.000
+    TL; fiyat F2 alt sınırından uzaklaştı); F1 (P1), F2 (1.010.000) ve F3 (EDC) geçer; beklenti aynı (satır başlığında
+    LPG F4 kapsamı korunuyor).'
+  must_include_reasons: []

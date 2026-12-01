@@ -1,0 +1,60 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: '106'
+title: 'U19 kabul: Corolla 1.8 Hybrid Dream 2019, 180 bin km, sağ arka kapı + çamurluk boyalı, tramer 35 bin, 1.220.000
+  TL → 📞 ARA, favori, olur 🟢'
+why: 'Kullanıcının U19 örneği: favori Corolla Hybrid (tavan 1.200.000, 220 bin km''ye kadar km cezası yok); r = −%2,5
+  → 📞, teklif ~1.170.000 (formül 1.180.000), olur 🟢.'
+input:
+  channel: user_text
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.8-hybrid-dream-1300000106/detay
+  listing_title: SAHİBİNDEN COROLLA 1.8 HYBRID DREAM 2019 180 BİN KM
+  price_tl: 1220000
+  description: Sağ arka kapı ve sağ arka çamurluk boyalı, başka işlem yok. Tramer 35.000 TL. Ağır hasar kaydı yoktur.
+    Toyota bakımlı.
+  damage:
+    default: orijinal
+    parts:
+    - {part: rear_right_door, status: boyali}
+    - {part: rear_right_fender, status: boyali}
+    tramer_text: 35.000 TL
+    heavy_damage_text: Hayır
+  make: Toyota
+  model: Corolla
+  version: 1.8 Hybrid Dream
+  model_year: 2019
+  km: 180000
+  fuel: Hibrit
+  body: Sedan
+  color: Gri
+market: {p50_tl: 1251000, p25_tl: 1188000, p75_tl: 1314000, p50_clean_tl: 1264000, n: 12, confidence: medium, k_tl: 1481372,
+  app_prior_tl: 1251000, source: Kullanıcının U19 örneği (kalibrasyon B); TSB 202611R3 COROLLA 1.8 HYBRID DREAM E-CVT
+    2019 = 1.481.372, calc: uygulama önseli 2019 Dream 180 bin km 1.264.000; boyalı sağ arka çamurluk −%1 → 1.251.000
+    (kapı boyası favori modelde düşülmez), calibration: 'uygulamanın önseliyle aynı (fark %0): kullanıcının 1,22 M →
+    📞 / 1,19 M → ✅ cevabıyla uyumlu'}
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ARA
+  ai_pending: true
+  rule_row: 8
+  hidden: false
+  price_band: ara
+  favourite: true
+  olur: yuksek
+  offer_tl: [1165000, 1185000]
+  budget_tl: 1200000
+  maintenance_cost_tl: [30000, 50000]
+  auto_card: none
+  must_not_trigger:
+  - {severity: R}
+  - {category: ALINIR}
+  normalized: {price_status: nakit, gearbox_class: e_cvt, tier: P1}
+  notes: 'r = 1.220.000/1.251.000 − 1 = −%2,5 → 📞 (satır 8). Tavan 1.200.000 (U19): P(son ≤ 1,2 M) yüksek. Teklif 1.220.000 − 36.600 = 1.183.400 → 1.180.000 (kullanıcı ''~1.170.000''). Yılı bilinmeyen 35 bin tramer bugün F2 ''tramer yılı'' sorusu (P2 ile favoride sorun değil); sonuç iki durumda da 📞. Olur: 40 + 20 favori + 19 kondisyon + 8 bant (− tramer/soru) ≥ 70 → 🟢. 180 bin km: bakım rezervi (antifriz, e-CVT yağı, 12V akü, fren hidroliği) 30–50 bin TL. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ARA (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'
+  reject_reasons: []
+  must_include_reasons: []
+  call_questions_expected: false

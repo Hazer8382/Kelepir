@@ -1,0 +1,157 @@
+﻿{
+    "summary":  "Scope: compare (a) Anthropic API key + official Python SDK and (b) Claude Code CLI `claude -p` on a headless Debian x86-64 server authenticated with a personal Pro/Max subscription, for 10-40 calls/day that each analyze a used-car listing (text, inspection-report PDF or photos, a few photos) and return schema-matching JSON. Research was read-only; no files were written (plan mode was active). Docs were fetched from code.claude.com, platform.claude.com and support.claude.com; a few pages were truncated or 404\u0027d, and those gaps are listed in open_questions.\n\nINSTALL (b): Native installer `curl -fsSL https://claude.ai/install.sh | bash` (also `bash -s stable` or a version number). Debian 10+ and Ubuntu 20.04+ are supported; hardware needs 4 GB+ RAM and x64 or ARM64 (https://code.claude.com/docs/en/setup.md). Alternatives: a signed apt repo at https://downloads.claude.ai/claude-code/apt/stable (package `claude-code`, no auto-update), or `npm install -g @anthropic-ai/claude-code@latest` (Node 22+, no sudo). Native installs auto-update in the background; `DISABLE_UPDATES` blocks all update paths. Verify with `claude --version` and `claude doctor`.\n\nAUTH (b): Credential precedence (https://code.claude.com/docs/en/authentication.md): 1) Bedrock/Vertex/Foundry env selectors, 2) ANTHROPIC_AUTH_TOKEN, 3) ANTHROPIC_API_KEY (in `-p` mode the key is always used when present), 4) apiKeyHelper, 5) CLAUDE_CODE_OAUTH_TOKEN, 6) profiles/federation, 7) subscription OAuth from /login. Therefore a server environment that exports ANTHROPIC_API_KEY bills the API, not the subscription. Run `unset ANTHROPIC_API_KEY` in the service environment. `claude setup-token` runs the browser OAuth flow, prints a one-year token without saving it, and requires a Pro, Max, Ultra, Team or Enterprise plan. Set it as CLAUDE_CODE_OAUTH_TOKEN on the server. Because the flow is browser-based, run it on a machine with a browser, or copy the login URL with `c` as the authentication page describes (the exact headless path is an inference, not stated verbatim). Subscription /login credentials are stored in ~/.claude/.credentials.json (mode 0600 on Linux) and have a fixed end: `claude auth status --text` shows a \"Sign-in ends\" line, and using Claude Code does not extend it. Community sources report no automatic refresh for the setup-token; that is unverified.\n\nBARE MODE CONFLICT: headless.md says `--bare` \"never reads OAuth credentials or the system keychain\" and that CLAUDE_CODE_OAUTH_TOKEN is ignored in bare mode. Bare mode is the docs\u0027 recommended mode for scripted calls, but it forces API-key auth. A subscription-based script must therefore omit `--bare`. Without `--bare`, `-p` still loads the project\u0027s .claude/settings.json hooks, .mcp.json servers and CLAUDE.md, so run it from a dedicated empty working directory.\n\nFLAGS (b), from https://code.claude.com/docs/en/cli-reference.md and headless.md: `-p`/`--print`; `--output-format text|json|stream-json`; `--json-schema \u0027\u003cJSON Schema\u003e\u0027` (print mode only; requires `--output-format json`; invalid schema exits with \"Error: --json-schema is not a valid JSON Schema\"; `format` is annotation-only); with it the validated object is in the `structured_output` field, and the field is absent when no valid output was produced, so check for it. Other JSON fields include `result`, `session_id`, `total_cost_usd` (client-side estimate) and usage metadata. `--model` takes aliases (sonnet, opus, haiku, fable) or full names such as claude-haiku-5-5. `--max-turns N` (no limit by default). `--max-budget-usd` is a spend cap. `--allowedTools \"Read,Edit\"` pre-approves tools (permission-rule syntax). `--disallowedTools` exists. `--permission-mode` values: default, acceptEdits, plan, dontAsk, bypassPermissions, auto. In `-p`, Manual mode is the default (v2.1.302+ when nothing sets a mode), and calls that need approval are denied unless a hook or --permission-prompt-tool approves them. `--permission-prompts none` denies anything that would prompt. `--add-dir` and `--input-format` exist. `claude --bare` is not recommended here. Exit code 0 means success; non-zero means failure, and in-run failures such as missing auth are printed on stdout as the result.\n\nFILES/IMAGES (b): The headless docs document piping stdin (10 MB cap) and file references in prompts, but none of the fetched pages state that `-p` accepts a PDF or image as a direct argument. Whether the Read tool renders a PDF or image in `-p` is UNVERIFIED and must be tested on the server. Fallback: pass base64 in the prompt, or pre-render PDF pages to PNG and reference the paths.\n\nSDK (a): Python SDK `anthropic`, with `client.messages.parse(model=..., max_tokens=..., messages=[...], output_format=PydanticModel)` returning `parsed_output`. Raw form is `output_config={\"format\":{\"type\":\"json_schema\",\"schema\":{...}}}`, documented at https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md. Supported models include claude-haiku-5-5 and claude-sonnet-5-5. Schema limits: additionalProperties must be false; no oneOf, not, minimum/maximum or minLength/maxLength (the SDK moves these into descriptions and validates locally); no recursive schemas. PDFs (https://platform.claude.com/docs/en/build-with-claude/pdf-support.md): standard PDF only, no passwords; max 128 MB request on the first-party API; 600 pages per request, or 100 when the context window is under 1M tokens; `document` block with base64. Images (https://platform.claude.com/docs/en/build-with-claude/vision.md): 8000x8000 px max per image, up to 600 images per request, 5 MB base64 per image on Bedrock (first-party value not re-verified); cost is about ceil(w/28)*ceil(h/28) tokens. Per-call dollar cost is UNKNOWN (pricing page not fetched).\n\nSUBSCRIPTION LIMITS: https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-or-max-plan says Pro and Max have a five-hour session limit and a weekly limit, shared across Claude and Claude Code (\"all activity in both tools counts against the same limits\"). It does not mention scripted, `-p` or SDK use. The /usage plan breakdown (https://code.claude.com/docs/en/costs.md) is computed from local session history. One GitHub issue (https://github.com/anthropics/claude-code-action/issues/1947, low confidence) reports that headless and SDK runs consume about 1.8x more of the 5-hour window per token. That is unconfirmed, with no staff answer. Practical implication: 10-40 multimodal calls/day with large PDFs may be bursty; measure window consumption with /usage before relying on it.\n\nPOLICY: https://code.claude.com/docs/en/legal-and-compliance.md says OAuth authentication \"is intended exclusively for purchasers of Claude Free, Pro, Max, Ultra, Team, and Enterprise subscription plans and is designed to support ordinary use of Claude Code.\" It says \"Developers building products or services ... should use API key authentication.\" It also says the restriction does \"not prevent an end user from signing in to the unmodified Claude Code binary with their own Claude subscription.\" Advertised limits \"assume ordinary, individual usage.\" The Agent SDK overview (https://code.claude.com/docs/en/agent-sdk/overview.md) says third-party developers may not offer claude.ai login or rate limits in their products \"unless previously approved.\" Reading: a personal script run by the subscriber on their own machine with the unmodified binary is not explicitly prohibited, but no page names \"personal automation\" as allowed. Wrapping the CLI in a service others use, or reselling it, is not permitted. Medium confidence on this interpretation.\n\nAGENT SDK WITH SUBSCRIPTION (Python): NOT DOCUMENTED. The Python SDK page (https://code.claude.com/docs/en/agent-sdk/python.md) and the quickstart (https://code.claude.com/docs/en/agent-sdk/quickstart.md) mention only ANTHROPIC_API_KEY or cloud-provider variables. The page does not mention CLAUDE_CODE_OAUTH_TOKEN, setup-token or subscription login. The Python SDK has `env`, `model`, `max_turns`, `output_format`, `allowed_tools` and `permission_mode` options. The SDK wraps a bundled Claude Code binary, so env passing may work, but that is not documented, and the legal text points SDK developers to API keys.\n\nRECOMMENDATION: For a repeatable service, option (a) is the documented path, with clean structured outputs, typed results and no policy ambiguity, and it bills per token (cost unknown here). Option (b) is viable for personal low-volume use if the user accepts a non-documented headless-auth setup, subscription limits, expiring logins and an ambiguous policy. Test one listing end-to-end and check /usage first.",
+    "findings":  [
+                     {
+                         "topic":  "Claude Code install on Debian x86-64",
+                         "detail":  "Native installer `curl -fsSL https://claude.ai/install.sh | bash`; Debian 10+ and Ubuntu 20.04+ supported; 4 GB+ RAM. Alternatives: apt repo https://downloads.claude.ai/claude-code/apt/stable (package claude-code, no auto-update); `npm install -g @anthropic-ai/claude-code@latest` needs Node 22+ and no sudo. Native installs auto-update; DISABLE_UPDATES blocks all update paths. Verify with `claude --version` and `claude doctor`.",
+                         "confidence":  "high",
+                         "sources":  [
+                                         "https://code.claude.com/docs/en/setup.md"
+                                     ]
+                     },
+                     {
+                         "topic":  "Credential precedence",
+                         "detail":  "Order: cloud provider selectors; ANTHROPIC_AUTH_TOKEN; ANTHROPIC_API_KEY (always used in -p mode when present); apiKeyHelper; CLAUDE_CODE_OAUTH_TOKEN; profiles/federation; /login subscription OAuth. An exported ANTHROPIC_API_KEY on the server overrides the subscription and bills API usage. Use `unset ANTHROPIC_API_KEY`.",
+                         "confidence":  "high",
+                         "sources":  [
+                                         "https://code.claude.com/docs/en/authentication.md"
+                                     ]
+                     },
+                     {
+                         "topic":  "setup-token and CLAUDE_CODE_OAUTH_TOKEN",
+                         "detail":  "`claude setup-token` opens the browser OAuth flow, prints a one-year token and does not save it. It needs Pro, Max, Ultra, Team or Enterprise. Set CLAUDE_CODE_OAUTH_TOKEN on the server. It cannot establish Remote Control or fetch claude.ai connectors. Running it on a headless box requires a browser somewhere; copying the login URL is the documented workaround for login, and its applicability to setup-token is inferred.",
+                         "confidence":  "high",
+                         "sources":  [
+                                         "https://code.claude.com/docs/en/authentication.md",
+                                         "https://code.claude.com/docs/en/cli-reference.md"
+                                     ]
+                     },
+                     {
+                         "topic":  "Bare mode forces API-key auth",
+                         "detail":  "`--bare` never reads OAuth credentials or the keychain and ignores CLAUDE_CODE_OAUTH_TOKEN. Bare mode is recommended for scripted calls, so subscription-based scripts must omit --bare, and then the project\u0027s hooks, .mcp.json and CLAUDE.md load. Run from an empty dedicated directory.",
+                         "confidence":  "high",
+                         "sources":  [
+                                         "https://code.claude.com/docs/en/headless.md",
+                                         "https://code.claude.com/docs/en/authentication.md"
+                                     ]
+                     },
+                     {
+                         "topic":  "Structured output flags",
+                         "detail":  "`--output-format json --json-schema \u0027\u003cschema\u003e\u0027`; validated object is in `structured_output`, which is absent when no valid output is produced. Invalid schema exits with `Error: --json-schema is not a valid JSON Schema`. JSON output also includes `result`, `session_id`, `total_cost_usd`. --json-schema is print-mode only.",
+                         "confidence":  "high",
+                         "sources":  [
+                                         "https://code.claude.com/docs/en/headless.md",
+                                         "https://code.claude.com/docs/en/cli-reference.md"
+                                     ]
+                     },
+                     {
+                         "topic":  "Safety flags",
+                         "detail":  "--allowedTools (pre-approve, permission-rule syntax, e.g. `Bash(git diff *)`), --disallowedTools, --permission-mode {default,acceptEdits,plan,dontAsk,bypassPermissions,auto}, --permission-prompts none, --max-turns N (unlimited by default), --max-budget-usd. In -p, Manual mode denies calls that need approval unless a hook or --permission-prompt-tool approves them. dontAsk denies everything that would prompt.",
+                         "confidence":  "high",
+                         "sources":  [
+                                         "https://code.claude.com/docs/en/headless.md",
+                                         "https://code.claude.com/docs/en/cli-reference.md"
+                                     ]
+                     },
+                     {
+                         "topic":  "Passing PDFs and photos to claude -p",
+                         "detail":  "Documented: piped stdin (10 MB cap) and file paths in the prompt. Not documented in the fetched pages: whether -p accepts a PDF or image directly or renders it via Read. Must be tested on the server. Fallbacks: pre-render PDF pages to PNG, or send base64 via the API.",
+                         "confidence":  "low",
+                         "sources":  [
+                                         "https://code.claude.com/docs/en/headless.md"
+                                     ]
+                     },
+                     {
+                         "topic":  "API path: structured outputs and Python SDK",
+                         "detail":  "Request field `output_config.format` = {type:json_schema, schema}. Python `client.messages.parse(model, max_tokens, messages, output_format=PydanticModel)` returns `parsed_output`. Supported models include claude-haiku-5-5. Limits: additionalProperties must be false; no oneOf, not, numeric or string-length constraints, or recursive schemas. First use of a schema adds compile latency; the cache lasts 24 h.",
+                         "confidence":  "high",
+                         "sources":  [
+                                         "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md"
+                                     ]
+                     },
+                     {
+                         "topic":  "PDF and image limits (API)",
+                         "detail":  "PDF: standard PDFs only, no encryption; 128 MB request limit on first-party API; 600 pages per request (100 if context window under 1M). Images: 8000x8000 px max; up to 600 images per request; 5 MB base64 per image stated for Bedrock (first-party value not re-verified); tokens ~ ceil(w/28)*ceil(h/28).",
+                         "confidence":  "high",
+                         "sources":  [
+                                         "https://platform.claude.com/docs/en/build-with-claude/pdf-support.md",
+                                         "https://platform.claude.com/docs/en/build-with-claude/vision.md"
+                                     ]
+                     },
+                     {
+                         "topic":  "Python Agent SDK and subscription auth",
+                         "detail":  "Not documented. Python SDK and quickstart mention only ANTHROPIC_API_KEY (and cloud-provider variables). CLAUDE_CODE_OAUTH_TOKEN, setup-token and subscription login do not appear. ClaudeAgentOptions fields: env, model, max_turns, output_format, allowed_tools, permission_mode.",
+                         "confidence":  "high",
+                         "sources":  [
+                                         "https://code.claude.com/docs/en/agent-sdk/python.md",
+                                         "https://code.claude.com/docs/en/agent-sdk/quickstart.md"
+                                     ]
+                     },
+                     {
+                         "topic":  "Subscription usage limits",
+                         "detail":  "Pro and Max have a five-hour session limit and a weekly limit, shared across Claude and Claude Code. The help article does not discuss scripted or -p use. Plan usage is shown in /usage. A low-confidence GitHub report claims headless runs consume about 1.8x more of the 5-hour window; unconfirmed.",
+                         "confidence":  "medium",
+                         "sources":  [
+                                         "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-or-max-plan",
+                                         "https://code.claude.com/docs/en/costs.md",
+                                         "https://github.com/anthropics/claude-code-action/issues/1947"
+                                     ]
+                     },
+                     {
+                         "topic":  "Subscription login expiry",
+                         "detail":  "Subscription /login credentials have a fixed end date. `claude auth status --text` shows a `Sign-in ends:` line; running Claude Code does not extend it. A `claude -p` run prints a stderr warning when the end is under 10 days away. Unattended use requires re-login. setup-token is a one-year token.",
+                         "confidence":  "high",
+                         "sources":  [
+                                         "https://code.claude.com/docs/en/authentication.md"
+                                     ]
+                     },
+                     {
+                         "topic":  "Usage policy for personal automation",
+                         "detail":  "OAuth is \u0027intended exclusively for purchasers of ... subscription plans and is designed to support ordinary use of Claude Code and other native Anthropic applications\u0027. Developers building products should use API keys. Signing in to the unmodified binary with your own subscription is not prohibited. Third-party developers may not offer claude.ai login or rate limits in their products. Personal scripted use is not explicitly addressed; interpretation is medium confidence.",
+                         "confidence":  "medium",
+                         "sources":  [
+                                         "https://code.claude.com/docs/en/legal-and-compliance.md",
+                                         "https://code.claude.com/docs/en/agent-sdk/overview.md"
+                                     ]
+                     },
+                     {
+                         "topic":  "Model choice",
+                         "detail":  "--model accepts aliases sonnet, opus, haiku, fable or full names such as claude-haiku-5-5. Structured outputs and PDF/vision support Haiku 5.5. Per-call pricing: UNKNOWN (pricing page not fetched).",
+                         "confidence":  "high",
+                         "sources":  [
+                                         "https://code.claude.com/docs/en/cli-reference.md",
+                                         "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md"
+                                     ]
+                     }
+                 ],
+    "recommendations":  [
+                            "Choose option (a), the Anthropic API key with the Python SDK, as the documented default for a service that runs every day: use `client.messages.parse` with a Pydantic model, claude-haiku-5-5 or a larger model, and check current per-token pricing at platform.claude.com before budgeting.",
+                            "If the user insists on subscription billing, use `claude setup-token` on a machine with a browser, store the token in a root-only env file on the server as CLAUDE_CODE_OAUTH_TOKEN, run `unset ANTHROPIC_API_KEY` in the service, and do not pass --bare.",
+                            "Run `claude -p` from an empty dedicated directory with `--output-format json --json-schema \u003cschema\u003e --model haiku --max-turns 3 --permission-mode dontAsk --allowedTools \"Read\"` (or none), and fail the job when `structured_output` is absent.",
+                            "Test PDF and image handling in `-p` with one real listing before committing to option (b), because the docs do not confirm direct file arguments.",
+                            "Monitor the 5-hour and weekly usage in /usage over a few days, and schedule `claude auth status --text` checks so an expired subscription login is noticed before the job silently fails.",
+                            "Do not build any shared or multi-user service on the subscription token; the legal page and the Agent SDK overview restrict that.",
+                            "Ask Anthropic support or use /feedback to confirm whether scripted `claude -p` runs on a personal subscription are considered ordinary use, and whether headless runs consume the 5-hour window at a higher rate."
+                        ],
+    "critical_claims":  [
+                            "Under https://code.claude.com/docs/en/authentication.md, ANTHROPIC_API_KEY outranks CLAUDE_CODE_OAUTH_TOKEN in the precedence list (API key is position 3, OAuth token position 5), and in `-p` mode the API key is always used when present, so an exported ANTHROPIC_API_KEY on the server bills API usage instead of the subscription.",
+                            "Per https://code.claude.com/docs/en/headless.md, `--bare` never reads OAuth credentials or the keychain and ignores CLAUDE_CODE_OAUTH_TOKEN, so subscription-authenticated headless calls must omit --bare, which in turn loads the project\u0027s hooks, .mcp.json and CLAUDE.md.",
+                            "Per https://code.claude.com/docs/en/authentication.md, `claude setup-token` prints a one-year OAuth token without saving it, requires a Pro, Max, Ultra, Team or Enterprise plan, and the token is set via the CLAUDE_CODE_OAUTH_TOKEN environment variable.",
+                            "Per https://code.claude.com/docs/en/cli-reference.md and https://code.claude.com/docs/en/headless.md, `--output-format json --json-schema \u0027\u003cschema\u003e\u0027` returns the validated object in a `structured_output` field, which is absent when no valid output is produced; an invalid schema makes claude exit with `Error: --json-schema is not a valid JSON Schema`.",
+                            "Per https://code.claude.com/docs/en/legal-and-compliance.md, OAuth authentication is \u0027intended exclusively for purchasers of Claude Free, Pro, Max, Ultra, Team, and Enterprise subscription plans\u0027, developers building products should use API keys, and an end user signing in to the unmodified Claude Code binary with their own subscription is not restricted.",
+                            "Per https://code.claude.com/docs/en/agent-sdk/python.md and https://code.claude.com/docs/en/agent-sdk/quickstart.md, the Python Agent SDK documents only ANTHROPIC_API_KEY (or cloud-provider variables) and does not document CLAUDE_CODE_OAUTH_TOKEN or subscription login (\u0027not documented\u0027), and https://code.claude.com/docs/en/agent-sdk/overview.md says third-party developers may not offer claude.ai login or rate limits in their products.",
+                            "Per https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-or-max-plan, Pro and Max have a five-hour session limit and a weekly limit shared across Claude and Claude Code, and the article does not mention scripted or `claude -p` use.",
+                            "Per https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md, the API accepts `output_config.format` with type json_schema, and the Python `client.messages.parse(..., output_format=PydanticModel)` helper returns `parsed_output`; claude-haiku-5-5 is listed as supported, and oneOf, numeric and string-length constraints are unsupported."
+                        ],
+    "open_questions":  [
+                           "Does `claude -p` accept a local PDF or image path directly, or must it be pre-rendered or base64-embedded? Not stated in the fetched docs; must be tested on the server.",
+                           "Do headless `claude -p` runs on a personal Pro/Max subscription count against the same 5-hour and weekly windows at the same rate as interactive use? The help article is silent; a GitHub issue reports a possible 1.8x factor but is unconfirmed.",
+                           "Does `claude setup-token` work over SSH on a headless server (URL copy or paste-back), or must it run on a machine with a browser? The docs describe the browser flow only.",
+                           "Is a setup-token or a subscription login refreshed automatically for unattended use? The docs say subscription logins have a fixed end date and setup-token is one year; community reports say there is no automatic refresh.",
+                           "Per-call cost for claude-haiku-5-5 or the other models, and per-image or per-PDF token cost in dollars: the pricing page was not fetched.",
+                           "The first-party per-image limit of 5 MB was stated only for Bedrock in the fetched vision page; the first-party value needs re-checking.",
+                           "The CLI reference was truncated on some rows (--tools, --add-dir, --disallowedTools exact semantics); the exact text was not fully verified.",
+                           "The Anthropic usage policy page and the Claude consumer terms were not fetched directly; the legal summary came via code.claude.com.",
+                           "The support.claude.com article 11014257 returned 404; the substitute article 11145838 was used."
+                       ]
+}

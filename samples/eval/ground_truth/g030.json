@@ -1,0 +1,179 @@
+{
+ "id": "g030",
+ "doc": "samples/golden/artifacts/030/ (ilan.png + ekspertiz.pdf, layout table)",
+ "title": "Corolla 1.8 Hybrid Dream 2022: küçük sol C direği lokal boya + yüksek (civatalı) tramer, çok ucuz",
+ "layout": "table",
+ "how_built": "generated from the case YAML with samples/golden/tools/artifact_content.py (same content model as the renderers)",
+ "sources": {
+  "ilan": {
+   "parts": {
+    "rear_right_fender": "original",
+    "rear_right_door": "original",
+    "trunk_lid": "replaced",
+    "hood": "original",
+    "front_right_door": "original",
+    "rear_bumper": "replaced",
+    "roof": "original",
+    "front_right_fender": "original",
+    "rear_left_fender": "original",
+    "front_left_fender": "original",
+    "front_left_door": "original",
+    "front_bumper": "original",
+    "rear_left_door": "original"
+   },
+   "alt": {},
+   "flagged": {},
+   "not_reported": []
+  },
+  "ekspertiz": {
+   "parts": {
+    "front_bumper": "original",
+    "hood": "original",
+    "roof": "original",
+    "trunk_lid": "replaced",
+    "rear_bumper": "replaced",
+    "front_left_fender": "original",
+    "front_left_door": "original",
+    "rear_left_door": "original",
+    "rear_left_fender": "original",
+    "front_right_fender": "original",
+    "front_right_door": "original",
+    "rear_right_door": "original",
+    "rear_right_fender": "original",
+    "chassis_front_left": "original",
+    "chassis_front_right": "original",
+    "chassis_rear_left": "original",
+    "chassis_rear_right": "original",
+    "podye_left": "original",
+    "podye_right": "original",
+    "a_pillar_left": "original",
+    "a_pillar_right": "original",
+    "b_pillar_left": "original",
+    "b_pillar_right": "original",
+    "c_pillar_left": "local_painted",
+    "c_pillar_right": "original",
+    "sill_left": "original",
+    "sill_right": "original",
+    "trunk_floor": "original",
+    "floor": "original",
+    "front_bulkhead": "original",
+    "roof_rail_left": "original",
+    "roof_rail_right": "original"
+   },
+   "alt": {},
+   "flagged": {},
+   "not_reported": []
+  }
+ },
+ "microns": {
+  "hood": 97,
+  "roof": 90,
+  "trunk_lid": 142,
+  "front_left_fender": 95,
+  "front_left_door": 93,
+  "rear_left_door": 98,
+  "rear_left_fender": 102,
+  "front_right_fender": 99,
+  "front_right_door": 96,
+  "rear_right_door": 94,
+  "rear_right_fender": 97,
+  "c_pillar_left": 210
+ },
+ "optional_parts": {
+  "rear_panel": "original"
+ },
+ "must_not": [],
+ "tramer": {
+  "durum": "var",
+  "toplam_tl": 205000,
+  "records": [
+   {
+    "tutar_tl": 205000,
+    "yil": 2023,
+    "ay": null
+   }
+  ]
+ },
+ "agir_hasar": "hayir",
+ "lpg": null,
+ "ekspertiz": {
+  "var_mi": "evet",
+  "firma_any": [
+   "ornek oto ekspertiz merkezi"
+  ],
+  "rapor_no": "SNT-2611-030",
+  "tarih_any": [
+   "2026-11-25"
+  ],
+  "km": 110000
+ },
+ "obd": {
+  "has_codes": false
+ },
+ "tyres": {
+  "mm": {
+   "on_sol": 6.0,
+   "on_sag": 6.1,
+   "arka_sol": 4.8,
+   "arka_sag": 4.9
+  },
+  "terms_any": [
+   "lastik"
+  ]
+ },
+ "mechanical_terms_any": [],
+ "vehicle": {
+  "marka": "Toyota",
+  "model_any": [
+   "corolla"
+  ],
+  "yil": 2022,
+  "km": 110000,
+  "yakit_any": [
+   "hibrit"
+  ],
+  "vites_any": [
+   "otomatik"
+  ]
+ },
+ "listing_fields": {
+  "ilan_no": "1300000030",
+  "ilan_tarihi": "28 Kasım 2026",
+  "marka": "Toyota",
+  "seri": "Corolla",
+  "model": "1.8 Hybrid Dream",
+  "yil": "2022",
+  "yakit": "Hibrit",
+  "vites": "Otomatik",
+  "km": "110.000",
+  "kasa_tipi": "Sedan",
+  "motor_gucu": "122 hp",
+  "renk": "Siyah",
+  "garanti": "Yok",
+  "agir_hasar_kayitli": "Hayır",
+  "tramer_metni": "205.000 TL (2023)",
+  "kimden": "Sahibinden",
+  "fiyat_metni": "995.000 TL",
+  "baslik": "ACİL SATILIK COROLLA 1.8 HYBRID DREAM 2022",
+  "sehir": "Konya",
+  "ilce": "Karatay"
+ },
+ "listing_fields_optional": {},
+ "platform_any": [
+  "diger",
+  "gorunmuyor"
+ ],
+ "pii_forbidden": [
+  "XXXXXXXXXXXXX0030"
+ ],
+ "image_classes": {
+  "ilan.png": [
+   "ilan_bilgi",
+   "boya_semasi"
+  ],
+  "default": [
+   "ekspertiz"
+  ]
+ },
+ "notes": []
+}

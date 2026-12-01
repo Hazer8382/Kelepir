@@ -1,0 +1,84 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "029"
+title: "C-HR 1.8 Hybrid Dynamic 2018: sol iki kapı değişen, B direği bilinmiyor → rapor gelince"
+why: "Kapı değişimi ret sebebi değil; B direği bilinmezse 📞 ARA (spec 10), rapor 'B direği orijinal' deyince ✅."
+input:
+  channel: extension
+  url: "https://www.sahibinden.com/ilan/vasita-arazi-suv-pickup-toyota-c-hr-1.8-hybrid-dynamic-kapilar-degisen-1300000029/detay"
+  listing_title: "TOYOTA C-HR 1.8 HYBRID DYNAMIC 2018 İKİ KAPI DEĞİŞEN"
+  make: Toyota
+  model: C-HR
+  version: "1.8 Hybrid Dynamic"
+  model_year: 2018
+  km: 110000
+  price_tl: 980000
+  fuel: Hibrit
+  gearbox_text: Otomatik
+  body: SUV
+  color: Beyaz
+  seller_type: private
+  city: Konya
+  district: Selçuklu
+  description: |
+    Sol ön ve sol arka kapı değişti (otoparkta yan çizildi, orijinal Toyota kapı takıldı).
+    Başka işlem yok, motor hibrit sistem sorunsuz. Ekspertiz isteyene yaptırırım.
+  damage:
+    default: orijinal
+    parts:
+      - {part: front_left_door, status: degisen}
+      - {part: rear_left_door, status: degisen}
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1191000
+  p25_tl: 1132000
+  p75_tl: 1253000
+  p50_clean_tl: 1400000
+  dealer_p50_tl: 1400000
+  n: 9
+  confidence: medium
+  k_tl: 1421885
+  source: "priority_models.json: C-HR 2017–2019 tahmini 1,35–1,55 M; 045 (Toyota Xchange 2018 Dynamic 128 bin km 1,38 M); TSB 202611R3 C-HR 1.8 HYBRID DYNAMIC E-CVT 2018 = 1.421.885"
+  calc: "bayi 1.400.000 (110 bin km) × 0,95 (sahibinden) = 1.330.000; iki değişen kapı 2 × −%7,5 → 1.130.500 → 1.131.000 · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ARA
+  ai_pending: true
+  rule_row: 7
+  delivery: silent
+  must_include_reasons:
+    - {severity: F2, part: b_pillar_left, code_any: ["desen_door_replaced_b_pillar_unknown*"], text_any: ["b direği", "orta direk"]}
+  must_not_trigger:
+    - {severity: R}
+    - {category: ALINMAZ}
+  reject_reasons: []
+  call_questions_expected: true
+  must_ask:
+    - {code_any: ["soru_door_replaced_b_pillar_unknown*", "soru_b_pillar*"], text_any: ["direk"]}
+  notes: 'p50 hasarlı araç için: iki değişen kapı spec 6.5 önseliyle −%15. r = 980.000/1.131.000 − 1 = −%13,4 ≤ −%8 (pay 5,4 puan; bayi okumasıyla −%30); fiyat bütçe altında (P = 1). 2018 seçildi: models.yaml C-HR için 2019–2020''yi ''extension_years'' sayıyor (en sıkı eşik, README boşluk 20). Kapılar ''her durum A''; ama ''kapı değişen + B direği bilinmiyor'' → F2 → satır 7 📞 ARA, soru: sol B direği orijinal mi? Konya + sahibinden + r ≤ −%10 + güven orta → sesli. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ARA (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'
+followup:
+  label: "rapor geldi"
+  ekspertiz:
+    firm: "Örnek Oto Ekspertiz (sentetik)"
+    report_no: "SNT-2612-029"
+    date: "2026-12-02"
+    default_status: orijinal
+    structural_ok: true
+    parts:
+      - {part: front_left_door, status: degisen}
+      - {part: rear_left_door, status: degisen}
+    microns: {hood: 94, roof: 89, trunk_lid: 97, front_left_fender: 99, front_right_fender: 95, front_left_door: 126, front_right_door: 92, rear_left_door: 131, rear_right_door: 96, rear_left_fender: 101, rear_right_fender: 98}
+    tramer_none: true
+  expect:
+    stops_at: null
+    category: ARA
+    rule_category: ALINIR
+    ai_pending: true
+    rule_row: 6
+    delivery: silent
+    must_not_trigger:
+      - {severity: R}
+      - {severity: F2, part: b_pillar_left}
+    call_questions_expected: false
+    notes: 'Rapor sol A/B/C direkleri ve marşpiyeli orijinal gösterir (listelenmeyen yapısal parçalar orijinal) → kapı değişimi A, kapı ALINIR''a izin verir. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ALINIR (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kelepir'e gönder</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="head">
+      <img src="../icons/icon32.png" width="24" height="24" alt="">
+      <h1>Kelepir Radar</h1>
+    </header>
+
+    <button id="send" class="send" type="button" disabled>Kelepir'e gönder</button>
+    <p id="where" class="muted"></p>
+
+    <label class="field" for="note">Notum / satıcıdan duyduklarım</label>
+    <textarea id="note" rows="3" maxlength="5000" placeholder="Örn: tramer 12.000 TL, kaput orijinal dedi"></textarea>
+
+    <label class="check"><input id="fullPage" type="checkbox" checked> Tam sayfa ekran görüntüsü</label>
+    <label class="check"><input id="pdfs" type="checkbox" checked> Ekspertiz PDF'lerini indir</label>
+    <label class="check"><input id="photos" type="checkbox" checked> İlan fotoğraflarını al</label>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section aria-labelledby="recent-title">
+      <h2 id="recent-title">Son gönderilenler</h2>
+      <ol id="history" class="history"></ol>
+      <p id="history-empty" class="muted">Henüz gönderim yok.</p>
+    </section>
+
+    <section class="gozcu" aria-labelledby="gozcu-title">
+      <h2 id="gozcu-title">Gözcü (arama sekmesini izle)</h2>
+      <button id="gozcuToggle" class="small wide" type="button" disabled>Bu sekmeyi izle</button>
+      <p id="gozcuStatus" class="status" role="status" aria-live="polite"></p>
+      <ol id="gozcuTabs" class="gozcu-tabs"></ol>
+      <p id="gozcuEmpty" class="muted">İzlenen sekme yok. sahibinden ya da arabam'da filtreli aramayı aç (en yeni ilanlar önce), sonra "Bu sekmeyi izle".</p>
+      <div class="gz-shot">
+        <p id="shotState" class="muted"></p>
+        <button id="shotGrant" class="small wide" type="button" hidden>Ekran görüntüsü iznini ver</button>
+        <p id="shotNote" class="muted" hidden>Gözcü, açtığı ilanın ekran görüntüsünü alabilsin diye; yalnız Gözcü bilgisayarında ver.</p>
+      </div>
+      <details class="settings">
+        <summary>Gözcü ayarları</summary>
+        <label class="field" for="gozcuStart">Etkin saatler</label>
+        <div class="row">
+          <input id="gozcuStart" class="clock" type="text" inputmode="numeric" maxlength="5" placeholder="07:00" aria-label="Başlangıç saati" spellcheck="false" autocomplete="off">
+          <span class="dash">–</span>
+          <input id="gozcuEnd" class="clock" type="text" inputmode="numeric" maxlength="5" placeholder="24:00" aria-label="Bitiş saati" spellcheck="false" autocomplete="off">
+          <button id="gozcuSave" class="small" type="button">Kaydet</button>
+        </div>
+        <p id="gozcuHoursNote" class="muted" hidden>Uygulama bağlıyken etkin saatler uygulamadan gelir (uygulamada değiştir).</p>
+        <p id="gozcuDefaults" class="muted">Yenileme aralığı her sekmede ayrı (5–60 dk, sekme satırında değiştir).</p>
+        <p class="muted">Sekmeler bu saatlerde sırayla yenilenir; yalnız yeni ilanlar gönderilir. Modellerinden yeni bir ilan çıkınca Gözcü onu aynı sekmede açıp okur (yenilemede en çok 3; saatte en çok 8; arada en az 20 sn; hiçbir düğmeye basmaz), sonra aramaya döner. Doğrulama ya da giriş sayfası çıkarsa o sekme durur: sayfada kendin çöz, sonra "Yeniden başlat".</p>
+      </details>
+    </section>
+
+    <details id="appSection" class="settings app-link">
+      <summary>Uygulama bağlantısı</summary>
+      <p id="appState" class="muted app-state"></p>
+      <label class="field" for="appUrl">Uygulama adresi</label>
+      <input id="appUrl" type="text" spellcheck="false" autocomplete="off" placeholder="http://127.0.0.1:8765">
+      <label class="field" for="appToken">Eşleşme kodu</label>
+      <input id="appToken" type="password" spellcheck="false" autocomplete="off" placeholder="uygulamanın gösterdiği kod">
+      <div class="row">
+        <button id="appTest" class="small" type="button">Bağlantıyı test et</button>
+        <button id="appClear" class="small" type="button">Bağlantıyı kaldır</button>
+      </div>
+      <p id="appStatus" class="status" role="status" aria-live="polite"></p>
+      <p class="muted">Adres ve kod uygulamanın kurulum sihirbazında / Ayarlar sayfasında yazar. Bağlıyken yakalamalar doğrudan uygulamaya gider (uygulamaya ulaşılamazsa İndirilenler klasörüne kaydedilir), Gözcü istekleri ve etkin saatleri uygulamadan alır. Boş bırakırsan her şey İndirilenler klasörüyle çalışır.</p>
+    </details>
+
+    <details class="settings">
+      <summary>Ayarlar</summary>
+      <label class="field" for="subfolder">Klasör (İndirilenler içinde)</label>
+      <div class="row">
+        <input id="subfolder" type="text" spellcheck="false" autocomplete="off">
+        <button id="saveFolder" class="small" type="button">Kaydet</button>
+      </div>
+      <p class="muted">Uygulama bu klasörü izler. Değiştirirsen uygulamada da değiştir.</p>
+      <label class="field" for="photoCount">En çok kaç fotoğraf (0–15)</label>
+      <input id="photoCount" class="count" type="number" min="0" max="15" step="1" inputmode="numeric">
+    </details>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

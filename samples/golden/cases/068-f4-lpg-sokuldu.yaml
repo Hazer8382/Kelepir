@@ -1,0 +1,37 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "068"
+title: "Corolla 1.6 Dream Multidrive S 2019, yakıt 'Benzin', 'LPG söküldü, ruhsattan düşürüldü'"
+why: "Sökülmüş LPG de elenir (spec 5.4 'LPG söküldü/iptal → reject', rules.yaml lpg_removed_rejects: true); yakıt alanı 'Benzin' olsa da."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.6-dream-multidrive-s-2019-1300000068/detay"
+  listing_title: "COROLLA 1.6 DREAM MULTIDRIVE S 2019 BENZİNLİ"
+  make: Toyota
+  model: Corolla
+  version: "1.6 Dream Multidrive S"
+  model_year: 2019
+  km: 160000
+  price_tl: 1040000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Gri
+  seller_type: private
+  city: Konya
+  district: Karatay
+  description: |
+    LPG söküldü, ruhsattan düşürüldü. Şu an yalnız benzinle çalışıyor. Bakımları Toyota'da, boyasız.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+expect:
+  stops_at: F4
+  reject_reasons:
+    - {step: F4, code_any: ["f4_lpg*"], text_any: ["lpg"]}
+  category: null
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  normalized: {lpg: removed, gearbox_class: cvt}
+  notes: "Spec 0: 'never LPG'; spec 5.4: 'LPG söküldü/iptal → reject (configurable)'. Yakıt alanı 'Benzin' metindeki sökülme beyanını iptal etmez → F4."

@@ -1,0 +1,69 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "087"
+title: "Prius 1.8 Hybrid 2015: alüminyum kaput ve bagaj kapağı 'ölçüm dışı' (950 µm), sol arka çamurluk 430 µm, tavan ölçülmemiş"
+why: "Spec 6.2: alüminyumda ölçüm dışı = bilinmiyor (macun değil). O okumalar aracın kendi taban değerine de girmemeli: taban Toyota öncülü (~95 µm) olur ve 430 µm arka çamurluk macun bandına düşer → F2 → 📞 ARA."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-toyota-prius-1.8-hybrid-elegant-2015-1300000087/detay"
+  listing_title: "TOYOTA PRIUS 1.8 HYBRID ELEGANT 2015"
+  make: Toyota
+  model: Prius
+  version: "1.8 Hybrid Elegant"
+  model_year: 2015
+  first_reg_year: 2015
+  km: 140000
+  price_tl: 950000
+  fuel: Hibrit
+  gearbox_text: Otomatik
+  body: "Hatchback/5"
+  color: Gümüş
+  seller_type: private
+  city: Konya
+  district: Selçuklu
+  description: |
+    Prius 1.8 Hybrid Elegant, hibrit aküsü Toyota'da test edildi. Boyasız diye aldım, ekspertiz raporu ekte.
+    Tramer yok. Takas olmaz.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+  ekspertiz:
+    firm: "Örnek Ekspertiz Merkezi (sentetik)"
+    report_no: "SNT-2611-087"
+    date: "2026-11-27"
+    default_status: orijinal
+    structural_ok: true
+    microns: {hood: 950, trunk_lid: 950, rear_left_fender: 430, rear_right_fender: 96}
+    tramer_none: true
+    obd: []
+    comment: "Kaput ve bagaj kapağı alüminyum: boya ölçer okuyamadı (ölçüm dışı). Tavan ve kapılar ölçülmedi."
+market:
+  p50_tl: 1151000
+  p25_tl: 1093000
+  p75_tl: 1208000
+  dealer_p50_tl: 1150000
+  n: 8
+  confidence: medium
+  k_tl: 1229440
+  source: "models.yaml prius_xw30_hybrid (TSB MY2012-2015 0,953-1,279 M; ilan kanıtı yok, Auris/Corolla hibrit oranlarıyla ≈0,94 × K); TSB 202611R3 PRIUS 1.8 VVT-i HIBRID CVT ELEGANT 2015 = 1.229.440"
+  calc: "bayi 1.150.000 × 0,95 (sahibinden) = 1.093.000; beyan edilen hasar yok (macun mikrondan çıkar, değerlemede düşülmez) · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ARA
+  ai_pending: true
+  rule_row: 7
+  delivery: silent
+  must_include_reasons:
+    - {severity: F2, part: rear_left_fender, code_any: ["hasar_rear_left_fender_putty*"], text_any: ["macun"]}
+  must_not_trigger:
+    - {severity: R}
+    - {severity: [F2, R], part: hood}
+    - {severity: F1, code_any: ["desen_uniform_elevation*"]}
+    - {category: ALINIR}
+  reject_reasons: []
+  call_questions_expected: true
+  must_ask:
+    - {text_any: ["arka çamurluk", "macun"], soft: true}
+  normalized: {price_status: nakit, gearbox_class: e_cvt}
+  notes: 'panel_material.yaml: Prius kaput ve bagaj kapağı alüminyum → 950 µm ''bilinmiyor'' (spec 6.2), kaput raporda orijinal kalır (mikron yalnız yükseltir). Taban: tavan ölçümü yok; çelik orijinal okuma tek (96 µm) → Toyota öncülü 70–120 → 95, fabrika ≤ 160 → 430 µm = macun bandı (400–800) → arka çamurluk F2 (+ ≥ 400 µm F2). Alüminyum okumalar tabana girerse taban 950 olur: 430 µm ''fabrika'' ve hatta ''düşük: değişen şüphesi'' görünür, genel taban 690 µm ''komple boya/kaplama'' deseni (F1) üretir. Kategori yalnız arka çamurlukta mutlak ≥ 400 µm kuralı sayesinde 📞 kalır; durum ''macun'' olmalı (kod hasar_rear_left_fender_putty) ve kalın boya deseni olmamalı (karar önerisi K7). r = 950.000/1.093.000 − 1 = −%13,1 (pay 5,1 puan), P = 1 → satır 7, sesli. K7 kabul edildi ve uygulandı (2026-11-30, rules/microns.baseline: yalnız çelik ve < 250 µm ''orijinal''). U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ARA (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

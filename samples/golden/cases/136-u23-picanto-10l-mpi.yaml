@@ -1,0 +1,41 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: '136'
+title: 'U23 boşluğu: Kia Picanto 1.0L MPI Cool 2019 otomatik → F1 (1.0 motor)'
+why: '''1.0L'' / ''1,0L'' / ''1.0 L'' yazımı U23''ten kaçıyordu (round 5: canlı Picanto 1.0L MPI ilanı); models.yaml engine_10_litre
+  token''ları ve normalize.engine_from_text düzeltildi.'
+input:
+  channel: user_text
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Meram
+  gearbox_text: Otomatik
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-kia-picanto-1.0l-mpi-cool-1300000136/detay
+  listing_title: SAHİBİNDEN PICANTO 1.0L MPI COOL OTOMATİK 2019
+  make: Kia
+  model: Picanto
+  version: 1.0L MPI Cool
+  model_year: 2019
+  km: 60000
+  price_tl: 960000
+  fuel: Benzin
+  body: Hatchback/5
+  color: Kırmızı
+  description: Hatasız boyasız, tramer yok.
+  damage: {default: orijinal, tramer_text: Yok, heavy_damage_text: Hayır}
+market: {p50_tl: 900000, p25_tl: 855000, p75_tl: 945000, n: 8, confidence: medium, k_tl: 880000,
+  source: 'uygulama önseli', calc: 'satıcı farkı 0'}
+expect:
+  stops_at: F1
+  category: null
+  hidden: true
+  reject_reasons:
+  - step: F1
+    code_any: ['x_engine_10_litre']
+    text_any: ['1.0']
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  notes: 'U23 (30.11.2026, kullanıcı): 1.0 litre motorlu araç alınmaz → F1''de elenir (gizli, Elenenler; AI ve kart yok).
+    Round 5: ''1.0L'' tek token olduğu için ''1.0'' token''ına uymuyordu; engine_10_litre artık 1.0l / 1,0l / 1.0lt / 1,0lt
+    yazımlarını da tanır.'

@@ -1,0 +1,55 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "010"
+title: "Clio 5 1.0 TCe X-Tronic Touch 2022, tam 950.000 TL, ekspertizsiz, olumsuzluk tuzakları"
+why: "Alt sınır dahil (950.000 geçer) + 'LPG yoktur', 'ağır hasar kaydı yoktur', 'pert kaydı bulunmamaktadır', 'boyasız, değişensiz, tramersiz' hiçbir şeyi tetiklememeli."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-renault-clio-1.0-tce-touch-x-tronic-1300000010/detay"
+  listing_title: "SAHİBİNDEN CLIO 1.0 TCE TOUCH X-TRONIC 2022 BOYASIZ"
+  make: Renault
+  model: Clio
+  version: "1.0 TCe Touch X-Tronic"
+  model_year: 2022
+  km: 58000
+  price_tl: 950000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: "Hatchback/5"
+  color: Kırmızı
+  seller_type: private
+  city: Konya
+  district: Selçuklu
+  description: |
+    Aracım 2022 model Clio 5 Touch 1.0 TCe X-Tronic 90 hp.
+    Boyasız, değişensiz, tramersiz 🙏 Ağır hasar kaydı yoktur, pert kaydı bulunmamaktadır.
+    LPG yoktur, hiç takılmadı. Yetkili servis bakımlı, son bakım 52.000 km'de yapıldı.
+    Ekspertiz yaptırmadım, isteyen istediği yerde yaptırabilir.
+    Ufak tefek çizikler var, kaporta temiz. Sadece ciddi alıcılar arasın.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1175000
+  p25_tl: 1116000
+  p75_tl: 1232000
+  dealer_p50_tl: 1175000
+  n: 11
+  confidence: medium
+  k_tl: 1162518
+  app_prior_tl: 1215000
+  source: "verify_valuation_market.json: 2022 Touch X-Tronic (K 1.162.518) 62,7 bin km 1,169 M, 133 bin km 1,056 M (bayi); TSB 202611R3 CLIO TOUCH 1.0 TCE X-TRONIC 90 2022 = 1.162.518"
+  calc: "bayi 1.175.000 (58 bin km) × 0,95 (sahibinden) = 1.116.000; hasar yok · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+  calibration: "U23 (30.11.2026): 1.0 motorlu araç F1'de elenir (kalibrasyon #3 ve X-Tronic azami fiyatı geçersiz); piyasa yeniden tipik istek fiyatı (U17)"
+expect:
+  stops_at: F1
+  category: null
+  hidden: true
+  reject_reasons:
+  - step: F1
+    code_any: ['x_engine_10_litre', 'x_clio_xtronic_10']
+    text_any: ['1.0']
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  notes: 'U23 (30.11.2026, kullanıcı): 1.0 litre motorlu araç alınmaz → F1''de elenir (gizli, Elenenler; AI ve kart yok). Vaka silinmedi; U23 öncesi beklenti: ARA satır 8. Eski not: 950.000 bant içi (alt sınır dahil). r = 950.000/1.116.000 − 1 = −%14,9 ≤ P1 −%8 (pay 6,9 puan; bayi okumasıyla −%19,2). Fiyat 1.150.000 altında → P = 1. Kapı: ağır hasar Hayır, kaput/tavan orijinal (şema), yakıt tam ''Benzin'' + LPG negatif; ama ekspertiz yok. K12 kabul edildi (2026-11-30, planın sözü ''ekspertiz yoksa 📞 ARA''): rapor kanıtı olmadan ✅ yok → satır 7 📞 ARA "Ekspertiz raporu var mı?"; Konya, sahibinden, r ≤ −%10, güven orta → sesli. Olumsuzluk tuzakları (LPG/ağır hasar) hâlâ test edilir. 2026-11-30 (U17/U18 + kalibrasyon): piyasa kullanıcının Clio X-Tronic değeri 948.000 → r = +%0,2 → 📞 ''ara, teklif ver'' (satır 8; eskiden satır 7 K12). Rapor yokluğu artık engel değil (U18: kaput, tavan ilan şemasına göre temiz, direk sözü yok) → F2 ''ekspertiz_yok'' yerine ilk iş ''📄 Ekspertiz raporu iste''. Otomatik gelse de sessiz kart: favori Clio 5 ve olur 🟢 (U17 Telegram kuralı).'

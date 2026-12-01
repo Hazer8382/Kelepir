@@ -1,0 +1,60 @@
+# Golden case (synthetic, staging 2026-11-30). Format: samples/golden/README.md
+# Beklenti anahtarları depodaki koşucunun biçimine çevrildi (entegrasyon, 30.11.2026).
+id: '219'
+title: 'Kalibrasyon 6b: aynı Megane 1.5 dCi EDC 2018, 160 bin km'
+why: 'Kullanıcı: ''~160 bin km''de Ara + teklif (kavrama masrafı pazarlıkta, rapor şart)''.'
+input:
+  channel: user_text
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-renault-megane-1.5-dci-edc-touch-kal06b-1300000121/detay
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  listing_title: MEGANE 1.5 DCI EDC TOUCH 2018
+  km: 160000
+  make: Renault
+  model: Megane
+  version: 1.5 dCi EDC Touch
+  model_year: 2018
+  price_tl: 980000
+  fuel: Dizel
+  body: Sedan
+  color: Beyaz
+  description: Boyasız değişensiz, tramer yok. Ağır hasar kaydı yoktur.
+  damage:
+    default: orijinal
+    tramer_text: Yok
+    heavy_damage_text: Hayır
+market:
+  p50_tl: 1090000
+  p25_tl: 1036000
+  p75_tl: 1144000
+  n: 12
+  confidence: medium
+  k_tl: 1175090
+  source: uygulama önseli (TSB 1.175.090 @160 bin km ≈ 0,93 × K)
+  calc: temiz
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ARA
+  ai_pending: true
+  rule_row: 7
+  favourite: true
+  must_include_reasons:
+  - severity: F2
+    code_any:
+    - ekspertiz_sart
+    text_any:
+    - şart
+  must_not_trigger:
+  - severity: R
+  - category: ALINIR
+  - category: ALINMAZ
+  reject_reasons: []
+  call_questions_expected: true
+  must_ask:
+  - code_any:
+    - soru_ekspertiz*
+  notes: 'docs/kullanici-kalibrasyon.md senaryo 6. Ana oturum kararı: Megane 1.5 dCi''de rapor şart (U18 istisnası) → F2 → 📞; kuru kavrama masrafı pazarlık kozu (Negotiation.levers), kavrama çıktısı istenmez. Kod: entegre kuralda rapor şartı gerekçesi ''ekspertiz_sart'' (models.yaml knowledge.report_required). U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ARA (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

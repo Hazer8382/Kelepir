@@ -1,0 +1,53 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "011"
+title: "Renew Megane 4 1.3 TCe EDC Icon 2022, tam 1.300.000 TL, kurumsal sabit fiyat"
+why: "Üst sınır dahil (1.300.000 geçer); r iyi ama kurumsal sabit fiyat pazarlıkla 1.150.000'e inmez → ALINMAZ."
+input:
+  channel: corporate
+  url: "https://renewturkiye.com/ilan/renault-megane-sedan-1-3-tce-edc-icon-2022-r0000011"
+  listing_title: "Renault Megane Sedan 1.3 TCe EDC Icon 2022"
+  make: Renault
+  model: Megane
+  version: "Sedan 1.3 TCe EDC 140 Icon"
+  model_year: 2022
+  km: 61000
+  price_text: "1.300.000 TL (KDV dahil)"
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Beyaz
+  seller_type: corporate_fixed
+  seller_text: "Renew (yetkili satıcı)"
+  city: Konya
+  description: |
+    Renew güvencesiyle, 1 yıl garantili. Ekspertiz raporu ilan ekinde.
+    Hasar tutarı: 0 TL. Rehin/haciz yok.
+  damage:
+    default: orijinal
+    tramer_text: "0 TL"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1450000
+  p25_tl: 1385000
+  p75_tl: 1520000
+  dealer_p50_tl: 1450000
+  n: 9
+  confidence: medium
+  k_tl: 1601963
+  source: "priority_models.json: Megane 1.3 TCe EDC 2021–2022 1,12–1,40 M (düşük km üstte, Icon en üstte); TSB 202611R3 MEGANE SEDAN ICON 1.3 TCE EDC 140 FAZ2 2022 = 1.601.963"
+  calc: "kurumsal sabit fiyat: satıcı farkı 0; hasar yok → p50 = bayi düzeyi"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINMAZ
+  ai_pending: true
+  rule_row: 10
+  delivery: silent
+  must_include_reasons: []
+  must_not_trigger:
+    - {severity: R}
+    - {category: ALINIR}
+  reject_reasons: []
+  call_questions_expected: false
+  normalized: {price_status: nakit, price_cash: 1300000, seller_type: corporate_fixed}
+  notes: '1.300.000 bant içi (üst sınır dahil). r = −%10,3 eşiği geçer, fakat kurumsal sabit fiyatın pazarlık payı %0–2 → son fiyat ≥ 1.274.000 → P(≤ 1.150.000) = 0. Satır 6 (P ≥ 0,5) ve satır 8 (0,2–0,5) olmaz; güven orta (satır 9 yok) → satır 10 ALINMAZ (''pazarlıkla bütçeye inmez''). U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ALINMAZ (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

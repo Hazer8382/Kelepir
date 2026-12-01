@@ -1,0 +1,17 @@
+Kelepir Radar - Gözcü eklentisini Chrome'a yükleme
+===================================================
+
+Bu klasör Gözcü tarayıcı eklentisidir. Chrome (veya Edge) içine şöyle yüklenir:
+
+1. Chrome'da adres çubuğuna yazın:  chrome://extensions   (Edge: edge://extensions)
+2. Sağ üstteki "Geliştirici modu" anahtarını açın.
+3. "Paketlenmemiş öğe yükle" düğmesine basın.
+4. Bu klasörü seçin (içinde manifest.json olan klasör).
+5. Eklenti simgesine tıklayın; "Uygulama adresi" ve "Eşleşme kodu" alanlarını kurulum
+   sihirbazının (http://127.0.0.1:8765/kurulum) Gözcü adımında gösterilen değerlerle doldurun,
+   "Bağlantıyı test et" deyin.
+
+Güncellemeden sonra: chrome://extensions sayfasında eklentinin yenile (↻) düğmesine basın.
+Klasörü taşımayın ya da silmeyin; Chrome eklentiyi bu klasörden çalıştırır.
+
+Ayrıntılar: kurulum klasöründeki docs\kurulum\06-eklenti.md ve 07-gozcu.md

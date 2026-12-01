@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+ <html lang="tr">
+ <head>
+ <meta charset="utf-8">
+ <title>Konya 2.el Araba &#x130;lanlar&#x131;</title>
+ <meta name="description" content="Konya ili ve &#xE7;evresinde sat&#x131;l&#x131;k 2.el ara&#xE7; ilanlar&#x131;" />
+ <meta property="og:locale" content="tr_TR" />
+ <meta property="og:type" content="website" />
+ <meta property="og:title" content="Konya 2.el Araba &#x130;lanlar&#x131;" />
+ <meta property="og:url" content="https://ikinciel.nissan.com.tr/ikinci-el/konya" />
+ <meta property="og:site_name" content="İkinci el Nissan" />
+ <meta property="og:description" content="Konya ili ve &#xE7;evresinde sat&#x131;l&#x131;k 2.el ara&#xE7; ilanlar&#x131;" />
+ <meta property="og:image" content="/assets/img/nissan-logo.png" />
+ </head>
+ <body>
+ <div class="container-fluid m-0 p-0">
+ <header>
+ <a href="/">
+ </a>
+ <div class="menu1">
+ <ul class="primary1">
+ <li class="hidden-xs">
+ <a href="/">
+ ANASAYFA
+ </a>
+ </li>
+ <li class="">
+ <a href="/ikinci-el/">
+ ARAÇ ARAMA
+ </a>
+ </li>
+ <li class="hidden-xs">
+ <a href="/musteri-sozumuz">
+ NIC AVANTAJLARI
+ </a>
+ </li>
+ <li class="favoriler">
+ <a href="/favoriler">
+ <span class="circle"></span>
+ <span class="text">FAVORİLER</span>
+ </a>
+ </li>
+ </ul>
+ </div>
+ </header>
+ </div>
+<section class="listing-area">
+ <div class="promo promoSlider">
+ <div class="item">
+ <div class="caption">
+ <h2>NEDEN “NISSAN INTELLIGENT CHOICE”?</h2>
+ <p>Nissan Intelligent Choice (NIC), garantili ikinci el Nissan modelleri ile tüm detayların sizin için halledildiğini bilmenin rahatlığını yaşatır. </p>
+ <a href="/musteri-sozumuz" class="btn_kesfet">TÜM FAYDALARI KEŞFET</a>
+ </div>
+ </div>
+ <div class="item">
+ <div class="caption">
+ <h2>NEDEN “NISSAN INTELLIGENT CHOICE”?</h2>
+ <p>Nissan Intelligent Choice (NIC), garantili ikinci el Nissan modelleri ile tüm detayların sizin için halledildiğini bilmenin rahatlığını yaşatır. </p>
+ <a href="/musteri-sozumuz" class="btn_kesfet">TÜM FAYDALARI KEŞFET</a>
+ </div>
+ </div>
+ </div>
+</section>
+<div class="row m-0 mb-3 mt-2 bg-f6 p-4">
+ <div class="arac-container">
+ <div class="col-md-6 align-content-center p-0 mt-10px">
+ <div class="fs-sm text-body-emphasis text-nowrap mb-2 mb-sm-0" id="resultPageTitle"><span class="fw-semibold">10</span> Adet Araç Listelendi</div>
+ </div>
+ <div class="col-md-6 align-content-center p-0">
+ <div class="form-group m-0 float-md-end">
+ <select class="form-control" id="drpSira">
+ <option value="0" selected="selected">Sırala</option>
+ <option value="1">Fiyata Göre Azalan</option>
+ <option value="2">Fiyata Göre Artan</option>
+ <option value="3">KM'ye Göre Azalan</option>
+ <option value="4">KM'ye Göre Artan</option>
+ <option value="5">Önce En Yeni (Tarihe Göre)</option>
+ <option value="6">Önce En Eski (Tarihe Göre)</option>
+ <option value="7">Model Yılı (En Yeni)</option>
+ <option value="8">Model Yılı (En Eski)</option>
+ </select>
+ </div>
+ </div>
+</div>
+</div>
+<section class="vehicle-listing" id="vehicle-listing-scroll">
+ <div class="arac-container">
+ <div class="row">
+ <div class="col-md-3 filterWrapper d-block align-self-start">
+ <div class="filter-field" id="MarkaModelVersiyon">
+ <div class="form-group">
+ <label for="" class="c-22">Marka</label>
+ <select class="form-control" id="drpMarka">
+ <option value="">Tüm Markalar</option>
+ <option value="Nissan">Nissan</option>
+ <option value="Audi">Audi</option>
+ <option value="BMW">BMW</option>
+ <option value="Chery">Chery</option>
+ <option value="Citroen">Citroen</option>
+ <option value="Dacia">Dacia</option>
+ <option value="DS Automobiles">DS Automobiles</option>
+ <option value="Fiat">Fiat</option>
+ <option value="Ford">Ford</option>
+ <option value="Honda">Honda</option>
+ <option value="Hyundai">Hyundai</option>
+ <option value="Infiniti">Infiniti</option>
+ <option value="Jeep">Jeep</option>
+ <option value="Kia">Kia</option>
+ <option value="Land Rover">Land Rover</option>
+ <option value="Mercedes-Benz">Mercedes-Benz</option>
+ <option value="MG">MG</option>
+ <option value="Nissan">Nissan</option>
+ <option value="Omoda">Omoda</option>
+ <option value="Opel">Opel</option>
+ <option value="Peugeot">Peugeot</option>
+ <option value="Renault">Renault</option>
+ <option value="Skoda">Skoda</option>
+ <option value="Toyota">Toyota</option>
+ <option value="Volkswagen">Volkswagen</option>
+ </select>
+ </div>
+</div>
+<div class="filter-field" id="MarkaModelVersiyon">
+ <div class="form-group">
+ <label for="" class="c-22">Model</label>
+ <select class="form-control" id="drpModel">
+ <option value="" selected="">Tüm Modeller</option>
+ </select>
+ </div>
+</div>
+<div class="filter-field" id="fiyat">
+ <div class="form-group">
+ <label class="form-label c-22">Fiyat</label>
+ <div class="d-flex">
+ <input autocomplete="off" name="min_price" type="text" id="min_price" placeholder="min." class="form-control me-2 currency-mask">
+ <input autocomplete="off" name="max_price" type="text" id="max_price" placeholder="maks." class="form-control currency-mask">
+ </div>
+ </div>
+</div>
+<div class="filter-field" id="km">
+ <div class="form-group">
+ <label class="form-label c-22">KM</label>
+ <div class="d-flex">
+ <input autocomplete="off" name="min_km" type="text" id="min_km" placeholder="min." class="form-control me-2">
+ <input autocomplete="off" name="max_km" type="text" id="max_km" placeholder="maks." class="form-control">
+ </div>
+ </div>
+</div>
+<div class="filterAccordion">
+ <div class="filter-field">
+ <div class="form-group">
+ <label class="form-label c-22">Model Yılı</label>
+ <div class="d-flex">
+ <input autocomplete="off" name="min_my" type="text" id="min_my" placeholder="min." class="form-control me-2">
+ <input autocomplete="off" name="max_my" type="text" id="max_my" placeholder="maks." class="form-control">
+ </div>
+ </div>
+ </div>
+ <div class="filter-field">
+ <div class="form-group">
+ <label for="" class="c-22">Yakıt</label>
+ <select class="form-control" id="drpYakit">
+ <option value="" selected="">Seçiniz</option>
+ <option value="elektrik">Elektrik</option>
+ <option value="benzin">Benzin</option>
+ <option value="dizel">Dizel</option>
+ <option value="hybrid">Hybrid</option>
+ <option value="mhev">MHEV</option>
+ <option value="benzinlpg">Benzin &#x2B; LPG</option>
+ </select>
+ </div>
+ </div>
+ <div class="filter-field city-select">
+ <div class="form-group">
+ <label for="" class="c-22">Şehir</label>
+ <select class="form-control" id="drpSehir">
+ <option value="" selected="">Tüm Şehirler</option>
+ <option value="&#x130;stanbul">&#x130;stanbul</option>
+ <option value="Kocaeli">Kocaeli</option>
+ <option value="Konya" selected="selected">Konya</option>
+ <option value="Samsun">Samsun</option>
+ <option value="&#x15E;anl&#x131;urfa">&#x15E;anl&#x131;urfa</option>
+ </select>
+ </div>
+ </div>
+ <div class="filter-field bayi-select">
+ <div class="form-group">
+ <label for="" class="c-22">Yetkili Satıcı</label>
+ <select class="form-control" id="drpBayi">
+ <option value="" selected="">Yetkili Satıcı Seçiniz</option>
+ <option value="Asal">Asal [52]</option>
+ <option value="&#xC7;elik">&#xC7;elik [10]</option>
+ <option value="Erik">Erik [1]</option>
+ <option value="Y&#x131;lmaz">Y&#x131;lmaz [5]</option>
+ <option value="Y&#xFC;zba&#x15F;&#x131;o&#x11F;lu">Y&#xFC;zba&#x15F;&#x131;o&#x11F;lu [42]</option>
+ </select>
+ </div>
+ </div>
+ <div class="filter-field markaStandart">
+ <div class="form-group">
+ <input type="checkbox" id="markaStandartUygun" >
+ <label for="markaStandartUygun" class="c-22">NIC Standartına Uygun</label>
+ </div>
+ </div>
+</div>
+<a href="javascript:;" class="btn btnDetayliArama">
+ Gelişmiş Filtre
+ <i class="fa fa-chevron-down"></i>
+</a>
+<div class="filter-field">
+ <button class="btn btn-filter-advanced" onclick="applyFilters()">Filtrele</button>
+ <button class="btn reset-btn" onclick="resetFilters()">Filtreleri Temizle</button>
+</div> 
+ </div>
+ <div class="col-md-9">
+ <div class="row gutter-10" id="vehicleList" data-arac="0">
+ <div class="col-12 col-md-6 col-lg-4">
+ <div class="item favorite-item clearfix" id="356841">
+ <div class="img">
+ <a href="/ikinci-el-detay/renault-taliant-1.0-turbo-joy-356841" class="vhcItem">
+ <picture>
+ <source media="(max-width: 779px)" srcset="https://gpp.mncdn.com/mnresize/300/-/File/AracHavuzDosya/54/CBC90EA1-BA5F-4F33-85CC-E50A3BBCB402/2224B3DC-56D2-448D-B348-ECBA5CFDAE42.jpeg" width="300px" height="225px">
+ <source media="(min-width: 1280px)" srcset="https://gpp.mncdn.com/mnresize/900/-/File/AracHavuzDosya/54/CBC90EA1-BA5F-4F33-85CC-E50A3BBCB402/2224B3DC-56D2-448D-B348-ECBA5CFDAE42.jpeg" width="900px" height="675px">
+ <img src="https://gpp.mncdn.com/mnresize/300/-/File/AracHavuzDosya/54/CBC90EA1-BA5F-4F33-85CC-E50A3BBCB402/2224B3DC-56D2-448D-B348-ECBA5CFDAE42.jpeg" onerror="this.src='/assets/img/vehicle.jpg?1'" class="img-responsive lazy" alt="Renault Taliant Sedan 1.0 Turbo Joy">
+ </picture>
+ <div class="hToolTip">
+ <ul>
+ <li>6 YAŞ/150.000 KM</li>
+ <li>156 NOKTA KONTROLÜ</li>
+ <li>12 AY/20.000 KM GARANTİ</li>
+ <li>12 AY YOL YARDIM</li>
+ <li>ÖZEL FİNANSMAN</li>
+ </ul>
+ </div>
+ </a>
+ <div class="ikonist">
+ <div class="btn-compare me-2" id="356841"><i class="fa fa-exchange"></i></div>
+ <div class="add-favorites "><i class="fa fa-heart-o"></i></div>
+ </div>
+ </div>
+ <div class="caption">
+ <a href="/ikinci-el-detay/renault-taliant-1.0-turbo-joy-356841" class="wrp btnItemWrp" tabindex="0">
+ <span class="vehicleTitle">Renault Taliant Sedan</span>
+ <span class="vehicleVersion">1.0 Turbo Joy</span>
+ </a>
+ <ul class="info first">
+ <li><span class="icon year"></span>2024</li>
+ <li><span class="icon km"></span>99.942 KM</li>
+ <li><span class="icon fuel"></span>Benzin</li>
+ <li><span class="icon gear"></span>Otomatik</li>
+ </ul>
+ </div>
+ <a href="/ikinci-el-detay/renault-taliant-1.0-turbo-joy-356841" class="detay-item arac-detay">
+ <span class="vehiclePrice"><i class="\&quot;tl\&quot;">₺</i> 970.000</span>
+ <span class="details-link d-flex"><span>ARAÇ DETAYLARI</span> <i class="fa fa-chevron-right"></i></span>
+ </a>
+ </div>
+ </div>
+ <div class="col-12 col-md-6 col-lg-4">
+ <div class="item favorite-item clearfix" id="338739">
+ <div class="img">
+ <a href="/ikinci-el-detay/renault-trafic-2.0-dci-6m3-grand-confort-81-eag9-338739" class="vhcItem">
+ <div class="hToolTip">
+ <ul>
+ <li>6 YAŞ/150.000 KM</li>
+ <li>156 NOKTA KONTROLÜ</li>
+ <li>12 AY/20.000 KM GARANTİ</li>
+ <li>12 AY YOL YARDIM</li>
+ <li>ÖZEL FİNANSMAN</li>
+ </ul>
+ </div>
+ </a>
+ <div class="ikonist">
+ <div class="btn-compare me-2" id="338739"><i class="fa fa-exchange"></i></div>
+ <div class="add-favorites "><i class="fa fa-heart-o"></i></div>
+ </div>
+ </div>
+ <div class="caption">
+ <a href="/ikinci-el-detay/renault-trafic-2.0-dci-6m3-grand-confort-81-eag9-338739" class="wrp btnItemWrp" tabindex="0">
+ <span class="vehicleTitle">Renault Trafic Caml&#x131;van</span>
+ <span class="vehicleVersion">2.0 DCI 6m3 Grand Confort 8&#x2B;1 EAG9</span>
+ </a>
+ <ul class="info first">
+ <li><span class="icon year"></span>2025</li>
+ <li><span class="icon km"></span>12.193 KM</li>
+ <li><span class="icon fuel"></span>Dizel</li>
+ <li><span class="icon gear"></span>Otomatik</li>
+ </ul>
+ </div>
+ <a href="/ikinci-el-detay/renault-trafic-2.0-dci-6m3-grand-confort-81-eag9-338739" class="detay-item arac-detay">
+ <span class="vehiclePrice"><i class="\&quot;tl\&quot;">₺</i> 2.150.000</span>
+ <span class="details-link d-flex"><span>ARAÇ DETAYLARI</span> <i class="fa fa-chevron-right"></i></span>
+ </a>
+ </div>
+ </div>
+ <div class="col-12 col-md-6 col-lg-4">
+ <div class="item favorite-item clearfix" id="345016">
+ <div class="img">
+ <a href="/ikinci-el-detay/dacia-duster-1.5-bluedci-essential-4x4-345016" class="vhcItem">
+ <div class="hToolTip">
+ <ul>
+ <li>6 YAŞ/150.000 KM</li>
+ <li>156 NOKTA KONTROLÜ</li>
+ <li>12 AY/20.000 KM GARANTİ</li>
+ <li>12 AY YOL YARDIM</li>
+ <li>ÖZEL FİNANSMAN</li>
+ </ul>
+ </div>
+ </a>
+ <div class="ikonist">
+ <div class="btn-compare me-2" id="345016"><i class="fa fa-exchange"></i></div>
+ <div class="add-favorites "><i class="fa fa-heart-o"></i></div>
+ </div>
+ </div>
+ <div class="caption">
+ <a href="/ikinci-el-detay/dacia-duster-1.5-bluedci-essential-4x4-345016" class="wrp btnItemWrp" tabindex="0">
+ <span class="vehicleTitle">Dacia Duster SUV</span>
+ <span class="vehicleVersion">1.5 BlueDCI Essential 4x4</span>
+ </a>
+ <ul class="info first">
+ <li><span class="icon year"></span>2024</li>
+ <li><span class="icon km"></span>164.751 KM</li>
+ <li><span class="icon fuel"></span>Dizel</li>
+ <li><span class="icon gear"></span>Manuel</li>
+ </ul>
+ </div>
+ <a href="/ikinci-el-detay/dacia-duster-1.5-bluedci-essential-4x4-345016" class="detay-item arac-detay">
+ <span class="vehiclePrice"><i class="\&quot;tl\&quot;">₺</i> 1.500.000</span>
+ <span class="details-link d-flex"><span>ARAÇ DETAYLARI</span> <i class="fa fa-chevron-right"></i></span>
+ </a>
+ </div>
+ </div>
+ <div class="col-12 col-md-6 col-lg-4">
+ <div class="item favorite-item clearfix" id="345014">
+ <div class="img">
+ <a href="/ikinci-el-detay/renault-duster-1.6-e-tech-techno-(full-hybrid)-345014" class="vhcItem">
+ <div class="hToolTip">
+ <ul>
+ <li>6 YAŞ/150.000 KM</li>
+ <li>156 NOKTA KONTROLÜ</li>
+ <li>12 AY/20.000 KM GARANTİ</li>
+ <li>12 AY YOL YARDIM</li>
+ <li>ÖZEL FİNANSMAN</li>
+ </ul>
+ </div>
+ </a>
+ <div class="ikonist">
+ <div class="btn-compare me-2" id="345014"><i class="fa fa-exchange"></i></div>
+ <div class="add-favorites "><i class="fa fa-heart-o"></i></div>
+ </div>
+ </div>
+ <div class="caption">
+ <a href="/ikinci-el-detay/renault-duster-1.6-e-tech-techno-(full-hybrid)-345014" class="wrp btnItemWrp" tabindex="0">
+ <span class="vehicleTitle">Renault Duster SUV</span>
+ <span class="vehicleVersion">1.6 E-Tech Techno (Full Hybrid)</span>
+ </a>
+ <ul class="info first">
+ <li><span class="icon year"></span>2024</li>
+ <li><span class="icon km"></span>28.673 KM</li>
+ <li><span class="icon fuel"></span>Benzin</li>
+ <li><span class="icon gear"></span>Otomatik</li>
+ </ul>
+ </div>
+ <a href="/ikinci-el-detay/renault-duster-1.6-e-tech-techno-(full-hybrid)-345014" class="detay-item arac-detay">
+ <span class="vehiclePrice"><i class="\&quot;tl\&quot;">₺</i> 1.950.000</span>
+ <span class="details-link d-flex"><span>ARAÇ DETAYLARI</span> <i class="fa fa-chevron-right"></i></span>
+ </a>
+ </div>
+ </div>
+ <div class="col-12 col-md-6 col-lg-4">
+ <div class="item favorite-item clearfix" id="362503">
+ <div class="img">
+ <a href="/ikinci-el-detay/renault-fluence-1.5-dci-icon-362503" class="vhcItem">
+ <div class="hToolTip">
+ <ul>
+ <li>6 YAŞ/150.000 KM</li>
+ <li>156 NOKTA KONTROLÜ</li>
+ <li>12 AY/20.000 KM GARANTİ</li>
+ <li>12 AY YOL YARDIM</li>
+ <li>ÖZEL FİNANSMAN</li>
+ </ul>
+ </div>
+ </a>
+ <div class="ikonist">
+ <div class="btn-compare me-2" id="362503"><i class="fa fa-exchange"></i></div>
+ <div class="add-favorites "><i class="fa fa-heart-o"></i></div>
+ </div>
+ </div>
+ <div class="caption">
+ <a href="/ikinci-el-detay/renault-fluence-1.5-dci-icon-362503" class="wrp btnItemWrp" tabindex="0">
+ <span class="vehicleTitle">Renault Fluence Sedan</span>
+ <span class="vehicleVersion">1.5 DCI Icon</span>
+ </a>
+ <ul class="info first">
+ <li><span class="icon year"></span>2015</li>
+ <li><span class="icon km"></span>192.440 KM</li>
+ <li><span class="icon fuel"></span>Dizel</li>
+ <li><span class="icon gear"></span>Manuel</li>
+ </ul>
+ </div>
+ <a href="/ikinci-el-detay/renault-fluence-1.5-dci-icon-362503" class="detay-item arac-detay">
+ <span class="vehiclePrice"><i class="\&quot;tl\&quot;">₺</i> 730.000</span>
+ <span class="details-link d-flex"><span>ARAÇ DETAYLARI</span> <i class="fa fa-chevron-right"></i></span>
+ </a>
+ </div>
+ </div>
+ <div class="col-12 col-md-6 col-lg-4">
+ <div class="item favorite-item clearfix" id="365438">
+ <div class="img">
+ <a href="/ikinci-el-detay/fiat-egea-cross-1.4-fire-limited-trct-gsr-365438" class="vhcItem">
+ <div class="hToolTip">
+ <ul>
+ <li>6 YAŞ/150.000 KM</li>
+ <li>156 NOKTA KONTROLÜ</li>
+ <li>12 AY/20.000 KM GARANTİ</li>
+ <li>12 AY YOL YARDIM</li>
+ <li>ÖZEL FİNANSMAN</li>
+ </ul>
+ </div>
+ </a>
+ <div class="ikonist">
+ <div class="btn-compare me-2" id="365438"><i class="fa fa-exchange"></i></div>
+ <div class="add-favorites "><i class="fa fa-heart-o"></i></div>
+ </div>
+ </div>
+ <div class="caption">
+ <a href="/ikinci-el-detay/fiat-egea-cross-1.4-fire-limited-trct-gsr-365438" class="wrp btnItemWrp" tabindex="0">
+ <span class="vehicleTitle">Fiat Egea Cross Crossover</span>
+ <span class="vehicleVersion">1.4 Fire Limited TRCT&#x2B; GSR</span>
+ </a>
+ <ul class="info first">
+ <li><span class="icon year"></span>2025</li>
+ <li><span class="icon km"></span>17.366 KM</li>
+ <li><span class="icon fuel"></span>Benzin</li>
+ <li><span class="icon gear"></span>Manuel</li>
+ </ul>
+ </div>
+ <a href="/ikinci-el-detay/fiat-egea-cross-1.4-fire-limited-trct-gsr-365438" class="detay-item arac-detay">
+ <span class="vehiclePrice"><i class="\&quot;tl\&quot;">₺</i> 1.310.000</span>
+ <span class="details-link d-flex"><span>ARAÇ DETAYLARI</span> <i class="fa fa-chevron-right"></i></span>
+ </a>
+ </div>
+ </div>
+ <div class="col-12 col-md-6 col-lg-4">
+ <div class="item favorite-item clearfix" id="362526">
+ <div class="img">
+ <a href="/ikinci-el-detay/hyundai-i20-active-1.4-mpi-elite-otomatik-362526" class="vhcItem">
+ <div class="hToolTip">
+ <ul>
+ <li>6 YAŞ/150.000 KM</li>
+ <li>156 NOKTA KONTROLÜ</li>
+ <li>12 AY/20.000 KM GARANTİ</li>
+ <li>12 AY YOL YARDIM</li>
+ <li>ÖZEL FİNANSMAN</li>
+ </ul>
+ </div>
+ </a>
+ <div class="ikonist">
+ <div class="btn-compare me-2" id="362526"><i class="fa fa-exchange"></i></div>
+ <div class="add-favorites "><i class="fa fa-heart-o"></i></div>
+ </div>
+ </div>
+ <div class="caption">
+ <a href="/ikinci-el-detay/hyundai-i20-active-1.4-mpi-elite-otomatik-362526" class="wrp btnItemWrp" tabindex="0">
+ <span class="vehicleTitle">Hyundai i20 Active Hatchback/5</span>
+ <span class="vehicleVersion">1.4 MPI Elite Otomatik</span>
+ </a>
+ <ul class="info first">
+ <li><span class="icon year"></span>2017</li>
+ <li><span class="icon km"></span>114.790 KM</li>
+ <li><span class="icon fuel"></span>Benzin &#x2B; LPG</li>
+ <li><span class="icon gear"></span>Otomatik</li>
+ </ul>
+ </div>
+ <a href="/ikinci-el-detay/hyundai-i20-active-1.4-mpi-elite-otomatik-362526" class="detay-item arac-detay">
+ <span class="vehiclePrice"><i class="\&quot;tl\&quot;">₺</i> 1.120.000</span>
+ <span class="details-link d-flex"><span>ARAÇ DETAYLARI</span> <i class="fa fa-chevron-right"></i></span>
+ </a>
+ </div>
+ </div>
+ <div class="col-12 col-md-6 col-lg-4">
+ <div class="item favorite-item clearfix" id="362302">
+ <div class="img">
+ <a href="/ikinci-el-detay/audi-a3-sedan-35-tfsi-advanced-s-tronic-362302" class="vhcItem">
+ <div class="hToolTip">
+ <ul>
+ <li>6 YAŞ/150.000 KM</li>
+ <li>156 NOKTA KONTROLÜ</li>
+ <li>12 AY/20.000 KM GARANTİ</li>
+ <li>12 AY YOL YARDIM</li>
+ <li>ÖZEL FİNANSMAN</li>
+ </ul>
+ </div>
+ </a>
+ <div class="ikonist">
+ <div class="btn-compare me-2" id="362302"><i class="fa fa-exchange"></i></div>
+ <div class="add-favorites "><i class="fa fa-heart-o"></i></div>
+ </div>
+ </div>
+ <div class="caption">
+ <a href="/ikinci-el-detay/audi-a3-sedan-35-tfsi-advanced-s-tronic-362302" class="wrp btnItemWrp" tabindex="0">
+ <span class="vehicleTitle">Audi A3 Sedan</span>
+ <span class="vehicleVersion">Sedan 35 TFSI Advanced S-Tronic</span>
+ </a>
+ <ul class="info first">
+ <li><span class="icon year"></span>2021</li>
+ <li><span class="icon km"></span>160.725 KM</li>
+ <li><span class="icon fuel"></span>Benzin</li>
+ <li><span class="icon gear"></span>Otomatik</li>
+ </ul>
+ </div>
+ <a href="/ikinci-el-detay/audi-a3-sedan-35-tfsi-advanced-s-tronic-362302" class="detay-item arac-detay">
+ <span class="vehiclePrice"><i class="\&quot;tl\&quot;">₺</i> 1.870.000</span>
+ <span class="details-link d-flex"><span>ARAÇ DETAYLARI</span> <i class="fa fa-chevron-right"></i></span>
+ </a>
+ </div>
+ </div>
+ <div class="col-12 col-md-6 col-lg-4">
+ <div class="item favorite-item clearfix" id="353060">
+ <div class="img">
+ <a href="/ikinci-el-detay/dacia-duster-1.5-bluedci-essential-4x4-353060" class="vhcItem">
+ <div class="hToolTip">
+ <ul>
+ <li>6 YAŞ/150.000 KM</li>
+ <li>156 NOKTA KONTROLÜ</li>
+ <li>12 AY/20.000 KM GARANTİ</li>
+ <li>12 AY YOL YARDIM</li>
+ <li>ÖZEL FİNANSMAN</li>
+ </ul>
+ </div>
+ </a>
+ <div class="ikonist">
+ <div class="btn-compare me-2" id="353060"><i class="fa fa-exchange"></i></div>
+ <div class="add-favorites "><i class="fa fa-heart-o"></i></div>
+ </div>
+ </div>
+ <div class="caption">
+ <a href="/ikinci-el-detay/dacia-duster-1.5-bluedci-essential-4x4-353060" class="wrp btnItemWrp" tabindex="0">
+ <span class="vehicleTitle">Dacia Duster SUV</span>
+ <span class="vehicleVersion">1.5 BlueDCI Essential 4x4</span>
+ </a>
+ <ul class="info first">
+ <li><span class="icon year"></span>2024</li>
+ <li><span class="icon km"></span>162.509 KM</li>
+ <li><span class="icon fuel"></span>Dizel</li>
+ <li><span class="icon gear"></span>Manuel</li>
+ </ul>
+ </div>
+ <a href="/ikinci-el-detay/dacia-duster-1.5-bluedci-essential-4x4-353060" class="detay-item arac-detay">
+ <span class="vehiclePrice"><i class="\&quot;tl\&quot;">₺</i> 1.300.000</span>
+ <span class="details-link d-flex"><span>ARAÇ DETAYLARI</span> <i class="fa fa-chevron-right"></i></span>
+ </a>
+ </div>
+ </div>
+ <div class="col-12 col-md-6 col-lg-4">
+ <div class="item favorite-item clearfix" id="363592">
+ <div class="img">
+ <a href="/ikinci-el-detay/dacia-duster-suv-1.3-tce-extreme-edc-363592" class="vhcItem">
+ <div class="hToolTip">
+ <ul>
+ <li>6 YAŞ/150.000 KM</li>
+ <li>156 NOKTA KONTROLÜ</li>
+ <li>12 AY/20.000 KM GARANTİ</li>
+ <li>12 AY YOL YARDIM</li>
+ <li>ÖZEL FİNANSMAN</li>
+ </ul>
+ </div>
+ </a>
+ <div class="ikonist">
+ <div class="btn-compare me-2" id="363592"><i class="fa fa-exchange"></i></div>
+ <div class="add-favorites "><i class="fa fa-heart-o"></i></div>
+ </div>
+ </div>
+ <div class="caption">
+ <a href="/ikinci-el-detay/dacia-duster-suv-1.3-tce-extreme-edc-363592" class="wrp btnItemWrp" tabindex="0">
+ <span class="vehicleTitle">Dacia Duster SUV</span>
+ <span class="vehicleVersion">SUV 1.3 Tce Extreme EDC</span>
+ </a>
+ <ul class="info first">
+ <li><span class="icon year"></span>2023</li>
+ <li><span class="icon km"></span>73.800 KM</li>
+ <li><span class="icon fuel"></span>Benzin</li>
+ <li><span class="icon gear"></span>Otomatik</li>
+ </ul>
+ </div>
+ <a href="/ikinci-el-detay/dacia-duster-suv-1.3-tce-extreme-edc-363592" class="detay-item arac-detay">
+ <span class="vehiclePrice"><i class="\&quot;tl\&quot;">₺</i> 1.480.000</span>
+ <span class="details-link d-flex"><span>ARAÇ DETAYLARI</span> <i class="fa fa-chevron-right"></i></span>
+ </a>
+ </div>
+ </div>
+ </div>
+ <div class="row">
+ <div class="col-md-12">
+ <nav class="text-center">
+ <ul class="pagination">
+ <li class="active"><a href="/ikinci-el/?page=1">1</a></li>
+ </ul>
+ </nav>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+</section>
+ <a href="javascript:;" class="back-to-top"></a>
+ <div class="footer_serit">
+ <div class="container">
+ <div class="row">
+ <div class="col-md-12 col-xs-12">
+ <ul>
+ <li>
+ <a href="/ikinci-el/istanbul">&#x130;stanbul ilindeki araçlar</a>
+ </li>
+ <li>
+ <a href="/ikinci-el/kocaeli">Kocaeli ilindeki araçlar</a>
+ </li>
+ <li>
+ <a href="/ikinci-el/konya">Konya ilindeki araçlar</a>
+ </li>
+ <li>
+ <a href="/ikinci-el/samsun">Samsun ilindeki araçlar</a>
+ </li>
+ <li>
+ <a href="/ikinci-el/sanliurfa">&#x15E;anl&#x131;urfa ilindeki araçlar</a>
+ </li>
+ <li>
+ <a href="#" data-value="500000" class="filter_price">500.000 TL altındaki araçlar</a>
+ </li>
+ <li>
+ <a href="#" data-value="700000" class="filter_price">700.000 TL altındaki araçlar</a>
+ </li>
+ <li>
+ <a href="#" data-value="1000000" class="filter_price">1.000.000 TL altındaki araçlar</a>
+ </li>
+ <li>
+ <a href="#" data-value="2000000" class="filter_price">2.000.000 TL altındaki araçlar</a>
+ </li>
+ </ul>
+ </div>
+ </div>
+ </div>
+ </div>
+ <footer>
+ <div class="container">
+ <div class="row">
+ <div class="col-md-3 col-xs-6">
+ <h4>NISSAN'I KEŞFET</h4>
+ <ul>
+ <li>
+ <a href="https://www.nissan.com.tr/nissan-deneyimi/nissan-haberleri.html" target="_blank">Haberler</a>
+ </li>
+ <li>
+ <a href="https://www.nissan.com.tr/nissan-deneyimi/nissan-etkinlikler.html" target="_blank">Etkinlikler</a>
+ </li>
+ <li>
+ <a href="https://www.nissan.com.tr/yetkili-satici-bul.html" target="_blank">Yetkili Satıcı ve Servis Bul</a>
+ </li>
+ <li>
+ <a href="https://www.nissan.com.tr/servis-randevusu.html" target="_blank">Servis Randevusu</a>
+ </li>
+ <li>
+ <a href="https://www.nissan.com.tr/nissan-ik.html" target="_blank">Nissan'da Kariyer</a>
+ </li>
+ <li>
+ <a href="https://www.belgemodul.com/sirket/141" target="_blank">Bilgi Toplumu Hizmetleri</a>
+ </li>
+ <li>
+ <a href="https://www.nissan.com.tr/omrunu-tamamlamis-araclar.html" target="_blank">Ömrünü Tamamlamış Araçlar</a>
+ </li>
+ </ul>
+ </div>
+ <div class="col-md-3 col-xs-6">
+ <h4>NISSAN SAHİBİ OL</h4>
+ <ul>
+ <li>
+ <a href="https://www.nissan.com.tr/nissan-arac-modelleri.html" target="_blank">Modeller</a>
+ </li>
+ <li>
+ <a href="https://www.nissan.com.tr/nissan-arac-kampanyalari.html" target="_blank">Kampanyalar</a>
+ </li>
+ <li>
+ <a href="https://www.nissan.com.tr/modeller/brosurler.html" target="_blank">Broşür İndir</a>
+ </li>
+ <li>
+ <a href="https://www.nissan.com.tr/test-surusu.html" target="_blank">Test Sürüşü</a>
+ </li>
+ <li>
+ <a href="https://www.nissan.com.tr/sifir-arac-al-online.html" target="_blank">Online Araç Al</a>
+ </li>
+ <li>
+ <a href="https://www.nissan.com.tr/fiyat-listesi.html" target="_blank">Fiyat Listesi</a>
+ </li>
+ <li>
+ <a href="https://sanalshowroom.nissan.com.tr/" target="_blank">Sanal Showroom</a>
+ </li>
+ </ul>
+ </div>
+ <div class="col-md-3 col-xs-6">
+ <h4>MÜŞTERİ HİZMETLERİ</h4>
+ <ul>
+ <li>
+ <a href="https://www.nissan.com.tr/nissan-sahipleri.html" target="_blank">Satış Sonrası Hizmetler</a>
+ </li>
+ <li>
+ <a href="https://www.nissan.com.tr/services/bize-ulasin.html" target="_blank">Bize Ulaşın</a>
+ </li>
+ <li>
+ <a href="https://www.nissan.com.tr/services/sizi-arayalim.html" target="_blank">Sizi Arayalım</a>
+ </li>
+ <li>
+ <a href="https://www.nissan.com.tr/sizi-goruntulu-arayalim.html" target="_blank">Sizi Görüntülü Arayalım</a>
+ </li>
+ <li>
+ <a href="https://www.nissan.com.tr/nissan-gulumseme-hatti.html" target="_blank">Gülümseme Hattı 0555 000 11 22</a>
+ </li>
+ <li>
+ <a href="https://www.nissan.com.tr/bayi-servis-basvuru.html" target="_blank">Yetkili Satıcı ve Yetkili Servis Başvuru Formu</a>
+ </li>
+ <li>
+ <a href="https://gericagirma.nissan.com.tr/" target="_blank">Ürün Güncelleme Kampanyası Sorgulama</a>
+ </li>
+ </ul>
+ </div>
+ <div class="col-md-3 col-xs-6">
+ <h4>SOSYAL MEDYADA NISSAN</h4>
+ <div class="social">
+ <a href="https://www.facebook.com/nissanturkiye" target="_blank"><i class="fa fa-facebook"></i></a>
+ <a href="https://www.instagram.com/nissanturkiye/"><i class="fa fa-instagram" target="_blank"></i></a>
+ <a href="https://www.youtube.com/user/nissanturkiye"><i class="fa fa-youtube" target="_blank"></i></a>
+ <a href="https://twitter.com/nissanturkiye"><i class="fa fa-twitter" target="_blank"></i></a>
+ </div>
+ </div>
+ </div>
+ </div>
+ <nav class="footer-nav">
+ <div class="container">
+ <div class="row">
+ <div class="col-md-12">
+ <ul class="footer-options">
+ <li><a href="http://www.nissan-global.com" title="">Nissan Global</a></li>
+ <li><a href="https://www.nissan.com.tr/yasal-uyari.html" title="">Yasal Uyarı</a></li>
+ </ul>
+ <div class="footer-legal">
+ <ul>
+ <li><a href="/kvk-politikasi" title="">Kişisel Veriler</a></li>
+ <li><a href="https://www.nissan.com.tr/sosyal-medya-aydinlatma-metni.html" title="">Sosyal Medya Aydınlatma Metni</a></li>
+ <li><a href="https://www.nissan.com.tr/chatbot-aydinlatma-metni.html" title="">Chatbot Aydınlatma Metni</a></li>
+ </ul>
+ <p class="footer-copyright">© NISSAN 2021</p>
+ </div>
+ </div>
+ </div>
+ <div class="footer-info grid-row">
+ <a class="footer-info-cta" href="https://www.nissan.com.tr/covid-19-hakkinda-bilgilendirme.html">COVID-19 Hakkında Bilgilendirme</a>
+ </div>
+ </div>
+ </nav>
+ </footer>
+ </body>
+</html>

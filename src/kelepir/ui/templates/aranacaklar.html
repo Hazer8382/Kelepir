@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "_macros.html" import verdict_badge, user_mark, ai_badge, summary, city, tags, thumb, mark_buttons with context %}
+{% block title %}Aranacaklar{% endblock %}
+{% block content %}
+<h1>Aranacaklar</h1>
+<p class="muted small">Son 14 günün ⭐ FIRSAT, ✅ ALINIR, 📞 ARA ve ⚠️ RİSKLİ AMA UCUZ kararları (⏳ inceleniyor olanlar ve elenenler hariç; "Benim kararım: Alınır / Ara" dediklerin dahil). Pazarlık her zaman yapılır: 🤝 teklifle başla. {% if show_all %}<a href="/aranacaklar">Arama listesinden çıkarılanları gizle</a>{% else %}<a href="/aranacaklar?tumu=1">Arama listesinden çıkarılanları da göster</a>{% endif %}</p>
+{% if cards %}
+<div class="table-wrap">
+<table class="list cards">
+  <thead><tr><th class="col-thumb"><span class="sr-only">Fotoğraf</span></th><th>Karar</th><th>Araç</th><th class="num">Fiyat</th><th>Şehir</th><th>İlk soru</th><th>Durum</th></tr></thead>
+  <tbody>
+  {% for card in cards %}
+  <tr>
+    <td class="col-thumb">{{ thumb(card) }}</td>
+    <td class="nolabel col-verdict">{{ verdict_badge(card) }}{{ user_mark(card) }}<div class="ai-line">{{ ai_badge(card) }}</div></td>
+    <td class="nolabel col-car"><a class="car" href="/ilan/{{ card.listing_id }}">{{ card.listing.car_label }}</a>{{ tags(card) }}{{ summary(card) }}{{ mark_buttons(card, '/aranacaklar' ~ ('?tumu=1' if show_all else '')) }}</td>
+    <td class="num price" data-label="Fiyat">{{ card.current_price|tl }}</td>
+    <td data-label="Şehir">{{ city(card) }}</td>
+    <td class="small" data-label="İlk soru">{{ card.verdict.questions[0] if card.verdict and card.verdict.questions else '—' }}</td>
+    <td class="nolabel">
+      <form method="post" action="/ilan/{{ card.listing_id }}/arama" class="inline">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="hidden" name="geri" value="/aranacaklar{{ '?tumu=1' if show_all else '' }}">
+        <select name="durum" aria-label="Arama durumu">
+          {% for value, label in CALL_STATUSES %}<option value="{{ value }}"{% if (card.call_status.value if card.call_status else 'aranmadi') == value %} selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+        <button type="submit">Kaydet</button>
+      </form>
+      {% if card.call_note %}<div class="muted small">{{ card.call_note }}</div>{% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="empty">Aranacak ilan yok.</p>
+{% endif %}
+{% endblock %}

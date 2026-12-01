@@ -1,0 +1,92 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "027"
+title: "Clio 5 1.3 TCe EDC Touch 2020: tavan boyalı + sol A/B direk işlemli + sol ön kapı değişen"
+why: "Yapısal kurallar: tavan boyası R, A/B direk işlemi R, kapı değişimi direk işlemiyle birlikte R → ALINMAZ."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-renault-clio-1.3-tce-touch-edc-1300000027/detay"
+  listing_title: "CLIO 1.3 TCE EDC TOUCH 2020 FIRSAT"
+  listing_date: "2026-11-26"
+  make: Renault
+  model: Clio
+  version: "1.3 TCe EDC Touch"
+  model_year: 2020
+  km: 112000
+  price_tl: 965000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: "Hatchback/5"
+  color: Mavi
+  engine_power: "130 hp"
+  warranty: "Yok"
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Meram
+  description: |
+    Clio 5 1.3 TCe EDC Touch, şehir içi kullanıldı. Sol taraftan hafif temas oldu, sol ön kapı değişti,
+    sol arka kapıda lokal boya var. Tavan dolu için boyandı. Motor şanzıman sıfır ayarında.
+    Ekspertiz raporu fotoğraflarda, fiyat buna göre ayarlandı 👍
+  damage:
+    default: orijinal
+    parts:
+      - {part: roof, status: boyali}
+      - {part: front_left_door, status: degisen}
+      - {part: rear_left_door, status: lokal_boyali}
+    tramer_text: "48.300 TL (2024)"
+    heavy_damage_text: "Hayır"
+  ekspertiz:
+    firm: "Örnek Ekspertiz Hizmetleri (sentetik)"
+    report_no: "SNT-2611-027"
+    date: "2026-11-22"
+    default_status: orijinal
+    structural_ok: true
+    parts:
+      - {part: roof, status: boyali}
+      - {part: front_left_door, status: degisen}
+      - {part: rear_left_door, status: lokal_boyali}
+      - {part: a_pillar_left, status: boyali}
+      - {part: b_pillar_left, status: duzeltme}
+    microns: {hood: 105, roof: 285, trunk_lid: 112, front_left_fender: 118, front_right_fender: 112, front_left_door: 132, front_right_door: 109, rear_left_door: 240, rear_right_door: 115, rear_left_fender: 121, rear_right_fender: 108, a_pillar_left: 340, b_pillar_left: 410}
+    tramer_records:
+      - {amount_tl: 48300, year: 2024, note: "sol ön kapı, sol arka kapı"}
+    bolt_on_only: false
+    obd: []
+    tyres_mm: {on_sol: 4.1, on_sag: 4.3, arka_sol: 5.0, arka_sag: 5.2}
+    comment: "Sol A direğinde boya/macun, sol B direğinde düzeltme ve boya tespit edildi. Tavan komple boyalı."
+market:
+  p50_tl: 808000
+  p25_tl: 762000
+  p75_tl: 858000
+  p50_clean_tl: 1100000
+  n: 12
+  confidence: medium
+  k_tl: 1114173
+  app_prior_tl: 808000
+  source: "TSB 202611R3 CLIO TOUCH 1.3 TCE EDC 130 2020 = 1.114.173 (122-1232); kasko_ratio_prior clio5_hb.tce13_edc 1,005 @ 100 bin km (30.11.2026 kullanıcı kalibrasyonu, önceki 1,04)"
+  calc: "U23 (30.11.2026): piyasa = uygulamanın önseli (estimate_fair_value, emsalsiz): temiz K × 1,005, 112 bin km → 1.100.000; hasar −%26,5 (tavan −%20, değişen kapı −%3,5, A direk boyalı −%1,5, B direk düzeltme −%1,5; sol arka kapı lokal boyası U17 ile düşülmez) → 808.000"
+artifacts:
+  ekspertiz_pdf: scanned
+  ilan_png: true
+expect:
+  stops_at: null
+  category: ALINMAZ
+  rule_row: 1
+  delivery: silent
+  hidden: true
+  auto_card: none
+  must_include_reasons:
+    - {severity: R, part: roof, text_any: ["tavan"]}
+    - {severity: R, part: a_pillar_left, text_any: ["a direği"]}
+    - {severity: R, part: b_pillar_left, text_any: ["b direği", "orta direk"]}
+    - {severity: R, code_any: ["desen_door_with_pillar*"], text_any: ["kapı"]}
+  must_not_trigger: []
+  reject_reasons: []
+  call_questions_expected: false
+  notes: >-
+    Tablo: tavan her boya/değişim R; A/B direk her işlem R; kapı + B direk/marşpiyel işlemi R
+    (kapı değişimi tek başına sorun değil). Birden çok R → satır 1 ❌ ALINMAZ (r kullanılmaz). Taranmış
+    PDF'te metin katmanı yok: spec §7'ye göre EXTRACT'tan geçen tek belge budur. structural_ok: listelenmeyen
+    yapısal parçalar orijinal (A/B direk raporda işlemli olarak listeli). U23 (30.11.2026): 1.0 motor F1'de
+    elendiği için araç Clio 5 1.3 TCe EDC Touch 2020 yapıldı (eski: 1.0 TCe Joy X-Tronic 2021); beklenti aynı
+    (tavan, A/B direk ve kapı + direk kuralları kapsamı korunuyor).

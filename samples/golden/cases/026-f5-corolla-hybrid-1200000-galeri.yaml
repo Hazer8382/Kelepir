@@ -1,0 +1,73 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "026"
+title: "Aynı Corolla 1.8 Hybrid Dream 2022, 1.200.000 TL, galeriden"
+why: "025'in galeri versiyonu: galeri pazarlık payı %3–5 → P(≤ 1,15 M) ≈ 0,4 → 📞 'pazarlıkla bütçeye girebilir'. Ayrıca 'ekspertiz', 'Bireysel', 'Selçuklu', 'kredi imkanı' tuzakları."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-toyota-galeriden-corolla-1.8-hybrid-dream-1300000026/detay"
+  listing_title: "GALERİDEN 2022 COROLLA 1.8 HYBRID DREAM 60.000 KM ✅"
+  make: Toyota
+  model: Corolla
+  version: "1.8 Hybrid Dream"
+  model_year: 2022
+  km: 60000
+  price_tl: 1200000
+  fuel: Hibrit
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Gri
+  seller_type: gallery
+  seller_text: Galeriden
+  city: Konya
+  district: Selçuklu
+  description: |
+    Bireysel kullanımdan alınmıştır, ekspertiz raporu mevcuttur ✅ Hatasız boyasız.
+    2024'te arka tampon için 14.500 TL tramer var. Kredi imkanı mevcuttur, takas olur.
+    Aracımız Selçuklu'daki galerimizdedir, hafta içi 09:00-19:00 arası görülebilir.
+  damage:
+    default: orijinal
+    tramer_text: "14.500 TL (2024)"
+    heavy_damage_text: "Hayır"
+  ekspertiz:
+    firm: "Örnek Galeri Ekspertizi (sentetik)"
+    report_no: "SNT-2611-026"
+    date: "2026-11-20"
+    default_status: orijinal
+    structural_ok: true
+    microns: {hood: 96, roof: 90, trunk_lid: 99, front_left_fender: 95, front_right_fender: 102, front_left_door: 97, front_right_door: 94, rear_left_door: 100, rear_right_door: 98, rear_left_fender: 103, rear_right_fender: 97}
+    tramer_records:
+      - {amount_tl: 14500, year: 2024, note: "arka tampon"}
+    bolt_on_only: true
+    obd: []
+market:
+  p50_tl: 1520000
+  p25_tl: 1445000
+  p75_tl: 1595000
+  dealer_p50_tl: 1520000
+  n: 14
+  confidence: medium
+  k_tl: 1721407
+  source: "025 ile aynı piyasa varsayımı (bayi düzeyi)"
+  calc: "galeri: satıcı farkı 0 → p50 = bayi 1.520.000; hasar yok"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINIR
+  ai_pending: true
+  rule_row: 6
+  delivery: silent
+  hidden: false
+  price_band: firsat
+  firsat: false
+  favourite: true
+  budget_tl: 1200000
+  must_include_reasons: []
+  must_not_trigger:
+    - {severity: R}
+    - {category: ALINMAZ}
+    - {keyword_group: heavy_damage}
+    - {keyword_group: flood_fire}
+  reject_reasons: []
+  call_questions_expected: false
+  normalized: {price_status: nakit, price_cash: 1200000, seller_type: gallery}
+  notes: 'r = 1.200.000/1.520.000 − 1 = −%21,1 eşiği geçer (extension_years okumasıyla −%15 de), kapı temiz. Galeri payı %3–5: gereken %4,17 → P = (5 − 4,17)/2 = 0,42 (düzgün dağılım; üçgen dağılımda 0,35) → 0,2–0,5 aralığı → satır 8 📞 ''pazarlıkla bütçeye girebilir''. Galeri olduğu için bildirim saatlik paket (satır 7–9 sesli kuralı: yalnız sahibinden). ''kredi imkanı'' fiyatı kredili yapmaz; ''ekspertiz'' ⊄ pert, ''Bireysel''/''Selçuklu'' ⊄ sel. Tramer 14.500 (2024) ×1,65 / 1,721 M = %1,4 → A. 2026-11-30 (U19): Corolla 1.8 Hybrid favori, bütçe tavanı 1.200.000 → 1.200.000 pazarlıksız da tavanda, P(son ≤ tavan) = 1 → satır 8 yerine satır 6; r = −%21,1 ≤ −%8 → ⭐ FIRSAT (ALINIR kategorisi). U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ALINIR (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

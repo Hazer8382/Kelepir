@@ -1,0 +1,18 @@
+# Build-context filter for deploy/install/linux/Dockerfile (BuildKit reads <Dockerfile>.dockerignore
+# next to the Dockerfile). The context is the repo root; only what the Dockerfile copies is let
+# through, so data/, .venv/, secrets and test fixtures never reach the build.
+*
+!requirements.txt
+!src
+!config
+!extension
+extension/tests
+extension/tools
+**/__pycache__
+**/*.pyc
+**/*.egg-info
+**/secrets.yaml
+**/profile.yaml
+**/*.db
+**/*.db-wal
+**/*.db-shm

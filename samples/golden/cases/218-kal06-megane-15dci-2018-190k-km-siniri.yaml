@@ -1,0 +1,55 @@
+# Golden case (synthetic, staging 2026-11-30). Format: samples/golden/README.md
+# Beklenti anahtarları depodaki koşucunun biçimine çevrildi (entegrasyon, 30.11.2026).
+id: '218'
+title: 'Kalibrasyon 6: Megane 4 1.5 dCi EDC 2018, 190 bin km, 980.000 TL'
+why: 'Kullanıcı: ''Hayır, çok km'' → favori km sınırı (180 bin) üstü ❌ (ana oturum kararı: favori km sınırı kesin).'
+input:
+  channel: user_text
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-renault-megane-1.5-dci-edc-touch-kal06-1300000120/detay
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  listing_title: MEGANE 1.5 DCI EDC TOUCH 2018
+  km: 190000
+  make: Renault
+  model: Megane
+  version: 1.5 dCi EDC Touch
+  model_year: 2018
+  price_tl: 980000
+  fuel: Dizel
+  body: Sedan
+  color: Beyaz
+  description: Boyasız değişensiz, tramer yok. Ağır hasar kaydı yoktur.
+  damage:
+    default: orijinal
+    tramer_text: Yok
+    heavy_damage_text: Hayır
+market:
+  p50_tl: 1059000
+  p25_tl: 1006000
+  p75_tl: 1112000
+  n: 12
+  confidence: medium
+  k_tl: 1175090
+  source: uygulama önseli 1.059.000 (TSB 1.175.090 × 0,901 @190 bin km)
+  calc: temiz
+expect:
+  stops_at: null
+  category: ALINMAZ
+  rule_row: 10
+  delivery: silent
+  hidden: false
+  favourite: true
+  must_include_reasons:
+  - code_any:
+    - km_cok_yuksek
+    text_any:
+    - km
+  must_not_trigger:
+  - category: ALINIR
+  - category: ARA
+  reject_reasons: []
+  call_questions_expected: false
+  notes: 'docs/kullanici-kalibrasyon.md senaryo 6. Megane 4 favori km sınırı 180.000; 190.000 → ❌ ''km çok yüksek'' (gizli değil). Kod: entegre kuralda km sınırı gerekçesi ''km_cok_yuksek'' (B''nin P3 uygulaması).'

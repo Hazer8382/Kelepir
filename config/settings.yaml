@@ -1,0 +1,268 @@
+# Kelepir Radar — ana ayarlar (varsayılanlar).
+# Panelden yapılan değişiklikler veritabanında (settings_override) tutulur ve bu dosyanın üzerine
+# uygulanır; bu dosya güncellemelerde değişmeden kalabilir. Şema: src/kelepir/config/settings.py
+# Eşikler "puan" (yüzde puanı) cinsindendir: -8 = adil değerin %8 altı.
+
+version: 1
+
+app:
+  timezone: Europe/Istanbul
+  base_city: null                # kurulum sihirbazı / profil seçer (null = uzaklık kuralı yok)
+  log_level: INFO
+
+paths:
+  data_dir: data                                         # KELEPIR_DATA_DIR ortam değişkeni önceliklidir
+  watch_dir: "%USERPROFILE%/Downloads/Kelepir/gelen"     # izlenen klasör (alt klasör = bir ilan)
+  processed_dir: "%USERPROFILE%/Downloads/Kelepir/islenen"
+
+price:                           # genel varsayılanlar; kurulum sihirbazı / profil (data/profile.yaml) kendi değerlerini yazar
+  band_min: 500000               # F2: nakit fiyat alt sınırı (TL)
+  band_max: 2000000              # F2: nakit fiyat üst sınırı (TL)
+  budget_after_negotiation: 2000000   # pazarlık sonrası tavan; bütçe yoksa bandın üst sınırı (profilde budget: null)
+  kdv_multiplier: 1.20           # "+KDV" fiyatlar x1.20
+  placeholder_prices: [1, 111111, 999999, 1111111, 1234567, 9999999, 12345678]
+
+thresholds:                      # r = nakit fiyat / adil değer (p50) - 1
+  detail:                        # ilan detayı biliniyor (spec 6.5)
+    P1: -8
+    P2: -10
+    P3: -15
+    P4: -15
+  row:                           # yalnız satır bilgisi (e-posta satırı, liste ekranı)
+    P1: -10
+    P2: -12
+    P3: -18
+    P4: -18
+  risky_cheap_pp: -22            # ⚠️ RİSKLİ AMA UCUZ: yalnız X kusuru ve temiz p50'ye göre r <= -22
+  low_confidence_pp: -12         # düşük fiyat güveni (n<8 / yalnız TSB) için 📞 "fiyat teyidi"
+  very_cheap_banner_pp: -25      # "çok ucuz — doğrula" uyarısı
+  p_budget_alinir: 0.5           # ✅ için P(son fiyat <= bütçe) alt sınırı
+  p_budget_ara_min: 0.2          # 📞 "pazarlıkla bütçeye girebilir" aralığı 0.2–0.5
+  loud_ara:                      # 📞 sesli bildirim koşulları
+    max_km: 300
+    seller_types: [private]
+    max_r_pp: -10
+    min_confidence: medium
+
+distance:                        # uzaklık eşiği sıkılaştırır: etkin eşik = eşik - puan
+  base_city: null                # profil seçer; null = uzaklık kuralı yok (puan eklenmez)
+  same_city_pp: 0
+  bands:
+    - {max_km: 300, pp: 2}
+    - {max_km: 600, pp: 4}
+  beyond_pp: 6
+  unknown_pp: 4                  # şehir bilinmiyorsa
+
+notifications:
+  quiet_hours: {start: "23:00", end: "08:00"}   # bu saatlerde yalnız ✅ ALINIR sesli gelir; diğerleri sessiz gelir, 📞 paketleri 07:45 özetine kalır
+  loud_budget_preset: normal     # az | normal | cok
+  loud_budget_presets: {az: 4, normal: 8, cok: 15}
+  alinmaz_group_per_hour: 3      # saatte 3'ten fazla ❌ gruplanır
+  bundle_interval_min: 60        # saatlik 📞 paketleri
+  morning_digest_time: "07:45"   # "Gece gelenler — ilk iş bunları ara"
+  evening_digest_time: "21:30"
+  windows_toast: false
+
+claude:
+  binary: auto                   # auto = en yeni VS Code eklentisindeki claude.exe; ya da tam yol
+  model: opus
+  model_overrides: {}            # örn. {extract: sonnet}
+  max_turns: 12
+  max_turns_extract: 8
+  timeouts_s: {extract: 180, analyze: 600, model_research: 600, test: 90}
+  caps:
+    phase: development           # U24 (30.11.2026 akşam): AI her ilana karar verir → otomatik günde 150 (iki fazda)
+    auto_daily_development: 150  # ~100 yeni ilan + birikmiş kuyruk; kalan ertesi gün devam eder
+    auto_daily_production: 150
+    user_hourly: 20              # kullanıcı şeridi sınırlanır ama tavanı yoktur
+  max_concurrent: 2              # otomatik şerit (A) en fazla max_concurrent-1 süreç kullanır
+  usage_limit_probe_min: 30
+  tools_extract: [Read]
+  tools_analyze: [Read, WebSearch, WebFetch]
+  blocked_web_domains: [sahibinden.com, arabam.com]   # shbdn.com ve alt alan adları da kodda yasak
+  webfetch_allow:                # WebFetch YALNIZ bu sitelere (www. kendiliğinden eklenir); diğerleri reddedilir
+    # models.yaml'daki markaların Türkiye siteleri: donanım, broşür, geri çağırma duyuruları
+    - toyota.com.tr
+    - renault.com.tr
+    - dacia.com.tr
+    - fiat.com.tr
+    - honda.com.tr
+    - hyundai.com
+    - kia.com
+    - vw.com.tr
+    - skoda.com.tr
+    - seat.com.tr
+    - suzuki.com.tr
+    - nissan.com.tr
+    - peugeot.com.tr
+    - citroen.com.tr
+    - opel.com.tr
+    - ford.com.tr
+    - tsb.org.tr                 # kasko değer listesi
+    - sikayetvar.com             # kronik şikâyetler
+    - donanimhaber.com           # kullanıcı forumu
+    - tr.wikipedia.org           # nesil / motor bilgisi
+    - en.wikipedia.org
+  research_cache_ttl_days: 7
+  max_images_per_call: 12
+  api_fallback_enabled: false    # yalnız kullanıcının açık onayıyla
+
+telegram:
+  enabled: false                 # token ve chat_id: data/secrets.yaml
+  minimal: true                  # sade mod (U14): Telegram'a yalnız gerçek fırsat kartları + kritik uyarılar; özet, paket, yedek, "düzeldi" ve durum mesajı yok
+  poll_timeout_s: 25
+  caption_max: 900
+  text_max: 4096
+  firsat:                        # sade modda otomatik 📞 ARA kartının koşulları (30.11 öğleden sonra kuralı): ⭐ FIRSAT / ✅ ALINIR (sesli) ve ⚠️ RİSKLİ AMA UCUZ (sessiz) her zaman gelir; ⏳ İnceleniyor ve elenenler hiç gelmez; olur ihtimali 🟢 olan favori 📞 de gelir; kendi gönderdiğin ilanın kartı her zaman gelir
+    tiers: [P1, P2]              # 📞 yalnız bu öncelikteki modeller (P3/P4 hiç kart olmaz)
+    min_discount_pct: 3          # 📞 için nakit fiyat piyasanın en az %3 altında (r <= -0,03)
+    min_confidence: low          # ek koşul yok (düşük = kapalı); "orta" seçilirse düşük güvenli fiyatın 📞 kartı gelmez
+    min_budget_p: 0              # ek koşul yok (0 = kapalı); 0,5 gibi bir değer bütçeye girme olasılığını da şart koşar
+
+sources:
+  # U27 (30.11.2026 akşam): yalnız sahibinden + arabam (Gözcü) kaldı; Renew ve Otoshops da kapalı (sunucudaki
+  # verileri silindi). Okuyucuların kodu duruyor; yeniden açmak için enabled: true.
+  renew:
+    enabled: false               # U27: kapalı
+    sitemap_url: https://renewturkiye.com/sitemap.xml
+    interval_min: 120
+    max_details_per_run: 20
+    # first_run_max_details: 400  # ilk tarama (mevcut stok) bitene kadar tarama başına detay sayfası; 0 = normal bütçe
+    delay_s: 2.5
+    baseline_first_run: true     # ilk tarama = mevcut stok: sessizce değerlendirilir, bildirim yok, AI yok
+  # U22 (30.11.2026): Toyota, Otokoç, Ford 2.El, Intercity ve Nissan kapalı; U27 ile Renew ve Otoshops da
+  # kapandı (okuyucuların kodu duruyor; yeniden açmak için enabled: true).
+  toyota:
+    enabled: false
+    sitemap_url: https://www.toyota.com.tr/sitemap-cars.xml
+    interval_min: 240
+    max_details_per_run: 20
+    delay_s: 2.5
+    baseline_first_run: true
+  otokoc:
+    enabled: false               # U22: kapalı
+    sitemap_url: https://www.otokocikinciel.com/sitemap/adverts.xml
+    interval_min: 120
+    max_details_per_run: 20
+    delay_s: 2.5
+    baseline_first_run: true
+  # 29.11.2026 eklenenler (docs/research/more_sources.json). Bot engeli görülürse kaynak 24 saat durur.
+  ford2el:                       # Ford 2.El: site haritası farkı; ticari kasa / elektrikli / eski yıl atlanır
+    enabled: false               # U22: kapalı
+    sitemap_url: https://www.fordikinciel.com/sitemap.xml
+    interval_min: 240            # araştırmadaki nezaket bütçesi: 4 saatte bir
+    max_details_per_run: 20
+    delay_s: 2.5
+    baseline_first_run: true
+  otoshops:                      # Otoshops (ALJ): site haritası farkı; soru işaretli adres asla istenmez
+    enabled: false               # U27: kapalı
+    sitemap_url: https://www.otoshops.com/sitemap-araclar.xml
+    interval_min: 240            # 4 saatte bir (site haritası yavaş ve büyük)
+    max_details_per_run: 20
+    delay_s: 2.5
+    baseline_first_run: true
+  intercity:                     # Intercity 2.El: JSON arama (fiyat bandı price.band_min/max'tan)
+    enabled: false               # U22: kapalı
+    sitemap_url: https://intercity2.com/api/search/
+    interval_min: 180            # 3 saatte bir
+    max_details_per_run: 10
+    delay_s: 3
+    baseline_first_run: true
+  nissan_nic:                    # Nissan İkinci El (bayi liste sayfası): tek liste sayfası, çerezsiz
+    enabled: false               # U22: kapalı
+    sitemap_url: https://ikinciel.nissan.com.tr/ikinci-el/konya
+    interval_min: 240
+    max_details_per_run: 10
+    delay_s: 3
+    baseline_first_run: true
+  plan2:                         # 2plan (BELKİ): okuyucu henüz yok, kapalı
+    enabled: false
+    sitemap_url: https://www.2plan.com.tr/sitemap.xml
+    interval_min: 1440
+  suvmarket:                     # SUV Market (BELKİ): okuyucu henüz yok, kapalı
+    enabled: false
+    sitemap_url: https://www.suvmarket.com/sitemap.xml
+    interval_min: 1440
+  ayvens:                        # Ayvens İkinci El (BELKİ): okuyucu henüz yok, kapalı
+    enabled: false
+    sitemap_url: https://usedcars.ayvens.com/tr-tr/sitemap_0.xml
+    interval_min: 1440
+  imap:
+    enabled: false               # Gmail + uygulama şifresi gerekir (data/secrets.yaml)
+    host: imap.gmail.com
+    port: 993
+    folder: INBOX
+    idle_reissue_min: 22
+    poll_fallback_min: 5
+    silence_alert_h: 36
+  watch_folder:
+    enabled: true
+    group_window_s: 90           # 90 sn içinde gelen dosyalar = tek ilan
+    poll_interval_s: 5
+  tsb:
+    enabled: true
+    base_url: https://www.tsb.org.tr
+    check_interval_h: 168
+    stale_alert_days: 45
+
+http:
+  user_agent: "KelepirRadar/1.1 (kisisel kullanim)"
+  timeout_s: 20
+  min_interval_s: 2.5            # aynı sunucuya iki istek arası en az süre
+  extra_denylist: []             # sahibinden.com ve arabam.com her zaman yasaktır (kodda sabit)
+  corporate_domains: [renewturkiye.com, toyota.com.tr, otokocikinciel.com, fordikinciel.com, otoshops.com,
+                      intercity2.com, ikinciel.nissan.com.tr]
+  proxy: null                    # sunucuda kurumsal proxy gerekirse, örn. http://proxy:8080
+  ca_bundle: null                # kurumsal CA sertifika dosyası (TLS denetimi varsa)
+
+valuation:
+  km_knots: [50000, 100000, 150000, 200000]
+  min_sigma: 0.05
+  min_comps: 8                   # n < 8 => düşük güven
+  learned_damage_min_rows: 30
+  comps_window_days: 45
+  negotiation:                   # beklenen pazarlık payı (yüzde)
+    corporate_fixed: {low_pct: 0, high_pct: 2, floor_pct: 0}
+    gallery: {low_pct: 3, high_pct: 5, floor_pct: 1}
+    private: {low_pct: 5, high_pct: 8, floor_pct: 2}
+    unknown: {low_pct: 3, high_pct: 6, floor_pct: 1}
+
+costs:                           # tahmini alım masrafları (TL), Aralık 2026
+  noter_tl: [4000, 4500]
+  noter_increase_2027_pct: 28    # 1 Ocak 2027 tarifesi (tahmini)
+  gos_tl: 244
+  ekspertiz_tl: [10000, 12000]
+  sbm_query_tl: 660              # TRAMER360
+  traffic_insurance_tl: [9000, 38000]
+  kasko_tl: 13000
+  mtv_annual_tl: [12800, 15400]
+  travel_tl_per_km: 3.5
+
+ui:
+  host: 127.0.0.1                # panel yalnız bu bilgisayardan açılır (spec 0.5)
+  port: 8765
+  allow_remote: false            # true: telefondan (Tailscale) erişim; panel parolası (Ayarlar → Uzaktan erişim, en az 16 karakter) şart, her cihaz bir kez giriş yapar
+  allowed_hosts: []              # uzaktan erişimde kabul edilen ek adlar (örn. kelepir-pc ya da kelepir-pc.xxx.ts.net); boşsa yalnız dinlenen adres
+  session_days: 30               # uzaktan girişte oturum çerezinin geçerlilik süresi (gün)
+  max_upload_mb: 40              # yüklenen dosya başına üst sınır
+  max_upload_files: 30           # bir gönderimde en çok dosya
+
+ops:
+  heartbeat_s: 10
+  watchdog_stale_s: 120
+  backup_time: "03:30"
+  backup_keep: 14
+  analiz_retention_days: 30
+  raw_retention_days: 14
+  healthchecks_interval_min: 5
+
+gozcu:                           # Gözcü: ayrı Windows VM'deki görünür Chrome (eklenti 1.2 "Gözcü modu"); sunucu bu sitelere hiç istek atmaz
+  enabled: true                  # false: Gözcü uyarıları kapalı (gelen yakalamalar yine değerlendirilir)
+  active_hours: "07:00-24:00"    # sessizlik uyarısı ve hatırlatmalar yalnız bu saatlerde (Gözcü kendi saatlerini bildirirse onlar geçerli)
+  silence_alert_min: 45          # bu kadar dakika ne durum ne yakalama gelirse Telegram'a "Gözcü sessiz" (en sık 2 saatte bir)
+  sites: [sahibinden, arabam]    # Gözcü'nün izlediği siteler (U22: yalnız bu ikisi; Durum sayfası); varsayılan aralık eklentide 20 dk
+  notify_baseline: false         # sekmenin ilk taramasındaki ilanlar sessizce değerlendirilir (yalnız panel)
+  # U29: Telegram'a/panele yapıştırılan sahibinden/arabam linki -> Gözcü açar (dosyalar/gozcu/istekler.json)
+  request_followup_h: 4          # takipteki ilan bu kadar saatte bir yeniden açılır
+  request_open_note_min: 30      # Gözcü bu kadar dakikada açmazsa bir kez "Gözcü henüz açmadı" notu
+  request_reai_price_pct: 2.0    # takipte AI yalnız fiyat en az bu kadar % değişirse ya da boya/değişen değişirse yeniden sorulur

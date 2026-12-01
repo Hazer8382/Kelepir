@@ -1,0 +1,59 @@
+# Kelepir Radar - sunucu modu (Linux, Docker Compose). Surum 1.1.
+#
+# Kurulum ve guncelleme: deploy/install/linux/kur.sh (bu dosyayi o calistirir):
+#   docker compose --env-file deploy/install/linux/.env -f deploy/install/linux/docker-compose.yml up -d --build
+#
+# .env (kur.sh yazar, parola ICERMEZ):
+#   KELEPIR_DATA_HOST  sunucudaki veri klasoru (profile.yaml, secrets.yaml, veritabani) -> /data
+#   KELEPIR_PORT       panelin LAN portu (varsayilan 8765)
+#   KELEPIR_UID/GID    veri klasorunun sahibi olan kullanici
+#
+# PANEL PAROLASI ZORUNLU: sunucu modunda (KELEPIR_MODE=server) panel tum ag arayuzlerinde dinler
+# ve yerel agdan erisilebilir. Bu yuzden uygulama <veri klasoru>/secrets.yaml icinde en az
+# 16 karakterlik `panel_password: "..."` olmadan BASLAMAZ (Turkce bir hata yazip durur).
+# kur.sh parolayi sorar ya da uretir ve yalnizca secrets.yaml'a yazar.
+# Paneli internete ACMAYIN (modem port yonlendirmesi yok); uzaktan erisim icin Tailscale/VPN.
+#
+# Bu dosya sahibin ozel sunucu kurulumundan (deploy/docker-compose.yml) bagimsizdir.
+name: kelepir-radar
+
+services:
+  kelepir:
+    build:
+      context: ../../..
+      dockerfile: deploy/install/linux/Dockerfile
+      args:
+        KELEPIR_UID: ${KELEPIR_UID:-1000}
+        KELEPIR_GID: ${KELEPIR_GID:-1000}
+    image: kelepir-radar:latest
+    restart: unless-stopped
+    command: ["python", "-m", "kelepir", "panel", "--no-browser"]
+    environment:
+      # Sunucu modu: 0.0.0.0'a baglanir, uzaktan erisim acik, panel parolasi zorunlu.
+      KELEPIR_MODE: server
+      KELEPIR_DATA_DIR: /data
+      TZ: Europe/Istanbul
+    ports:
+      - "${KELEPIR_PORT:-8765}:8765"
+    volumes:
+      # Veri klasoru: veritabani, profile.yaml, secrets.yaml (panel_password burada), yedekler.
+      - "${KELEPIR_DATA_HOST:?KELEPIR_DATA_HOST yok - once kur.sh calistirin}:/data"
+    healthcheck:
+      # /saglik konteynerin icinden (localhost) parolasiz cevap verir.
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.build_opener(u.ProxyHandler({})).open('http://127.0.0.1:8765/saglik', timeout=15)"]
+      interval: 1m
+      timeout: 20s
+      start_period: 2m
+      retries: 3
+    mem_limit: 3g
+    # Uygulama iki adimda (her biri en cok 15 sn) kapanir.
+    stop_grace_period: 45s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"

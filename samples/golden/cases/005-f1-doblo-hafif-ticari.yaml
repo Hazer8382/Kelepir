@@ -1,0 +1,38 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "005"
+title: "Fiat Doblo 1.5 BlueHDi EAT8, hafif ticari"
+why: "Hafif ticari araç (Doblo), tork konvertörlü otomatik olsa da F1'de elenir."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-minivan-panelvan-fiat-doblo-1.5-bluehdi-premio-plus-1300000005/detay"
+  listing_title: "FİAT DOBLO 1.5 BLUEHDI 130 PREMIO PLUS EAT8 2023 COMBI"
+  make: Fiat
+  model: Doblo
+  version: "1.5 BlueHDi 130 Premio Plus"
+  model_year: 2023
+  km: 64000
+  price_tl: 1240000
+  fuel: Dizel
+  gearbox_text: Otomatik
+  body: "Minivan & Panelvan (Combi)"
+  color: Gri
+  seller_type: private
+  city: Konya
+  district: Karatay
+  description: |
+    Yeni kasa Doblo, 8 ileri otomatik (EAT8). Aile aracı olarak kullanıldı, ticari değil.
+    Arka sürgülü kapılar, geri görüş kamerası. Bakımları zamanında yapıldı.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+expect:
+  stops_at: F1
+  reject_reasons:
+    - {step: F1, code_any: ["x_*"], text_any: ["ticari", "doblo"]}
+  category: null
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  normalized: {tier: X}
+  notes: "Plan ❌ Diğer: hafif ticariler (Doblo, Fiorino, Partner …). 'Ticari değil' cümlesi aracı binek yapmaz."

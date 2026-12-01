@@ -1,0 +1,4 @@
+# Windows-only installer files: keep CRLF on every checkout (see ../../.gitattributes for *.cmd/*.ps1).
+*.vbs  text eol=crlf
+*.iss  text eol=crlf
+*.txt  text eol=crlf

@@ -1,0 +1,81 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "028"
+title: "Megane 4 1.5 Blue dCi EDC 2019: önden darbe, sağ podye + sağ ön şasi işlemli"
+why: "Kaput orijinal olsa da podye ve şasi işlemi R → ALINMAZ (galeri metni yumuşatsa da)."
+input:
+  channel: user_text
+  url: "https://www.arabam.com/ilan/galeriden-satilik-renault-megane-1-5-blue-dci-joy/megane-edc/31000028"
+  listing_title: "2019 MEGANE 1.5 BLUE DCI JOY EDC GALERİDEN"
+  make: Renault
+  model: Megane
+  version: "1.5 Blue dCi Joy"
+  model_year: 2019
+  km: 171000
+  price_tl: 1015000
+  fuel: Dizel
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Gri
+  seller_type: gallery
+  seller_text: Galeriden
+  city: Konya
+  district: Karatay
+  description: |
+    Galerimizden Megane Joy 1.5 Blue dCi EDC. Sağ ön çamurluk ve ön panel değişen, ön tampon değişen.
+    Kaput orijinaldir. Ekspertizde sağ podye düzeltme ve sağ ön şase ucunda kaynak yazıyor,
+    yürüyen aksam sorunsuz. Fiyat hasara göre ayarlanmıştır. Kredi kartına 12 taksit.
+  damage:
+    default: orijinal
+    parts:
+      - {part: front_bumper, status: degisen}
+      - {part: front_right_fender, status: degisen}
+    tramer_text: "86.500 TL (2023)"
+    heavy_damage_text: "Hayır"
+  ekspertiz:
+    firm: "Örnek Ekspertiz (sentetik)"
+    report_no: "SNT-2611-028"
+    date: "2026-11-18"
+    default_status: orijinal
+    structural_ok: true
+    parts:
+      - {part: front_bumper, status: degisen}
+      - {part: front_right_fender, status: degisen}
+      - {part: front_panel, status: degisen}
+      - {part: headlight_right, status: degisen}
+      - {part: podye_right, status: duzeltme}
+      - {part: chassis_front_right, status: kaynakli}
+    microns: {hood: 126, roof: 122, trunk_lid: 131, front_left_fender: 128, front_right_fender: 118, front_left_door: 125, front_right_door: 133, rear_left_door: 127, rear_right_door: 129, rear_left_fender: 124, rear_right_fender: 130}
+    tramer_records:
+      - {amount_tl: 86500, year: 2023, note: "ön panel, sağ ön çamurluk, sağ far, şase ucu"}
+    bolt_on_only: false
+    obd: []
+market:
+  p50_tl: 829000
+  p25_tl: 790000
+  p75_tl: 870000
+  p50_clean_tl: 1180000
+  dealer_p50_tl: 1180000
+  n: 11
+  confidence: medium
+  k_tl: 1215033
+  source: "priority_models.json: Megane 1.5 Blue dCi EDC 2019 Touch 178k km 1,225 M (bayi); TSB 202611R3 MEGANE SEDAN JOY 1.5 BLUEDCI EDC 115 2019 = 1.215.033"
+  calc: "galeri: satıcı farkı 0 → 1.180.000; hasar önselleri (değişen çamurluk −%7,5, ön panel −%10, podye −%2,25, şasi −%10) −%29,75 → 829.000"
+expect:
+  stops_at: null
+  category: ALINMAZ
+  rule_row: 1
+  delivery: silent
+  hidden: true
+  auto_card: none
+  must_include_reasons:
+    - {severity: R, part: podye_right, text_any: ["podye"]}
+    - {severity: R, part: chassis_front_right, text_any: ["şasi", "sase"]}
+  must_not_trigger:
+    - {severity: R, part: hood}
+  reject_reasons: []
+  call_questions_expected: false
+  notes: >-
+    Tablo: podye, şasi, ön göğüs, tavan rayı, taban, bagaj havuzu → her işlem R. Sağ ön çamurluk
+    değişen F1, ön panel değişen F2, ön darbe deseni F1 — ama R'ler satır 1'i belirler. Kaput orijinal
+    (hiçbir kaput R'si olmamalı). structural_ok: listelenmeyen yapısal parçalar orijinal (podye ve şasi
+    raporda işlemli olarak listeli).

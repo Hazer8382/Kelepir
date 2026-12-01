@@ -1,0 +1,64 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "059"
+title: "Corolla 1.8 Hybrid Flame 2021: tavan 'belirtilmemiş', sol ön çamurluk değişen, rapor yok"
+why: "Tavan belirtilmemiş = F2 (asla orijinal sayılmaz); ön çamurluk değişen + podye teyitsiz = F2 → 📞 ARA, iki soru (tavan, sol podye)."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.8-hybrid-flame-2021-1300000059/detay"
+  listing_title: "COROLLA 1.8 HYBRID FLAME 2021 SAHİBİNDEN"
+  make: Toyota
+  model: Corolla
+  version: "1.8 Hybrid Flame"
+  model_year: 2021
+  km: 85000
+  price_tl: 1010000
+  fuel: Hibrit
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Gri
+  seller_type: private
+  city: Konya
+  district: Karatay
+  description: |
+    Sol ön çamurluk park kazasında değişti, 2023'te 14.000 TL tramer. Başka işlem yok.
+    Toyota Plaza bakımlı, hibrit sistem sorunsuz. Ekspertiz yaptırmadım.
+  damage:
+    default: orijinal
+    parts:
+      - {part: roof, status: belirtilmemis}
+      - {part: front_left_fender, status: degisen}
+    tramer_text: "14.000 TL (2023)"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1240000
+  p25_tl: 1179000
+  p75_tl: 1300000
+  p50_clean_tl: 1340000
+  dealer_p50_tl: 1340000
+  n: 12
+  confidence: medium
+  k_tl: 1461271
+  source: "priority_models.json: otonomi 2021 Dream 128 bin km 1,299 M, 2020 Flame 132 bin km 1,3685 M (bayi; Flame ≈ Dream); TSB 202611R3 COROLLA 1.8 HYBRID FLAME E-CVT 2021 = 1.461.271"
+  calc: "bayi 1.340.000 (85 bin km) × 0,95 (sahibinden) = 1.273.000 (temiz); değişen çamurluk −%7,5 → 1.178.000 (tavan bilinmiyor: etki yok) · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ARA
+  inceleme: true
+  inceleme_reason_any: ['sol ön çamurluk değişen']
+  rule_row: 7
+  delivery: silent
+  must_include_reasons:
+    - {severity: F2, part: roof}
+    - {severity: F2, part: [podye_left, front_left_fender], code_any: ["desen_front_fender_replaced_podye_unknown*"], text_any: ["podye"]}
+  must_not_trigger:
+    - {severity: R}
+    - {category: ALINIR}
+    - {category: ALINMAZ}
+  reject_reasons: []
+  call_questions_expected: true
+  must_ask:
+    - {code_any: ["soru_roof*"], text_any: ["tavan"]}
+    - {code_any: ["soru_front_fender_replaced_podye_unknown*", "soru_podye*"], text_any: ["podye"]}
+  normalized: {price_status: nakit, gearbox_class: e_cvt}
+  notes: 'Spec 6.1: tavan ''belirtilmemiş'' → F2; ''Belirtilmemiş = bilinmiyor, asla orijinal değil''. Ön çamurluk değişen F1, ama aynı taraf podye teyitsiz (rapor yok) → F2. Tramer 14.000 (2023) ×2,4 / K 1,461 M = %2,3 → A. r = 1.010.000/1.178.000 − 1 = −%14,3 ≤ −%8 (pay 6,3 puan), P = 1 → satır 7 📞 ARA (gate: tavan ve podye açık), sesli. U25 (30.11.2026 akşam, İnceleme): sol ön çamurluk değişen: kararı sen ver (kalibrasyon #4''te böyle bir Megane alındı) → ''🔍 İnceleme'', kararı kullanıcı tek tıkla verir (kategori ARA, kart yok); kuralların sonucu rule_category = ARA.'

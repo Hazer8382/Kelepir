@@ -1,0 +1,35 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: '109'
+title: 'U15 kabul: Peugeot 208 1.2 PureTech EAT8 2023 ''boyasız'' → F1 (alınmaması gereken motor, gizli)'
+why: '''alınmaması gereken marka model ve motorları içeriyor mu? gösterme'': 1.2 PureTech X listesinde.'
+input:
+  channel: user_text
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-peugeot-208-1.2-puretech-allure-eat8-1300000109/detay
+  listing_title: SAHİBİNDEN 208 1.2 PURETECH 130 EAT8 ALLURE 2023 BOYASIZ
+  make: Peugeot
+  model: '208'
+  version: 1.2 PureTech 130 EAT8 Allure
+  model_year: 2023
+  km: 45000
+  price_tl: 1050000
+  fuel: Benzin
+  body: Hatchback/5
+  color: Siyah
+  description: Boyasız değişensiz, tramer yok. Garantisi devam ediyor.
+  damage: {default: orijinal, tramer_text: Yok, heavy_damage_text: Hayır}
+expect:
+  stops_at: F1
+  category: null
+  hidden: true
+  reject_reasons:
+  - step: F1
+    text_any: [puretech]
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  notes: 'models.yaml x.engines psa_12_puretech: temiz olsa da F1''de elenir (Elenenler, U15).'

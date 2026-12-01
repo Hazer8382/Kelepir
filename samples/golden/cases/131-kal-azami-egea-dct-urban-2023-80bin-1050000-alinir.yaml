@@ -1,0 +1,43 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: '131'
+title: 'Kalibrasyon (azami fiyat): temiz Egea 1.6 MJ DCT Urban 2023, 80 bin km, 1.050.000 TL → ✅ ALINIR'
+why: Kullanıcının bu araç için ödeyeceği en yüksek fiyat 1.050.000.
+input:
+  channel: user_text
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-fiat-egea-1.6-multijet-urban-dct-1300000131/detay
+  listing_title: SAHİBİNDEN EGEA 1.6 MULTIJET 130 DCT URBAN 2023 80 BİN KM
+  make: Fiat
+  model: Egea
+  version: 1.6 Multijet 130 DCT Urban
+  model_year: 2023
+  km: 80000
+  price_tl: 1050000
+  fuel: Dizel
+  body: Sedan
+  color: Beyaz
+  description: Boyasız değişensiz, tramer yok. Ağır hasar kaydı yoktur.
+  damage: {default: orijinal, tramer_text: Yok, heavy_damage_text: Hayır}
+market: {p50_tl: 1263000, p25_tl: 1200000, p75_tl: 1325000, n: 12, confidence: medium, k_tl: 1332501, app_prior_tl: 1263000,
+  source: 'docs/kullanici-kalibrasyon.md azami fiyat tablosu ve #5', calc: 'uygulama önseli 1.263.000 = piyasa (tipik istek fiyatı)', calibration: 'docs/kullanici-kalibrasyon.md #5 ve azami fiyat: kullanıcı Egea 1.6 MJ DCT''yi piyasanın ~%9 altında değerliyor; çarpan 0,91 kodda (models.yaml extensions.appeal, rules.decision r = fiyat / (piyasa × 0,91) − 1), piyasa = tipik istek fiyatı (uygulama önseli 1.263.000); kullanıcı değeri 1.149.000'}
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINIR
+  ai_pending: true
+  rule_row: 6
+  hidden: false
+  price_band: [firsat, alinir]
+  favourite: false
+  must_not_trigger:
+  - {severity: R}
+  - {severity: F2}
+  normalized: {price_status: nakit, tier: P1}
+  notes: 'r = 1.050.000/1.149.000 − 1 = −%8,6 → ⭐ bandı (ALINIR). U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ALINIR (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'
+  reject_reasons: []
+  must_include_reasons: []
+  call_questions_expected: false

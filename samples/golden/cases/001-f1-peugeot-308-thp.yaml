@@ -1,0 +1,41 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "001"
+title: "Peugeot 308 1.6 THP EAT6 (plan doğrulaması)"
+why: "Planın 'Peugeot 1.6 THP → hiç bakılmaz' örneği: sorunlu motor F1'de elenir, vites otomatik olsa bile. Fiyat yalnız F2 bandında kalsın diye şişirildi (TSB 2014 ALLURE 1.6 THP 156 = 694.064; fiyat K'nın 1,51 katı): gerçekte bu araç F2'de de elenirdi, burada sıra testi."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-peugeot-308-1.6-thp-allure-eat6-1300000001/detay"
+  listing_title: "PEUGEOT 308 1.6 THP ALLURE EAT6 OTOMATİK CAM TAVAN"
+  make: Peugeot
+  model: "308"
+  version: "1.6 THP Allure"
+  model_year: 2014
+  km: 164000
+  price_tl: 1045000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: "Hatchback/5"
+  color: Gri
+  seller_type: private
+  city: Konya
+  district: Karatay
+  description: |
+    2014 model 308 1.6 THP 156 hp Allure, EAT6 tam otomatik şanzıman.
+    Zincir seti 140 binde değişti faturası var 👍 cam tavan, navigasyon, geri görüş kamerası.
+    Sağ arka kapıda lokal boya var, başka işlem yok. Takas düşünmüyorum.
+  damage:
+    default: orijinal
+    parts:
+      - {part: rear_right_door, status: lokal_boyali}
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+expect:
+  stops_at: F1
+  reject_reasons:
+    - {step: F1, code_any: ["x_*thp*"], text_any: ["thp"]}
+  category: null
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  normalized: {tier: X}
+  notes: "Plan ❌ Asla: Peugeot/Citroën/DS 1.6 THP. F1, fiyat (F2) ve vites (F3) kontrolünden önce çalışır. Kod kalıbı 2026-11-29 triyajında 'x_*thp*' oldu (gerçek kod: x_psa_16_thp)."

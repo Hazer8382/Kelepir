@@ -1,0 +1,46 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: '129'
+title: 'Kalibrasyon (azami fiyat): temiz Megane 4 1.3 TCe EDC Touch 2020, 90 bin km, 1.150.000 TL → ✅ ALINIR'
+why: 'Kullanıcı: ''ederi minimum 1.250; 1.150.000''e kadar tamamen okey''.'
+input:
+  channel: user_text
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-renault-megane-1.3-tce-touch-edc-1300000129/detay
+  listing_title: SAHİBİNDEN MEGANE 1.3 TCE EDC TOUCH 2020 90 BİN KM
+  make: Renault
+  model: Megane
+  version: 1.3 TCe EDC Touch
+  model_year: 2020
+  km: 90000
+  price_tl: 1150000
+  fuel: Benzin
+  body: Sedan
+  color: Gri
+  description: Boyasız değişensiz, tramer yok. Ağır hasar kaydı yoktur.
+  damage: {default: orijinal, tramer_text: Yok, heavy_damage_text: Hayır}
+market: {p50_tl: 1250000, p25_tl: 1188000, p75_tl: 1312000, n: 12, confidence: medium, k_tl: 1297923, app_prior_tl: 1388000,
+  source: docs/kullanici-kalibrasyon.md azami fiyat tablosu, calc: kullanıcı değeri 1.250.000, calibration: 'uygulamanın
+    önseli 1.388.000 TL; kullanıcı değeri -9,9 % (iki değer de ✅/⭐)'}
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINIR
+  ai_pending: true
+  rule_row: 6
+  hidden: false
+  price_band: [firsat, alinir]
+  favourite: true
+  olur: yuksek
+  budget_tl: 1170000
+  must_not_trigger:
+  - {severity: R}
+  - {severity: F2}
+  normalized: {price_status: nakit, tier: P1}
+  notes: 'r = 1.150.000/1.250.000 − 1 = −%8,0 → ⭐ bandı; favori tavanı 1.170.000 içinde. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ALINIR (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'
+  reject_reasons: []
+  must_include_reasons: []
+  call_questions_expected: false

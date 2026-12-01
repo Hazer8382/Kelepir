@@ -1,0 +1,58 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: '124'
+title: 'Kalibrasyon #9: Civic 1.6 i-VTEC Executive 2017, 140 bin km, 4 boyalı (kapılar + bagaj kapağı), tramer 80 bin,
+  raporsuz, 960.000 TL → ✅ ALINIR (sağlam ekspertizle; bagaj bölgesi sorulur)'
+why: 'Kullanıcı: ''çok iyi araba, çok iyi fiyat''; sağlam bir ekspertizden sonra alınır, bagaj bölgesine bakılmalı.'
+input:
+  channel: user_text
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-honda-civic-1.6-i-vtec-executive-1300000124/detay
+  listing_title: SAHİBİNDEN CIVIC 1.6 I-VTEC EXECUTIVE 2017 OTOMATİK 140 BİN KM
+  make: Honda
+  model: Civic
+  version: 1.6 i-VTEC Executive
+  model_year: 2017
+  km: 140000
+  price_tl: 960000
+  fuel: Benzin
+  body: Sedan
+  color: Gri
+  description: Sol ön, sol arka, sağ arka kapı ve bagaj kapağı boyalı. Kaput tavan orijinal. Tramer 80.000 TL. Ağır hasar
+    kaydı yoktur.
+  damage:
+    default: orijinal
+    parts:
+    - {part: front_left_door, status: boyali}
+    - {part: rear_left_door, status: boyali}
+    - {part: rear_right_door, status: boyali}
+    - {part: trunk_lid, status: boyali}
+    tramer_text: 80.000 TL
+    heavy_damage_text: Hayır
+market: {p50_tl: 1120000, p25_tl: 1064000, p75_tl: 1176000, p50_clean_tl: 1137000, n: 12, confidence: medium, k_tl: 1175463,
+  app_prior_tl: 1226000, source: 'docs/kullanici-kalibrasyon.md #9; TSB 202611R3 CIVIC SEDAN EXECUTIVE 1.6 (125) OV 2017
+    = 1.175.463', calc: 'kullanıcıyla uyumlu piyasa 1.137.000 (temiz); 3 parça normal, 4. boyalı −%1,5 → 1.120.000',
+  calibration: 'uygulamanın önseli 1.226.000 TL (r −%21,7: K3 ''nesil teyit'' sorusunu tetikler, 📞 olurdu); kullanıcıyla
+    uyumlu değer -8,6 %'}
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINIR
+  ai_pending: true
+  rule_row: 6
+  hidden: false
+  price_band: [firsat, alinir]
+  favourite: false
+  first_action_any: [Ekspertiz raporu iste]
+  call_questions_expected: true
+  must_ask:
+  - text_any: [bagaj]
+  must_not_trigger:
+  - {severity: R}
+  normalized: {price_status: nakit, tier: P2}
+  notes: 'r = 960.000/1.120.000 − 1 = −%14,3 → ⭐ bandı (ALINIR). 4 boyalı → F1 not (kapıyı açık bırakmaz). Yılı bilinmeyen tramer 80.000 / 1.175.463 = %6,8 nominal → P2 ile F1 not + soru (bugün F2 → 📞 satır 7). Bagaj kapağı boyalı + tramer → ''bagaj bölgesi (arka panel, bagaj havuzu)'' sorusu (P6). U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ALINIR (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'
+  reject_reasons: []
+  must_include_reasons: []

@@ -1,0 +1,396 @@
+{
+ "item": "g032.combo",
+ "group": "golden",
+ "gt": "g032",
+ "variant": "combo",
+ "tag": null,
+ "note": "listing PNG + grid report (hood 175 µm 'Orijinal')",
+ "started_at": "2026-11-30T00:03:57+03:00",
+ "wall_s": 67.9,
+ "request": {
+  "files": [
+   "ilan.png",
+   "ekspertiz_s01.png"
+  ],
+  "file_classes": {
+   "ilan.png": "ilan",
+   "ekspertiz_s01.png": "ekspertiz"
+  },
+  "text_chars": 0,
+  "prompt_chars": 586,
+  "prompt_sha": "fb91d88dc7fe157c",
+  "system_prompt": "src/kelepir/ai/prompts/extract.md",
+  "schema_sha": "3ab8c6d1aad44ff1",
+  "model": "opus",
+  "max_turns": 8,
+  "timeout_s": 180
+ },
+ "result": {
+  "subtype": "success",
+  "is_error": false,
+  "num_turns": 5,
+  "duration_ms": 67563,
+  "usage": {
+   "input": 6,
+   "output": 9194,
+   "cache_read": 46199,
+   "cache_creation": 10902,
+   "web_search": 0
+  },
+  "cost_usd_client_estimate": 0.2803598,
+  "permission_denials": 0,
+  "denied_tools": [],
+  "schema_errors": []
+ },
+ "error": null,
+ "pii_leaks": [],
+ "output": {
+  "gorseller": [
+   {
+    "dosya": "ilan.png",
+    "sinif": "ilan_bilgi",
+    "guven": 0.95
+   },
+   {
+    "dosya": "ekspertiz_s01.png",
+    "sinif": "ekspertiz",
+    "guven": 0.97
+   }
+  ],
+  "platform": {
+   "deger": "diger",
+   "guven": 0.7
+  },
+  "ilan_no": {
+   "deger": "1300000032",
+   "guven": 0.97
+  },
+  "baslik": {
+   "deger": "TOYOTA AURIS 1.8 HYBRID ADVANCE 2018 HATASIZ BOYASIZ",
+   "guven": 0.97
+  },
+  "fiyat_metni": {
+   "deger": "1.060.000 TL",
+   "guven": 0.97
+  },
+  "aciklama": {
+   "deger": "Auris 1.8 Hybrid Advance, hatasız boyasız değişensiz 💯 Toyota Plaza bakımlı. Ekspertiz raporu temiz, ekte paylaştım. Yakıt şehir içi 4,2 lt. Takas düşünmüyorum.",
+   "guven": 0.95
+  },
+  "alanlar": {
+   "marka": {
+    "deger": "Toyota",
+    "guven": 0.97
+   },
+   "seri": {
+    "deger": "Auris",
+    "guven": 0.97
+   },
+   "model": {
+    "deger": "1.8 Hybrid Advance",
+    "guven": 0.97
+   },
+   "motor": {
+    "deger": "1.8 Hybrid",
+    "guven": 0.9
+   },
+   "paket": {
+    "deger": "Advance",
+    "guven": 0.9
+   },
+   "yil": {
+    "deger": "2018",
+    "guven": 0.97
+   },
+   "ilk_tescil_yili": {
+    "deger": null,
+    "guven": 0
+   },
+   "km": {
+    "deger": "121.000",
+    "guven": 0.97
+   },
+   "vites": {
+    "deger": "Otomatik",
+    "guven": 0.97
+   },
+   "yakit": {
+    "deger": "Hibrit",
+    "guven": 0.97
+   },
+   "kasa_tipi": {
+    "deger": "Hatchback/5",
+    "guven": 0.95
+   },
+   "renk": {
+    "deger": "Beyaz",
+    "guven": 0.97
+   },
+   "kimden": {
+    "deger": "Sahibinden",
+    "guven": 0.97
+   },
+   "sehir": {
+    "deger": "Konya",
+    "guven": 0.95
+   },
+   "ilce": {
+    "deger": "Selçuklu",
+    "guven": 0.95
+   },
+   "agir_hasar_kayitli": {
+    "deger": "Hayır",
+    "guven": 0.97
+   },
+   "tramer_metni": {
+    "deger": "Yok",
+    "guven": 0.97
+   },
+   "ilan_tarihi": {
+    "deger": "25 Kasım 2026",
+    "guven": 0.97
+   },
+   "plaka_uyruk": {
+    "deger": null,
+    "guven": 0
+   },
+   "motor_gucu": {
+    "deger": "136 hp",
+    "guven": 0.95
+   },
+   "motor_hacmi": {
+    "deger": null,
+    "guven": 0
+   },
+   "cekis": {
+    "deger": null,
+    "guven": 0
+   },
+   "garanti": {
+    "deger": "Yok",
+    "guven": 0.95
+   },
+   "takas": {
+    "deger": null,
+    "guven": 0
+   },
+   "arac_durumu": {
+    "deger": null,
+    "guven": 0
+   }
+  },
+  "hasar": [
+   {
+    "parca": "front_bumper",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1 kaporta şeması: Ön tampon Orijinal (mikron yazmıyor); ilan şemasında da Orijinal"
+   },
+   {
+    "parca": "hood",
+    "durum": "original",
+    "mikron": 175,
+    "kaynak": "ekspertiz",
+    "guven": 0.7,
+    "kanit": "Rapor s.1: Motor kaputu Orijinal 175 µm (diğer parçalar 86-104 µm; etiket ile ölçüm uyumsuz); ilan şemasında Orijinal"
+   },
+   {
+    "parca": "roof",
+    "durum": "original",
+    "mikron": 88,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Tavan Orijinal 88 µm"
+   },
+   {
+    "parca": "front_left_fender",
+    "durum": "original",
+    "mikron": 92,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Sol ön çamurluk Orijinal 92 µm"
+   },
+   {
+    "parca": "front_right_fender",
+    "durum": "original",
+    "mikron": 96,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Sağ ön çamurluk Orijinal 96 µm"
+   },
+   {
+    "parca": "front_left_door",
+    "durum": "original",
+    "mikron": 90,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Sol ön kapı Orijinal 90 µm"
+   },
+   {
+    "parca": "front_right_door",
+    "durum": "original",
+    "mikron": 86,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Sağ ön kapı Orijinal 86 µm"
+   },
+   {
+    "parca": "rear_left_door",
+    "durum": "original",
+    "mikron": 104,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Sol arka kapı Orijinal 104 µm"
+   },
+   {
+    "parca": "rear_right_door",
+    "durum": "original",
+    "mikron": 93,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Sağ arka kapı Orijinal 93 µm"
+   },
+   {
+    "parca": "rear_left_fender",
+    "durum": "original",
+    "mikron": 99,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Sol arka çamurluk Orijinal 99 µm"
+   },
+   {
+    "parca": "rear_right_fender",
+    "durum": "original",
+    "mikron": 90,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Sağ arka çamurluk Orijinal 90 µm"
+   },
+   {
+    "parca": "trunk_lid",
+    "durum": "original",
+    "mikron": 95,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Bagaj kapağı Orijinal 95 µm"
+   },
+   {
+    "parca": "rear_bumper",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Arka tampon Orijinal"
+   },
+   {
+    "parca": "podye_left",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.85,
+    "kanit": "Rapor s.1 Şasi/Yapısal: Podye Orijinal (sol/sağ ayrı yazmıyor)"
+   },
+   {
+    "parca": "podye_right",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.85,
+    "kanit": "Rapor s.1 Şasi/Yapısal: Podye Orijinal (sol/sağ ayrı yazmıyor)"
+   },
+   {
+    "parca": "sill_left",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.85,
+    "kanit": "Rapor s.1: Marşpiyel Orijinal"
+   },
+   {
+    "parca": "sill_right",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.85,
+    "kanit": "Rapor s.1: Marşpiyel Orijinal"
+   },
+   {
+    "parca": "trunk_floor",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.85,
+    "kanit": "Rapor s.1: Bagaj havuzu / taban Orijinal"
+   },
+   {
+    "parca": "floor",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.85,
+    "kanit": "Rapor s.1: Bagaj havuzu / taban Orijinal"
+   },
+   {
+    "parca": "front_bulkhead",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.85,
+    "kanit": "Rapor s.1: Ön göğüs / tavan rayları Orijinal"
+   }
+  ],
+  "hasar_ozeti": {
+   "deger": "Orijinal (ilan şeması: 13 parçanın tamamı Orijinal; başlık: hatasız boyasız)",
+   "guven": 0.9
+  },
+  "tramer": {
+   "durum": "yok",
+   "toplam_tl": null,
+   "kayitlar": [],
+   "parca_bazli": "gorunmuyor",
+   "kaynak": "ilan",
+   "guven": 0.95,
+   "kanit": "İlan tablosu 'Tramer: Yok'; rapor 'SBM sorgusu: hasar kaydı yok'"
+  },
+  "agir_hasar": {
+   "durum": "hayir",
+   "kaynak": "ilan",
+   "guven": 0.97,
+   "kanit": "İlan tablosu 'Ağır Hasar Kayıtlı: Hayır'"
+  },
+  "lpg": {
+   "durum": "gorunmuyor",
+   "ipuclari": [],
+   "kaynak": "ilan",
+   "guven": 0.8,
+   "kanit": null
+  },
+  "ekspertiz": {
+   "var_mi": "evet",
+   "firma": "Örnek Ekspertiz Merkezi (sentetik)",
+   "rapor_no": "SNT-2611-032",
+   "tarih": "2026-11-23",
+   "km": 121000,
+   "kontrol_edilemeyen": 0,
+   "notlar": [
+    "OBD: Kayıtlı hata kodu yok",
+    "Lastik diş derinliği: Sol ön 5,2 mm, Sağ ön 5,4 mm, Sol arka 6,0 mm, Sağ arka 5,9 mm",
+    "Şasi, podye, direkler, marşpiyel, bagaj havuzu/taban, ön göğüs/tavan rayları: Orijinal",
+    "Eksper görüşü: Tüm parçalar orijinal görünümde. Şasi, podye ve direkler orijinal.",
+    "Motor kaputu 175 µm ölçülmüş ancak 'Orijinal' olarak işaretlenmiş"
+   ],
+   "guven": 0.95
+  },
+  "ek_bulgular": [],
+  "sonuc_satirlari": [],
+  "uyarilar": [
+   "Ekspertiz raporunda motor kaputu 'Orijinal' yazıyor ama ölçüm 175 µm; diğer parçalar 86-104 µm aralığında. Etiket ile ölçüm uyuşmuyor.",
+   "Raporda kontrol edilemedi bölümü yok; kontrol_edilemeyen 0 alındı.",
+   "Yapısal kontroller (Podye, Marşpiyel, Direkler) sol/sağ ayrımı olmadan tek satırda yazıyor.",
+   "İlan şemasında renk/harf işareti yok; yalnız 'Orijinal' göstergesi ve 13 parçalık liste var.",
+   "İlan sitesi 'örnek ilan sitesi' (sentetik); platform diger olarak işaretlendi."
+  ]
+ }
+}

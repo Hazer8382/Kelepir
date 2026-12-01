@@ -1,0 +1,47 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: '121'
+title: 'Kalibrasyon #6b: aynı Megane 4 1.5 dCi EDC 2018 160 bin km''de → 📞 Ara + teklif (rapor şart, kavrama masrafı
+  pazarlıkta)'
+why: 'Kullanıcı: ''~160 binde Ara + teklif; kavrama masrafı pazarlıkta düşülür, rapor şart''. Kuru DC4 kavramalı dCi
+  110''da rapor olmadan ✅ yok (koordinatör (3)); kavrama çıktısı istenmez, yalnız iyi olur.'
+input:
+  channel: user_text
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-renault-megane-1.5-dci-touch-edc-1300000121/detay
+  listing_title: SAHİBİNDEN MEGANE 1.5 DCI TOUCH EDC 2018 160 BİN KM
+  make: Renault
+  model: Megane
+  version: 1.5 dCi Touch EDC
+  model_year: 2018
+  km: 160000
+  price_tl: 980000
+  fuel: Dizel
+  body: Sedan
+  color: Beyaz
+  description: Boyasız değişensiz, tramer yok. Ağır hasar kaydı yoktur.
+  damage: {default: orijinal, tramer_text: Yok, heavy_damage_text: Hayır}
+market: {p50_tl: 1102000, p25_tl: 1047000, p75_tl: 1157000, n: 12, confidence: medium, k_tl: 1175090, app_prior_tl: 1102000,
+  source: 'docs/kullanici-kalibrasyon.md #6; TSB 202611R3 MEGANE SEDAN TOUCH 1.5 DCI EDC 110 2018 = 1.175.090', calc: uygulama
+    önseli (160 bin km), calibration: uygulamanın önseliyle aynı (fark %0)}
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ARA
+  ai_pending: true
+  rule_row: 7
+  hidden: false
+  favourite: true
+  call_questions_expected: true
+  must_ask:
+  - code_any: [soru_ekspertiz*]
+    text_any: [ekspertiz]
+  must_not_trigger:
+  - {category: ALINIR}
+  normalized: {price_status: nakit, gearbox_class: dct_dry, tier: P1}
+  notes: 'r = 980.000/1.102.000 − 1 = −%11 (⭐ bandı) ama rapor yok ve bu ailede rapor şart → kapı açık, 📞 satır 7 + ''Ekspertiz raporu'' sorusu. Kavrama (90–190 bin TL) teklifte koz. Yama olmadan U18 ile ⭐. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ARA (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'
+  reject_reasons: []
+  must_include_reasons: []

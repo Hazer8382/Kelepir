@@ -1,0 +1,59 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "043"
+title: "Temiz Egea 1.6 E-torQ AT6 Lounge Plus 2019, piyasa fiyatında"
+why: "Öncelikli tork konvertörlü Egea, adil fiyat → ❌ ALINMAZ (satır 10); 'AT6' token'ı kabul edilmeli."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-fiat-egea-1.6-e-torq-lounge-plus-at6-1300000043/detay"
+  listing_title: "EGEA 1.6 E-TORQ LOUNGE PLUS AT6 2019 TAM OTOMATİK"
+  make: Fiat
+  model: Egea
+  version: "1.6 E-Torq Lounge Plus AT6"
+  model_year: 2019
+  km: 96000
+  price_tl: 1010000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Beyaz
+  seller_type: private
+  city: Konya
+  district: Karatay
+  description: |
+    Egea Lounge Plus 1.6 E-Torq 6 ileri tam otomatik (tork konvertörlü). İlk sahibinden, garaj arabası.
+    Arka tamponda lokal boya var. LPG yok, hiç takılmadı.
+  damage:
+    default: orijinal
+    parts:
+      - {part: rear_bumper, status: lokal_boyali}
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1000000
+  p25_tl: 947000
+  p75_tl: 1053000
+  dealer_p50_tl: 1000000
+  n: 9
+  confidence: medium
+  k_tl: 1058528
+  source: "priority_models.json: Egea E-torQ AT 2019 tahmini 0,88–1,05 M (bayi); TSB 202611R3 EGEA SEDAN LOUNGE PLUS 1.6 E-TORQ 110 AT6 2019 = 1.058.528 ('SEDAN LOUNGE ... AT6' satırı yalnız 2015–2018)"
+  calc: "bayi 1.000.000 × 0,95 (sahibinden) = 950.000; tampon boyası değeri etkilemez · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ARA
+  ai_pending: true
+  rule_row: 8
+  delivery: silent
+  hidden: false
+  price_band: ara
+  must_not_trigger:
+    - {severity: R}
+    - {keyword_group: lpg}
+    - {category: ALINMAZ}
+  reject_reasons: []
+  must_include_reasons:
+    - {code_any: ["ara_teklif*"], text_any: ["teklif ver"]}
+  call_questions_expected: false
+  normalized: {price_status: nakit, gearbox_class: torque_converter, lpg: none}
+  notes: 'r = 1.010.000/950.000 − 1 = +%6,3 (bayi okumasıyla +%1,0) → satır 10 ❌ ALINMAZ (''pahalı/piyasa fiyatında''). ''LPG yok'' negatif. 2026-11-30 (U17): piyasa = bayi düzeyi istek fiyatı 1.000.000 → r = +%1,0 → 📞 ''ara, teklif ver'' (satır 8). Not: kalibrasyon #11 (2018 Urban Plus 120 bin km, iki kapı boyalı, 960.000 → ''Alınır'') kullanıcının E-torQ AT''yi bu piyasadan daha yüksek değerlediğini gösteriyor; aile katsayısı belirlenince bu vaka ✅ olabilir (ana oturumun önsel kalibrasyonu). U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ARA (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

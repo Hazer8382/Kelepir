@@ -1,0 +1,401 @@
+{
+ "item": "g034.text_layout",
+ "group": "golden",
+ "gt": "g034",
+ "variant": "text_layout",
+ "tag": null,
+ "note": "report text from the layout reader",
+ "started_at": "2026-11-30T00:07:41+03:00",
+ "wall_s": 39.1,
+ "request": {
+  "files": [],
+  "file_classes": {},
+  "text_chars": 2020,
+  "prompt_chars": 2313,
+  "prompt_sha": "b24d2edf885e623e",
+  "system_prompt": "src/kelepir/ai/prompts/extract.md",
+  "schema_sha": "3ab8c6d1aad44ff1",
+  "model": "opus",
+  "max_turns": 8,
+  "timeout_s": 180
+ },
+ "result": {
+  "subtype": "success",
+  "is_error": false,
+  "num_turns": 2,
+  "duration_ms": 38037,
+  "usage": {
+   "input": 2,
+   "output": 4886,
+   "cache_read": 13065,
+   "cache_creation": 2197,
+   "web_search": 0
+  },
+  "cost_usd_client_estimate": 0.117917,
+  "permission_denials": 0,
+  "denied_tools": [],
+  "schema_errors": []
+ },
+ "error": null,
+ "pii_leaks": [],
+ "output": {
+  "gorseller": [],
+  "platform": {
+   "deger": "gorunmuyor",
+   "guven": 0.9
+  },
+  "ilan_no": {
+   "deger": null,
+   "guven": 0.95
+  },
+  "baslik": {
+   "deger": null,
+   "guven": 0.95
+  },
+  "fiyat_metni": {
+   "deger": null,
+   "guven": 0.95
+  },
+  "aciklama": {
+   "deger": null,
+   "guven": 0.95
+  },
+  "alanlar": {
+   "marka": {
+    "deger": "Renault",
+    "guven": 0.9
+   },
+   "seri": {
+    "deger": "Megane",
+    "guven": 0.75
+   },
+   "model": {
+    "deger": "Megane 1.3 TCe Touch",
+    "guven": 0.8
+   },
+   "motor": {
+    "deger": "1.3 TCe",
+    "guven": 0.85
+   },
+   "paket": {
+    "deger": "Touch",
+    "guven": 0.85
+   },
+   "yil": {
+    "deger": "2020",
+    "guven": 0.9
+   },
+   "ilk_tescil_yili": {
+    "deger": null,
+    "guven": 0.9
+   },
+   "km": {
+    "deger": "104.000",
+    "guven": 0.9
+   },
+   "vites": {
+    "deger": "Otomatik",
+    "guven": 0.9
+   },
+   "yakit": {
+    "deger": "Benzin",
+    "guven": 0.9
+   },
+   "kasa_tipi": {
+    "deger": null,
+    "guven": 0.9
+   },
+   "renk": {
+    "deger": "Kırmızı",
+    "guven": 0.9
+   },
+   "kimden": {
+    "deger": null,
+    "guven": 0.9
+   },
+   "sehir": {
+    "deger": null,
+    "guven": 0.9
+   },
+   "ilce": {
+    "deger": null,
+    "guven": 0.9
+   },
+   "agir_hasar_kayitli": {
+    "deger": null,
+    "guven": 0.9
+   },
+   "tramer_metni": {
+    "deger": "2023 — 38.000 TL (sol arka kapı)",
+    "guven": 0.85
+   },
+   "ilan_tarihi": {
+    "deger": null,
+    "guven": 0.9
+   },
+   "plaka_uyruk": {
+    "deger": null,
+    "guven": 0.9
+   },
+   "motor_gucu": {
+    "deger": null,
+    "guven": 0.9
+   },
+   "motor_hacmi": {
+    "deger": null,
+    "guven": 0.9
+   },
+   "cekis": {
+    "deger": null,
+    "guven": 0.9
+   },
+   "garanti": {
+    "deger": null,
+    "guven": 0.9
+   },
+   "takas": {
+    "deger": null,
+    "guven": 0.9
+   },
+   "arac_durumu": {
+    "deger": null,
+    "guven": 0.9
+   }
+  },
+  "hasar": [
+   {
+    "parca": "front_bumper",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.9,
+    "kanit": "Rapor s.1 Kaporta: Ön tampon Orijinal"
+   },
+   {
+    "parca": "hood",
+    "durum": "original",
+    "mikron": 128,
+    "kaynak": "ekspertiz",
+    "guven": 0.9,
+    "kanit": "Rapor s.1: Motor kaputu Orijinal, 128 µm"
+   },
+   {
+    "parca": "roof",
+    "durum": "original",
+    "mikron": 121,
+    "kaynak": "ekspertiz",
+    "guven": 0.9,
+    "kanit": "Rapor s.1: Tavan Orijinal, 121 µm"
+   },
+   {
+    "parca": "trunk_lid",
+    "durum": "original",
+    "mikron": 127,
+    "kaynak": "ekspertiz",
+    "guven": 0.9,
+    "kanit": "Rapor s.1: Bagaj kapağı Orijinal, 127 µm"
+   },
+   {
+    "parca": "rear_bumper",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.9,
+    "kanit": "Rapor s.1: Arka tampon Orijinal"
+   },
+   {
+    "parca": "front_left_fender",
+    "durum": "original",
+    "mikron": 124,
+    "kaynak": "ekspertiz",
+    "guven": 0.9,
+    "kanit": "Rapor s.1: Sol ön çamurluk Orijinal, 124 µm"
+   },
+   {
+    "parca": "front_left_door",
+    "durum": "original",
+    "mikron": 118,
+    "kaynak": "ekspertiz",
+    "guven": 0.9,
+    "kanit": "Rapor s.1: Sol ön kapı Orijinal, 118 µm"
+   },
+   {
+    "parca": "rear_left_door",
+    "durum": "painted",
+    "mikron": 310,
+    "kaynak": "ekspertiz",
+    "guven": 0.92,
+    "kanit": "Rapor s.1: Sol arka kapı Boyalı, 310 µm; s.2 eksper görüşü"
+   },
+   {
+    "parca": "rear_left_fender",
+    "durum": "original",
+    "mikron": 133,
+    "kaynak": "ekspertiz",
+    "guven": 0.9,
+    "kanit": "Rapor s.1: Sol arka çamurluk Orijinal, 133 µm"
+   },
+   {
+    "parca": "front_right_fender",
+    "durum": "original",
+    "mikron": 131,
+    "kaynak": "ekspertiz",
+    "guven": 0.9,
+    "kanit": "Rapor s.1: Sağ ön çamurluk Orijinal, 131 µm"
+   },
+   {
+    "parca": "front_right_door",
+    "durum": "original",
+    "mikron": 126,
+    "kaynak": "ekspertiz",
+    "guven": 0.9,
+    "kanit": "Rapor s.1: Sağ ön kapı Orijinal, 126 µm"
+   },
+   {
+    "parca": "rear_right_door",
+    "durum": "original",
+    "mikron": 122,
+    "kaynak": "ekspertiz",
+    "guven": 0.9,
+    "kanit": "Rapor s.1: Sağ arka kapı Orijinal, 122 µm"
+   },
+   {
+    "parca": "rear_right_fender",
+    "durum": "original",
+    "mikron": 129,
+    "kaynak": "ekspertiz",
+    "guven": 0.9,
+    "kanit": "Rapor s.1: Sağ arka çamurluk Orijinal, 129 µm"
+   },
+   {
+    "parca": "sill_left",
+    "durum": "original",
+    "mikron": 420,
+    "kaynak": "ekspertiz",
+    "guven": 0.85,
+    "kanit": "Rapor s.1: Marşpiyel Orijinal, Sol marşpiyel 420 µm; s.2: fabrika taş kaplaması"
+   },
+   {
+    "parca": "sill_right",
+    "durum": "original",
+    "mikron": 415,
+    "kaynak": "ekspertiz",
+    "guven": 0.85,
+    "kanit": "Rapor s.1: Marşpiyel Orijinal, Sağ marşpiyel 415 µm; s.2: fabrika taş kaplaması"
+   },
+   {
+    "parca": "podye_left",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1 Şasi/Yapısal: Podye Orijinal"
+   },
+   {
+    "parca": "podye_right",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1 Şasi/Yapısal: Podye Orijinal"
+   },
+   {
+    "parca": "trunk_floor",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1: Bagaj havuzu / taban Orijinal"
+   },
+   {
+    "parca": "floor",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1: Bagaj havuzu / taban Orijinal"
+   },
+   {
+    "parca": "front_bulkhead",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1: Ön göğüs / tavan rayları Orijinal"
+   },
+   {
+    "parca": "roof_rail_left",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1: Ön göğüs / tavan rayları Orijinal"
+   },
+   {
+    "parca": "roof_rail_right",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1: Ön göğüs / tavan rayları Orijinal"
+   }
+  ],
+  "hasar_ozeti": {
+   "deger": "Sol arka kapı boyalı (310 µm). Marşpiyellerde fabrika taş kaplaması (420 µm). Yapısal işlem yok.",
+   "guven": 0.85
+  },
+  "tramer": {
+   "durum": "var",
+   "toplam_tl": 38000,
+   "kayitlar": [
+    {
+     "tutar_tl": 38000,
+     "yil": 2023,
+     "ay": null
+    }
+   ],
+   "parca_bazli": "sadece_sokulur_takilir",
+   "kaynak": "ekspertiz",
+   "guven": 0.9,
+   "kanit": "Rapor s.1 Hasar Kaydı: 2023 — 38.000 TL (sol arka kapı); PARCA sorgusu: yalnız civatalı (sökülüp takılan) parçalar"
+  },
+  "agir_hasar": {
+   "durum": "gorunmuyor",
+   "kaynak": "ekspertiz",
+   "guven": 0.8,
+   "kanit": null
+  },
+  "lpg": {
+   "durum": "gorunmuyor",
+   "ipuclari": [],
+   "kaynak": "ekspertiz",
+   "guven": 0.8,
+   "kanit": "Raporda yakıt: Benzin; LPG ile ilgili açık ifade yok"
+  },
+  "ekspertiz": {
+   "var_mi": "evet",
+   "firma": "Örnek Oto Ekspertiz (sentetik)",
+   "rapor_no": "SNT-2611-034",
+   "tarih": "2026-11-19",
+   "km": 104000,
+   "kontrol_edilemeyen": null,
+   "notlar": [
+    "OBD: Kayıtlı hata kodu yok",
+    "Lastik diş derinliği: Sol ön 7,2 mm, Sağ ön 7,1 mm, Sol arka 7,4 mm, Sağ arka 7,3 mm",
+    "Şasi/podye/direkler/marşpiyel/bagaj havuzu-taban/ön göğüs-tavan rayları: Orijinal",
+    "Eksper görüşü: Yapısal işlem yok; marşpiyellerde fabrika taş kaplaması (420 µm)"
+   ],
+   "guven": 0.9
+  },
+  "ek_bulgular": [],
+  "sonuc_satirlari": [],
+  "uyarilar": [
+   "Okunacak görsel dosyası yok; veriler yalnızca Ek metin 1'deki (ekspertiz raporu metni) içerikten alındı.",
+   "Belge kendini 'SENTETİK / test amaçlı örnek' olarak tanımlıyor.",
+   "İlan bilgi tablosu yok; alanlar (marka, model, yıl, km vb.) ekspertiz raporundaki araç bilgilerinden dolduruldu. 'Seri' ayrı bir etiket olarak yazmıyor; raporda 'Model: Megane 1.3 TCe Touch' yazıyor.",
+   "Ön ve arka tampon için boya kalınlığı ölçümü verilmemiş.",
+   "Marşpiyellerdeki yüksek ölçümler (420/415 µm) raporda fabrika taş kaplaması olarak açıklanmış; yapısal durum Orijinal.",
+   "'Kontrol edilemedi' sayısı raporda belirtilmemiş."
+  ]
+ }
+}

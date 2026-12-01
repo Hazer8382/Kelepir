@@ -1,0 +1,67 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: '118'
+title: 'Kalibrasyon #4: Megane 4 1.3 TCe EDC Touch 2020, 95 bin km, sol ön çamurluk değişen (podye orijinal), tramer
+  45 bin, 1.090.000 TL → ✅ ALINIR'
+why: 'Kullanıcı: ''Alınır''. Civatalı parça değişimi tolere edilir (ilke 3); Megane 1.3 TCe 2020 temizi ≥ 1,25 M.'
+input:
+  channel: user_text
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-renault-megane-1.3-tce-touch-edc-1300000118/detay
+  listing_title: SAHİBİNDEN MEGANE 1.3 TCE EDC TOUCH 2020 95 BİN KM
+  make: Renault
+  model: Megane
+  version: 1.3 TCe EDC Touch
+  model_year: 2020
+  km: 95000
+  price_tl: 1090000
+  fuel: Benzin
+  body: Sedan
+  color: Gri
+  description: Sol ön çamurluk değişen, podye orijinal (ekspertiz raporu var). Tramer 45.000 TL. Ağır hasar kaydı yoktur.
+  damage:
+    default: orijinal
+    parts:
+    - {part: front_left_fender, status: degisen}
+    tramer_text: 45.000 TL
+    heavy_damage_text: Hayır
+  ekspertiz:
+    firm: Örnek Oto Ekspertiz (sentetik)
+    report_no: SNT-2611-118
+    date: '2026-11-26'
+    default_status: orijinal
+    structural_ok: true
+    parts:
+    - {part: front_left_fender, status: degisen}
+    microns: {hood: 118, roof: 122, front_right_fender: 121}
+    tramer_records:
+    - {amount_tl: 45000, year: 2024, note: sol ön çamurluk}
+    bolt_on_only: true
+    comment: Sol ön çamurluk değişen; podye ve şasi uçları orijinal.
+market: {p50_tl: 1206000, p25_tl: 1146000, p75_tl: 1266000, p50_clean_tl: 1250000, n: 12, confidence: medium, k_tl: 1297923,
+  app_prior_tl: 1329000, source: 'docs/kullanici-kalibrasyon.md #4 ve azami fiyat (Megane 1.3 TCe 2020 90 bin km ''ederi
+    minimum 1.250''); TSB 202611R3 MEGANE SEDAN TOUCH 1.3 TCE EDC 140 2020 = 1.297.923', calc: 'temiz 1.250.000 (kullanıcı);
+    değişen civatalı çamurluk −%3,5 → 1.206.000', calibration: 'uygulamanın önseli 1.329.000 TL; kullanıcı değeri -9,3
+    % (iki değer de ✅/⭐ verir)'}
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINIR
+  inceleme: true
+  inceleme_reason_any: ['sol ön çamurluk değişen']
+  rule_row: 6
+  hidden: false
+  price_band: [firsat, alinir]
+  favourite: true
+  budget_tl: 1170000
+  must_not_trigger:
+  - {severity: R}
+  - {severity: F2}
+  normalized: {price_status: nakit, gearbox_class: dct_wet, tier: P1}
+  notes: 'r = 1.090.000/1.206.000 − 1 = −%9,6 → ⭐ bandı (kullanıcı ''Alınır'' dedi; ⭐ de ALINIR kategorisi). Rapor: podye orijinal (aynı taraf podye sorusu kapanır), tramer 45.000 × 1,65 (2024) / 1.297.923 = %5,7 belgeli civatalı → favoride normal. U25 (30.11.2026 akşam, İnceleme): sol ön çamurluk değişen: kararı sen ver (kalibrasyon #4''te böyle bir Megane alındı) → ''🔍 İnceleme'', kararı kullanıcı tek tıkla verir (kategori ARA, kart yok); kuralların sonucu rule_category = ALINIR.'
+  reject_reasons: []
+  must_include_reasons: []
+  call_questions_expected: false

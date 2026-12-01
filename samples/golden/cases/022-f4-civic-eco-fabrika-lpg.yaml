@@ -1,0 +1,41 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "022"
+title: "Honda Civic 1.6 i-VTEC Eco Elegance 2016, yakıt alanı 'Benzin'"
+why: "Fabrika LPG'li 'Eco' paket: metinde LPG yok, yakıt 'Benzin' seçilmiş; yalnız paket adından LPG anlaşılmalı."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-honda-civic-1.6-i-vtec-eco-elegance-1300000022/detay"
+  listing_title: "HONDA CIVIC 1.6 i-VTEC ECO ELEGANCE 2016 OTOMATİK"
+  make: Honda
+  model: Civic
+  version: "1.6 i-VTEC Eco Elegance"
+  model_year: 2016
+  km: 152000
+  price_tl: 1120000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Siyah
+  seller_type: private
+  city: Konya
+  district: Meram
+  description: |
+    Civic Eco Elegance, 5 ileri tam otomatik. Yakıt tüketimi çok düşük, bakımları Honda'da yapıldı.
+    Sağ arka çamurluk boyalı, onun dışında temiz. Ciddi alıcılar arasın.
+  damage:
+    default: orijinal
+    parts:
+      - {part: rear_right_fender, status: boyali}
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+expect:
+  stops_at: F4
+  stops_at_also_ok: [F1]
+  reject_reasons:
+    - {step: [F4, F1], code_any: ["f4_lpg*", "x_*"], text_any: ["lpg", "eco"]}
+  category: null
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  normalized: {lpg: present}
+  notes: "Spec 5.4: Honda 'Eco' paketleri fabrika LPG'li → F4. Plan bunu F1 model listesinde ('Eco hariç') sayıyor; F1 de kabul."

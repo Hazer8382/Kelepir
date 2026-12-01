@@ -1,0 +1,61 @@
+# Golden case (synthetic, staging 2026-11-30). Format: samples/golden/README.md
+# Beklenti anahtarları depodaki koşucunun biçimine çevrildi (entegrasyon, 30.11.2026).
+id: '216'
+title: 'Kalibrasyon 4: Megane 4 1.3 TCe EDC Touch 2020, 95 bin km, sol ön çamurluk değişen, 1.090.000 TL'
+why: 'Kullanıcı: ''Alınır'' (civatalı değişen tolere; podye orijinal; tramer 45k).'
+input:
+  channel: user_text
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-renault-megane-1.3-tce-edc-touch-kal04-1300000118/detay
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  listing_title: MEGANE 1.3 TCE EDC TOUCH 2020
+  make: Renault
+  model: Megane
+  version: 1.3 TCe EDC Touch
+  model_year: 2020
+  km: 95000
+  price_tl: 1090000
+  fuel: Benzin
+  body: Sedan
+  color: Gri
+  description: Sol ön çamurluk değişen, sol podye orijinal. Tramer 45.000 TL.
+  damage:
+    default: orijinal
+    parts:
+    - part: front_left_fender
+      status: degisen
+    - part: podye_left
+      status: orijinal
+    tramer_text: 45.000 TL
+    heavy_damage_text: Hayır
+market:
+  p50_tl: 1329000
+  p25_tl: 1263000
+  p75_tl: 1395000
+  p50_clean_tl: 1377000
+  n: 12
+  confidence: medium
+  k_tl: 1297923
+  source: 'uygulama önseli 1.377.000 (TSB 1.297.923 × 1,061); kullanıcı: ederi ≥ 1,25 M'
+  calc: değişen ön çamurluk −%3,5 → 1.329.000
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINIR
+  inceleme: true
+  inceleme_reason_any: ['sol ön çamurluk değişen']
+  rule_row: 6
+  delivery: silent
+  favourite: true
+  firsat: false
+  first_action_any: [Ekspertiz raporu iste]
+  must_not_trigger:
+  - severity: R
+  - severity: F2
+  reject_reasons: []
+  call_questions_expected: true
+  notes: 'docs/kullanici-kalibrasyon.md senaryo 4. r = −%18 → ⭐; değişen ön çamurluk F1 (podye orijinal yazılı); tramer nominal %3,5 → F1 notu. U25 (30.11.2026 akşam, İnceleme): sol ön çamurluk değişen: kararı sen ver (kalibrasyon #4''te böyle bir Megane alındı) → ''🔍 İnceleme'', kararı kullanıcı tek tıkla verir (kategori ARA, kart yok); kuralların sonucu rule_category = ALINIR.'
+  must_include_reasons: []

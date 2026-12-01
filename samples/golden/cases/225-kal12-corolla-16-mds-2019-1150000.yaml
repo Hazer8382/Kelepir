@@ -1,0 +1,53 @@
+# Golden case (synthetic, staging 2026-11-30). Format: samples/golden/README.md
+# Beklenti anahtarları depodaki koşucunun biçimine çevrildi (entegrasyon, 30.11.2026).
+id: '225'
+title: 'Kalibrasyon 12: Corolla 1.6 Multidrive S Vision 2019, 110 bin km, 1.150.000 TL'
+why: 'Kullanıcı: ''Alınır''.'
+input:
+  channel: user_text
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.6-multidrive-s-vision-kal12-1300000127/detay
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  listing_title: COROLLA 1.6 MULTIDRIVE S VISION 2019
+  make: Toyota
+  model: Corolla
+  version: 1.6 Multidrive S Vision
+  model_year: 2019
+  km: 110000
+  price_tl: 1150000
+  fuel: Benzin
+  body: Sedan
+  color: Beyaz
+  description: Boyasız değişensiz, tramer yok. Ağır hasar kaydı yoktur. LPG yok.
+  damage:
+    default: orijinal
+    tramer_text: Yok
+    heavy_damage_text: Hayır
+market:
+  p50_tl: 1430000
+  p25_tl: 1358000
+  p75_tl: 1502000
+  n: 12
+  confidence: medium
+  k_tl: 1147163
+  source: uygulama önseli 1.429.000 (TSB 1.147.163 × 1,246); toyota-diger.md Xchange 2019 Vision 108 bin 1,47 M
+  calc: temiz
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINIR
+  ai_pending: true
+  rule_row: 6
+  delivery: silent
+  firsat: false
+  first_action_any: [Ekspertiz raporu iste]
+  must_not_trigger:
+  - severity: R
+  - severity: F2
+  reject_reasons: []
+  call_questions_expected: true
+  notes: 'docs/kullanici-kalibrasyon.md senaryo 12. r = −%19,6 → ⭐ (K3 eşiği −%20''ye ulaşmaz; ''Vision'' yalnız E210 donanımı); 1,15 M bütçe içinde. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ALINIR (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'
+  must_include_reasons: []

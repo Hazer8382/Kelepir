@@ -1,0 +1,40 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: '135'
+title: 'U28: Corolla 1.5 Dream Multidrive S 2022 (1.5 Dynamic Force, M15A) → F1, asla alınmaz'
+why: 'Kullanıcı (30.11.2026 akşam, U28): Corolla 1.5 Dynamic Force asla alınmaz; aile models.yaml''da X (eski P2), Gözcü listesinde
+  de yok (extension/lib/models-whitelist.js yeniden üretildi).'
+input:
+  channel: user_text
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.5-dream-1300000135/detay
+  listing_title: SAHİBİNDEN COROLLA 1.5 DREAM MULTIDRIVE S 2022
+  make: Toyota
+  model: Corolla
+  version: 1.5 Dream Multidrive S
+  model_year: 2022
+  km: 70000
+  price_tl: 1150000
+  fuel: Benzin
+  body: Sedan
+  color: Beyaz
+  description: Boyasız değişensiz, tramer yok. Bakımları yetkili serviste.
+  damage: {default: orijinal, tramer_text: Yok, heavy_damage_text: Hayır}
+market: {p50_tl: 1290000, p25_tl: 1225000, p75_tl: 1355000, n: 10, confidence: medium, k_tl: 1380000,
+  source: 'TSB 202611R3 COROLLA 1.5 DREAM MULTIDRIVE S 2022 (models.yaml notu: 2022 1.380-1.798M)', calc: 'uygulama önseli'}
+expect:
+  stops_at: F1
+  category: null
+  hidden: true
+  reject_reasons:
+  - step: F1
+    text_any: ['1.5', 'Corolla']
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  notes: 'U28 (30.11.2026 akşam, kullanıcı): Corolla 1.5 Dynamic Force (M15A, 2020+) asla alınmaz → aile corolla_e210_sedan_15
+    X ve x.models toyota_corolla_15_dynamic_force / toyota_corolla_15_row; F1''de elenir (gizli, AI ve kart yok). Diğer Corolla
+    motorları (1.6 Valvematic, 1.8 Hybrid) değişmedi.'

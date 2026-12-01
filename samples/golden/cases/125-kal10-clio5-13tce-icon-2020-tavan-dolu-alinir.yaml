@@ -1,0 +1,54 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: '125'
+title: 'Kalibrasyon #10: Clio 5 1.3 TCe EDC Icon 2020, 80 bin km, temiz, tavanda boyasız dolu düzeltmesi, raporsuz, 1.130.000
+  TL → ✅ ALINIR'
+why: 'Kullanıcı: ''Alınır''. Tavanda boyasız dolu izi tavan işlemi sayılmaz (U15/U19, ilke 6).'
+input:
+  channel: user_text
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-renault-clio-1.3-tce-icon-edc-1300000125/detay
+  listing_title: SAHİBİNDEN CLIO 1.3 TCE EDC ICON 2020 80 BİN KM
+  make: Renault
+  model: Clio
+  version: 1.3 TCe EDC Icon
+  model_year: 2020
+  km: 80000
+  price_tl: 1130000
+  fuel: Benzin
+  body: Hatchback/5
+  color: Beyaz
+  description: Boya değişen yok. Tavanda boyasız göçük düzeltme yapıldı (dolu). Tramer yok. Ağır hasar kaydı yoktur.
+  damage:
+    default: orijinal
+    parts:
+    - {part: roof, status: boyasiz_gocuk}
+    tramer_text: Yok
+    heavy_damage_text: Hayır
+market: {p50_tl: 1255000, p25_tl: 1192000, p75_tl: 1318000, n: 12, confidence: medium, k_tl: 1216649, app_prior_tl: 1255000,
+  source: 'docs/kullanici-kalibrasyon.md #10; TSB 202611R3 CLIO ICON 1.3 TCE EDC 130 2020 = 1.216.649', calc: 'uygulama
+    önseli (estimate_fair_value, emsalsiz): K × 1,005 (kasko_ratio_prior.yaml clio5_hb.tce13_edc 2020, 30.11.2026 kullanıcı
+    kalibrasyonu), 80 bin km, tavan PDR −%0,3 → 1.255.000', calibration: 'önsel artık kullanıcıyla uyumlu (önceki önsel
+    1.297.000; fixture 1.297.000 × 0,966 = 1.253.000 idi)'}
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINIR
+  ai_pending: true
+  rule_row: 6
+  hidden: false
+  price_band: [firsat, alinir]
+  favourite: true
+  first_action_any: [Ekspertiz raporu iste]
+  must_include_reasons:
+  - {severity: F1, part: roof}
+  must_not_trigger:
+  - {severity: R}
+  - {severity: F2}
+  normalized: {price_status: nakit, gearbox_class: dct_wet, tier: P1}
+  notes: 'r = 1.130.000/1.255.000 − 1 = −%10,0 → ⭐ bandı. Tavan PDR: patterns.hail_pdr_roof F1 ve keywords.yaml tavan_pdr F1 (U15: yalnız not). Kaput orijinal, tavan PDR → U18 ilan temiz, ilk iş rapor. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ALINIR (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'
+  reject_reasons: []
+  call_questions_expected: false

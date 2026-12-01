@@ -1,0 +1,112 @@
+{% macro badge(category) -%}
+{% if category %}<span class="badge badge-{{ CATEGORY_CSS[category] }}">{{ category|category_label }}</span>{% else %}<span class="badge badge-elendi">Elendi</span>{% endif %}
+{%- endmacro %}
+
+{% macro verdict_badge(card) -%}
+{#- the system's verdict as shown: ⭐ FIRSAT / ⏳ İnceleniyor / the category (U16, U17) -#}
+{% if card.evaluation and card.evaluation.category %}<span class="badge badge-{{ card.css }}">{{ card.label }}</span>{% else %}<span class="badge badge-elendi">Elendi</span>{% endif %}
+{%- endmacro %}
+
+{% macro user_mark(card) -%}
+{#- 'Benim kararım' next to the system verdict (U21) -#}
+{% if card.user_verdict_label %} <span class="badge badge-mine" title="Benim kararım">Benim kararım: {{ card.user_verdict_label }}</span>{% endif %}
+{%- endmacro %}
+
+{% macro ai_badge(card) -%}
+{% if card.ai_review %}<span class="tag tag-ai tag-ai-{{ card.ai_review.css }}" title="{{ card.ai_review.text }}">🤖 AI: {{ card.ai_review.word }}</span>{% endif %}
+{%- endmacro %}
+
+{% macro city(card) -%}
+{#- the city only: the distance to the base city is never shown (U21) -#}
+{{ card.listing.city or '—' }}{% if card.listing.district %}<span class="muted small"> / {{ card.listing.district }}</span>{% endif %}
+{%- endmacro %}
+
+{% macro distance(card) -%}{{ city(card) }}{%- endmacro %}
+
+{% macro tags(card) -%}
+{% if card.is_stock %} <span class="tag tag-stock">mevcut stok</span>{% endif %}
+{% if card.reserved %} <span class="tag tag-warn">Rezerve</span>{% endif %}
+{% if card.gone %} <span class="tag tag-gone">satıldı / yayından kalktı</span>{% endif %}
+{% if card.tracked %} <span class="tag" title="Takipte">⭐ takipte</span>{% endif %}
+{% if card.favourite %} <span class="tag tag-fav" title="Favori model (U19)">⭐ favori</span>{% endif %}
+{% if card.olur %} <span class="tag tag-olur tag-olur-{{ card.olur.band }}" title="Olur ihtimali {{ card.olur.score }}/100">olur {{ card.olur.text }}</span>{% endif %}
+{%- endmacro %}
+
+{% macro summary(card) -%}
+{% if card.pending %}<div class="muted small">⏳ İlan detayı bekleniyor (Gözcü açınca ya da sen gönderince karar verilir)</div>
+{% elif card.hidden_reason %}<div class="muted small">{{ card.hidden_reason }}</div>
+{% elif card.summary_line %}<div class="small summary-line">{{ card.summary_line }}</div>
+{% if card.inceleme_reason and card.ai_short %}<div class="muted small">🤖 Yapay zekânın görüşü: {{ card.ai_label }} — {{ card.ai_short }}</div>{% endif %}
+{% elif card.verdict %}
+  {% if card.category == 'ALINMAZ' and card.verdict.reasons %}<div class="muted small">{{ card.verdict.reasons[:2]|join(', ') }}</div>
+  {% elif card.verdict.action %}<div class="muted small">{{ card.verdict.action }}</div>{% endif %}
+{% elif card.evaluation and card.evaluation.filter_result.reasons %}
+  <div class="muted small">{{ card.evaluation.filter_result.reasons|map(attribute='message')|map('reason_text')|join(', ') }}</div>
+{% endif %}
+{% if card.offer %}<div class="offer small">🤝 Teklif: <b>{{ card.offer.opening|tl }}</b>{% if card.offer.target %} · hedef {{ card.offer.target|tl }}{% endif %}</div>{% endif %}
+{%- endmacro %}
+
+{% macro thumb(card) -%}
+{% if card.photo_id %}<a class="thumb" href="/ilan/{{ card.listing_id }}" tabindex="-1"><img src="/ek/{{ card.photo_id }}/kucuk" alt="" loading="lazy" width="96" height="72"></a>
+{%- else %}<a class="thumb thumb-empty" href="/ilan/{{ card.listing_id }}" tabindex="-1" aria-hidden="true">🚗</a>{% endif %}
+{%- endmacro %}
+
+{% macro mark_buttons(card, back='', big=false) -%}
+{#- 'Benim kararım: Alınır / Ara / Alınmaz' buttons (U21; one click on '🔍 İnceleme', U25); the current mark is pressed -#}
+<form method="post" action="/ilan/{{ card.listing_id }}/kararim" class="marks{{ ' big' if big else '' }}" aria-label="Benim kararım">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  {% if back %}<input type="hidden" name="geri" value="{{ back }}">{% endif %}
+  <span class="marks-label">Benim kararım:</span>
+  {% for value, label in USER_VERDICTS %}
+  <button type="submit" name="karar" value="{{ value }}" class="mark mark-{{ value }}{% if card.user_verdict == value %} pressed{% endif %}"{% if card.user_verdict == value %} aria-pressed="true"{% endif %}>{{ USER_VERDICT_EMOJI[value] }} {{ label }}</button>
+  {% endfor %}
+  {% if card.user_verdict %}<button type="submit" name="karar" value="sil" class="mark mark-clear" title="Benim kararımı kaldır">✖</button>{% endif %}
+</form>
+{%- endmacro %}
+
+{% macro unevaluated_list(items) -%}
+{#- 'Değerlendirilemeyenler' (U21): input, reason, link, pictures, retry / dismiss -#}
+<ul class="plain unevaluated-list">
+  {% for v in items %}
+  <li class="unevaluated-item">
+    <div><b>{{ v.item.at|dt }}</b> · <span class="muted">{{ v.item.channel_label }}</span>{% if v.item.title %} · {{ v.item.title }}{% endif %}</div>
+    <div class="small">{{ v.item.reason|clean_error }}</div>
+    {% if v.item.link|http_url %}<div class="small"><a href="{{ v.item.link|http_url }}" target="_blank" rel="noopener noreferrer">İlana git ↗</a></div>{% endif %}
+    {% if v.pictures %}<div class="gallery mini">{% for i in v.pictures %}<a href="/degerlendirilemeyen/{{ v.item.id }}/{{ i }}" target="_blank" rel="noopener"><img src="/degerlendirilemeyen/{{ v.item.id }}/{{ i }}/kucuk" alt="Görsel {{ loop.index }}" loading="lazy"></a>{% endfor %}</div>{% endif %}
+    {% if v.missing %}<div class="muted small">{{ v.missing }} görsel artık yok (saklama süresi).</div>{% endif %}
+    <div class="actions compact">
+      <form method="post" action="/degerlendirilemeyen/{{ v.item.id }}/tekrar"><input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit">🔁 Tekrar dene</button></form>
+      <form method="post" action="/degerlendirilemeyen/{{ v.item.id }}/kaldir"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="geri" value="{{ request.url.path }}"><button type="submit">Kaldır</button></form>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{%- endmacro %}
+
+{% macro card_table(cards, empty='Henüz karar yok.', thumbs=true, back='', marks=true) %}
+{% if cards %}
+<div class="table-wrap">
+<table class="list cards{{ '' if thumbs else ' nothumb' }}">
+  <thead><tr>{% if thumbs %}<th class="col-thumb"><span class="sr-only">Fotoğraf</span></th>{% endif %}<th>Karar</th><th>Araç</th><th class="num">Fiyat</th><th class="num">Km</th><th>Şehir</th><th>Tarih</th></tr></thead>
+  <tbody>
+  {% for card in cards %}
+    <tr>
+      {% if thumbs %}<td class="col-thumb">{{ thumb(card) }}</td>{% endif %}
+      <td class="nolabel col-verdict">{{ verdict_badge(card) }}{{ user_mark(card) }}<div class="ai-line">{{ ai_badge(card) }}</div></td>
+      <td class="nolabel col-car"><a class="car" href="/ilan/{{ card.listing_id }}">{{ card.listing.car_label }}</a>{{ tags(card) }}
+        <div class="muted small">{{ card.source_label }}</div>
+        {{ summary(card) }}
+        {% if marks %}{{ mark_buttons(card, back) }}{% endif %}</td>
+      <td class="num price" data-label="Fiyat">{{ card.current_price|tl }}</td>
+      <td class="num" data-label="Km">{{ card.listing.km|km }}</td>
+      <td data-label="Şehir">{{ city(card) }}</td>
+      <td class="small" data-label="Tarih">ilan {{ card.listed_on|date }}{% if card.evaluation %}<br><span class="muted">karar {{ card.evaluation.created_at|ago }}{% if card.evaluation.stage == 'deep' %} · 🔎 derin{% endif %}</span>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="empty">{{ empty }}</p>
+{% endif %}
+{% endmacro %}

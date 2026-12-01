@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from "_macros.html" import mark_buttons with context %}
+{% block title %}Elenenler{% endblock %}
+{% block content %}
+<h1>Elenenler</h1>
+<p class="muted small">Listelerde ve Telegram'da hiç görünmeyen ilanlar (son {{ days }} gün), şeffaflık için nedenleriyle burada.
+  Göster: <a href="/elenenler?gun=1">1 gün</a> · <a href="/elenenler?gun=7">7 gün</a> · <a href="/elenenler?gun=30">30 gün</a></p>
+
+<h2 id="kesin-kural">Kesin kurala takılanlar ve senin elediklerin <span class="group-count">· {{ hidden|length }}</span></h2>
+<p class="muted small">Kaput veya tavanda boya/lokal boya/macun/değişen, direk (A/B/C/D) değişen/işlemli, podye, şasi, bagaj havuzu, göğüs, ekleme/kesme/saç değişimi, 5+ işlemli parça, ağır hasar, sel/yangın kaydı, LPG, dolandırıcılık şüphesi, fiyatı çok ucuz olmayan liste dışı / dikkat grubu modeller ve senin "❌ Alınmaz" dediklerin ("Senin kararın"). Katılmıyorsan "Benim kararım" ile listeye geri alabilirsin.</p>
+{% if hidden %}
+<div class="table-wrap">
+<table class="list cards nothumb">
+  <thead><tr><th>Karar</th><th>Araç</th><th class="num">Fiyat</th><th>Neden</th><th>Zaman</th></tr></thead>
+  <tbody>
+  {% for card in hidden %}
+  <tr>
+    <td class="nolabel"><span class="badge badge-{{ card.css }}">{{ card.label }}</span></td>
+    <td class="nolabel col-car"><a class="car" href="/ilan/{{ card.listing_id }}">{{ card.listing.car_label }}</a> <span class="muted small">· {{ card.source_label }}{% if card.listing.city %} · {{ card.listing.city }}{% endif %}</span>
+      {{ mark_buttons(card, '/elenenler?gun=' ~ days) }}</td>
+    <td class="num" data-label="Fiyat">{{ card.current_price|tl if card.current_price is not none else (card.listing.price.raw|tlraw if card.listing.price and card.listing.price.raw else '—') }}</td>
+    <td class="small" data-label="Neden">{{ card.hidden_reason or '—' }}</td>
+    <td class="small" data-label="Zaman">{{ card.evaluation.created_at|ago }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="empty">Bu dönemde kesin kurala takılan ilan yok.</p>
+{% endif %}
+
+<h2 id="filtre">Filtre 1–4'te elenenler</h2>
+<p class="muted small">Model listesi, fiyat bandı, gerçek otomatik vites ve ağır hasar / LPG / ticari geçmiş filtreleri.</p>
+<div class="chips">
+  {% for step, label, n in steps %}<span class="chip">{{ step }} · {{ label }}: <b>{{ n }}</b></span>{% endfor %}
+</div>
+{% if cards %}
+<div class="table-wrap">
+<table class="list cards nothumb">
+  <thead><tr><th>Adım</th><th>Araç</th><th class="num">Fiyat</th><th>Neden</th><th>Zaman</th></tr></thead>
+  <tbody>
+  {% for card in cards %}
+  {% set fr = card.evaluation.filter_result %}
+  <tr>
+    <td class="nolabel"><span class="badge badge-elendi">{{ fr.failed_step or '—' }}</span></td>
+    <td class="nolabel col-car"><a class="car" href="/ilan/{{ card.listing_id }}">{{ card.listing.car_label }}</a> <span class="muted small">· {{ card.source_label }}{% if card.is_stock %} · mevcut stok{% endif %}</span></td>
+    <td class="num" data-label="Fiyat">{{ card.current_price|tl if card.current_price is not none else (card.listing.price.raw|tlraw if card.listing.price and card.listing.price.raw else '—') }}</td>
+    <td class="small" data-label="Neden">{{ fr.reasons|map(attribute='message')|map('reason_text')|join(', ') or '—' }}</td>
+    <td class="small" data-label="Zaman">{{ card.evaluation.created_at|ago }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="empty">Bu dönemde elenen ilan yok.</p>
+{% endif %}
+{% endblock %}

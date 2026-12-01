@@ -1,0 +1,1277 @@
+{
+  "group": "Türkiye satın alma bilgisi (çapraz konular)",
+  "key": "tr/satin-alma/2026-11",
+  "updated": "2026-11-29",
+  "language": "tr",
+  "scope": "Model bağımsız alım bilgisi: masraflar (noter, GÖS, trafik sigortası, kasko, MTV, ekspertiz, sorgular, muayene, yol), TRAMER/SBM ve km sorguları, ağır hasar, Güvenli Ödeme Sistemi, kapora dolandırıcılığı, ekspertiz ve servis geçmişi doğrulama, EİDS, kurumsal 2. el garantileri, mevzuat takvimi.",
+  "applies_to": "Tüm varyantlar. Alım Aralık 2026-Ocak 2027.",
+  "summary_md": "docs/knowledge/turkiye-satin-alma.md",
+  "variants": [],
+  "variants_note": "Bu grup bir model değil; model alanlarının yerine cost_model, checks, seller_questions, topics ve rules_for_app kullanılır.",
+  "cost_method": "Tutarlar Kasım 2026 TL. Resmî/kurumsal kaynak varsa doğrudan alındı. 2027 değerleri hesap: sabit ücretler ×1,2783 (2027 yeniden değerleme oranı %27,83, VUK GT 599); MTV 2027 ×1,19 (2026'daki gibi indirimli artış) ile ×1,2783 (tam artış) arası. Aralık 2026 trafik tavanı = Kasım tavanı ×1,01 (SEDDK 2026/31).",
+  "cost_model": {
+    "as_of": "2026-11-29",
+    "currency": "TRY",
+    "price_band_tl": [
+      950000,
+      1300000
+    ],
+    "target_after_negotiation_tl": 1150000,
+    "purchase_months": [
+      "2026-12",
+      "2027-01"
+    ],
+    "multipliers_2027": {
+      "revaluation_rate": 0.2783,
+      "fixed_fee": 1.2783,
+      "mtv_low": 1.19,
+      "mtv_high": 1.2783
+    },
+    "noter": {
+      "payer": "genelde alıcı (teamül; pazarlıkla değişir)",
+      "harc_rate": 0.002,
+      "harc_base": "max(beyan edilen satış bedeli, güncel TSB kasko değeri)",
+      "harc_min_tl": {
+        "2026-12": 1000,
+        "2027-01": 1278
+      },
+      "fixed_tl": {
+        "2026-12": [
+          1870,
+          2290
+        ],
+        "2027-01": [
+          2390,
+          2710
+        ]
+      },
+      "fixed_note": "Sabit kısım iki kaynakta farklı kurulmuş: Otokoç 'hizmet bedeli' 1.870-1.970 TL (örneklerde 1.950); sigortam.net harcın %30'u noter ücreti + 1.511 TL tescil belgesi. Aralık hesabı ikisinin arası.",
+      "formula": "noter_tl ≈ 0,002 × max(fiyat, kasko) + fixed_tl[ay]",
+      "y2027_note": "Binde 2 oran sabit; yalnız sabit kalemler ~%28 artar (tescil belgesi ~1.932 TL). Toplam artış %10-12 civarı. 2027 noter tarifesi Aralık sonunda yayımlanır.",
+      "examples": [
+        {
+          "taban_tl": 950000,
+          "2026-12": [
+            3770,
+            3980
+          ],
+          "2027-01_tahmin": [
+            4290,
+            4400
+          ]
+        },
+        {
+          "taban_tl": 1000000,
+          "2026-12": [
+            3870,
+            4110
+          ],
+          "2027-01_tahmin": [
+            4390,
+            4530
+          ]
+        },
+        {
+          "taban_tl": 1150000,
+          "2026-12": [
+            4170,
+            4500
+          ],
+          "2027-01_tahmin": [
+            4690,
+            4920
+          ]
+        },
+        {
+          "taban_tl": 1300000,
+          "2026-12": [
+            4470,
+            4890
+          ],
+          "2027-01_tahmin": [
+            4990,
+            5310
+          ]
+        }
+      ],
+      "plaka_degisimi_tl_2026": 850,
+      "plaka_note": "Plaka değişimi isteğe bağlı ek kalem (Otokoç).",
+      "sources": [
+        "https://www.otokoc.com.tr/blog/arac-teknolojileri/2026-noter-arac-satis-ucretleri",
+        "https://www.sigortam.net/noter-ucretleri",
+        "docs/research/tramer_legal_scams.json"
+      ]
+    },
+    "gos": {
+      "fee_tl": {
+        "2026": 243.84,
+        "2027_tahmin": 311.7
+      },
+      "fee_includes": "BSMV dahil",
+      "payer": "Satıcı: ücret, satıcıya aktarılan bedelden düşülür (VakıfBank tarifesi; Yönetmelik m.26/3). Satıcı tam tutar isterse alıcı ekler.",
+      "indexation": "Her yıl VUK yeniden değerleme oranıyla artar (2027: %27,83 → ~311,70 TL, hesap).",
+      "mandatory": "Bedelin herhangi bir kısmı nakit/havale/EFT ile ödeniyorsa zorunlu (RG 27.08.2024/32645 m.26; bireyler için 27.09.2024'ten beri). Bankanın kredilendirdiği kısım sistem dışı (m.26/2).",
+      "steps": [
+        "Satıcı e-Devlet 'Taşıt Takas', TNB portal/uygulaması ya da banka uygulamasında 'Satıcı Kayıt' yapar: plaka, km, bedel, IBAN, alıcının telefonu.",
+        "Alıcıya SMS ile 'TB…' ile başlayan referans gelir.",
+        "Alıcı 'Alıcı Kayıt/Ödeme' ile satıcının TC no + referansı girer; gelen Takasbank hesabına kendi bankasından EFT yapar (açıklamaya referans). Para bloke olur, SMS gelir.",
+        "Noter blokeyi sistemde görür, satışı yapar (ARTES); Takasbank parayı satıcıya saniyeler içinde geçirir. Sistem 7/24."
+      ],
+      "channels": [
+        "e-Devlet 'Taşıt Takas'",
+        "tasittakas.com.tr / Türkiye Noterler Birliği portal ve uygulaması",
+        "banka uygulamaları: Takasbank, VakıfBank, Ziraat, Garanti BBVA, İş, Akbank, Halkbank, TEB, QNB"
+      ],
+      "red_flags": [
+        "Bu kanallar dışında 'güvenli ödeme linki' (.online/.shop/.store vb.)",
+        "Telefonla arayan 'noter' (noterler telefonla işlem yapmaz)",
+        "'Güvenli Kapora Sistemi' (böyle bir sistem yok; Bakanlık 29.11.2026)"
+      ],
+      "sources": [
+        "https://vbassets.vakifbank.com.tr/GASS/gass_ucret_komisyon_2026.pdf",
+        "https://www.sigortam.net/noter-guvenli-odeme-sistemi",
+        "https://www.resmigazete.gov.tr/eskiler/2024/08/20240827-1.htm",
+        "https://www.milligazete.com.tr/ikinci-el-arac-alip-satacaklar-aman-dikkat-bakanliktan-uyari-geldi"
+      ]
+    },
+    "trafik_sigortasi": {
+      "required_before_noter": true,
+      "rule": "Önce sigorta, sonra noter: alıcı adına aktif poliçe yoksa noter satışı başlatmaz (5.12.2024'ten beri).",
+      "basis": "SBM azami prim tablosu (Kasım 2026), il kodu 042, özel otomobil, elektrikli değil, engelli indirimi yok.",
+      "konya_azami_2026_11": {
+        "0": 55174,
+        "1": 43220,
+        "2": 34944,
+        "3": 26667,
+        "4": 18391,
+        "5": 17472,
+        "6": 14713,
+        "7": 11035,
+        "8": 9196
+      },
+      "konya_azami_2026_12_tahmin": {
+        "0": 55726,
+        "1": 43652,
+        "2": 35293,
+        "3": 26934,
+        "4": 18575,
+        "5": 17647,
+        "6": 14860,
+        "7": 11145,
+        "8": 9288
+      },
+      "konya_azami_2026_09": {
+        "0": 53821,
+        "1": 42159,
+        "2": 34086,
+        "3": 26013,
+        "4": 17940,
+        "5": 17043,
+        "6": 14352,
+        "7": 10764,
+        "8": 8970
+      },
+      "konya_azami_2026_10": {
+        "0": 54628,
+        "1": 42792,
+        "2": 34598,
+        "3": 26403,
+        "4": 18209,
+        "5": 17299,
+        "6": 14567,
+        "7": 10926,
+        "8": 9105
+      },
+      "istanbul_azami_2026_11": {
+        "0": 59678,
+        "1": 46748,
+        "2": 37796,
+        "3": 28844,
+        "4": 19893,
+        "5": 18898,
+        "6": 15914,
+        "7": 11936,
+        "8": 9946
+      },
+      "ankara_azami_2026_11": {
+        "0": 57989,
+        "1": 45425,
+        "2": 36726,
+        "3": 28028,
+        "4": 19330,
+        "5": 18363,
+        "6": 15464,
+        "7": 11598,
+        "8": 9665
+      },
+      "monthly_increase": {
+        "2026-10": 0.015,
+        "2026-11": 0.01,
+        "2026-12": 0.01,
+        "2027-01": null
+      },
+      "step_rules": [
+        "İlk kez poliçe yaptıran 4. basamaktan başlar.",
+        "Aracını satıp yenisini alan basamağını yeni araca taşıyabilir; 1.1.2026'dan beri önce yenisini alıp sonra eskisini satınca da avantajlı basamak taşınır (başvuruyla ya da yenilemede otomatik düzeltme).",
+        "Aynı kişinin ikinci aracı (eskisi elde kalıyorsa) 4. basamaktan başlar.",
+        "Satıcının poliçesi satışla biter (kalan gün iadesi satıcıya); alıcı yeni poliçe alır.",
+        "Gecikmeli yenilemede her 30 gün için %5, en çok %50 ek prim.",
+        "Tutarlar tavandır; teklif daha düşük olabilir."
+      ],
+      "app_default_step": 4,
+      "cost_line_tl": {
+        "basamak_8": 9288,
+        "basamak_4": 18575,
+        "basamak_0": 55726
+      },
+      "sources": [
+        "https://www.sbm.org.tr/UploadContent/Documents/Trafik_Azami_Prim_2026_Kas%C4%B1m.pdf",
+        "https://www.alomaliye.com/2026/10/09/trafik-sigortasi-tavanina-kasim-artisi/",
+        "https://www.alomaliye.com/?p=194263",
+        "https://www.alomaliye.com/2025/12/19/trafik-sigortasinda-hasarsizlik-indirimi-uygulamasina-iliskin-kamuoyu-bilgilendirmesi/",
+        "https://www.cnbce.com/otomotiv/zorunlu-trafik-sigortasinda-agustos-2026-tarifesi-aciklandi-sehir-sehir-arac-arac-tum-fiyatlar-ve-risk-basamaklari-g34688"
+      ]
+    },
+    "kasko": {
+      "optional": true,
+      "note": "Nakit alımda isteğe bağlı; kredide zorunlu. Hasarsızlık indirimi: 1 yıl %30 … 4 yıl %60.",
+      "data_points_2026_06": [
+        {
+          "arac": "Toyota Corolla 1.5 Dream X-Pack Multidrive S",
+          "model_yili": 2023,
+          "hasarsizlik": 0.6,
+          "medyan_tl": 13706,
+          "indirimsiz_tahmin_tl": 34300
+        },
+        {
+          "arac": "Renault Clio Touch 1.0 TCe X-Tronic",
+          "model_yili": 2023,
+          "hasarsizlik": 0.6,
+          "medyan_tl": 12691,
+          "indirimsiz_tahmin_tl": 31700
+        },
+        {
+          "arac": "Fiat Egea Cross Urban 1.4 Fire",
+          "model_yili": 2023,
+          "hasarsizlik": 0.3,
+          "medyan_tl": 13099,
+          "indirimsiz_tahmin_tl": 18700
+        },
+        {
+          "arac": "Honda City 1.5 Executive AT",
+          "model_yili": 2024,
+          "hasarsizlik": 0.5,
+          "medyan_tl": 14424,
+          "indirimsiz_tahmin_tl": 28800
+        }
+      ],
+      "data_note": "sigortam.net üzerinden 1-30 Haziran 2026'da satılan poliçelerin medyanı (Türkiye geneli).",
+      "derived_base_rate_of_value": [
+        0.018,
+        0.026
+      ],
+      "dec_2026_adjustment": [
+        1.05,
+        1.1
+      ],
+      "estimate_for_1_1M_tl": {
+        "indirim_0": [
+          21000,
+          31000
+        ],
+        "indirim_30": [
+          15000,
+          22000
+        ],
+        "indirim_60": [
+          8000,
+          13000
+        ]
+      },
+      "cost_line_tl": [
+        8000,
+        31000
+      ],
+      "confidence": "orta-düşük (Haziran verisinden türetildi; Konya'ya özel veri yok)",
+      "sources": [
+        "https://www.sigortam.net/kasko-sigortasi"
+      ]
+    },
+    "mtv": {
+      "legal_basis": "MTV Kanunu (197) m.5 (I) tarife ve geçici m.8 (I/A). 2026 tutarları: CB Kararı 10783 (30.12.2025), MTV Genel Tebliği Seri 58, RG 31.12.2025/33124 (5. mükerrer); artış %18,95 (yeniden değerleme %25,49 yerine).",
+      "age_rule": "Model yılı 1 yaş sayılır: yaş = vergi yılı − model yılı + 1. 2027'de MY2025-27 → 1-3; MY2022-24 → 4-6; MY2017-21 → 7-11; MY2013-16 → 12-15.",
+      "band_rule": "1.1.2018 ve sonrası tescilli otomobilde ayrıca taşıt değeri dilimi var (GİB: ilk iktisaptaki KDV matrahı). Hangi yılın eşiğinin kullanıldığı burada doğrulanmadı → en alt ve en üst dilimi aralık olarak göster; en kesini satıcının 2026'da ödediği taksit (2027 ≈ ×1,19-1,28). 2017 ve öncesi tescilde tek tutar (I/A).",
+      "thresholds_2026_tl": {
+        "le1300_1301_1600": [
+          309100,
+          541500
+        ],
+        "1601_2000": [
+          775100
+        ]
+      },
+      "tariff_2026_post2018_tl": {
+        "le1300": {
+          "bands": [
+            "<=309.100",
+            "309.100-541.500",
+            ">541.500"
+          ],
+          "by_age": {
+            "1-3": [
+              5750,
+              6319,
+              6902
+            ],
+            "4-6": [
+              4010,
+              4409,
+              4807
+            ],
+            "7-11": [
+              2238,
+              2459,
+              2693
+            ],
+            "12-15": [
+              1689,
+              1861,
+              2032
+            ],
+            "16+": [
+              593,
+              655,
+              706
+            ]
+          }
+        },
+        "1301_1600": {
+          "bands": [
+            "<=309.100",
+            "309.100-541.500",
+            ">541.500"
+          ],
+          "by_age": {
+            "1-3": [
+              10016,
+              11023,
+              12028
+            ],
+            "4-6": [
+              7510,
+              8264,
+              9012
+            ],
+            "7-11": [
+              4354,
+              4794,
+              5220
+            ],
+            "12-15": [
+              3077,
+              3375,
+              3685
+            ],
+            "16+": [
+              1181,
+              1290,
+              1408
+            ]
+          }
+        },
+        "1601_1800": {
+          "bands": [
+            "<=775.100",
+            ">775.100"
+          ],
+          "by_age": {
+            "1-3": [
+              19472,
+              21251
+            ],
+            "4-6": [
+              15226,
+              16600
+            ],
+            "7-11": [
+              8948,
+              9775
+            ],
+            "12-15": [
+              5458,
+              5964
+            ],
+            "16+": [
+              2113,
+              2307
+            ]
+          }
+        },
+        "1801_2000": {
+          "bands": [
+            "<=775.100",
+            ">775.100"
+          ],
+          "by_age": {
+            "1-3": [
+              30679,
+              33474
+            ],
+            "4-6": [
+              23625,
+              25784
+            ],
+            "7-11": [
+              13886,
+              15147
+            ],
+            "12-15": [
+              8264,
+              9012
+            ],
+            "16+": [
+              3248,
+              3547
+            ]
+          }
+        }
+      },
+      "tariff_2026_pre2018_tl": {
+        "le1300": {
+          "1-3": 5750,
+          "4-6": 4010,
+          "7-11": 2238,
+          "12-15": 1689,
+          "16+": 593
+        },
+        "1301_1600": {
+          "1-3": 10016,
+          "4-6": 7510,
+          "7-11": 4354,
+          "12-15": 3077,
+          "16+": 1181
+        },
+        "1601_1800": {
+          "1-3": 17705,
+          "4-6": 13829,
+          "7-11": 8145,
+          "12-15": 4957,
+          "16+": 1917
+        },
+        "1801_2000": {
+          "1-3": 27898,
+          "4-6": 21478,
+          "7-11": 12624,
+          "12-15": 7510,
+          "16+": 2958
+        }
+      },
+      "y2027": {
+        "revaluation_rate": 0.2783,
+        "revaluation_source": "VUK Genel Tebliği 599, RG 24.11.2026/33440",
+        "presidential_range": [
+          0.0557,
+          0.4174
+        ],
+        "planning_multipliers": [
+          1.19,
+          1.2783
+        ],
+        "status": "Kesin değil; CB kararı ve tebliğ Aralık sonunda beklenir (2026'da %18,95 uygulandı)."
+      },
+      "liability": {
+        "2026-12": "Alıcı 2027'nin iki taksidini de öder (Ocak + Temmuz) — MTV Kanunu m.7/b.",
+        "2027-01": "Ocak taksidini satıcı devirden önce öder (m.9; noter m.13/c ile arar); alıcıya Temmuz taksidi kalır."
+      },
+      "cc_groups_for_models": {
+        "Toyota 1.8 Hybrid (1798 cc)": "1601_1800",
+        "Corolla 1.6 (1598) / 1.5 (1490)": "1301_1600",
+        "Megane 1.3 TCe (1332) / 1.5 dCi (1461)": "1301_1600",
+        "Clio 5 1.3 TCe (1332)": "1301_1600",
+        "Clio 5 1.0 TCe X-Tronic (999)": "le1300",
+        "Egea 1.6 E-torQ / 1.6 Multijet (1598)": "1301_1600",
+        "Egea 1.5 T4 hibrit (1469)": "1301_1600",
+        "Civic 1.6 (1597), i20/Bayon 1.4 (1368)": "1301_1600",
+        "VW 1.0 TSI (999)": "le1300",
+        "VW 1.4 TSI (1395) / 1.5 TSI (1498) / 1.6 TDI (1598)": "1301_1600",
+        "C-HR 1.2 Turbo (1197)": "le1300"
+      },
+      "cc_note": "Motor hacimleri genel bilgi; ruhsattaki silindir hacmi esastır.",
+      "examples_2027": [
+        {
+          "arac": "Toyota 1.8 Hybrid, MY2019-2021 (2018+ tescil)",
+          "cc_grubu": "1601_1800",
+          "yas_dilimi_2027": "7-11",
+          "tarife": "I (2018+)",
+          "yil_2027_tl": [
+            10650,
+            12500
+          ],
+          "aralik_alimi_alici_oder_tl": [
+            10650,
+            12500
+          ],
+          "ocak_alimi_alici_oder_tl": [
+            5320,
+            6250
+          ]
+        },
+        {
+          "arac": "Toyota 1.8 Hybrid, MY2022",
+          "cc_grubu": "1601_1800",
+          "yas_dilimi_2027": "4-6",
+          "tarife": "I (2018+)",
+          "yil_2027_tl": [
+            18120,
+            21220
+          ],
+          "aralik_alimi_alici_oder_tl": [
+            18120,
+            21220
+          ],
+          "ocak_alimi_alici_oder_tl": [
+            9060,
+            10610
+          ]
+        },
+        {
+          "arac": "Toyota 1.8 Hybrid, MY2017 (2017 tescil)",
+          "cc_grubu": "1601_1800",
+          "yas_dilimi_2027": "7-11",
+          "tarife": "I/A (2018 öncesi)",
+          "yil_2027_tl": [
+            9690,
+            10410
+          ],
+          "aralik_alimi_alici_oder_tl": [
+            9690,
+            10410
+          ],
+          "ocak_alimi_alici_oder_tl": [
+            4840,
+            5200
+          ]
+        },
+        {
+          "arac": "Toyota 1.8 Hybrid, MY2016 (2016 tescil)",
+          "cc_grubu": "1601_1800",
+          "yas_dilimi_2027": "12-15",
+          "tarife": "I/A (2018 öncesi)",
+          "yil_2027_tl": [
+            5900,
+            6340
+          ],
+          "aralik_alimi_alici_oder_tl": [
+            5900,
+            6340
+          ],
+          "ocak_alimi_alici_oder_tl": [
+            2950,
+            3170
+          ]
+        },
+        {
+          "arac": "1301-1600 cc (Corolla 1.6/1.5, Megane 1.3/1.5, Egea 1.6, Clio 1.3, Civic 1.6), MY2018-2021",
+          "cc_grubu": "1301_1600",
+          "yas_dilimi_2027": "7-11",
+          "tarife": "I (2018+)",
+          "yil_2027_tl": [
+            5180,
+            6670
+          ],
+          "aralik_alimi_alici_oder_tl": [
+            5180,
+            6670
+          ],
+          "ocak_alimi_alici_oder_tl": [
+            2590,
+            3340
+          ]
+        },
+        {
+          "arac": "1301-1600 cc, MY2022",
+          "cc_grubu": "1301_1600",
+          "yas_dilimi_2027": "4-6",
+          "tarife": "I (2018+)",
+          "yil_2027_tl": [
+            8940,
+            11520
+          ],
+          "aralik_alimi_alici_oder_tl": [
+            8940,
+            11520
+          ],
+          "ocak_alimi_alici_oder_tl": [
+            4470,
+            5760
+          ]
+        },
+        {
+          "arac": "1301-1600 cc, MY2017 (2017 tescil)",
+          "cc_grubu": "1301_1600",
+          "yas_dilimi_2027": "7-11",
+          "tarife": "I/A (2018 öncesi)",
+          "yil_2027_tl": [
+            5180,
+            5570
+          ],
+          "aralik_alimi_alici_oder_tl": [
+            5180,
+            5570
+          ],
+          "ocak_alimi_alici_oder_tl": [
+            2590,
+            2780
+          ]
+        },
+        {
+          "arac": "1301-1600 cc, MY2016 (2016 tescil)",
+          "cc_grubu": "1301_1600",
+          "yas_dilimi_2027": "12-15",
+          "tarife": "I/A (2018 öncesi)",
+          "yil_2027_tl": [
+            3660,
+            3930
+          ],
+          "aralik_alimi_alici_oder_tl": [
+            3660,
+            3930
+          ],
+          "ocak_alimi_alici_oder_tl": [
+            1830,
+            1960
+          ]
+        },
+        {
+          "arac": "<=1300 cc (Clio 1.0 TCe X-Tronic, 1.0 TSI, C-HR 1.2T), MY2017-2021",
+          "cc_grubu": "le1300",
+          "yas_dilimi_2027": "7-11",
+          "tarife": "I (2018+)",
+          "yil_2027_tl": [
+            2660,
+            3440
+          ],
+          "aralik_alimi_alici_oder_tl": [
+            2660,
+            3440
+          ],
+          "ocak_alimi_alici_oder_tl": [
+            1330,
+            1720
+          ]
+        },
+        {
+          "arac": "<=1300 cc, MY2022-2024",
+          "cc_grubu": "le1300",
+          "yas_dilimi_2027": "4-6",
+          "tarife": "I (2018+)",
+          "yil_2027_tl": [
+            4770,
+            6140
+          ],
+          "aralik_alimi_alici_oder_tl": [
+            4770,
+            6140
+          ],
+          "ocak_alimi_alici_oder_tl": [
+            2380,
+            3070
+          ]
+        }
+      ],
+      "sources": [
+        "https://www.alomaliye.com/2025/12/31/2026-yili-mtv/",
+        "https://www.hesapkurdu.com/trafik-sigortasi/h/motorlu-tasitlar-vergisi-mtv-hesaplama",
+        "https://www.haberturk.com/ekonomi/2027-mtv-tutarlari-belli-oldu-yeniden-degerleme-orani-aciklandi-hangi-arac-ne-kadar-mtv-odeyecek-3929646",
+        "https://www.resmigazete.gov.tr/eskiler/2026/11/20261124-3.htm",
+        "https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=1&MevzuatNo=197&MevzuatTertip=5",
+        "docs/research/verify_tramer_legal_scams.json"
+      ]
+    },
+    "ekspertiz": {
+      "recommended": "Kendi seçtiğin firma: dyno + OBD/beyin + lift (alt takım) + boya mikron + yol testi. Hibritte ayrıca Toyota yetkili serviste hibrit sistem kontrolü.",
+      "chains": [
+        {
+          "firma": "TÜV SÜD D-Expert",
+          "paketler_tl": {
+            "Full": 9750,
+            "Full Plus": 11750
+          },
+          "tarih": "2026-11-29",
+          "guven": "yüksek",
+          "kaynak": "https://www.dexpert.com.tr"
+        },
+        {
+          "firma": "arabam.com Ekspertiz",
+          "paketler_tl": {
+            "Start": 5160,
+            "Avantaj": 6400,
+            "Plus": 8200,
+            "Full": 8800,
+            "Premium": 12600
+          },
+          "tarih": "2026-11 (önceki araştırma, arama özeti; arabam.com'a istek atılmadı)",
+          "garanti": "pakete göre 1 ay/1.000 km ya da 3 ay/5.000 km mekanik garanti",
+          "guven": "orta",
+          "kaynak": "docs/research/damage_expert.json"
+        },
+        {
+          "firma": "Pilot Garage",
+          "paketler_tl": {
+            "ECO": 7500,
+            "BOLD": 9000,
+            "BUSINESS": 11000,
+            "FIRST CLASS": 12500
+          },
+          "kampanya_tl": {
+            "ECO": 5900,
+            "BOLD": 6900,
+            "BUSINESS": 8500,
+            "FIRST CLASS": 10000
+          },
+          "tarih": "belirsiz (forum)",
+          "guven": "düşük",
+          "kaynak": "https://forum.donanimhaber.com/pilot-garage-indirimli-ekspertiz--158487051"
+        },
+        {
+          "firma": "Dynobil",
+          "paketler_tl": {
+            "PLUS": 8500
+          },
+          "kampanya_tl": {
+            "PLUS": 5500
+          },
+          "tarih": "belirsiz (forum)",
+          "guven": "düşük",
+          "kaynak": "https://forum.donanimhaber.com/pilot-garage-indirimli-ekspertiz--158487051"
+        },
+        {
+          "firma": "Otorapor, DEKRA",
+          "paketler_tl": {},
+          "not": "Herkese açık fiyat bulunamadı (otorapor.com otomatik erişime 403)."
+        }
+      ],
+      "cost_line_tl": [
+        9750,
+        12600
+      ],
+      "legal": "Yetki belgeli galeri, 8 model yılı ve 160.000 km altındaki araçta satıştan önceki 10 gün içinde TSE-HYB belgeli firmadan rapor almak zorunda (Yönetmelik m.16). Bireysel satıcıya zorunluluk yok.",
+      "sources": [
+        "https://www.dexpert.com.tr",
+        "https://forum.donanimhaber.com/pilot-garage-indirimli-ekspertiz--158487051",
+        "docs/research/damage_expert.json",
+        "https://mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=7&MevzuatNo=40940&MevzuatTertip=5"
+      ]
+    },
+    "sorgular": {
+      "items": [
+        {
+          "kanal": "SMS 5664: plaka",
+          "verir": "hasar geçmişi (tarih, tutar; trafik hasarında tutar yok)",
+          "tl": 275
+        },
+        {
+          "kanal": "SMS 5664: DETAY <plaka>",
+          "verir": "plaka/il/araç tipi değişiklikleri, son sahiplik tipi ve süresi, kasko dönemleri, ilk tescil",
+          "tl": 275
+        },
+        {
+          "kanal": "SMS 5664: PARCA <plaka> <gg/aa/yyyy>",
+          "verir": "eksper raporundaki değişen parçalar (orijinal/eşdeğer)",
+          "tl": 275
+        },
+        {
+          "kanal": "sigortam360 web/uygulama (SBM)",
+          "verir": "tek sorgu: Hasar / Araç Detay / Değişen Parça / Kaskosuz Dönem",
+          "tl": 220
+        },
+        {
+          "kanal": "TRAMER360 (sigortam360)",
+          "verir": "kasko geçmişi + sahiplik + plaka/araç değişiklikleri + hasar + parçalar (km yok)",
+          "tl": 660
+        },
+        {
+          "kanal": "e-Devlet SBM hizmetleri",
+          "verir": "Trafik/Kasko Poliçe ve Hasar Bilgileri, Trafik ve Kasko Eksper Raporları, Kaza Tespit Tutanağı",
+          "tl": 0,
+          "not": "Yalnız araç sahibi görür → satıcıdan ekranı göstermesini iste."
+        },
+        {
+          "kanal": "PTT 'Araç Kilometre ve Muayene Sorgulama'",
+          "verir": "muayenelerde kaydedilen km ve muayene tarihleri (iki muayene arası görünmez)",
+          "tl": null,
+          "tl_not": "Ücret ekranda gösterilir; düşük (kaynaklarda 9 TL ve 2025 için 100 TL geçiyor).",
+          "giris": "plaka veya şasi",
+          "kanallar": [
+            "pttavm.com",
+            "HGS Mobil",
+            "PTT Bank internet/mobil",
+            "e-Devlet"
+          ]
+        }
+      ],
+      "rule": "3 ve üzeri SMS gerekiyorsa TRAMER360 (660 TL) daha ucuz (3 × 275 = 825 TL).",
+      "cost_line_tl": [
+        660,
+        760
+      ],
+      "sources": [
+        "https://www.sbm.org.tr/tr/sss/?cat=10",
+        "https://www.sbm.org.tr/tr/web-sorgulama",
+        "https://sigortacigazetesi.com.tr/sbmnin-5664-hizmetiyle-arac-hasar-gecmisi-smsten-sorgulanabiliyor/",
+        "https://www.haberturk.com/ikinci-el-arac-satislarinda-kilometre-oyunu-tarih-oluyor-ikinci-el-arac-satislarinda-kilometre-oyunu-tarih-oluyor-ptt-hizmetinden-16-milyon-kisi-yararlandi-3864459-ekonomi",
+        "https://www.turkiyesigorta.com.tr/blog/arac/arac-kilometresi-km-sorgulama-nasil-yapilir",
+        "docs/research/tramer_legal_scams.json",
+        "docs/research/verify_tramer_legal_scams.json"
+      ]
+    },
+    "muayene": {
+      "fee_tl": {
+        "2026": 3288.84,
+        "2027_tahmin": 4204
+      },
+      "note": "2025→2026 artışı %25,5 (yeniden değerlemeye yakın) → 2027 için ×1,2783 varsayıldı. Muayenesi geçmiş araç noterde satılamaz (çekme belgesi hariç). Muayene 6 ay içinde doluyorsa 'yakın masraf' satırına ekle.",
+      "sources": [
+        "https://www.tamindir.com/haber/2026-tuvturk-arac-muayene-ucretleri_102181/",
+        "docs/research/tramer_legal_scams.json"
+      ]
+    },
+    "yol": {
+      "yakit_konya_2026_11_29_tl_l": {
+        "benzin95": 70.43,
+        "motorin": 86.81,
+        "lpg": 51.89
+      },
+      "formula": "yol_tl ≈ 2 × tek_yön_km × 0,07 L/km × 70,43 TL/L ≈ 9,9 TL × tek yön km (kendi benzinli aracınla gidiş-dönüş)",
+      "per_oneway_km_tl": 9.9,
+      "note": "Ekspertiz ve noter aynı gün olmazsa ikinci yolculuk; otoyol/köprü ücreti ayrı. Otobüs bileti için kaynak yok.",
+      "sources": [
+        "https://www.isinolsa.com/akaryakit-fiyatlari/konya/"
+      ]
+    },
+    "example_total": {
+      "senaryo": "1.150.000 TL, 1301-1600 cc MY2019, Aralık 2026, Konya, ilk poliçe (4. basamak), kasko yok",
+      "kalemler": {
+        "noter": [
+          4170,
+          4500
+        ],
+        "trafik": 18575,
+        "mtv_2027": [
+          5180,
+          6670
+        ],
+        "ekspertiz": [
+          9750,
+          12600
+        ],
+        "sorgu": 700
+      },
+      "toplam_tl": [
+        38400,
+        43000
+      ],
+      "not": "Yol ve kasko hariç. 8. basamakta ~9.300 TL daha az; Toyota 1.8 Hybrid'de MTV ~5-6 bin TL daha fazla."
+    },
+    "kredi": {
+      "caps": "BDDK 10099 (21.02.2022, hâlâ geçerli): kasko değeri 800 bin-1,2 M → en çok %30 / 24 ay; 1,2-2 M → %20 / 12 ay; 2 M üstü kredi yok.",
+      "rates_2026_11_29": "Aylık %3,24-4,29 (hesapkurdu, 24 ay / 300 bin TL, 2. el).",
+      "implication": "Nakit planla.",
+      "sources": [
+        "https://www.bddk.org.tr/Mevzuat/DokumanGetir/1099",
+        "https://www.hesapkurdu.com/tasit-kredisi/24-ay-300000-tl-ikinci-el",
+        "docs/research/verify_tramer_legal_scams.json"
+      ]
+    }
+  },
+  "checks": [
+    "Plaka ve şasi no'yu al; ilan, ruhsat ve ekspertizdeki şasi no aynı mı (ön cam köşesi + ruhsat).",
+    "TRAMER360 (660 TL) ya da SMS 5664 (275 TL): kayıt sayısı, tarih+tutar, ağır hasar, plaka/tip değişikliği, şirket sahipliği, kaskosuz dönem.",
+    "PTT km + muayene sorgusu: muayene km'leri artıyor mu, ilan km'siyle uyumlu mu?",
+    "Satıcının e-Devlet SBM ekranlarını (Poliçe ve Hasar Bilgileri, Eksper Raporları) göster.",
+    "Kendi seçtiğin firmada ekspertiz (dyno, OBD/beyin, lift, mikron, yol testi); hibritte Toyota serviste hibrit kontrolü.",
+    "Satıcı = ruhsat sahibi mi (kimlik ile)? Vekaletle satış ise alma.",
+    "Muayene bitiş tarihi, MTV borcu, haciz/rehin/yakalama şerhi yok.",
+    "Galeri ise: ilanda yetki belge no, ≤10 günlük ekspertiz raporu, 3 ay/5.000 km garanti belgesi (8 model yılı/160 bin km altı).",
+    "Servis geçmişi: satıcıyla birlikte yetkili servisten şasi no ile döküm; km'ler PTT, servis ve beyin km'siyle tutarlı."
+  ],
+  "seller_questions": [
+    "Ruhsat sizin adınıza mı, noterde siz mi satacaksınız?",
+    "Plaka ve şasi numarasını paylaşır mısınız? (hasar ve km sorgusu için)",
+    "Benim seçtiğim ekspertize götürebilir miyiz?",
+    "Tramer kaç kayıt, hangi tarihlerde, ne tutarda? e-Devlet hasar ekranını gösterebilir misiniz?",
+    "2026'da ödediğiniz MTV taksidi ne kadardı? Muayene ne zaman bitiyor?",
+    "Bakımlar nerede yapıldı, servis dökümü alabilir miyiz?",
+    "Haciz, rehin ya da kredi borcu var mı?",
+    "Ödemeyi noterde Güvenli Ödeme Sistemi ile yapalım, uygun mu?"
+  ],
+  "topics": [
+    {
+      "id": "tramer_sbm",
+      "title": "TRAMER / SBM kayıtları",
+      "facts": [
+        "SBM verisi 2003'ten beri sigortacıların bildirdiği kasko ve trafik hasar ödemeleriyle sınırlı; SMS'te trafik hasarlarında ve tutarı bildirilmemiş hasarlarda tutar yok.",
+        "Cam, kişisel eşya hırsızlığı, anahtar, far, lastik, stepne, jant, ses/görüntü cihazı ve mini onarım ödemeleri kayda girmez; cepten ödenen onarım hiç görünmez → 'tramer yok' kazasız demek değil.",
+        "Tutar tarihsiz anlamsız: TÜFE ile 2020 sonu ×8,9, 2023 sonu ×2,4, 2025 sonu ×1,26 (spec §6.3 çarpanları).",
+        "DETAY: plaka/il/araç tipi değişikliği, şirket sahipliği ve uzun kaskosuz dönem → taksi/kiralık/filo ya da görünmeyen hasar ihtimali.",
+        "SMS'teki 'ağır hasar' etiketi hem çekme belgeli hem hurda belgeli araçları kapsar."
+      ],
+      "app_hints": [
+        "Tutarı olmayan kayıt = bilinmiyor (0 değil).",
+        "3+ sorgu gerekiyorsa TRAMER360 öner."
+      ],
+      "confidence": "yüksek",
+      "sources": [
+        "https://www.sbm.org.tr/tr/sss/?cat=10",
+        "https://www.sbm.org.tr/tr/web-sorgulama",
+        "https://sigortacigazetesi.com.tr/sbmnin-5664-hizmetiyle-arac-hasar-gecmisi-smsten-sorgulanabiliyor/",
+        "docs/research/tramer_legal_scams.json",
+        "docs/research/verify_tramer_legal_scams.json"
+      ]
+    },
+    {
+      "id": "agir_hasar",
+      "title": "'Ağır hasar kayıtlı' ne demek",
+      "facts": [
+        "SBM tanımı: çekme belgesiyle trafikten çekilen ya da hurda belgesiyle hurdaya ayrılan araç.",
+        "1.7.2025'ten beri (SEDDK Genelge 2025/12): onarım bedeli piyasa değerinin %60'ını aşarsa ya da kritik parça hasarlıysa ağır hasar. Kritik parçalar: ön/arka şasi kolları, taban ile marşpiyel, tavan sacı ve traversleri, orta direk, ön göğüs sacı, hava yastıkları ve emniyet sistemleri, ana elektrik tesisatı, EV bataryası.",
+        "Ağır hasarlı araç onarılıp muayeneyle trafiğe dönebilir, kayıt kalır. Onarım > araç değeri ve onarılamaz → tam hasar/hurda: bir daha tescil edilemez (Tescil Yön. m.44/6).",
+        "Temmuz 2025 öncesi kayıtlar eski ölçütlerle (yaklaşık %70) verildi.",
+        "Piyasada %20-50 ucuz satılır; bu bant sahte ilan indirimine yakın.",
+        "Kayıt olmadan da yapısal onarım olabilir (cepten ödenmiş); kayıt da boyasız olabilir (çalıntı bulunmuş, sel)."
+      ],
+      "app_hints": [
+        "Evet → F4 ret.",
+        "İlandaki alan satıcı beyanı: 'Hayır' tek başına yetmez → TRAMER360 öner.",
+        "Hurda etiketli araç satışta = dolandırıcılık bayrağı."
+      ],
+      "confidence": "yüksek (Genelge PDF taranmış görüntü; ayrıntı ikincil kaynaklardan)",
+      "sources": [
+        "https://www.alomaliye.com/2025/04/29/motorlu-arac-sigortalari-tam-hasara-ya-da-agir-hasara-ugramis-araclarin-tespiti-2025-12/",
+        "https://www.sigortalifedergi.com/araclarda-pert-sayilma-kriteri-degisiyor-yeni-kural-1-temmuzda-yururlukte",
+        "https://www.sbm.org.tr/tr/sss/?cat=10",
+        "docs/research/damage_expert.json",
+        "docs/research/verify_tramer_legal_scams.json"
+      ]
+    },
+    {
+      "id": "gos",
+      "title": "Noter Güvenli Ödeme Sistemi (GÖS)",
+      "facts": [
+        "Nakit/havale/EFT ile ödenen her kuruş GÖS'ten geçmek zorunda (bireyler için 27.09.2024'ten beri).",
+        "Ücret 2026'da 243,84 TL (BSMV dahil), satıcının bedelinden düşülür; her yıl yeniden değerleme oranıyla artar (2027 ~311,70 TL).",
+        "Süreç: satıcı kaydı → alıcıya 'TB…' referansı → alıcı Takasbank hesabına EFT → noter blokeyi görüp devreder → para saniyeler içinde satıcıya.",
+        "GÖS'te kapora seçeneği yok; Bakanlık (29.11.2026): noterler telefonla işlem yapmaz, 'Güvenli Kapora Sistemi' diye bir şey yok."
+      ],
+      "app_hints": [
+        "Ödeme linki yalnız turkiye.gov.tr, tasittakas.com.tr, tnb.org.tr ya da banka uygulaması olabilir; başka link = dolandırıcılık."
+      ],
+      "confidence": "yüksek",
+      "sources": [
+        "https://vbassets.vakifbank.com.tr/GASS/gass_ucret_komisyon_2026.pdf",
+        "https://www.sigortam.net/noter-guvenli-odeme-sistemi",
+        "https://www.resmigazete.gov.tr/eskiler/2024/08/20240827-1.htm",
+        "https://www.milligazete.com.tr/ikinci-el-arac-alip-satacaklar-aman-dikkat-bakanliktan-uyari-geldi"
+      ]
+    },
+    {
+      "id": "kapora_dolandiricilik",
+      "title": "Kapora dolandırıcılığı ve kırmızı bayraklar",
+      "facts": [
+        "Sazan sarmalı / üçgen: gerçek ilan çok ucuza kopyalanır; dolandırıcı alıcıyla gerçek satıcıyı 'fiyat konuşmayın' diyerek notere yollar, para başka IBAN'a gider (ör. 1 M'lik araç 500 bine).",
+        "Sahte noter / 'güvenli kapora': pazarlıksız kabul eden 'alıcı' ya da 'noter' arar, açıklamaya kod yazılarak kapora ister (Ekim-Kasım 2026 vakaları).",
+        "Sahte ödeme sayfaları (.online/.shop/.store alan adları).",
+        "Görmeden kapora, yalnız WhatsApp, yabancı numara (+44/+49), kiralık IBAN."
+      ],
+      "red_flags": [
+        "Görmeden ya da 'noter onayı için' kapora isteği",
+        "Fiyat piyasanın %25+ altı (özellikle ~%50)",
+        "'Yurt dışındayım', 'askerdeyim', 'araç ailemde'; çekici/kargo ile teslim",
+        "Ruhsat sahibinden başka isimde IBAN",
+        "Plaka/şasi vermeme, ekspertize izin vermeme, 'benim eksperim'",
+        "'Fiyatı noterde konuşmayın', mesai bitimine noter",
+        "Link ile ödeme, uzaktan erişim uygulaması ya da e-Devlet onay kodu isteme",
+        "Yeni hesap, tek ilan, başka ilandan kopya fotoğraf"
+      ],
+      "rules": [
+        "Kapora verme; aracı tutmanın güvenli yolu aynı gün noter + GÖS.",
+        "Mecbur kalırsan: aracı ve ruhsatı gördükten sonra, yalnız ruhsat sahibinin kendi hesabına, küçük tutar ve yazılı belgeyle (havale ile kaporanın m.26'ya uygunluğu tartışmalı — yorum).",
+        "Noterde düşük bedel beyanı isteğini reddet (harç kasko değerinden düşmez, alıcının hukuki durumu zayıflar)."
+      ],
+      "app_hints": [
+        "Skor ifadeleri: 'noter onayı için kapora', 'güvenli kapora', 'kapora kodu', 'açıklamaya kod', 'yurt dışındayım', 'askerdeyim', 'çekici ile teslim', 'kargo ile teslim', 'fiyat konuşmayın', 'WhatsApp'tan yazın', '+44', '+49', 'link ile ödeme', 'AnyDesk'."
+      ],
+      "confidence": "yüksek",
+      "sources": [
+        "https://www.milligazete.com.tr/ikinci-el-arac-alip-satacaklar-aman-dikkat-bakanliktan-uyari-geldi",
+        "https://www.posta.com.tr/ekonomi/oto-alim-satiminda-sazan-sarmalina-aman-dikkat-2752087",
+        "https://12punto.com.tr/gundem/ikinci-el-arac-saticilarina-guvenli-odeme-tuzagi-kendilerini-noter-gibi-tanitiyorlar-156682",
+        "docs/research/tramer_legal_scams.json"
+      ]
+    },
+    {
+      "id": "ekspertiz_dogrulama",
+      "title": "Ekspertiz raporunu doğrulama",
+      "facts": [
+        "Satıcının getirdiği rapora değil, kendi seçtiğin firmada kendi randevuna güven.",
+        "Raporu firmanın sisteminden doğrula: QR/rapor no; Otorapor'da plaka/şasi ile geçmiş rapor sorgusu ve son sayfada gümüş hologram ('Rapor bulunamadı' = sahte şüphesi).",
+        "Bak: tarih (galeride ≤10 gün), km, şasi no ruhsatla aynı mı, fotoğraf var mı, çok 'kontrol edilemedi' var mı, lift kontrolü yapılmış mı, 15-20 dakikalık iş mi.",
+        "Galeri garantisi (3 ay/5.000 km) raporda yazan arızaları kapsamaz (Yönetmelik m.18/1-c).",
+        "Merkezi kayıt + QR doğrulama getiren ekspertiz yönetmeliği 5.5.2026'da taslak olarak görüşe açıldı; 29.11.2026 itibarıyla Resmî Gazete'de yayımlandığına dair kayıt yok."
+      ],
+      "app_hints": [
+        "Rapor 10 günden eski (galeri) ya da firma satıcı tarafından seçilmişse F1 not."
+      ],
+      "confidence": "orta",
+      "sources": [
+        "docs/research/damage_expert.json",
+        "https://mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=7&MevzuatNo=40940&MevzuatTertip=5",
+        "https://ticaret.gov.tr/haberler/motorlu-kara-tasiti-ekspertiz-hizmetleri-hakkinda-yonetmelik-taslagi-goruse-acildi",
+        "https://www.sozcu.com.tr/ikinci-el-arac-alacaklar-dikkat-ekspertiz-raporlarinda-karekodlu-donem-basliyor-p316904"
+      ]
+    },
+    {
+      "id": "servis_gecmisi_km",
+      "title": "Servis geçmişi ve km doğrulama",
+      "facts": [
+        "Yetkili servis kayıtları şasi numarasına bağlı; döküm genelde araç sahibinin onayıyla verilir (KVKK) → satıcıyla birlikte servisi ara ya da git (uygulama bilgisi, marka bazında doğrulanmadı).",
+        "PTT 'Araç Kilometre ve Muayene Sorgulama' (plaka/şasi; pttavm, HGS, PTT Bank, e-Devlet): muayenede yazılan km'leri gösterir. Önceki araştırmadaki 'kamuya açık km geçmişi yok' notu bu hizmetle düzeltildi.",
+        "km üç kaynakta tutarlı olmalı: PTT/muayene, servis faturaları, ekspertizdeki beyin (ECU) km'si; ilanlar arasında km asla düşmemeli.",
+        "Toyota Garanti ON: 10 yıl/160.000 km'ye kadar; her Toyota yetkili servis bakımında ücretsiz +1 yıl (hibritte 15.000 km, diğerlerinde 10.000 km); araca bağlı, yeni sahibe devredilir; onarım tavanı kasko değeri. Aktifse son bakım Toyota'dadır."
+      ],
+      "confidence": "orta",
+      "sources": [
+        "https://www.haberturk.com/ikinci-el-arac-satislarinda-kilometre-oyunu-tarih-oluyor-ikinci-el-arac-satislarinda-kilometre-oyunu-tarih-oluyor-ptt-hizmetinden-16-milyon-kisi-yararlandi-3864459-ekonomi",
+        "https://www.turkiyesigorta.com.tr/blog/arac/arac-kilometresi-km-sorgulama-nasil-yapilir",
+        "https://www.toyota.com.tr/satis-sonrasi-hizmetler/toyota-garanti-sistemi/toyota-garanti-on",
+        "docs/research/tramer_legal_scams.json"
+      ]
+    },
+    {
+      "id": "eids",
+      "title": "EİDS: ilan yetki doğrulama",
+      "facts": [
+        "16.06.2025'ten beri tüm taşıt ilanlarında zorunlu (7.4.2025'ten beri MY2023-25 için).",
+        "İlanı yalnız ruhsat sahibi, 1. ve 2. derece yakını ya da eşi veya sahibin e-Devlet'ten yetkilendirdiği yetki belgeli işletme verebilir; doğrulama e-Devlet üzerinden.",
+        "1.4.2025'ten beri yetki belgesi olmayan galeri ilan veremez; galeri ilanında yetki belge no bulunmalı (Yönetmelik m.21).",
+        "Sahibin belirlediği süre bitince ilan kendiliğinden kalkar; yayından sonra marka, ticari ad ve model yılı değiştirilemez.",
+        "EİDS aracın durumunu değil, ilan verenin yetkisini doğrular."
+      ],
+      "app_hints": [
+        "'Araç arkadaşımın / uzak akrabamın' diyen satıcı → bayrak (ilanı veremezdi).",
+        "Galeri ilanında yetki belge no yoksa F1 not.",
+        "Sosyal medya/WhatsApp ilanlarında EİDS güvencesi yok → dolandırıcılık riski yüksek."
+      ],
+      "confidence": "orta-yüksek (plaka bilgisinin ilanda gösterilip gösterilmediği doğrulanmadı)",
+      "sources": [
+        "https://www.alomaliye.com/2025/06/18/tum-tasit-ilanlarinda-eids-yetki-dogrulama-uygulamasi-basladi/",
+        "https://www.cnbce.com/haberler/ikinci-el-arac-ve-konut-ilanlarinda-yeni-donem-yetki-dogrulama-zorunlulugu-basladi-h11105",
+        "https://mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=7&MevzuatNo=40940&MevzuatTertip=5"
+      ]
+    },
+    {
+      "id": "kurumsal_garanti",
+      "title": "Yetkili/kurumsal 2. el garantileri",
+      "programs": [
+        {
+          "program": "Yasal asgari (her yetki belgeli galeri)",
+          "sure_km": "3 ay / 5.000 km",
+          "kapsam": "motor, şanzıman, elektrik-elektronik",
+          "kosul": "<8 model yılı ve <160.000 km; ekspertiz raporunda yazan arızalar hariç (m.17, m.18/1-c)",
+          "iade": null,
+          "kaynak": "https://mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=7&MevzuatNo=40940&MevzuatTertip=5"
+        },
+        {
+          "program": "Renew (Renault)",
+          "sure_km": "24 aya kadar (km sınırı yayımlanmamış)",
+          "kapsam": "garanti poliçesi; parça kapsamı bayiden öğrenilir",
+          "kosul": "Start: her marka, <8 yaş ve <160.000 km; Gold (uzatılmış): <5 yaş ve <70.000 km; 150 nokta kontrol",
+          "iade": "'Araç değişim imkânı' (şartları sitede yok)",
+          "kaynak": "https://www.renewturkiye.com/renew-avantajlari/2.el-garantisi"
+        },
+        {
+          "program": "Toyota Xchange",
+          "sure_km": "Driveline 6 = 6 ay/10.000 km · Driveline 12 = 12 ay/25.000 km · Select = Driveline 12 üstüne geniş kapsam",
+          "kapsam": "motor, diferansiyel ve şaft, şanzıman, elektrik, keçe-contalar, ana ünite kaplamaları (Select: + direksiyon, fren, yakıt, konfor elektroniği, soğutma, egzoz, güvenlik)",
+          "kosul": "Toyota ≤10 yaş ve <200.000 km; diğer markalar ≤8 yaş ve <160.000 km. Toyota'larda ayrıca ücretsiz Garanti ON.",
+          "iade": null,
+          "not": "Önbellekteki Xchange ilanlarının neredeyse tamamı 'Driveline 6', birkaçı 'Driveline 12'.",
+          "kaynak": "https://www.toyota.com.tr/ikinci-el/garanti-uygulamalari"
+        },
+        {
+          "program": "Otokoç 2. El",
+          "sure_km": "3 ay / 5.000 km; ücretli paketle 12 aya kadar (km sınırsız, 8 yaş/160.000 km'de biter)",
+          "kapsam": "motor + şanzıman ve bunların elektronik üniteleri (sensörler hariç); diğer elektrik-elektronik hariç",
+          "kosul": "<8 yaş ve <160.000 km; LPG'li, taksi, servis, kiralık hariç; aşınma parçaları (debriyaj dahil), sıvılar, akü, ekspertizde yazan arızalar hariç; yetkisiz servis garantiyi bozar; onarım ≤45 iş günü",
+          "iade": "Koşulsuz iade: noter tarihinden 7 gün veya 500 km (hangisi önce); kaza/değişiklik yoksa fatura bedeli iade (noter, sigorta, kredi masrafı iade edilmez) ya da noter masrafını Otokoç'un ödediği değişim",
+          "kaynak": "https://www.otokocikinciel.com/otokoc-2el-garanti-kitapcigi"
+        }
+      ],
+      "facts": [
+        "Kuru kavramalı EDC/DCT'de kavrama aşınması kurumsal garantilerde genelde 'aşınma parçası' → garanti dışı say, yakın masraf olarak bırak."
+      ],
+      "app_hints": [
+        "Otokoç ilanı: 7 gün/500 km iade → risk azaltıcı not.",
+        "Toyota Xchange ilanı: garanti tipini (Driveline 6/12) rapora yaz."
+      ],
+      "confidence": "yüksek (Renew kapsam ayrıntısı hariç)",
+      "sources": [
+        "https://mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=7&MevzuatNo=40940&MevzuatTertip=5",
+        "https://www.renewturkiye.com",
+        "https://www.renewturkiye.com/renew-avantajlari/2.el-garantisi",
+        "https://www.toyota.com.tr/ikinci-el",
+        "https://www.toyota.com.tr/ikinci-el/garanti-uygulamalari",
+        "https://www.toyota.com.tr/satis-sonrasi-hizmetler/toyota-garanti-sistemi/toyota-garanti-on",
+        "https://www.otokocikinciel.com/otokoc-2el-garanti-kitapcigi",
+        "https://www.otokocikinciel.com/kosulsuz-iade"
+      ]
+    },
+    {
+      "id": "aralik_mi_ocak_mi",
+      "title": "Aralıkta mı, Ocakta mı almalı?",
+      "facts": [
+        "Aralık alımında 2027 MTV'nin tamamı alıcıda; Ocakta satıcı Ocak taksidini öder. Ocak alımının kazancı yarım MTV: 1301-1600 cc MY2019 ~2,6-3,3 bin, 1.8 Hybrid MY2019-21 ~5,3-6,3 bin TL.",
+        "Satıcı için Aralık satışı avantajlı (2027 MTV'den kurtulur) → pazarlıkta koz.",
+        "Aralık 2025'te sahibindex 'satıldı' sayısı aylık +%20,1; Ocak 2026'da ortalama ilan fiyatı aylık +%3,7 (1,108 → 1,149 M TL); Ocak 2025'te +%2,9.",
+        "1,1 M'lik araçta +%3,7 ≈ 40 bin TL; yarım MTV kazancından çok büyük → uygun araç Aralıkta çıkarsa Ocak'ı bekleme (yorum).",
+        "TSB kasko değerleri Ocak 2026 geçişinde değişmedi (medyan %0) → noter harç tabanı Ocakta artmaz; yalnız noter sabit ücretleri ~%28 artar.",
+        "Bireysel satışta pazarlık %10-15'e çıkabiliyor (NTV/Sözcü 20.11.2026: 1 M'lik araç 850-900 bine); galeride daha az."
+      ],
+      "confidence": "orta (mevsimsellik bir yıllık veri; pazarlık haberi işlem verisi değil)",
+      "sources": [
+        "https://betam.bahcesehir.edu.tr/wp-content/uploads/2026/01/Otomobil-Piyasasi-Gorunumu-Ocak-2026.docx",
+        "https://betam.bahcesehir.edu.tr/wp-content/uploads/2026/02/Otomobil-Piyasasi-Gorunumu-Subat-2026.docx",
+        "https://www.ntv.com.tr/ntvpara/galeri-fiyatlar-600-bin-liradan-basliyor-otomobil-alacaklar-icin-firsat-donemi-1751729",
+        "https://www.sozcu.com.tr/ikinci-el-piyasasinda-ibre-degisti-fiyatlar-600-bin-liradan-basliyor-p382993",
+        "docs/research/valuation_market.json",
+        "https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=1&MevzuatNo=197&MevzuatTertip=5"
+      ]
+    },
+    {
+      "id": "mevzuat_takvim",
+      "title": "Takvim: Aralık 2026 - Ocak 2027'de değişecekler",
+      "facts": [
+        "1.1.2027: galeri/yılda 3+ satış için 6 ay-6.000 km satış yasağı ve 'güncel sıfır fiyatının üstünde ilan' yasağı biter; 29.11.2026 itibarıyla uzatma haberi yok.",
+        "Aralık sonu: 2027 MTV kararı, noter ve harç tarifeleri, GÖS ücreti (~311,70 TL), muayene ücreti.",
+        "Trafik tavanı her ay: Aralık 2026 +%1 (SEDDK 2026/31, 11.11.2026); Ocak 2027 bilinmiyor.",
+        "Ekspertiz yönetmeliği hâlâ taslak (Mayıs 2026).",
+        "Kredi tavanları değişmedi (BDDK 10099) → nakit."
+      ],
+      "confidence": "yüksek",
+      "sources": [
+        "https://www.trthaber.com/haber/ekonomi/6-ay-6-bin-km-kurali-2027ye-kadar-uzatildi-948930.html",
+        "https://www.alomaliye.com/2026/06/22/ikinci-el-otomotive-6-ay-6-bin-kilometre-kisitlamasi-2027ye-uzatildi/",
+        "https://www.alomaliye.com/?p=194263",
+        "https://ticaret.gov.tr/haberler/motorlu-kara-tasiti-ekspertiz-hizmetleri-hakkinda-yonetmelik-taslagi-goruse-acildi",
+        "https://www.bddk.org.tr/Mevzuat/DokumanGetir/1099",
+        "https://www.resmigazete.gov.tr/eskiler/2026/11/20261124-3.htm"
+      ]
+    },
+    {
+      "id": "alim_sirasi",
+      "title": "Alım günü sırası",
+      "steps": [
+        "Plaka/şasi al → TRAMER360 + PTT km sorgusu.",
+        "Aracı gör, kendi ekspertizin (hibritte Toyota hibrit kontrolü).",
+        "Pazarlık; kapora yok.",
+        "Trafik sigortası alıcı adına (noterden önce).",
+        "GÖS: satıcı kaydı → TB kodu sana gelir → bedeli Takasbank hesabına yatır.",
+        "Noter: MTV borcu yok, muayene geçerli, haciz/rehin yok; beyan = gerçek bedel.",
+        "İstersen kasko aynı gün."
+      ],
+      "sources": [
+        "https://www.sigortam.net/noter-guvenli-odeme-sistemi",
+        "https://www.sigortam.net/noter-ucretleri",
+        "docs/research/tramer_legal_scams.json"
+      ]
+    }
+  ],
+  "rules_for_app": [
+    "Aralık alımı: MTV satırı = 2027 tam yıl (iki taksit). Ocak alımı: yalnız Temmuz taksidi (yarım).",
+    "Noter harcı tabanı max(fiyat, kasko); 'düşük bedel gösterelim' önerisi kırmızı bayrak.",
+    "Trafik sigortası: basamak ayardan (varsayılan 4); tutar = Konya Aralık 2026 tavanı (basamak 4: 18.575 TL; 8: 9.288 TL).",
+    "GÖS ücreti alıcı toplamına eklenmez (satıcıdan düşülür); bilgi notu olarak göster.",
+    "Muayene 6 ay içinde doluyorsa yakın masrafa muayene ücretini ekle (2026: 3.289 TL; 2027: ~4.204 TL).",
+    "Galeri ilanında yetki belge no yoksa F1 not; 8 model yılı/160 bin km altı galeri aracında ≤10 günlük rapor ve 3 ay/5.000 km garanti iste.",
+    "Ağır hasar alanı satıcı beyanıdır: 'Hayır' iken de TRAMER360 öner; 'Evet' = F4 ret.",
+    "Kuru kavrama aşınmasını garanti kapsamında sayma; yakın masraf olarak göster.",
+    "Aralık/Ocak notu: Aralık alımında MTV tam yıl ama Ocak'ta ilan fiyatları sıçrıyor (Ocak 2026 +%3,7) → uygun araçta beklemeyi önerme."
+  ],
+  "plan_group": null,
+  "disagreement": "Spec §6.5 masraf satırında üç düzeltme: noter +%28 yalnız sabit kalemlerde (toplam +%10-12); trafik 9-38 bin İstanbul Haziran medyanı, Konya Aralık tavanı 9,3-55,7 bin (ilk poliçe 18,6 bin); GÖS ücreti alıcı masrafı değil.",
+  "spec_corrections": [
+    "Noter: Aralık 2026'da 950 bin-1,3 M taban için 3,8-4,9 bin; Ocak 2027'de 4,3-5,3 bin (binde 2 harç sabit, yalnız sabit ücretler ~%28 artar).",
+    "Trafik: Konya tavanı Aralık 2026 = 0. basamak 55.726 · 4. basamak 18.575 · 8. basamak 9.288 TL (SBM tablosu ×1,01).",
+    "GÖS: 243,84 TL (2026) satıcının bedelinden düşülür; 2027 ~311,70 TL.",
+    "Kasko: '~13 bin' orta değer; 1,1 M'lik araçta hasarsızlık indirimine göre ~8-31 bin.",
+    "Eklenecek: muayene (yakın masraf), PTT km sorgusu (kontrol listesi), sorgu satırı 660 TL (TRAMER360) ya da 275 TL (SMS)."
+  ],
+  "open_issues": [
+    "MTV taşıt değeri diliminin hangi yılın eşiğiyle belirlendiği doğrulanmadı (GİB kılavuzu 404) → min-max aralık kullanılıyor.",
+    "2027 MTV artışı, noter/harç tarifesi, GÖS ve muayene ücretleri kesin değil (Aralık sonu yayımlanır); burada ×1,19-1,2783 varsayımı var.",
+    "Ocak 2027 trafik tavan artışı bilinmiyor. Tavanın plaka iline mi, sigortalının iline mi göre uygulandığı doğrulanmadı (34 plakalı araçta İstanbul tavanı ~%8 yüksek).",
+    "Kasko yalnız Haziran 2026 Türkiye medyanlarından türetildi; Konya ve 2016-2022 araçlara özel veri yok.",
+    "Otorapor ve DEKRA fiyatı herkese açık değil (otorapor.com 403); Pilot Garage/Dynobil forum fiyatları tarihsiz; arabam ekspertiz fiyatları önceki araştırmanın arama özetinden (arabam.com'a istek atılmadı).",
+    "PTT km sorgusunun 2026 ücreti ve tam km geçmişi mi yoksa son muayene mi verdiği net değil.",
+    "EİDS: ilanda plaka gösterimi ve yetki süresi doğrulanmadı; eids.ticaret.gov.tr bağlantı hatası verdi (ECONNRESET).",
+    "Renew garanti kapsamı (parça listesi, istisnalar) ve 'araç değişim' şartları sitede yok; Toyota Garanti ON parça listesi PDF'i okunmadı.",
+    "Havale ile kaporanın Yönetmelik m.26'ya aykırılığı yorumdur; açık bir düzenleme ya da GÖS kapora özelliği bulunamadı.",
+    "Noter masrafını alıcının ödemesi teamüldür (kaynakla doğrulanmadı)."
+  ],
+  "sources": [
+    "docs/research/damage_expert.json",
+    "docs/research/tramer_legal_scams.json",
+    "docs/research/valuation_market.json",
+    "docs/research/verify_tramer_legal_scams.json",
+    "https://12punto.com.tr/gundem/ikinci-el-arac-saticilarina-guvenli-odeme-tuzagi-kendilerini-noter-gibi-tanitiyorlar-156682",
+    "https://betam.bahcesehir.edu.tr/wp-content/uploads/2026/01/Otomobil-Piyasasi-Gorunumu-Ocak-2026.docx",
+    "https://betam.bahcesehir.edu.tr/wp-content/uploads/2026/02/Otomobil-Piyasasi-Gorunumu-Subat-2026.docx",
+    "https://forum.donanimhaber.com/pilot-garage-indirimli-ekspertiz--158487051",
+    "https://mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=7&MevzuatNo=40940&MevzuatTertip=5",
+    "https://sigortacigazetesi.com.tr/sbmnin-5664-hizmetiyle-arac-hasar-gecmisi-smsten-sorgulanabiliyor/",
+    "https://ticaret.gov.tr/haberler/motorlu-kara-tasiti-ekspertiz-hizmetleri-hakkinda-yonetmelik-taslagi-goruse-acildi",
+    "https://vbassets.vakifbank.com.tr/GASS/gass_ucret_komisyon_2026.pdf",
+    "https://www.alomaliye.com/2025/04/29/motorlu-arac-sigortalari-tam-hasara-ya-da-agir-hasara-ugramis-araclarin-tespiti-2025-12/",
+    "https://www.alomaliye.com/2025/06/18/tum-tasit-ilanlarinda-eids-yetki-dogrulama-uygulamasi-basladi/",
+    "https://www.alomaliye.com/2025/12/19/trafik-sigortasinda-hasarsizlik-indirimi-uygulamasina-iliskin-kamuoyu-bilgilendirmesi/",
+    "https://www.alomaliye.com/2025/12/31/2026-yili-mtv/",
+    "https://www.alomaliye.com/2026/06/22/ikinci-el-otomotive-6-ay-6-bin-kilometre-kisitlamasi-2027ye-uzatildi/",
+    "https://www.alomaliye.com/2026/10/09/trafik-sigortasi-tavanina-kasim-artisi/",
+    "https://www.alomaliye.com/?p=194263",
+    "https://www.bddk.org.tr/Mevzuat/DokumanGetir/1099",
+    "https://www.cnbce.com/haberler/ikinci-el-arac-ve-konut-ilanlarinda-yeni-donem-yetki-dogrulama-zorunlulugu-basladi-h11105",
+    "https://www.cnbce.com/otomotiv/zorunlu-trafik-sigortasinda-agustos-2026-tarifesi-aciklandi-sehir-sehir-arac-arac-tum-fiyatlar-ve-risk-basamaklari-g34688",
+    "https://www.dexpert.com.tr",
+    "https://www.haberturk.com/ekonomi/2027-mtv-tutarlari-belli-oldu-yeniden-degerleme-orani-aciklandi-hangi-arac-ne-kadar-mtv-odeyecek-3929646",
+    "https://www.haberturk.com/ikinci-el-arac-satislarinda-kilometre-oyunu-tarih-oluyor-ikinci-el-arac-satislarinda-kilometre-oyunu-tarih-oluyor-ptt-hizmetinden-16-milyon-kisi-yararlandi-3864459-ekonomi",
+    "https://www.hesapkurdu.com/tasit-kredisi/24-ay-300000-tl-ikinci-el",
+    "https://www.hesapkurdu.com/trafik-sigortasi/h/motorlu-tasitlar-vergisi-mtv-hesaplama",
+    "https://www.isinolsa.com/akaryakit-fiyatlari/konya/",
+    "https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=1&MevzuatNo=197&MevzuatTertip=5",
+    "https://www.milligazete.com.tr/ikinci-el-arac-alip-satacaklar-aman-dikkat-bakanliktan-uyari-geldi",
+    "https://www.ntv.com.tr/ntvpara/galeri-fiyatlar-600-bin-liradan-basliyor-otomobil-alacaklar-icin-firsat-donemi-1751729",
+    "https://www.otokoc.com.tr/blog/arac-teknolojileri/2026-noter-arac-satis-ucretleri",
+    "https://www.otokocikinciel.com/kosulsuz-iade",
+    "https://www.otokocikinciel.com/otokoc-2el-garanti-kitapcigi",
+    "https://www.posta.com.tr/ekonomi/oto-alim-satiminda-sazan-sarmalina-aman-dikkat-2752087",
+    "https://www.renewturkiye.com",
+    "https://www.renewturkiye.com/renew-avantajlari/2.el-garantisi",
+    "https://www.resmigazete.gov.tr/eskiler/2024/08/20240827-1.htm",
+    "https://www.resmigazete.gov.tr/eskiler/2026/11/20261124-3.htm",
+    "https://www.sbm.org.tr/UploadContent/Documents/Trafik_Azami_Prim_2026_Kas%C4%B1m.pdf",
+    "https://www.sbm.org.tr/tr/sss/?cat=10",
+    "https://www.sbm.org.tr/tr/web-sorgulama",
+    "https://www.sigortalifedergi.com/araclarda-pert-sayilma-kriteri-degisiyor-yeni-kural-1-temmuzda-yururlukte",
+    "https://www.sigortam.net/kasko-sigortasi",
+    "https://www.sigortam.net/noter-guvenli-odeme-sistemi",
+    "https://www.sigortam.net/noter-ucretleri",
+    "https://www.sozcu.com.tr/ikinci-el-arac-alacaklar-dikkat-ekspertiz-raporlarinda-karekodlu-donem-basliyor-p316904",
+    "https://www.sozcu.com.tr/ikinci-el-piyasasinda-ibre-degisti-fiyatlar-600-bin-liradan-basliyor-p382993",
+    "https://www.tamindir.com/haber/2026-tuvturk-arac-muayene-ucretleri_102181/",
+    "https://www.toyota.com.tr/ikinci-el",
+    "https://www.toyota.com.tr/ikinci-el/garanti-uygulamalari",
+    "https://www.toyota.com.tr/satis-sonrasi-hizmetler/toyota-garanti-sistemi/toyota-garanti-on",
+    "https://www.trthaber.com/haber/ekonomi/6-ay-6-bin-km-kurali-2027ye-kadar-uzatildi-948930.html",
+    "https://www.turkiyesigorta.com.tr/blog/arac/arac-kilometresi-km-sorgulama-nasil-yapilir"
+  ]
+}

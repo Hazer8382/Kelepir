@@ -1,0 +1,39 @@
+# Golden case (synthetic, staging 2026-11-30). Format: samples/golden/README.md
+# Beklenti anahtarları depodaki koşucunun biçimine çevrildi (entegrasyon, 30.11.2026).
+id: '207'
+title: Peugeot 208 1.2 PureTech EAT8 2023 'boyasız'
+why: 'U15: listede olmayan motor (1.2 PureTech) hiç gösterilmez → F1 (Elenenler).'
+input:
+  channel: user_text
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-peugeot-208-1.2-puretech-eat8-boyasiz-1300000109/detay
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  listing_title: PEUGEOT 208 1.2 PURETECH EAT8 ALLURE BOYASIZ
+  make: Peugeot
+  model: '208'
+  version: 1.2 PureTech 100 EAT8 Allure
+  model_year: 2023
+  km: 40000
+  price_tl: 1150000
+  fuel: Benzin
+  body: Hatchback/5
+  color: Mavi
+  description: Boyasız, değişensiz, tramersiz. İlk sahibinden.
+  damage:
+    default: orijinal
+    tramer_text: Yok
+    heavy_damage_text: Hayır
+expect:
+  stops_at: F1
+  hidden: true
+  reject_reasons:
+  - step: F1
+    code_any:
+    - x_*puretech*
+  must_not_trigger: []
+  call_questions_expected: false
+  notes: 'models.yaml X: psa_12_puretech → F1 elenir, ana listede ve Telegram''da hiç görünmez (U15).'
+  must_include_reasons: []

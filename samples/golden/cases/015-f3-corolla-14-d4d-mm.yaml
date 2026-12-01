@@ -1,0 +1,41 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "015"
+title: "Corolla 1.4 D-4D Advance MM 2016 (Toyota MultiMode)"
+why: "Öncelikli ailede (Corolla) robotize: 'MM' token'ı → amt → elenir (spec 10 örneği)."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.4-d-4d-advance-mm-1300000015/detay"
+  listing_title: "TOYOTA COROLLA 1.4 D-4D ADVANCE MM 2016 HATASIZ"
+  make: Toyota
+  model: Corolla
+  version: "1.4 D-4D Advance MM"
+  model_year: 2016
+  km: 187000
+  price_tl: 1045000
+  fuel: Dizel
+  gearbox_text: "Yarı Otomatik"
+  body: Sedan
+  color: Beyaz
+  seller_type: private
+  city: Konya
+  district: Meram
+  description: |
+    Corolla 1.4 D-4D Advance, multimode şanzıman, yakıt 5 lt.
+    Sağ ön çamurluk boyalı onun dışında orjinal. Triger yok zincirli 👍
+  damage:
+    default: orijinal
+    parts:
+      - {part: front_right_fender, status: boyali}
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+expect:
+  stops_at: F3
+  stops_at_also_ok: [F1]
+  reject_reasons:
+    - {step: [F3, F1], code_any: ["f3_*", "x_*"], text_any: ["manuel", "robotize", "multimode", "mm"]}
+  category: null
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  normalized: {gearbox_class: amt}
+  notes: "Spec 10: 'COROLLA 1.4 D-4D MM' → amt. Toyota 1.4 D-4D otomatikleri token olmasa da robotizedir (models_shortlist)."

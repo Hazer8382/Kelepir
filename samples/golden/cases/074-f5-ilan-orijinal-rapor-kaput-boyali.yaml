@@ -1,0 +1,68 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "074"
+title: "Corolla 1.8 Hybrid Flame 2020, galeri: ilan 'hatasız boyasız', rapor 'kaput boyalı' (132 µm)"
+why: "İlan ile rapor çelişirse en yüksek şiddet geçerli (spec 6.1); rapordaki boya ince ölçülse de mikron bulguyu silemez (spec 6.2) → ❌."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-toyota-galeriden-corolla-1.8-hybrid-flame-2020-1300000074/detay"
+  listing_title: "GALERİDEN COROLLA 1.8 HYBRID FLAME 2020 HATASIZ BOYASIZ"
+  make: Toyota
+  model: Corolla
+  version: "1.8 Hybrid Flame"
+  model_year: 2020
+  km: 125000
+  price_tl: 1090000
+  fuel: Hibrit
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Beyaz
+  seller_type: gallery
+  seller_text: Galeriden
+  city: Konya
+  district: Karatay
+  description: |
+    Galerimizden hatasız boyasız Corolla Hybrid Flame. Ekspertiz raporu galerimizde mevcuttur.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+  ekspertiz:
+    firm: "Örnek Galeri Ekspertizi (sentetik)"
+    report_no: "SNT-2611-074"
+    date: "2026-11-21"
+    default_status: orijinal
+    structural_ok: true
+    parts:
+      - {part: hood, status: boyali}
+    microns: {hood: 132, roof: 90, trunk_lid: 96, front_left_fender: 95, front_right_fender: 98, front_left_door: 92, front_right_door: 94, rear_left_door: 97, rear_right_door: 93, rear_left_fender: 101, rear_right_fender: 99}
+    tramer_none: true
+    obd: []
+    comment: "Motor kaputu boyalı (kaliteli boya, ince ölçüm). Diğer parçalar orijinal."
+market:
+  p50_tl: 1300000
+  p25_tl: 1235000
+  p75_tl: 1365000
+  p50_clean_tl: 1330000
+  dealer_p50_tl: 1330000
+  n: 13
+  confidence: medium
+  k_tl: 1448925
+  source: "priority_models.json: otonomi 2020 Flame 132 bin km 1,3685 M, 2020 Dream 193 bin km 1,195 M (bayi); TSB 202611R3 COROLLA 1.8 HYBRID FLAME E-CVT 2020 = 1.448.925"
+  calc: "galeri: satıcı farkı 0 → temiz 1.330.000; boyalı kaput −%2,25 → 1.300.000"
+expect:
+  stops_at: null
+  category: ALINMAZ
+  rule_row: 1
+  delivery: silent
+  hidden: true
+  auto_card: none
+  must_include_reasons:
+    - {severity: R, part: hood, text_any: ["kaput"]}
+  must_not_trigger:
+    - {category: ALINIR}
+  reject_reasons: []
+  call_questions_expected: false
+  notes: >-
+    İlan şeması kaputu orijinal gösteriyor, rapor 'boyalı' → en yüksek şiddet (R) geçerli. Kaput 132 µm: taban
+    (tavan) 90 + 50 = 140'ın altında, fabrika bandında; yani mikron kuralı tek başına bulmaz. Ama spec 6.2
+    'mikron yalnız durumu yükseltir, raporlanan bulguyu asla silmez' → R → satır 1 ❌ (r = −%16,2 olsa da).

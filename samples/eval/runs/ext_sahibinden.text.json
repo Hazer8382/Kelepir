@@ -1,0 +1,324 @@
+{
+ "item": "ext_sahibinden.text",
+ "group": "extension",
+ "gt": "ext_sahibinden",
+ "variant": "text",
+ "tag": null,
+ "note": "sayfa.txt + capture note",
+ "started_at": "2026-11-30T00:08:20+03:00",
+ "wall_s": 27.5,
+ "request": {
+  "files": [],
+  "file_classes": {},
+  "text_chars": 2246,
+  "prompt_chars": 2632,
+  "prompt_sha": "449b82083d102166",
+  "system_prompt": "src/kelepir/ai/prompts/extract.md",
+  "schema_sha": "3ab8c6d1aad44ff1",
+  "model": "opus",
+  "max_turns": 8,
+  "timeout_s": 180
+ },
+ "result": {
+  "subtype": "success",
+  "is_error": false,
+  "num_turns": 2,
+  "duration_ms": 27143,
+  "usage": {
+   "input": 2,
+   "output": 3551,
+   "cache_read": 13065,
+   "cache_creation": 2350,
+   "web_search": 0
+  },
+  "cost_usd_client_estimate": 0.092441,
+  "permission_denials": 0,
+  "denied_tools": [],
+  "schema_errors": []
+ },
+ "error": null,
+ "pii_leaks": [],
+ "output": {
+  "gorseller": [],
+  "platform": {
+   "deger": "sahibinden",
+   "guven": 0.95
+  },
+  "ilan_no": {
+   "deger": "1310352887",
+   "guven": 0.95
+  },
+  "baslik": {
+   "deger": "Toyota Corolla 1.8 Hybrid Flame X-Pack 2020",
+   "guven": 0.9
+  },
+  "fiyat_metni": {
+   "deger": "1.150.000 TL",
+   "guven": 0.95
+  },
+  "aciklama": {
+   "deger": "Aracımız hatasızdır. Tramer kaydı 12.500 TL. Bilgi için [telefon çıkarıldı] ulaşabilirsiniz. Model yılı 2020, 85.000 km, fiyat 1.150.000 TL. İlan no 1310352887.",
+   "guven": 0.85
+  },
+  "alanlar": {
+   "marka": {
+    "deger": "Toyota",
+    "guven": 0.95
+   },
+   "seri": {
+    "deger": "Corolla",
+    "guven": 0.95
+   },
+   "model": {
+    "deger": null,
+    "guven": 0
+   },
+   "motor": {
+    "deger": "1.8 Hybrid",
+    "guven": 0.75
+   },
+   "paket": {
+    "deger": "Flame X-Pack",
+    "guven": 0.75
+   },
+   "yil": {
+    "deger": "2020",
+    "guven": 0.95
+   },
+   "ilk_tescil_yili": {
+    "deger": null,
+    "guven": 0
+   },
+   "km": {
+    "deger": "85.000",
+    "guven": 0.95
+   },
+   "vites": {
+    "deger": "Otomatik",
+    "guven": 0.95
+   },
+   "yakit": {
+    "deger": "Hybrid",
+    "guven": 0.95
+   },
+   "kasa_tipi": {
+    "deger": null,
+    "guven": 0
+   },
+   "renk": {
+    "deger": null,
+    "guven": 0
+   },
+   "kimden": {
+    "deger": "Galeriden",
+    "guven": 0.95
+   },
+   "sehir": {
+    "deger": null,
+    "guven": 0
+   },
+   "ilce": {
+    "deger": null,
+    "guven": 0
+   },
+   "agir_hasar_kayitli": {
+    "deger": "Hayır",
+    "guven": 0.95
+   },
+   "tramer_metni": {
+    "deger": null,
+    "guven": 0
+   },
+   "ilan_tarihi": {
+    "deger": "28 Kasım 2026",
+    "guven": 0.95
+   },
+   "plaka_uyruk": {
+    "deger": null,
+    "guven": 0
+   },
+   "motor_gucu": {
+    "deger": null,
+    "guven": 0
+   },
+   "motor_hacmi": {
+    "deger": null,
+    "guven": 0
+   },
+   "cekis": {
+    "deger": null,
+    "guven": 0
+   },
+   "garanti": {
+    "deger": null,
+    "guven": 0
+   },
+   "takas": {
+    "deger": "Hayır",
+    "guven": 0.95
+   },
+   "arac_durumu": {
+    "deger": null,
+    "guven": 0
+   }
+  },
+  "hasar": [
+   {
+    "parca": "front_bumper",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.85,
+    "kanit": "Hasar şeması (sayfa kodu): Ön Tampon: Orijinal"
+   },
+   {
+    "parca": "hood",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.85,
+    "kanit": "Hasar şeması (sayfa kodu): Motor Kaputu: Orijinal"
+   },
+   {
+    "parca": "roof",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.85,
+    "kanit": "Hasar şeması (sayfa kodu): Tavan: Orijinal"
+   },
+   {
+    "parca": "front_right_fender",
+    "durum": "painted",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.9,
+    "kanit": "Şema: Sağ Ön Çamurluk: Boyalı; Boyalı Parçalar listesi"
+   },
+   {
+    "parca": "front_right_door",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.85,
+    "kanit": "Şema: Sağ Ön Kapı: Orijinal"
+   },
+   {
+    "parca": "rear_right_door",
+    "durum": "replaced",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.75,
+    "kanit": "Şema: Sağ Arka Kapı: Değişmiş; Değişen Parçalar listesi (gizli bölüm [4] 'lokal boya' diyor — çelişki)"
+   },
+   {
+    "parca": "rear_right_fender",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.85,
+    "kanit": "Şema: Sağ Arka Çamurluk: Orijinal"
+   },
+   {
+    "parca": "front_left_fender",
+    "durum": "local_painted",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.9,
+    "kanit": "Şema: Sol Ön Çamurluk: Lokal boyalı; Lokal Boyalı Parçalar listesi"
+   },
+   {
+    "parca": "front_left_door",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.85,
+    "kanit": "Şema: Sol Ön Kapı: Orijinal"
+   },
+   {
+    "parca": "rear_left_door",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.85,
+    "kanit": "Şema: Sol Arka Kapı: Orijinal"
+   },
+   {
+    "parca": "rear_left_fender",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.85,
+    "kanit": "Şema: Sol Arka Çamurluk: Orijinal"
+   },
+   {
+    "parca": "trunk_lid",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.85,
+    "kanit": "Şema: Bagaj Kapağı: Orijinal"
+   },
+   {
+    "parca": "rear_bumper",
+    "durum": "painted",
+    "mikron": null,
+    "kaynak": "ilan",
+    "guven": 0.9,
+    "kanit": "Şema: Arka Tampon: Boyalı; Boyalı Parçalar listesi"
+   }
+  ],
+  "hasar_ozeti": {
+   "deger": null,
+   "guven": 0
+  },
+  "tramer": {
+   "durum": "var",
+   "toplam_tl": 12500,
+   "kayitlar": [
+    {
+     "tutar_tl": 12500,
+     "yil": null,
+     "ay": null
+    }
+   ],
+   "parca_bazli": "gorunmuyor",
+   "kaynak": "ilan",
+   "guven": 0.8,
+   "kanit": "Açıklama: 'Tramer kaydı 12.500 TL.'"
+  },
+  "agir_hasar": {
+   "durum": "hayir",
+   "kaynak": "ilan",
+   "guven": 0.95,
+   "kanit": "Ağır Hasar Kayıtlı: Hayır"
+  },
+  "lpg": {
+   "durum": "gorunmuyor",
+   "ipuclari": [],
+   "kaynak": "ilan",
+   "guven": 0.5,
+   "kanit": null
+  },
+  "ekspertiz": {
+   "var_mi": "gorunmuyor",
+   "firma": null,
+   "rapor_no": null,
+   "tarih": null,
+   "km": null,
+   "kontrol_edilemeyen": null,
+   "notlar": [],
+   "guven": 0.3
+  },
+  "ek_bulgular": [],
+  "sonuc_satirlari": [],
+  "uyarilar": [
+   "Görsel dosya yok; yalnız sayfa metninden okundu.",
+   "Bilgi tablosunda 'Model' satırı yok; motor/paket başlıktan alındı.",
+   "Çelişki: gizli bölüm [4] sağ arka kapıda lokal boya diyor, şema ve 'Değişen Parçalar' listesi ise 'Değişmiş' diyor. Şema esas alındı.",
+   "Çelişki: satıcı notu ('sadece çamurluk boyalı') ve 'Aracımız hatasızdır' ifadesi, şemadaki 1 değişen + 2 boyalı + 1 lokal boyalı ile uyuşmuyor.",
+   "Ekspertiz raporu bağlantısı (PDF) var ama içeriği verilmemiş, okunamadı.",
+   "Tramer tutarı tablodan değil açıklamadan okundu."
+  ]
+ }
+}

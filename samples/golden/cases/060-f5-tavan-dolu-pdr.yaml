@@ -1,0 +1,71 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "060"
+title: "Megane 4 1.3 TCe EDC Joy 2022: tavanda dolu için boyasız göçük düzeltme (PDR)"
+why: "Tavan dolu PDR = F2 (spec 6.1, ayarlanabilir): boya yok ama tavan işlemi soru gerektirir → 📞 ARA, ✅ değil, ❌ değil."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-renault-megane-1.3-tce-joy-edc-2022-1300000060/detay"
+  listing_title: "MEGANE 1.3 TCE JOY EDC 2022 BOYASIZ"
+  make: Renault
+  model: Megane
+  version: "1.3 TCe Joy"
+  model_year: 2022
+  km: 70000
+  price_tl: 1050000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Beyaz
+  seller_type: private
+  city: Konya
+  district: Selçuklu
+  description: |
+    2023 dolusunda tavanda ufak göçükler oldu, boyasız göçük düzeltme ile alındı, boya yok.
+    Başka işlem yok, tramer yok, LPG yok. Ekspertiz raporu ekte.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+  ekspertiz:
+    firm: "Örnek Oto Ekspertiz (sentetik)"
+    report_no: "SNT-2611-060"
+    date: "2026-11-24"
+    default_status: orijinal
+    structural_ok: true
+    parts:
+      - {part: roof, status: boyasiz_gocuk}
+    microns: {hood: 124, roof: 122, trunk_lid: 127, front_left_fender: 121, front_right_fender: 126, front_left_door: 118, front_right_door: 123, rear_left_door: 125, rear_right_door: 120, rear_left_fender: 129, rear_right_fender: 124}
+    tramer_none: true
+    obd: []
+    comment: "Tavanda dolu kaynaklı boyasız göçük düzeltme izleri; boya ölçümü fabrika seviyesinde."
+market:
+  p50_tl: 1284000
+  p25_tl: 1221000
+  p75_tl: 1347000
+  p50_clean_tl: 1291000
+  dealer_p50_tl: 1290000
+  n: 12
+  confidence: medium
+  k_tl: 1302929
+  source: "kasko_ratio_prior tce13_edc: 2021 Joy (K 1.250.812) 35 bin km 1,10, 209 bin km 0,90; 2022 Joy 70 bin km ≈1,29 M (bayi); TSB 202611R3 MEGANE SEDAN JOY 1.3 TCE EDC 140 FAZ2 2022 = 1.302.929"
+  calc: "bayi 1.290.000 × 0,95 (sahibinden) = 1.225.500 → temiz 1.226.000; tavan PDR −%0,45 → 1.220.000 · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINIR
+  ai_pending: true
+  rule_row: 6
+  delivery: silent
+  hidden: false
+  price_band: firsat
+  favourite: true
+  must_include_reasons:
+    - {severity: F1, part: roof}
+  must_not_trigger:
+    - {severity: R}
+    - {severity: F2, part: roof}
+    - {category: ALINMAZ}
+  reject_reasons: []
+  call_questions_expected: false
+  normalized: {price_status: nakit, lpg: none}
+  notes: 'Spec 6.1 tavan satırı: dolu PDR → F2 (ayarlanabilir; rules.yaml patterns.hail_pdr_roof). Tavan 122 µm fabrika (boya yok → R değil). Satır 6 kapısı ''tavan orijinal/PDR'' diyor ama tablo dolu PDR''yi F2 sayar ve F2 → ARA (spec 6.1). r = 1.050.000/1.220.000 − 1 = −%13,9 ≤ −%8 (pay 5,9 puan), P = 1 → satır 7 📞 ARA, sesli. 2026-11-30 (U15/U19): tavandaki boyasız dolu izi tavan işlemi sayılmaz, yalnız not → patterns.hail_pdr_roof F1 ve keywords.yaml tavan_pdr F1 (yalnız ''boyasız/PDR'' denince; ''dolu düzeltmesi'' tek başına F2 soru kalır). Rapor var, kapı temiz; piyasa ÷0,95 (U17) → r = −%18,2 → ⭐ FIRSAT, satır 6. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ALINIR (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

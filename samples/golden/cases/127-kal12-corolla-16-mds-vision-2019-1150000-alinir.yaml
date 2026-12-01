@@ -1,0 +1,47 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: '127'
+title: 'Kalibrasyon #12: Corolla 1.6 Multidrive S Vision 2019, 110 bin km, temiz, raporsuz, 1.150.000 TL → ✅ ALINIR'
+why: 'Kullanıcı: ''Alınır''. Bütçe tavanında temiz Corolla 1.6 ''alınır'' (ilke 1).'
+input:
+  channel: user_text
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.6-vision-multidrive-s-1300000127/detay
+  listing_title: SAHİBİNDEN COROLLA 1.6 VISION MULTIDRIVE S 2019 110 BİN KM
+  make: Toyota
+  model: Corolla
+  version: 1.6 Vision Multidrive S
+  model_year: 2019
+  km: 110000
+  price_tl: 1150000
+  fuel: Benzin
+  body: Sedan
+  color: Beyaz
+  description: Boyasız değişensiz, tramer yok. Ağır hasar kaydı yoktur. LPG yoktur.
+  damage: {default: orijinal, tramer_text: Yok, heavy_damage_text: Hayır}
+market: {p50_tl: 1300000, p25_tl: 1235000, p75_tl: 1365000, n: 12, confidence: medium, k_tl: 1147163, app_prior_tl: 1429000,
+  source: 'docs/kullanici-kalibrasyon.md #12; TSB 202611R3 COROLLA 1.6 VISION MULTIDRIVE S 2019 = 1.147.163; vaka 044
+    (Corolla 1.6 Dream 2019 bayi 1,32 M)', calc: Vision 110 bin km ~1.300.000, calibration: 'uygulamanın önseli 1.429.000
+    TL (r −%19,5: K3 sınırına yakın); kullanıcıyla uyumlu değer -9,0 %'}
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINIR
+  ai_pending: true
+  rule_row: 6
+  hidden: false
+  price_band: [firsat, alinir]
+  favourite: false
+  first_action_any: [Ekspertiz raporu iste]
+  budget_tl: 1150000
+  must_not_trigger:
+  - {severity: R}
+  - {severity: F2}
+  normalized: {price_status: nakit, gearbox_class: cvt, tier: P1}
+  notes: 'r = 1.150.000/1.300.000 − 1 = −%11,5 → ⭐ bandı (ALINIR). Fiyat bütçe tavanında: P(son ≤ 1,15 M) = 1. Rapor yok → U18 ilk iş rapor. Bugün ''Nesil teyit edilemedi (E210 / E170)'' F2 sorusu ✅''yi durduruyor: ''Vision'' yalnız E210 donanımı ama aynı neslin hibrit/1.5 aileleri de onu bildiği için ''ayırt edici'' sayılmıyor (P8; vaka 044''te de aynı soru var). U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ALINIR (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'
+  reject_reasons: []
+  must_include_reasons: []
+  call_questions_expected: false

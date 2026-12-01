@@ -1,0 +1,481 @@
+﻿{
+    "collection_strategy":  "LAYERED DESIGN. The two big sites, which hold most kelepir owner listings, block automated clients and their terms forbid it. So:\n\n1) SANCTIONED TRIGGERS, the default for sahibinden and arabam\n- sahibinden Favori Aramalar: 6-10 saved searches in the buyer\u0027s own account, one per model/category, with e-mail and push on. They expire after 90 days, so re-activate (create in early Dec; they run to about late Feb). Reported delivery is a daily 10:00-11:00 batch (single 2024 support anecdote, unverified).\n- arabam \u0027Aramayı kaydet\u0027 + \u0027Bildirim almak istiyorum\u0027: e-mail or mobile alerts \u0027belirttiğiniz periyotlar dahilinde\u0027 (https://www.arabam.com/yardim/ilan-ara). Interval options unknown.\n- The tool reads a dedicated mailbox over IMAP every 2-5 min and extracts listing IDs: sahibinden about 10 digits (/ilan/{id}), arabam 8 digits. Get IDs from link text or URL parameters without following tracking redirects where possible. E-mail format unknown; day-1 test.\n- Include \u0027Yarı Otomatik\u0027 in the gearbox filter of every saved search. EDC and DCT cars are often listed that way (arabam Megane EDC); Corolla CVT appears as \u0027Yarı Otomatik\u0027 on arabam, and Spoticar labels some Egea DCTs as \u0027Manuel\u0027.\n\n2) USER-ASSISTED ENRICHMENT, lowest-risk way to get detail data\nThe buyer opens an alerted listing as a real tab in his own Chrome. A small MV3 extension or bookmarklet parses the visible page and posts structured fields, not raw HTML, to the local service for scoring. Never use background fetch(): it got two extension accounts banned at 1-2 s and at 10-20 s gaps (taylangezici1/sahibinden-car-checker commits 7aa6e3a and 9b988d4, Oct 2026). arabam detail pages also need this route, because WebFetch and plain GETs got 403.\n\n3) OPTIONAL HEADFUL MONITOR for sahibinden. Off by default; the buyer must opt in knowing it breaches the Ek-1 terms and risks his account.\n- Setup: a dedicated visible Chrome profile that the buyer starts on the always-on home PC, home TR connection, no VPN/WARP. Attach over CDP on 127.0.0.1 or use an extension that reloads one pinned tab.\n- Forbidden: headless mode, Playwright-launched Chrome (navigator.webdriver), stealth plugins, proxies, CAPTCHA solvers, cookie export, mobile-app API.\n- Rotation: 6-8 newest-first URLs. Revisit each every 30-45 min, 08:00-23:30 TR, ±30% jitter. At least 60-90 s between navigations, at most 15-20 loads/h and about 200/day. Load page 2 (pagingOffset=20) only when every row on page 1 is new.\n- Detail pages: only for unseen data-ids that pass the row pre-filter, as real tabs, at most 6/h and 40/day.\n- Known gate threshold: \u00272 Aşamalı Doğrulama\u0027 appeared after 82 requests at about 18/min (gkdgbilal TODO.md, 2026-11-19).\n- URL grammar, verified 2026-11-18 (gkdgbilal docs/04-URL-SCHEMA.md): https://www.sahibinden.com/{marka}-{seri}[-{motor}]\n  - otomobil parameters: price_min, price_max; a5_min/a5_max year; a4_min/a4_max km; a6=32466 Otomatik (Yarı Otomatik ID unknown); a17=1312756 Benzin(Hibrit); a706=32474/32475/1160380 Sahibinden/Galeriden/Yetkili Bayiden; a116445=1263354 Ağır Hasar: Hayır; date=1day|3days|7days|15days|30days; sorting=date_desc; pagingOffset in steps of 20 (20 rows/page; pagingSize=50 unverified).\n  - Example: /toyota-corolla?a6=32466\u0026price_min=900000\u0026price_max=1300000\u0026a5_min=2019\u0026a116445=1263354\u0026date=1day\u0026sorting=date_desc\n  - SUV paths: /arazi-suv-pickup-{marka}-{seri} with a277 year, a276 km, a279=33625 Otomatik, a287=1312760 hybrid, a448 seller, a116446=1263360 no heavy damage. Otomobil IDs are silently ignored there (a test returned 488 unfiltered results).\n  - Do not use unpaintedParts/unchangingTracks: too strict, since replaced doors are allowed.\n- Row parse: tr.searchResultsItem[data-id]; skip nativeAd rows (no data-id); take the URL from the thumbnail link because the title href can be \u0027#\u0027. The date cell has no time, so \u0027new\u0027 = unseen data-id + first_seen timestamp.\n\n4) PERMITTED DIRECT POLLING. robots.txt allows these; their ToS were not reviewed.\n- Renew Türkiye: diff /ilan/ URLs in https://renewturkiye.com/sitemap.xml (urlset, lastmod, changefreq hourly; about 776 KB). Fetch new /ilan/{slug}-{id} pages and parse window.__remixContext (plaka, sasi masked, hasartutari, hasaradedi, ekspertizdosya PDF, eksper* codes, satisfiyati). Pagination is unstable (page 2 repeated 11 of 42 cars).\n- Otokoç 2. El: diff https://www.otokocikinciel.com/sitemap/adverts.xml (all 1,165 adverts, no lastmod or prices). Detail pages give Plaka No and the Boya/Değişim Özeti JSON. /api/ is disallowed.\n- Toyota Xchange: diff https://www.toyota.com.tr/sitemap-cars.xml (679 used-car URLs). Detail pages carry schema.org JSON-LD (offers.price, mileageFromOdometer), so no headless browser is needed. Disallowed: /api/, /search.\n- Carvak: sitemaps /tr/sitemap.xml and /tr/satilik-arac/sitemap.xml.\n- Spoticar: only if a plain fetch works from home. Akamai returned 403 to PowerShell. Do not evade it.\n- TSB kasko: daily JSON check of current + previous month via GetMonthList / GetInsuranceDataArchiveFile. MonthId is internal, not the calendar month: 1=Oct, 2=Jan, ..., 11=Nov, 12=Dec. Download the static XLSX only when its content hash changes. Never sweep all months: the endpoint seems to generate re-export files on demand.\n\nFAILURE HANDLING (state machine)\n- Detect, by visibility, not mere DOM presence (every sahibinden page carries a hidden login popup with reCAPTCHA and Turnstile):\n  - titles \u0027Just a moment...\u0027, \u0027Bir dakika lütfen...\u0027, \u00272 Aşamalı Doğrulama\u0027\n  - /cdn-cgi/challenge-platform/, cf-turnstile, cf-mitigated header\n  - text /olağan ?dışı|robot olmadığ|güvenlik doğrulama/\n  - redirects to secure.sahibinden.com/giris or return_url=\n- Removed listing (\u0027Görüntülemek istediğiniz ilan yayında değildir\u0027 plus a redirect to the search page) is a separate state from a challenge.\n- On any block: stop all automation, push \u0027manual check needed\u0027, cool down 60 min, then 2 h, 4 h ... up to 24 h. Two or more incidents in 24 h halve the rate for 7 days.\n- Raise a parser-drift alarm when a page loads but parses 0 rows and has no \u0027ilan bulunamadı\u0027 text.\n- Login: never automated, never a second bot account. Anonymous first; if walled, the buyer logs in by hand once.\n- Every source reports health in the daily summary.\n\nKVKK: store no seller names, phones or raw HTML. Drop Renew personelgsm. Keep listing ID, URL, structured fields, diagram, tramer text excerpts and media references.",
+    "sources_ranked":  [
+                           {
+                               "source":  "sahibinden.com: Favori Aramalar saved-search alerts via IMAP",
+                               "priority":  "P1 (core trigger)",
+                               "method":  "Buyer\u0027s own saved searches with e-mail/push; tool parses the mailbox over IMAP; zero scraping",
+                               "poll_interval":  "IMAP every 2-5 min; site delivery possibly a daily 10:00-11:00 batch (unverified)",
+                               "notes":  "Sanctioned. Expires after 90 days; save limit unknown; e-mail format unknown. Biggest supply of owner (sahibinden) bargains. Confidence medium."
+                           },
+                           {
+                               "source":  "arabam.com: \u0027Aramayı kaydet\u0027 alerts via IMAP",
+                               "priority":  "P1 (core trigger)",
+                               "method":  "Saved searches with \u0027Bildirim almak istiyorum\u0027; parse e-mails",
+                               "poll_interval":  "IMAP every 2-5 min; site interval user-chosen (options unknown)",
+                               "notes":  "Sanctioned (https://www.arabam.com/yardim/ilan-ara). ToS clause 6.2 forbids bulk access, copying, transfer to other databases and even linking (https://www.arabam.com/bireysel-uyelik-sozlesmesi). Category and detail pages return 403 (Cloudflare)."
+                           },
+                           {
+                               "source":  "sahibinden/arabam user-assisted page capture (browser extension or bookmarklet)",
+                               "priority":  "P1 (enrichment)",
+                               "method":  "Buyer opens the listing as a real tab; extension parses visible DOM (dt/dd, diagram, description, ekspertiz link) and posts fields to the local service",
+                               "poll_interval":  "On demand (human-initiated)",
+                               "notes":  "Only practical way to get damage diagrams and descriptions without crawling. Never background fetch(): it got accounts banned."
+                           },
+                           {
+                               "source":  "TSB Kasko Değer Listesi",
+                               "priority":  "P1 (valuation backbone)",
+                               "method":  "Public JSON: /InsuranceData/GetMonthList, GetInsuranceDataArchiveFile?Year=\u0026MonthId=; XLSX /content/InsuranceExcelFiles/YYYYMMR{n}.xlsx (sheet \u0027Smarka\u0027, title row 1, headers row 2)",
+                               "poll_interval":  "Daily JSON check for current + previous month; download XLSX on change",
+                               "notes":  "Verified 2026-11-29, high confidence. Undocumented, so it can change. 1-5 versions/month; old months can be revised weeks later (202610R2 on 28 Nov changed 63% of values vs R1)."
+                           },
+                           {
+                               "source":  "Renew Türkiye (renewturkiye.com)",
+                               "priority":  "P2",
+                               "method":  "Diff /ilan/ URLs in sitemap.xml (lastmod, hourly); fetch new detail pages; parse window.__remixContext",
+                               "poll_interval":  "Every 2 h",
+                               "notes":  "About 881 cars (456 Renault). Best structured damage data (hasartutari, ekspertizdosya PDF, full plaka, masked VIN). Dealer pricing at or above market. robots.txt disallows only /login, /favorites, /profile, /car/compare. ToS unreviewed."
+                           },
+                           {
+                               "source":  "Otokoç 2. El (otokocikinciel.com)",
+                               "priority":  "P2",
+                               "method":  "Diff /sitemap/adverts.xml; fetch new detail pages (Plaka No, Boya/Değişim Özeti)",
+                               "poll_interval":  "Every 1-2 h",
+                               "notes":  "1,165 adverts. No tramer amounts. Ex-fleet batches priced almost regardless of km. /api/ disallowed. Also a price reference."
+                           },
+                           {
+                               "source":  "Toyota Xchange (toyota.com.tr/ikinci-el)",
+                               "priority":  "P2 (Toyota targets)",
+                               "method":  "Diff https://www.toyota.com.tr/sitemap-cars.xml; parse JSON-LD on server-rendered /ikinci-el/arac-detay.* pages",
+                               "poll_interval":  "Every 3-6 h",
+                               "notes":  "679 used-car URLs (fact-check). Warranty packages (Driveline 6/12, Select 12). robots disallows /api/, /search. Supersedes the earlier \u0027needs headless\u0027 claim."
+                           },
+                           {
+                               "source":  "sahibinden headful low-rate monitor (opt-in)",
+                               "priority":  "P3 (optional, buyer\u0027s risk)",
+                               "method":  "Visible Chrome profile on home PC, CDP or extension, filtered newest-first URLs, stop on any challenge",
+                               "poll_interval":  "Each URL every 30-45 min, 08:00-23:30; at most 15-20 loads/h; details at most 6/h and 40/day",
+                               "notes":  "Breaches Ek-1 ToS (robots/crawlers banned); account or IP blocks without notice; no reliably safe rate is known. Gives near-real-time coverage and comparables."
+                           },
+                           {
+                               "source":  "Spoticar TR",
+                               "priority":  "P4",
+                               "method":  "Filtered list URL (filters[0][max_price]=1300000, brand/model) only if plain fetch works from home",
+                               "poll_interval":  "2-3x/day",
+                               "notes":  "2,031-2,041 cars; 1,130 at or under 1.3M TL, of which 283 automatic; Egea stock mostly manual. Akamai 403 to PowerShell; do not evade. Backend flaky (\u0027Arama tamamlanamadı\u0027)."
+                           },
+                           {
+                               "source":  "Carvak (Kavak)",
+                               "priority":  "P4",
+                               "method":  "Sitemaps / default newest-first list",
+                               "poll_interval":  "Daily",
+                               "notes":  "Only about 140 fixed-price cars, Istanbul and Adana. robots allows all."
+                           },
+                           {
+                               "source":  "VavaCars (tr.vava.cars)",
+                               "priority":  "P5",
+                               "method":  "Angular SPA; sitemap has only make/model pages; would need a real browser",
+                               "poll_interval":  "Daily or skip",
+                               "notes":  "Fixed price; inventory size unknown; low value."
+                           },
+                           {
+                               "source":  "SBM/TRAMER paid queries (5664 SMS, sigortam360)",
+                               "priority":  "Manual, shortlist only",
+                               "method":  "Buyer runs a query with plate or VIN",
+                               "poll_interval":  "Per shortlisted car",
+                               "notes":  "275 TL SMS; 220 TL web; 660 TL TRAMER360 (https://www.sbm.org.tr/tr/web-sorgulama). Not automatable within the rules."
+                           },
+                           {
+                               "source":  "Market indices (TCMB/TÜİK CPI, BETAM sahibindex, arabam index)",
+                               "priority":  "Reference",
+                               "method":  "Monthly manual or automatic fetch",
+                               "poll_interval":  "Monthly",
+                               "notes":  "CPI for TRAMER normalization; BETAM car series appears paused after the Temmuz 2026 report."
+                           },
+                           {
+                               "source":  "SKIP: letgo, DOD, Borusan Next, otoplus, arabasepeti, Hyundai Promise, Facebook Marketplace",
+                               "priority":  "Excluded",
+                               "method":  "None",
+                               "poll_interval":  "n/a",
+                               "notes":  "Akamai/Cloudflare blocks; overlap with the big two; tiny or dead; Meta automated-collection terms require written permission."
+                           }
+                       ],
+    "listing_fields":  "SAHIBINDEN DETAIL PAGE (/ilan/vasita-otomobil-...-{id}/detay; short form /ilan/{id})\n- Structured fields: dt/dd pairs in div.classifiedInfo; older markup is li \u003e strong + span. Trim labels and fold Turkish case and diacritics.\n- Labels: İlan No, İlan Tarihi (date only), Marka, Seri, Model, Yıl, Yakıt / Motor Tipi (old \u0027Yakıt Tipi\u0027), Vites, Araç Durumu, KM, Kasa Tipi, Motor Gücü, Motor Hacmi, Çekiş, Renk, Servis Garantisi (old \u0027Garanti\u0027), Ağır Hasar Kayıtlı (Evet/Hayır), Plaka / Uyruk, Kimden, Takas.\n- Title: .classifiedDetailTitle h1. Price: [itemprop=price]@content, then h3.classifiedPriceValue.\n- Description: #classifiedDescription. Location: a[data-click-label^=\u0027Adres Breadcrumb |\u0027].\n- Seller box div.classifiedUserBox: do not store.\n- Boya/değişen diagram: div.damage-area, parts under .car-parts \u003e div. 13 part keys: front-bumper, front-hood (Motor Kaputu), roof (Tavan), front/rear-left/right-door, front/rear-left/right-mudguard, rear-hood (Bagaj Kapağı), rear-bumper.\n- Status classes differ between the legend (original, local-painted-new, painted-new, changed-new) and the parts (\u0027original-new\u0027, \u0027localpainted-new\u0027). Match by prefix: /^local-?painted/, /^painted/, /^changed/, /^original/. Letters B/D/L.\n- Fallback when the diagram is missing: a text list titled \u0027Boya, Değişen ve Hasar Bilgisi\u0027. Map missing or \u0027Belirtilmemiş\u0027 to UNKNOWN.\n- Şase, podye, direkler, marşpiyel and havuz are NOT in the diagram. Get them from the description keyword scan and the ekspertiz.\n- TRAMER: no confirmed structured field. Check dt labels Tramer / Tramer Tutarı / Tramer Kaydı, then regexes such as /tramer[^0-9]{0,25}?(\\d[\\d.,]*\\s*(?:bin|k)?)/ and /tramer\\s*(?:kayd[ıi]\\s*)?(?:yok|bulunmamakta)|tramers[ıi]z/. Accept only amounts of 500 or more that are not years 1990-2035. Capture any year 2003-2026 within about 40 characters for normalization.\n- Ekspertiz attachment: an expertiseReport PDF under image5.sahibinden.com/expertise/... (provider seen: ARABAM.COM). Seller report photos inside the gallery also occur.\n\nARABAM DETAIL PAGE (unverified labels: pages return 403; from search snippets)\n- \u0027Boya, Değişen ve Tramer\u0027 section, per part: Orijinal / Boyalı / Lokal Boyalı / Değişmiş / Belirtilmemiş.\n- Summary line, e.g. \u00271 değişen, 3 boyalı\u0027.\n- \u0027Tramer tutarı\u0027: \u002741.000 TL\u0027 / \u0027Tramer tutarı yok\u0027 / \u0027Belirtilmemiş\u0027.\n- \u0027Ağır Hasarlı\u0027 (Evet / Belirtilmemiş seen). JSON-LD price, km, year. Plate on galeri listings. Phone behind login.\n\nDEALER SOURCES\n- Renew __remixContext fields: id, marka, model, versiyon, modelyili, km, vites, yakit, kasatipi, renk, sehir, ilce, satisfiyati, plaka, sasi (last 3 masked), rehin, haciz, hasaradedi, hasartutari, ekspertizdosya (cdn.zugo.live PDF), 19 eksper* panel codes (legend unknown), yetkinumarasi, garantili, satisgarantisuresi.\n- Otokoç: \u0027Plaka No\u0027, km, İlan Tarihi, Boya/Değişim Özeti JSON (partNameTR, damageNameTR); no tramer.\n- Toyota: JSON-LD offers.price, mileageFromOdometer, price.sellingPriceInclVAT.\n\nEKSPERTIZ HANDLING\n- Parse the PDF text layer first with a real parser (PyMuPDF or pdfminer.six with Type3/ToUnicode support). The Ziraat sample PDF is 22 pages with about 24,700 decodable characters and per-part \u0027Parça Adı / Tespit / Açıklama\u0027 rows. WebFetch wrongly called it image-only.\n- Normalize split glyphs (\u0027Mü ş teri\u0027) and run-together words.\n- Fall back to vision or OCR for scans and gallery photos. Detect the firm\u0027s legend first, because vocabularies differ:\n  - RS Oto: 15 labels incl. Orijinal, Boyalı, Lokal Boyalı, Değişmiş, Sök Tak İşlemli, Plastik Parça, Yok (= part absent).\n  - arabam Ekspertiz: O, LB, TB, B/Bİ, D, ST, DM, EM, GM, Ç, K, P/PP, Aİ, N, Y.\n- Store firm, report number and date (show report age), structural lines (şasi, podye, direk, marşpiyel, havuz, panels), microns and \u0027kontrol edilemedi\u0027 counts. Verify via QR or the firm\u0027s lookup.\n\nGEARBOX CLASSIFICATION (from version text, never the Vites field alone)\n- Accept: EDC, DCT, X-TRONIC, MULTIDRIVE S, CVT, E-CVT, AT, AT6, EAT6/8, Hybrid.\n- Reject AMT tokens seen in TSB names: DUALOGIC, COMFORTMATIC, EASY-R, QUICKSHIFT, EASYTRONIC, ETG/ETG6, EGS, 2-TRONIC, SENSODRIVE, ASG, AMT, i-SHIFT, Toyota \u0027M/M\u0027 / \u0027MM\u0027 (MultiMode).\n\nCROSS-SITE DEDUP\n- (a) Normalized plate (\u002734ABC123\u0027), shown on galeri listings under EİDS (mandatory since 3 Feb 2025; arabam confirmed, sahibinden help article unverified).\n- (b) For owner listings: make/model/version/year, exact km, price ±3%, district, colour, plus pHash of the first 3 photos and SimHash of the description.\n- (c) Per-platform IDs. (d) Renew masked VIN.\n- Track first_seen, last_seen, price history and km history per fingerprint. A km decrease is a red flag; a re-list resets the platform date.",
+    "damage_rules":  [
+                         {
+                             "part":  "Record: Ağır Hasar Kayıtlı / Ağır Hasarlı",
+                             "status":  "Evet, or text: ağır hasar, pert, çekme belgeli, hurda belgeli, trafikten çekilmiş, sovtaj",
+                             "action":  "reject",
+                             "reason":  "Buyer hard rule. SBM\u0027s SMS \u0027ağır hasar\u0027 flag covers both çekme (repairable) and hurda (never re-registrable) cases.",
+                             "severity":  "critical"
+                         },
+                         {
+                             "part":  "Record: flood/fire",
+                             "status":  "sel, su basmış, su almış, yangın, yanık",
+                             "action":  "reject",
+                             "reason":  "Hidden electrical/structural damage; can exist without paint work",
+                             "severity":  "critical"
+                         },
+                         {
+                             "part":  "Airbags / safety systems",
+                             "status":  "açtı, patladı, değişti, iptal, sahte",
+                             "action":  "reject",
+                             "reason":  "SEDDK 2025/12 Ek-1 critical item; fake airbag is a deal-breaker",
+                             "severity":  "critical"
+                         },
+                         {
+                             "part":  "Odometer",
+                             "status":  "km decrease across listings or documents, \u0027km düşürülmüş\u0027, \u0027tutarsız\u0027",
+                             "action":  "reject",
+                             "reason":  "Fraud indicator; no public km-history service exists",
+                             "severity":  "critical"
+                         },
+                         {
+                             "part":  "Şasi (ön/arka şasi kolu, şase ucu)",
+                             "status":  "any work: işlemli, düzeltme, kaynak, çekme, değişen, boya",
+                             "action":  "reject",
+                             "reason":  "Buyer hard rule; Ek-1 structural",
+                             "severity":  "critical"
+                         },
+                         {
+                             "part":  "Podye L/R (şase ucu, kılıç/tüfek sacı)",
+                             "status":  "any work",
+                             "action":  "reject",
+                             "reason":  "Buyer hard rule; front structure",
+                             "severity":  "critical"
+                         },
+                         {
+                             "part":  "A-pillar / B-pillar (orta direk)",
+                             "status":  "any work",
+                             "action":  "reject",
+                             "reason":  "Buyer hard rule; B-pillar is SEDDK Ek-1",
+                             "severity":  "critical"
+                         },
+                         {
+                             "part":  "C/D pillar (rear)",
+                             "status":  "lokal boya or small düzeltme",
+                             "action":  "risky_but_show_if_cheap",
+                             "reason":  "Buyer\u0027s own exception example; label ISTISNA, require ekspertiz",
+                             "severity":  "high"
+                         },
+                         {
+                             "part":  "C/D pillar (rear)",
+                             "status":  "boyalı with macun, kaynak, kesme, değişen",
+                             "action":  "reject",
+                             "reason":  "Structural repair beyond \u0027minor\u0027",
+                             "severity":  "critical"
+                         },
+                         {
+                             "part":  "Tavan (roof sheet, traverses)",
+                             "status":  "boyalı, değişen, işlemli, kaynak, takla",
+                             "action":  "reject",
+                             "reason":  "Buyer hard rule; Ek-1 tavan sacı; rollover suspicion",
+                             "severity":  "critical"
+                         },
+                         {
+                             "part":  "Tavan",
+                             "status":  "lokal boyalı, or boyasız düzeltme (hail PDR)",
+                             "action":  "risky_but_show_if_cheap",
+                             "reason":  "Minor by the buyer\u0027s exception logic; configurable to reject",
+                             "severity":  "high"
+                         },
+                         {
+                             "part":  "Tavan glass / sunroof",
+                             "status":  "cam tavan değişen",
+                             "action":  "flag_high",
+                             "reason":  "Hidden-roof-damage case cost about 200k TL value loss (Şikayetvar)",
+                             "severity":  "high"
+                         },
+                         {
+                             "part":  "Motor kaputu (hood)",
+                             "status":  "lokal boyalı, boyalı, değişen",
+                             "action":  "reject",
+                             "reason":  "Buyer hard rule: no paint or replacement on hood",
+                             "severity":  "critical"
+                         },
+                         {
+                             "part":  "Motor kaputu",
+                             "status":  "declared orijinal but microns \u003e baseline+50 or \u003e about 180 µm (VW \u003e 200)",
+                             "action":  "reject",
+                             "reason":  "Microns upgrade status to painted",
+                             "severity":  "critical"
+                         },
+                         {
+                             "part":  "Motor kaputu",
+                             "status":  "sökülüp takılmış",
+                             "action":  "flag_high",
+                             "reason":  "Front-end work; verify ön panel/podye",
+                             "severity":  "high"
+                         },
+                         {
+                             "part":  "Motor kaputu",
+                             "status":  "boyasız göçük düzeltme (PDR)",
+                             "action":  "flag_low",
+                             "reason":  "No paint or replacement, but confirm",
+                             "severity":  "medium"
+                         },
+                         {
+                             "part":  "Motor kaputu",
+                             "status":  "Belirtilmemiş / no diagram",
+                             "action":  "flag_high",
+                             "reason":  "Hard rule cannot be confirmed; show with \u0027durum belirtilmemiş\u0027 warning, never treat as orijinal",
+                             "severity":  "high"
+                         },
+                         {
+                             "part":  "Kapılar (4 doors)",
+                             "status":  "lokal boyalı, boyalı, değişen, sökülüp takılmış",
+                             "action":  "ok",
+                             "reason":  "Buyer accepts replaced doors; small price penalty",
+                             "severity":  "low"
+                         },
+                         {
+                             "part":  "Ön çamurluk L/R (bolt-on)",
+                             "status":  "lokal boyalı, boyalı, sökülüp takılmış",
+                             "action":  "ok",
+                             "reason":  "Bolt-on; small penalty",
+                             "severity":  "low"
+                         },
+                         {
+                             "part":  "Ön çamurluk L/R",
+                             "status":  "değişen",
+                             "action":  "flag_low",
+                             "reason":  "Escalate to flag_high if the same-side podye/şasi is not confirmed orijinal",
+                             "severity":  "medium"
+                         },
+                         {
+                             "part":  "Arka çamurluk L/R (welded quarter panel)",
+                             "status":  "lokal boyalı",
+                             "action":  "ok",
+                             "reason":  "Minor",
+                             "severity":  "low"
+                         },
+                         {
+                             "part":  "Arka çamurluk L/R",
+                             "status":  "boyalı or düzeltme",
+                             "action":  "flag_low",
+                             "reason":  "Welded panel worked",
+                             "severity":  "medium"
+                         },
+                         {
+                             "part":  "Arka çamurluk L/R",
+                             "status":  "boyalı with ≥400 µm (macun)",
+                             "action":  "flag_high",
+                             "reason":  "Filler means a hammered panel",
+                             "severity":  "high"
+                         },
+                         {
+                             "part":  "Arka çamurluk L/R",
+                             "status":  "değişen (cut and weld)",
+                             "action":  "risky_but_show_if_cheap",
+                             "reason":  "Structural-adjacent welding; resale hit",
+                             "severity":  "high"
+                         },
+                         {
+                             "part":  "Bagaj kapağı (bolt-on)",
+                             "status":  "lokal boyalı, boyalı, sökülüp takılmış",
+                             "action":  "ok",
+                             "reason":  "Small penalty",
+                             "severity":  "low"
+                         },
+                         {
+                             "part":  "Bagaj kapağı",
+                             "status":  "değişen",
+                             "action":  "flag_low",
+                             "reason":  "Check arka panel and bagaj havuzu",
+                             "severity":  "medium"
+                         },
+                         {
+                             "part":  "Ön/arka tampon (plastic)",
+                             "status":  "any",
+                             "action":  "ok",
+                             "reason":  "Ignore microns; escalate only as part of a front-impact cluster",
+                             "severity":  "none"
+                         },
+                         {
+                             "part":  "Marşpiyel (steel sill)",
+                             "status":  "değişen, kesme, kaynak, düzeltme",
+                             "action":  "reject",
+                             "reason":  "Ek-1 \u0027taban ile birlikte marşpiyel\u0027",
+                             "severity":  "critical"
+                         },
+                         {
+                             "part":  "Marşpiyel",
+                             "status":  "paint only on outer sill",
+                             "action":  "risky_but_show_if_cheap",
+                             "reason":  "High microns alone are not proof; factory rocker coating can read about 430 µm",
+                             "severity":  "medium"
+                         },
+                         {
+                             "part":  "Ön göğüs (torpido) sacı, taban, tavan traversleri",
+                             "status":  "any work",
+                             "action":  "reject",
+                             "reason":  "Ek-1 structural",
+                             "severity":  "critical"
+                         },
+                         {
+                             "part":  "Ön panel",
+                             "status":  "sökülüp takılmış / değişen or düzeltme / welded panel replaced",
+                             "action":  "flag_high",
+                             "reason":  "Front impact; verify podye/şasi. Welded replacement: treat as risky_but_show_if_cheap at best",
+                             "severity":  "high"
+                         },
+                         {
+                             "part":  "Arka panel",
+                             "status":  "boyalı or lokal / değişen or düzeltme",
+                             "action":  "flag_high",
+                             "reason":  "Rear impact; değişen or düzeltme should be shown only if exceptionally cheap",
+                             "severity":  "high"
+                         },
+                         {
+                             "part":  "Bagaj (stepne) havuzu",
+                             "status":  "düzeltme or boya",
+                             "action":  "risky_but_show_if_cheap",
+                             "reason":  "Rear floor structure",
+                             "severity":  "high"
+                         },
+                         {
+                             "part":  "Bagaj (stepne) havuzu",
+                             "status":  "değişen, kesme-kaynak",
+                             "action":  "reject",
+                             "reason":  "Floor structure replaced",
+                             "severity":  "critical"
+                         },
+                         {
+                             "part":  "Glass cluster",
+                             "status":  "windshield + roof + pillar work together",
+                             "action":  "reject",
+                             "reason":  "Rollover pattern",
+                             "severity":  "critical"
+                         },
+                         {
+                             "part":  "Pattern: painted bolt-ons",
+                             "status":  "0-2 / 3-4 / ≥5 or \u0027komple boyalı\u0027",
+                             "action":  "flag_low",
+                             "reason":  "0-2 = ok; 3-4 = flag_low; ≥5 = flag_high (check uniform elevation plus a PPF keyword before calling it a repaint)",
+                             "severity":  "medium"
+                         },
+                         {
+                             "part":  "Pattern: same-side cluster",
+                             "status":  "front fender + doors + rear fender on one side",
+                             "action":  "flag_high",
+                             "reason":  "Side impact; reject if any direk or marşpiyel work",
+                             "severity":  "high"
+                         },
+                         {
+                             "part":  "Pattern: ≥3 replaced bolt-ons, or front cluster with hood \u0027orijinal\u0027",
+                             "status":  "present",
+                             "action":  "flag_high",
+                             "reason":  "Verify hood microns and bolts; possible hidden front work",
+                             "severity":  "high"
+                         },
+                         {
+                             "part":  "TRAMER (CPI-normalized amount / fair value)",
+                             "status":  "\u003c3% / 3-10% / 10-25% / \u003e25%",
+                             "action":  "risky_but_show_if_cheap",
+                             "reason":  "Heuristic: \u003c3% ok; 3-10% flag_low (run PARCA query); 10-25% show only if bolt-on and cheap; \u003e25% reject. Missing amount or year means UNKNOWN, never zero",
+                             "severity":  "medium"
+                         },
+                         {
+                             "part":  "TRAMER vs text",
+                             "status":  "tramer \u003e 0 but \u0027hatasız/değişensiz\u0027; many painted panels with no tramer",
+                             "action":  "flag_high",
+                             "reason":  "Contradiction or privately paid repairs",
+                             "severity":  "high"
+                         },
+                         {
+                             "part":  "Mechanical text",
+                             "status":  "şanzıman değişti/revizyon/mekatronik; motor revizyon/rektefiye/değişti",
+                             "action":  "flag_high",
+                             "reason":  "Automatic-only buyer; gearbox and engine risk",
+                             "severity":  "high"
+                         },
+                         {
+                             "part":  "Gearbox",
+                             "status":  "manual, or single-clutch AMT token (Dualogic, Comfortmatic, Easy-R, Easytronic, ETG/EGS, 2-Tronic, SensoDrive, ASG, AMT, Toyota M/M or MMT)",
+                             "action":  "reject",
+                             "reason":  "Buyer transmission rule",
+                             "severity":  "critical"
+                         },
+                         {
+                             "part":  "Known-problem powertrain",
+                             "status":  "Peugeot/Citroen 1.6 THP (TSB: 45 types MY2012-2020); candidates: Ford dry Powershift, Renault 1.2 TCe H5Ft (Megane 4 1.2 TCe EDC MY2016-2019 in TSB), PSA 1.2 PureTech wet belt",
+                             "action":  "reject",
+                             "reason":  "Buyer excludes problem cars (RCZ 1.6 THP example). Candidate list is general knowledge; buyer must confirm",
+                             "severity":  "high"
+                         },
+                         {
+                             "part":  "Legal/ownership",
+                             "status":  "MA-MZ (yabancı) plate; engelli/ÖTV-muaf car under 5 years; \u0027vekaletle satış\u0027",
+                             "action":  "reject",
+                             "reason":  "Customs/ÖTV liabilities; title risk",
+                             "severity":  "critical"
+                         },
+                         {
+                             "part":  "Legal/ownership",
+                             "status":  "hacizli, rehinli, yediemin, muayenesiz",
+                             "action":  "flag_high",
+                             "reason":  "Transfer may be blocked at the noter",
+                             "severity":  "high"
+                         },
+                         {
+                             "part":  "History",
+                             "status":  "taksiden çıkma, ticari plaka / rent-a-car, filo, kurumsal",
+                             "action":  "flag_high",
+                             "reason":  "Ex-taxi: reject by default for resale. Ex-rental/fleet: flag_low and tighten km checks",
+                             "severity":  "medium"
+                         }
+                     ],
+    "paint_thresholds":  "Encode microns relative to each car, not as fixed cutoffs.\n\nBASELINE B\n- Median of the panels the report marks orijinal (the roof if orijinal).\n- Brand-prior fallback (low confidence; rsotoekspertiz, eksperman): Toyota/Japanese 80-110 (70-120); Renault/Fiat 100-130 (up to about 145); Korean 90-140; German/VW 120-160 (metallic up to 180); aluminium premium 150-220.\n- Same model can read about 100 µm in solid white vs about 130 µm in pearl; plants differ by 10-20 µm.\n\nCLASSIFY A STEEL PANEL READING R\n- R ≤ max(160, B+40) (VW max(180, B+40)): factory-consistent.\n- B+50 ≤ R \u003c 250: lokal boya / rötuş / thin repaint.\n- 250-400: whole-panel repaint (\u0027panel boyama\u0027, not a full-car respray); ≥300 suggests more than one refinish (PPG: refinishers strip at ≥300).\n- 400-800: filler (macun) likely; raise severity one tier.\n- ≥800 or out of range: heavy filler / multiple repairs. F2 on bolt-ons; reject on hood, roof and structural parts.\n- R ≤ B-40, or \u003c about 60 on exterior steel: \u0027değişen şüphesi\u0027. Flag only; never proof.\n\nSOURCES DISAGREE ON BANDS\n- yamanlar: 80-150 / 150-250 / 250-400 / 400+.\n- eksperman: ≥200 painted, 200-350 paint-only, 400-500+ filler.\n- oto.net.tr: 250+ paint, 400+ filler.\n- DeFelsko factory 100-180; roofs about 75; rockers up to about 430.\n\nCAVEATS\n- A difference of ≥50 µm between adjacent panels is notable. Take 3-5 readings per panel.\n- Ignore plastic parts (bumpers etc.).\n- Aluminium is valid only with an eddy-current (NFe) probe; blank or 0 = unknown.\n- Uniform elevation plus a PPF/kaplama/folyo keyword = film, not repaint (e.g., an Egea at \u0027komple 195 mikron PPF\u0027). Uniform 170-210 with no keyword = F1.\n- Microns never override an explicit \u0027değişen\u0027 or structural finding; they only upgrade a status (e.g., an \u0027orijinal\u0027 hood at 260 µm becomes boyalı, then reject).\n- Painters can land refinished panels near 100-120 µm. Replacement is confirmed by bolts, sealant, spot welds and gaps.\n- The RS Oto report sample has no per-panel µm values at all, so microns are often unavailable.\n- Per-model factory ranges for Corolla E210, Clio 5, Megane 4 and Egea, and their aluminium/plastic panels, are unknown.",
+    "tramer_and_legal":  "TRAMER/SBM COVERAGE (https://www.sbm.org.tr/tr/sss/?cat=10, high)\n- Holds only insurer-reported kasko and trafik payments since 2003.\n- The SMS gives no amount for trafik claims or for claims whose amount was not reported.\n- Excluded per Sigorta Gazetesi 17.09.2026: glass, personal-belongings theft, keys, lights, tyres, spare wheel, rims, audio/video theft, mini-repair payments. Self-paid repairs never appear.\n- So \u0027tramersiz\u0027 does not mean kazasız. A missing amount is UNKNOWN.\n\nQUERIES (shortlist only)\n- 5664 SMS, 275 TL each, no subscription: plate alone; \u0027DETAY 34ABC123\u0027 or \u0027DETAY S \u003cVIN\u003e\u0027; \u0027PARCA 34ABC123 01/01/2020\u0027.\n- sigortam360 web/app: 220 TL each; TRAMER360 660 TL. Buy TRAMER360 when 3 or more queries are needed.\n- arabam resells at 230/670 TL.\n- Free for the owner: e-Devlet \u0027Trafik/Kasko Poliçe ve Hasar Bilgileri\u0027, \u0027Trafik ve Kasko Eksper Raporları\u0027. Ask the seller to show them.\n- DETAY flags: plate or type changes (taxi/commercial), company ownership (fleet), long periods without kasko.\n\nNORMALIZATION (corrected)\n- Compound TÜİK/TCMB monthly CPI (index rebased 2025=100; chain-link). Jan-Oct 2026 = 27.5%.\n- Year-end multipliers to Oct-2026 TL: 2018 ×11.4, 2019 ×10.2, 2020 ×8.9, 2021 ×6.5, 2022 ×4.0, 2023 ×2.4, 2024 ×1.67, 2025 ×1.28.\n- CPI overstates old repair costs, because parts track FX. A better denominator is the model\u0027s TSB kasko value in the claim month.\n- Bands (heuristic): \u003c3% / 3-10% / 10-25% / \u003e25% of fair value.\n\nAĞIR HASAR (SEDDK Genelge 2025/12, in force 1.7.2025)\n- Repair cost incl. KDV \u003e 60% of rayiç value; çekme belgesi; the car can return after repair plus muayene.\n- Tam hasar: repair \u003e value AND unrepairable; hurda; never re-registered (Tescil Yön. m.44/6).\n- Below 60% the expert MAY classify as ağır hasar if any of 11 Ek-1 parts is damaged: ön/arka şasi kolu, taban ile birlikte marşpiyel, tavan sacı, orta direk, ön göğüs sacı, tavan ön/arka travers, EV battery or main energy line, airbags and safety systems, main wiring/electronics, truck cab.\n- Pre-July-2025 records used older criteria (70% era). The primary PDF is a scan; text comes via alomaliye.\n\nDEALER LAW (Motorlu Kara Taşıtlarının Ticareti Yönetmeliği, RG 27.08.2024/32645; amendments to 29.04.2026 leave Art.16-21 unchanged)\n- Art.16: report from a TSE-HYB ekspertiz firm within 10 days before sale, for M1/N1 vehicles of ≤8 model years AND ≤160k km. Over either limit (\u0027veya\u0027) = exempt. 2016-17 Megane 4s are exempt.\n- Art.17: 3 months / 5,000 km warranty on engine, gearbox and electrics.\n- Art.18(1)(c): anything written in the report is excluded; (f) body work is never covered.\n- Art.20(2)+21(1)(a): dealer ads must show km, painted/replaced parts and the damage record with its type.\n- The haber24 \u0027son 5 iş günü\u0027 claim contradicts the official text and is ignored.\n- The 6-month/6,000 km resale ban and the ban on listing above the current new list price run to 1 Jan 2027; status after that is unknown.\n\nPAYMENT AND IDENTITY\n- Art.26/33: any cash, havale or EFT part of the price must go through the Güvenli Ödeme Sistemi (individuals since about 27.09.2024; fee deducted from the seller).\n- EİDS: owner or authorised-dealer verification for ads. Plate mandatory since 3 Feb 2025. Dealer authorisation since 2 June 2025 (arabam) or 16 June (ministry).\n- Ministry, 29.11.2026: notaries never transact by phone; no \u0027Güvenli Kapora Sistemi\u0027 exists.\n\nOTHER RULES\n- ÖTV Kanunu 15(2)(a): an engelli car sold within 5 years triggers ÖTV. Exclude MA-MZ plates.\n- Draft ekspertiz regulation (5 May 2026): Taşıt Ekspertiz Bilgi Sistemi, QR verification, ministry \u0027Ortak Dil\u0027; possibly from 1/1/2027; not published as of 29.11.2026. Keep the status map as data.\n\nSCRAPING\n- sahibinden Ek-1 bans robots, crawlers and data mining; account or IP closure without notice; 2019 lawyer warning letter precedent.\n- arabam clause 6.2 bans bulk access, copying, database transfer and linking; robots.txt disallows ?sort, ?take, ?minPrice, ?maxPrice, ?days, ?gear, /ikinci-el/arama*.",
+    "scam_heuristics":  "The scam score gates \u0027kelepir\u0027 alerts: show such alerts as \u0027possible scam - verify\u0027, never as a bare bargain.\n\nPRICE\n- ask / fair p50 \u003c 0.75: strong flag. About 0.5 is the classic copied-listing level (e.g., a 1M TL car posted at 500k TL).\n- Ağır hasar cars also sit 40-50% below market, so a deep discount means \u0027scam or hidden heavy damage\u0027 until proven otherwise.\n\nLISTING CUES\n- Duplicate photos across listings or cities (pHash).\n- New account with a single listing.\n- City vs plate/area mismatch.\n- Seller refuses plate or VIN, or will not allow an SBM query or an independent ekspertiz.\n- Text: kapora, \u0027yurt dışındayım\u0027, askerde, \u0027aileme bırakıldı\u0027, çekici/kargo ile teslim, WhatsApp-only, +44/+49 numbers, \u0027fiyat konuşmayın\u0027, payment links.\n\nFLOW CUES\n- Deposit before viewing.\n- IBAN not in the ruhsat owner\u0027s name (spouse, relative, company).\n- Hurried noter at the end of the day (sazan sarmalı / üçgen: the real seller and the buyer are both deceived).\n- Calls from people posing as noter staff, or \u0027güvenli kapora\u0027 requests (Ministry warning 29.11.2026).\n- Fake Param Güvende pages on .online/.shop/.store domains. sahibinden says Param Güvende runs only on www.sahibinden.com and its app.\n- Remote-access or approval requests.\n- Allowed payment domains only: sahibinden.com, turkiye.gov.tr, tasittakas.com.tr, tnb.org.tr, bank apps.\n\nDEALER BAIT\n- \u0027kredili/takaslı fiyat\u0027 conditional prices.\n- A dealer posing as \u0027Sahibinden\u0027: same seller across 3 or more car listings (hash a seller ID, do not store names), showroom backgrounds or watermarks, template text (\u0027kredi/senet/takas olur\u0027, \u0027galerimizde\u0027), a yetki belgesi number in a \u0027Sahibinden\u0027 ad.\n- Re-listing to reset the date.\n- A seller-chosen or forged ekspertiz.\n- A request to under-declare the price at the noter (saves no harç when the kasko value is higher, and weakens the buyer\u0027s legal position).\n\nCHECKLIST ATTACHED TO EVERY ALERT\n- Independent ekspertiz chosen by the buyer.\n- SBM query.\n- Inspection-report barcode check.\n- Trafik sigortası before the noter.\n- Payment only via GÖS (\u0027TB…\u0027 reference).\n- Never kapora by havale; never a non-owner IBAN.",
+    "valuation_method":  "1) VARIANT DICTIONARY AND PRIOR = TSB KASKO LIST\n- Key: Marka Kodu|Tip Kodu|model year. Local-production brands are split: TOFAS-FIAT=100 (Egea), RENAULT (OYAK)=122 (Clio 5, Megane Sedan), RENAULT=123 (imported Megane HB), TOYOTA=144.\n- Map listing version text with gearbox tokens. Flag ambiguous rows (e.g., Egea 2021 \u00271.6 M.JET 130 E6D\u0027 has no DCT label; 25 Egea 1.6 MJet types lack a DCT label).\n- Smooth across trims and years: single cells are noisy, e.g. the 2022 Corolla Hybrid Flame is below the Dream.\n- K is an average-condition anchor with no km, damage or condition breakdown (INDICATA-compiled; https://www.tsb.org.tr/tr/kasko-deger-listesi).\n- TSB lags the market badly. Dec 2025-Oct 2026: priority models +5.8-5.9% vs CPI 27.5%. No January markdown (median 0.0%, R6 to R4).\n- Store revision IDs and hashes; recompute when a past month is revised.\n\n2) TARGET VARIABLE\n- y = log(ask) − log(K). Pool the same family and gearbox class, model year ±1, last 30-45 days, including removed listings at their last price.\n- Clean BETAM-style: drop the global 1% tails, then IQR outliers per family × model year. Exclude scam-flagged and conditional-price rows.\n- Need at least 8 comps per cell. Otherwise fall back to the family model, or K × family median ratio × km adjustment.\n\n3) FAIR-VALUE MODEL (Huber or median regression, refit nightly)\n- Inputs: km spline (knots 50k/100k/150k); age in months; counts of painted, local-painted and replaced bolt-on panels; log(1+tramer, CPI-normalized); dealer dummy; city group; days listed; price cuts; family × km interaction.\n- Output p25 / p50 / p75.\n- Cold-start prior from the Otokoç spot check (29 Nov 2026, 21-26 dealer listings, medium confidence): ask/K 0.81-1.09, median 0.87; about 1.0-1.09 under 70k km; 0.82-0.92 over 100k km; roughly −2% of K per extra 10k km.\n- Damage penalties as configurable low-confidence defaults: painted bolt-on −1.5 to −3% each; replaced bolt-on −5 to −10%; painted rear quarter about −5%; roof work −15 to −25%. Aracendeks medians: −3.2% for 1-2 painted panels, −9.6% for any replaced part (asking prices; paywalled). Recalibrate from own data.\n\n4) DEAL SCORE\n- r = log(ask / p50); z = r / (1.4826·MAD).\n- Tiers: \u0027iyi\u0027 r ≤ −8% and z ≤ −1.5; \u0027kelepir\u0027 r ≤ −15%; r ≤ −30% goes to scam review first.\n- Always show ask/K and the p25-p75 band.\n\n5) EXPECTED NEGOTIATED PRICE (priors to calibrate)\n- Private 7-10% off, dealer 3-5%. Add 2-3 points if listed over 30 days or cut twice or more.\n- If r ≤ −10%, assume only 0-3%. Never go below p25.\n- The NTV/Sözcü 20 Nov 2026 \u0027up to 15% in private sales\u0027 is unverified by fact-check.\n- Budget gate: expected negotiated price ≤ 1,150,000 TL, not the asking price. Asking 1.2-1.3M needs ≥4-12% off, so show the required discount.\n\n6) LIFECYCLE\n- first_seen, last_seen, price/km history, fingerprint. Removed before about 60 days and not re-listed = probable sale (BETAM\u0027s \u0027sold\u0027 = user-closed × (1 − \u0027vazgeçtim\u0027 share)).\n- Kaplan-Meier time-to-removal vs r sets alert urgency.\n- Needs polling coverage (dealer sources, opt-in monitor); e-mail-only triggers cannot see removals.\n\n7) COMPARABLES PROBLEM (design must accept it)\nWithout crawling the big two, comps come from:\n- alert e-mails, if they carry price/km/year (unknown);\n- user-captured pages;\n- dealer sources, adjusted for dealer premium;\n- the opt-in monitor\u0027s search rows.\nManual cross-checks for the shortlist: arabam \u0027Arabam Kaç Para\u0027 (uses paint, changed-part and tramer inputs; no price when data is thin) and sahibinden auto360 valuation (reportedly a 15-day window; ignores damage; unverified).\nEx-fleet dealer batches are priced almost regardless of km, so the low-km cars within a batch are relatively better value.",
+    "market_context":  "MACRO, Nov 2026\n- Used prices flat in nominal terms and falling in real terms. CPI 29.77% y/y (Oct 2026), Jan-Oct +27.5%.\n- VavaAI like-for-like +7.2% y/y in Oct (unverified).\n- sahibindex May 2026: average 1.175M TL; 904,741 listings; 175,596 sold (19.4%); 23.8 days online for closed listings. BETAM car reports appear paused after Temmuz 2026.\n- arabam Oct 2026: average listing 926,771 TL, real −1.94% m/m; 1.0-1.4M TL = 20% of listings; the share of listings with price cuts rose more than 10% m/m.\n- Notary used transfers: 597,133 in Oct 2026 (−10.45% y/y; another outlet says −3.70%). New-car sales −30.8% y/y; year-end new-car campaigns pressure young used cars.\n- BDDK caps (decision 10099; kasko value basis): 30%/24 months for 800k-1.2M; 20%/12 months for 1.2-2M. This band is a cash market.\n\nSEASONALITY\n- Dec 2025 sold +20.1% m/m (243,252; 25.2% ratio), so deals vanish faster in December; alert in real time.\n- Jan asking +3.7% m/m (2026) and +2.9% (2025), but real −1.1% and −2.0%: inflation pass-through.\n- MTV art.7(b): sellers avoid all 2027 MTV by selling before 1 Jan, which motivates December sellers.\n- 2027 MTV revaluation 27.83% (VUK GT 599, RG 24.11.2026); the President may set 20-150% of it (2026: 18.95% vs 25.49%).\n\nBUDGET FEASIBILITY (TSB Kasım 2026 R3 kasko K, my parse of the cached XLSX; realistic ask about 0.82-0.92×K for \u003e100k km)\n\nPriority models:\n- Egea 1.6 E-torq AT/AT6: MY2015-2019, K 793-1,090k. Fully feasible.\n- Egea 1.6 MJet DCT: MY2016-2020, K 760-1,209k. Feasible. MY2022 K 1,108-1,485k: marginal.\n- Egea 1.3 M.JET 95: 31 TSB types MY2015-2024, none labelled AT/AT6/DCT/Dualogic/Comfortmatic. Effectively manual-only, so this priority item conflicts with the automatic rule.\n- Clio 5 1.3 TCe EDC 130: only MY2019-2020 (4 types), K 1,114-1,269k. Feasible but scarce.\n- Megane 4 1.5 dCi/BlueDCi EDC: MY2016-2020, K 967-1,414k. Widely feasible.\n- Megane 4 1.3 TCe EDC: from MY2019, K 1,148-1,538k. MY2019-20 with high km.\n- Corolla E210 1.6 Multidrive S: only MY2019-2020 (Vision/Dream/Flame/Passion MDS), K 1,147-1,498k. Vision/Dream MDS with high km feasible. MY2021+ is 1.5 Multidrive S (K 1,197-1,644k).\n- Corolla 1.8 Hybrid sedan: MY2019-20, K 1,377-1,688k. Mostly above budget.\n- C-HR 1.8 Hybrid: MY2016-17, K 1,273-1,452k. High km feasible.\n- Auris 1.8 Hybrid e-CVT (HB/TS): MY2017-18, K 1,088-1,279k. Feasible.\n- Prius 1.8: MY2012-15, K 953-1,279k.\n\nSecondary, rule-compliant (buyer must confirm):\n- Clio 5 1.0 TCe X-Tronic: MY2020-23, K 1,029-1,356k.\n- Corolla E170 1.6 MDS: MY2016-18, K 981-1,273k (not the current body).\n- Auris 1.6 MDS: K 749-1,174k.\n- Egea 1.5 Hybrid DCT: MY2022, K 1,079-1,409k.\n- Taliant X-Tronic: K 936-1,152k.\n\nFixed-price channels (Otokoç, Renew, Spoticar, Toyota, VavaCars, Carvak) price at or above market in exchange for warranty. Kelepirs will mostly come from owner listings on sahibinden/arabam.",
+    "risks":  [
+                  "Buyer\u0027s sahibinden account restricted or IP-blocked (he needs it to message sellers). Blocks also hit normal users; one account was suspended for about 3 months pending e-Devlet verification. Mitigation: default to sanctioned alerts plus user-opened tabs; opt-in monitor only in a separate profile; strict rate caps; hard stop on any challenge; never automate login; no second account.",
+                  "ToS and legal exposure. sahibinden Ek-1 bans crawlers (2019 warning-letter precedent); arabam clause 6.2 bans bulk access, database transfer and even linking. Mitigation: personal, non-commercial use; no redistribution; store minimal derived fields, not page copies; prefer notification e-mails; document the buyer\u0027s informed opt-in for any monitor.",
+                  "Alert latency loses deals. sahibinden saved-search delivery may be a daily 10:00-11:00 batch, and December turnover is the year\u0027s highest (+20% m/m sold). Mitigation: day-1 latency test; rely on app push if faster; opt-in monitor; urgency scoring; buyer checks at fixed times.",
+                  "Selectors come from 0-star, AI-co-authored hobby repos with synthetic fixtures (\u0027UYDURMA\u0027); class spellings differ between legend and parts. Mitigation: capture real fixtures on day 1; prefix matching; zero-row and schema-drift alarms; LLM fallback extraction from page text.",
+                  "Seller-declared data (diagram, Ağır Hasar flag, tramer) is unverified; ekspertiz labels can be wrong (e.g., \u0027lokal boyalı\u0027 turned out replaced). Mitigation: treat as claims; cross-check text vs diagram vs report; mandatory independent ekspertiz plus SBM query before any kapora.",
+                  "The bargain-hunting purpose attracts scams (copied listings at about 50%, fake noter, fake Param Güvende). Mitigation: scam score gates kelepir alerts; payment checklist (GÖS only, owner IBAN only); never trust links in messages.",
+                  "Valuation error: sparse comps, TSB lag and noise, ex-fleet batch pricing, unverified bargaining margins. Mitigation: show p25-p75 bands and ask/K; cold-start priors labelled low-confidence; weekly recalibration; buyer feedback loop on negotiated outcomes.",
+                  "Gearbox misclassification: \u0027Otomatik\u0027 AMTs, \u0027Yarı Otomatik\u0027 DCT/CVT, Spoticar DCT labelled \u0027Manuel\u0027, Toyota MMT shown as \u0027M/M\u0027. Mitigation: token whitelist/blacklist on version text plus LLM check; flag Egea 1.3 MJ \u0027automatic\u0027 claims; manual confirmation before contact.",
+                  "Search-filter false negatives: SUV category uses different IDs and silently ignores otomobil IDs; the a6 filter misses \u0027Yarı Otomatik\u0027. Mitigation: verify each saved-search URL count in a real browser; include both gearbox values.",
+                  "LLM path. Subscription OAuth for scripted claude -p is policy-ambiguous, its login expires, its windows are shared with interactive use, and --bare cannot use it. API costs money; PDF/image handling in -p is unverified. Mitigation: API key with structured outputs as the default; validate schema; retries; rules-only fallback when the LLM fails.",
+                  "Undocumented TSB endpoints may change; on-demand re-exports inflate revision numbers. Mitigation: cache dated XLSX snapshots with hashes; fall back to the last good file; poll only the current and previous month.",
+                  "Regulatory changes on 1 Jan 2027: 6/6 rule and listing cap expiry or extension, final MTV, noter tariff around 30 Dec, possible ekspertiz regulation and \u0027Ortak Dil\u0027 codes. Mitigation: config-driven rules and cost tables; calendar check of the Resmi Gazete in late December.",
+                  "Single always-on home PC (power, ISP, Windows updates, Chrome updates) and an IMAP mailbox (auth changes) can silently stop the pipeline. Mitigation: heartbeat push every few hours; per-source health in the daily summary; watchdog restarts.",
+                  "KVKK: listing pages and Renew JSON contain personal data (seller names, personelgsm, plates). Mitigation: drop or hash at ingestion; no raw HTML retention; minimal retention period.",
+                  "Hybrid battery health is not covered by typical ekspertiz packages (arabam Ekspertiz lists none). Mitigation: for Toyota hybrids, require a Toyota Plaza hybrid check (availability and price unknown) before purchase."
+              ],
+    "gaps_and_contradictions":  [
+                                    "CONTRADICTION, sahibinden anonymous access: rastriq (verified 18 Oct 2026) says listings need login; gkdgbilal (Nov 2026) says search and listing pages need no account. Neither is a clean test. Day-1 test from the buyer\u0027s home IP in a real browser; design for both modes.",
+                                    "UNVERIFIED (fact-check: unverifiable), sahibinden saved searches: 90-day expiry, daily 10:00-11:00 batch, save limit, e-mail format (direct /ilan/ links vs tracking redirects). Log arrival times against first-seen for a week.",
+                                    "UNKNOWN: arabam saved-search interval options and whether alert e-mails include price, km and listing ID.",
+                                    "UNVERIFIED (403): arabam detail-page labels (five statuses, \u0027Tramer tutarı\u0027, \u0027Ağır Hasarlı\u0027). arabam\u0027s own ekspertiz uses a different 15-code set. Capture real pages on day 1.",
+                                    "sahibinden URL IDs: Yarı Otomatik ID for a6/a279 unknown; SUV values 1312760 and 1263360 read from the sidebar only; pagingSize=50 unverified (one source says fixed 20); price, date and sorting on SUV paths assumed global; whether C-HR and Corolla Cross sit under arazi-suv-pickup is unknown. Click the filters in a browser and copy URLs.",
+                                    "Unknown whether sahibinden diagrams use \u0027Belirtilmemiş\u0027, how a skipped diagram renders, and the source of exact listing timestamps (clearpath listedAt with seconds).",
+                                    "Unverified: sahibinden shows the full plate on galeri listings (its help article returned 403). EİDS dealer-authorisation date conflict: 2 June 2025 (arabam) vs 16 June 2025 (ministry).",
+                                    "BUYER-PROFILE CONFLICT (resolved by my TSB parse, medium-high confidence): all 31 Egea 1.3 M.JET 95 types (MY2015-2024) carry no automatic label, so the item is effectively manual-only. Confirm with the buyer; drop it or treat any \u0027automatic 1.3 MJ\u0027 listing as an error.",
+                                    "BUYER-PROFILE NARROWNESS (TSB): Corolla E210 1.6 exists only for MY2019-2020 (1.5 Multidrive S from 2021); Clio 5 1.3 TCe EDC only MY2019-2020 (4 types). Ask whether Corolla 1.5 MDS (2021+), Corolla E170 1.6 MDS (2016-18), Clio 5 1.0 TCe X-Tronic, Megane 1.6 X-Tronic and Egea 1.5 Hybrid DCT are acceptable secondaries.",
+                                    "\u0027Any Toyota with the 1.8 Hybrid\u0027 needs a scope decision: Corolla sedan/HB/TS, C-HR (MY2016+), Auris HB/TS (TSB MY2017-18 only), Prius (MY2012-18), Corolla Cross (all above budget).",
+                                    "Known-problem list not researched beyond the buyer\u0027s RCZ 1.6 THP example. Candidates (general knowledge) need confirmation: Peugeot/Citroen 1.6 THP (TSB has 45 types MY2012-2020), Ford dry Powershift (TSB has 55 Powershift types), Renault 1.2 TCe H5Ft (Megane 4 1.2 TCe EDC MY2016-2019 in TSB), PSA 1.2 PureTech wet belt.",
+                                    "CORRECTED: the ekspertiz PDF is not image-only. Ziraat sample has a text layer, so use a text parser first. Gallery-photo reports still need vision.",
+                                    "CORRECTED: SEDDK Ek-1 has 11 items, and the below-60% classification is discretionary (\u0027MAY\u0027). The primary PDF is a scan, so the wording rests on a transcription.",
+                                    "CORRECTED: SBM\u0027s theft exclusion means personal belongings and audio/video, not vehicle theft; the spare wheel is also excluded. Unknown whether paid sigortam360 queries show amounts for trafik claims.",
+                                    "CORRECTED: TRAMER multipliers recomputed with actual Jan-Oct 2026 CPI of 27.5% (e.g., end-2020 ×8.9, end-2021 ×6.5).",
+                                    "CORRECTED: TSB revisions are 1-5 per month (not \u0027at least weekly\u0027); R numbers on past months are inflated by on-demand re-exports. The all-type Dec→Oct median is +0.16% or +3.77% depending on the October revision; priority-model +5.8% is robust.",
+                                    "CORRECTED: Toyota Xchange does not need a headless browser (sitemap-cars.xml plus JSON-LD). Spoticar count is 2,031 vs 2,041 (timing).",
+                                    "UNVERIFIED: NTV 15% private bargaining margin and VavaAI +7.2% y/y; GÖS fee (243.84 TL in one report, unknown per fact-check; legally deducted from the seller).",
+                                    "UNVERIFIED/UNKNOWN: haber24 \u00275 business days\u0027 ekspertiz claim (contradicts the official 10 days; ignored); TSE standard number (TS 12847 vs TS 13805); draft ekspertiz regulation publication and \u0027Ortak Dil\u0027 codes.",
+                                    "UNKNOWN costs: December 2026 trafik caps; kasko without no-claims discount; final 2027 MTV (and the 1601-1800cc band for the 1.8 hybrid); 2027 noter tariff; independent ekspertiz prices; Toyota hybrid battery check.",
+                                    "UNKNOWN: whether the buyer\u0027s 1.15M TL ceiling includes on-costs (about 30-80k TL for noter, ekspertiz, SBM, insurance and MTV). The budget gate needs this answer.",
+                                    "UNKNOWN: status of the 6/6 rule and the listing cap after 1 Jan 2027. Notary volume figures conflict (−10.45% vs −3.70% y/y).",
+                                    "Not researched: phone push channel (Telegram/ntfy/Pushover), IMAP provider auth, taxi/rental history sources, per-model factory microns and aluminium/plastic panels, ToS of Renew, Otokoç, Spoticar, Toyota and Carvak, Renew eksper* code legend and satisfiyatimin.",
+                                    "LLM unknowns: claude -p handling of local PDFs/images; subscription window rate for headless runs (one unconfirmed 1.8x report); setup-token over SSH. Minor conflict: PDF request limit 128 MB (live doc per report) vs 32 MB (claude-api skill reference); irrelevant for multi-MB reports, but keep requests under 32 MB.",
+                                    "Method limit: the shared web-search budget was exhausted, so this merge added only direct fetches (Renew sitemap) and an offline parse of the cached TSB Kasım 2026 R3 XLSX."
+                                ],
+    "llm_access_options":  "OPTION A (recommended default): Anthropic API key + official Python SDK\n- Call client.messages.parse(output_format=PydanticModel) or output_config.format json_schema; result in parsed_output.\n- Schema limits: additionalProperties false; no oneOf, numeric or length constraints, or recursion. The SDK moves these into descriptions and validates locally.\n- Native PDF document blocks (base64, ≤600 pages; keep requests ≤32 MB) and images (≤8000 px; about (w/28)×(h/28) tokens each).\n- Prices per claude-api skill table (cached 2026-11-03), $ input/output per 1M tokens: claude-opus-5-5 4/20 (skill default; thinking always on, effort default \u0027medium\u0027; set it explicitly); claude-sonnet-5-5 2/10; claude-haiku-5-5 0.10/0.50 (≤100K-token prompts).\n- Rough estimate per listing call: about 15-30k input tokens (text + 4-6 photos + a few PDF pages) and 1-3k output. Opus 5.5 ≈ $0.10-0.25/call, so 10-40 calls/day ≈ $1-10/day. Sonnet about half; Haiku about 1/40. Choosing a cheaper model is the buyer\u0027s decision. Measure real usage from response.usage.\n- Practical split: rules engine first; LLM only for candidates passing pre-filters; text-layer PDF extraction before vision.\n\nOPTION B: Claude Code CLI \u0027claude -p\u0027 on the buyer\u0027s Pro/Max subscription\n- Run \u0027claude setup-token\u0027 (prints a one-year token; needs a browser), set CLAUDE_CODE_OAUTH_TOKEN, and unset ANTHROPIC_API_KEY (it outranks OAuth and is always used in -p).\n- Do NOT use --bare: it ignores OAuth. Run from an empty dedicated directory so no hooks, .mcp.json or CLAUDE.md load.\n- Flags: --output-format json --json-schema \u0027\u003cschema\u003e\u0027 --model haiku|sonnet|opus --max-turns 3 --permission-mode dontAsk --allowedTools Read. Fail the job when structured_output is absent. Invalid schema exits \u0027Error: --json-schema is not a valid JSON Schema\u0027.\n- Limits: 5-hour and weekly windows shared with interactive use; login expiry (\u0027claude auth status --text\u0027 shows \u0027Sign-in ends\u0027). PDF/image handling in -p is undocumented and needs a test.\n- Policy: OAuth is \u0027intended ... to support ordinary use of Claude Code\u0027; developers building products should use API keys. Personal use of the unmodified binary is not prohibited, but scripted use is not addressed (medium confidence). Never expose it to others.\n- The Agent SDK does not document subscription auth.\n\nInstall on Debian: curl -fsSL https://claude.ai/install.sh | bash (4 GB+ RAM). On a Windows home PC the API path is simpler.",
+    "motivated_seller_signals":  "Score only when the scam score is low.\n\nSTRONG\n- Asking 5-20% under fair p50.\n- True listing age over 30 days across re-listings (fingerprint), with several small price cuts.\n- Reachable seller who offers the plate/VIN, accepts an independent ekspertiz and shows e-Devlet SBM screens.\n\nTEXT CUES\n- acil, tayin, taşınma or yurt dışına çıkış with a concrete date, nakit ihtiyacı, borç, \u0027yeni araç aldım\u0027.\n- Treat \u0027yurt dışındayım\u0027 with the car elsewhere as a scam cue instead.\n\nTIMING\n- December: under MTV art.7(b), a sale before 1 Jan frees the seller of all 2027 MTV; a January sale requires paying the January instalment before the noter.\n- Year-end new-car campaigns push upgraders to sell.\n- Dealers cut prices to reduce stock: arabam saw the share of price-cut listings rise more than 10% m/m in Oct 2026.\n\nDEALER-SPECIFIC\n- Ex-fleet batches priced almost regardless of km (Otokoç 2022 Corolla Hybrid Dream 1.39-1.455M TL across 82-156k km). Low-km units in such batches are relative bargains.\n\nNEGOTIATION LEVERAGE\n- Long-listed cars, both private and dealer stock with many cuts.\n- Cash buyer in a credit-capped band (30%/24 months for 800k-1.2M).",
+    "purchase_costs":  "Estimates for a Dec 2026 - Jan 2027 purchase; medium confidence unless noted.\n\nNOTER\n- Harç binde 2 of the higher of declared price and kasko value (minimum 1,000 TL) + fee + tescil belgesi 1,511 TL.\n- About 3,950 TL for 1.0M TL; about 4,250-4,500 TL for 1.15M (Otokoç, 20 Nov 2026).\n- 2027 tariff expected around 30 Dec 2026, fixed items about +28% (tescil about 1,932 TL). Plate change 850 TL optional.\n\nPAYMENT\n- GÖS fee: 243.84 TL (single source). Deducted from the seller per Art.26(3).\n\nCHECKS\n- Ekspertiz: arabam online Start 5,160 / Avantaj 6,400 / Plus 8,200 / Full 8,800 / Premium 12,600 TL (high confidence); D-Expert Full 9,750 / Full Plus 11,750 TL.\n- SBM: 220-275 TL per query, or TRAMER360 660 TL.\n\nINSURANCE\n- Trafik sigortası, June 2026 İstanbul medians: step 8 8,945; step 7 10,642; step 6 14,012; step 5 16,996; step 4 17,891; step 3 29,886; step 2 38,500 TL. December caps unknown.\n- Kasko about 12.7-13.7k TL with a 30-60% no-claims discount (2023 Corolla, Egea, Clio). Without the discount: unknown.\n\nMTV 2027\n- Revaluation 27.83%; final increase set by the President (20-150% of it).\n- Estimate for age 1-3: 1301-1600cc 12.8-15.4k TL/year; older cars lower; 1601-1800cc band unknown.\n- Buying in December means paying both 2027 instalments; January means the seller pays the January instalment.\n\nLOAN\n- At most 30% of kasko value over 24 months (800k-1.2M); 20% over 12 months (1.2-2M).\n- Rates 3.24-4.29%/month (29 Nov 2026). Plan for cash.\n\nTOTAL\n- On-costs beyond the price: roughly 30-80k TL depending on insurance step, kasko and MTV timing.\n- Ask whether the 1.15M ceiling includes them.",
+    "critical_claims":  "[\"On 2026-11-29, plain HTTP clients got HTTP 403 with \u0027Cf-Mitigated: challenge\u0027 (Cloudflare managed challenge, CF-RAY ...-IST) from sahibinden.com (search URLs and /robots.txt) and from arabam.com category/detail pages, so neither site can be polled by unattended non-browser clients. Both sites\u0027 terms forbid automated or bulk access (sahibinden Ek-1; arabam Bireysel Üyelik Sözleşmesi 6.2, https://www.arabam.com/bireysel-uyelik-sozlesmesi).\", \"sahibinden car search URLs follow https://www.sahibinden.com/{marka}-{seri} with price_min/price_max, a5 (year), a4 (km), a6=32466 (Otomatik), a116445=1263354 (Ağır Hasar Hayır), date=1day and sorting=date_desc (gkdgbilal docs/04-URL-SCHEMA.md, verified 2026-11-18). The SUV category uses /arazi-suv-pickup-... with different IDs (a279=33625 Otomatik, a116446=1263360) and silently ignores otomobil IDs.\", \"sahibinden\u0027s paint diagram has exactly 13 parts (front-hood = Motor Kaputu, roof = Tavan, ...). Status classes must be prefix-matched (original/original-new, local-painted/localpainted-new, painted, changed). Şase, podye, direkler and marşpiyel are not in the diagram and must come from the description and the ekspertiz.\", \"Background fetch() of sahibinden listing pages got one account banned at 1-2 s gaps and a second at 10-20 s gaps (taylangezici1/sahibinden-car-checker commits 7aa6e3a and 9b988d4, Oct 2026). A \u00272 Aşamalı Doğrulama\u0027 gate appeared after 82 automated requests at about 18/min (gkdgbilal TODO.md, 2026-11-19).\", \"TSB kasko data is readable without login: GetInsuranceDataArchiveFile?Year=2026\u0026MonthId=11 returned /content/InsuranceExcelFiles/202611R3.xlsx (sheet \u0027Smarka\u0027, 28,203 rows). MonthId is internal (1=October). TSB publishes 1-5 versions per month and can revise past months weeks later.\", \"TSB Kasım 2026 R3 lists Corolla E210 1.6 only for MY2019-2020 (Multidrive S kasko 1,147-1,498k TL), Clio 5 1.3 TCe EDC 130 only for MY2019-2020 (1,114-1,269k TL), and 31 Egea 1.3 M.JET 95 types with no automatic label. Two buyer priority items are therefore narrow, and one (Egea 1.3 MJ automatic) is probably nonexistent.\", \"Under SEDDK Genelge 2025/12 (in force 1 July 2025), a car is ağır hasar when repair exceeds 60% of rayiç value. Below that, an expert may still classify it if any of 11 Ek-1 parts (incl. şasi kolu, marşpiyel with floor, tavan sacı, orta direk, airbags) is damaged. SBM records cover only insurer-paid claims since 2003, so \u0027tramersiz\u0027 does not mean accident-free (https://www.sbm.org.tr/tr/sss/?cat=10).\", \"Renew Türkiye exposes per-car JSON (plaka, masked VIN, hasartutari, ekspertizdosya PDF) in window.__remixContext, and its sitemap.xml lists /ilan/ URLs with lastmod. Otokoç\u0027s /sitemap/adverts.xml lists all 1,165 adverts. Toyota\u0027s sitemap-cars.xml lists 679 used-car pages with JSON-LD. robots.txt allows the listing pages on all three, making them the only cleanly pollable sources.\"]"
+}

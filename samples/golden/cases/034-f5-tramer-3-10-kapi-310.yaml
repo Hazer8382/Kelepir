@@ -1,0 +1,87 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "034"
+title: "Megane 4 1.3 TCe EDC Touch 2020: tramer %7,0 (2023), sol arka kapı 310 µm, marşpiyel 420 µm"
+why: "Tramer %3–10 bandı = F1 not + PARCA önerisi (ret değil); 310 µm kapı = boyalı ama kapı 'her durum A'; marşpiyel 420 µm fabrika. İlandaki yılsız tramer tutarı ile rapordaki yıllı kayıt aynı hasar: bir kez sayılmalı."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-renault-megane-1.3-tce-touch-edc-2020-1300000034/detay"
+  listing_title: "MEGANE 1.3 TCE TOUCH EDC 2020 104 BİN KM"
+  listing_date: "2026-11-24"
+  make: Renault
+  model: Megane
+  version: "1.3 TCe Touch"
+  model_year: 2020
+  km: 104000
+  price_tl: 985000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Kırmızı
+  engine_power: "140 hp"
+  warranty: "Yok"
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  description: |
+    Megane 4 sedan Touch 1.3 TCe 140 hp 7 ileri EDC. 2023'te sol arka kapıya hafif çarpma,
+    lokal boyandı; tramer 38.000 TL. Başka işlem yok, ekspertiz raporu ekte.
+    Yağ bakımı yeni yapıldı, 4 lastik 2025 model. Ciddi alıcılara pazarlık olur.
+  damage:
+    default: orijinal
+    parts:
+      - {part: rear_left_door, status: lokal_boyali}
+    tramer_text: "38.000 TL"
+    heavy_damage_text: "Hayır"
+  ekspertiz:
+    firm: "Örnek Oto Ekspertiz (sentetik)"
+    report_no: "SNT-2611-034"
+    date: "2026-11-19"
+    default_status: orijinal
+    structural_ok: true
+    parts:
+      - {part: rear_left_door, status: boyali}
+    microns: {hood: 128, roof: 121, trunk_lid: 127, front_left_fender: 124, front_right_fender: 131, front_left_door: 118, front_right_door: 126, rear_left_door: 310, rear_right_door: 122, rear_left_fender: 133, rear_right_fender: 129, sill_left: 420, sill_right: 415}
+    tramer_records:
+      - {amount_tl: 38000, year: 2023, note: "sol arka kapı"}
+    bolt_on_only: true
+    obd: []
+    tyres_mm: {on_sol: 7.2, on_sag: 7.1, arka_sol: 7.4, arka_sag: 7.3}
+    comment: "Sol arka kapı boyalı (310 µm). Marşpiyellerde fabrika taş kaplaması (420 µm). Yapısal işlem yok."
+market:
+  p50_tl: 1193000
+  p25_tl: 1132000
+  p75_tl: 1253000
+  p50_clean_tl: 1220000
+  dealer_p50_tl: 1220000
+  n: 12
+  confidence: medium
+  k_tl: 1297923
+  source: "priority_models.json: Megane 1.3 TCe EDC 2020 Touch 147k km 1,159 M (bayi); kasko_ratio_prior tce13_edc önseli 104 bin km'de 1,228 M; TSB 202611R3 MEGANE SEDAN TOUCH 1.3 TCE EDC 140 2020 = 1.297.923"
+  calc: "bayi 1.220.000 × 0,95 (sahibinden) = 1.159.000; boyalı kapı −%2,25 → 1.133.000 · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+artifacts:
+  ekspertiz_pdf: table
+  ilan_png: true
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINIR
+  ai_pending: true
+  rule_row: 6
+  delivery: silent
+  hidden: false
+  favourite: true
+  price_band: firsat
+  must_include_reasons:
+    - {code_any: ["tramer_dusuk"], text_any: ["tramer"]}
+  must_not_trigger:
+    - {severity: F1, text_any: ["tramer"]}
+    - {severity: R}
+    - {severity: X}
+    - {severity: R, part: rear_left_door}
+    - {part: sill_left}
+    - {part: sill_right}
+  reject_reasons: []
+  call_questions_expected: false
+  normalized: {price_status: nakit, gearbox_class: dct_wet, lpg: none}
+  notes: 'Tramer tek hasar: ilandaki yılsız ''38.000 TL'' ile rapordaki 38.000 (2023) aynı kayıttır, bir kez sayılır ve yıl rapordan alınır (README boşluk 14). 38.000 ×2,4 / K 1,298 M = %7,0 → F1 (+ PARCA sorusu); F1 kapıyı kapatmaz. İki kez sayılırsa %14 → F2 → 📞 ARA olur: bu vaka tekrar saymayı da yakalar. Kapı 310 µm → panel bandı (250–400) → boyalı, kapılar her durumda A. Marşpiyel ≤ 430 µm fabrika (bulgu yok). r = 985.000 / 1.133.000 − 1 = −%13,1 ≤ −%8 (pay 5,1 puan; bayi okumasıyla −%19,3), P = 1, yakıt ''Benzin'' → satır 6 ✅. 2026-11-30 (U19): Megane 4 favori; belgeli yalnız civatalı tramer kaskonun %10''una kadar normal → F1 not ve PARCA sorusu yok, yalnız ''tramer %7'' bilgisi. Piyasa ÷0,95 (U17) → r = −%17,4 → ⭐ FIRSAT. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ALINIR (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

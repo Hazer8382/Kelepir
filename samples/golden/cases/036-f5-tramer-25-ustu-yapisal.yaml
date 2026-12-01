@@ -1,0 +1,76 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "036"
+title: "Egea 1.6 Multijet DCT Easy 2023: arkadan darbe, tramer %31 (yapısal), bagaj havuzu düzeltme"
+why: "Tramer %25 üstü ve civatalı değil → R; bagaj havuzu işlemi de R → ❌ ALINMAZ (fiyat cazip olsa da)."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-fiat-egea-1.6-multijet-easy-dct-2023-1300000036/detay"
+  listing_title: "EGEA 1.6 MULTİJET EASY DCT 2023 88 BİN KM"
+  make: Fiat
+  model: Egea
+  version: "1.6 Multijet Easy DCT"
+  model_year: 2023
+  km: 88000
+  price_tl: 1000000
+  fuel: Dizel
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Beyaz
+  seller_type: private
+  city: Konya
+  district: Meram
+  description: |
+    2024'te arkadan çarpıldı, sigortadan yapıldı (230.000 TL tramer). Bagaj kapağı ve arka tampon değişti,
+    arka panel değişti. Ekspertizde bagaj havuzunda düzeltme yazıyor. Araç sorunsuz kullanılıyor.
+  damage:
+    default: orijinal
+    parts:
+      - {part: trunk_lid, status: degisen}
+      - {part: rear_bumper, status: degisen}
+    tramer_text: "230.000 TL (2024)"
+    heavy_damage_text: "Hayır"
+  ekspertiz:
+    firm: "Örnek Ekspertiz (sentetik)"
+    report_no: "SNT-2611-036"
+    date: "2026-11-15"
+    default_status: orijinal
+    structural_ok: true
+    parts:
+      - {part: trunk_lid, status: degisen}
+      - {part: rear_bumper, status: degisen}
+      - {part: rear_panel, status: degisen}
+      - {part: trunk_floor, status: duzeltme}
+    microns: {hood: 119, roof: 116, trunk_lid: 138, front_left_fender: 122, front_right_fender: 118, front_left_door: 121, front_right_door: 117, rear_left_door: 124, rear_right_door: 120, rear_left_fender: 131, rear_right_fender: 127}
+    tramer_records:
+      - {amount_tl: 230000, year: 2024, note: "arka panel, bagaj havuzu, bagaj kapağı, arka tampon"}
+    bolt_on_only: false
+    obd: []
+market:
+  p50_tl: 875000
+  p25_tl: 832000
+  p75_tl: 921000
+  p50_clean_tl: 1091000
+  dealer_p50_tl: 1090000
+  n: 12
+  confidence: medium
+  k_tl: 1209602
+  source: "priority_models.json: Egea 130 DCT 2023 Easy 77k km 1,075 M, 111k km 1,105 M (bayi); TSB 202611R3 EGEA SEDAN EASY 1.6 M.JET 130 DCT 2023 = 1.209.602"
+  calc: "bayi 1.090.000 × 0,95 (sahibinden) = 1.036.000; değişen bagaj kapağı −%7,5, arka panel −%10, bagaj havuzu −%2,25 → 831.000 · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  category: ALINMAZ
+  rule_row: 1
+  delivery: silent
+  hidden: true
+  auto_card: none
+  must_include_reasons:
+    - {severity: R, part: trunk_floor, text_any: ["bagaj havuzu"]}
+  must_not_trigger: []
+  reject_reasons: []
+  call_questions_expected: false
+  notes: >-
+    Tramer 230.000 (2024) ×1,65 / K 1,21 M = %31,4 > %25 (K medyan 1,419 M alınsa da %26,7); onarım civatalı
+    değil (arka panel, bagaj havuzu) → R. Ayrıca bagaj havuzu (taban) her işlem R. Arka panel değişen F2,
+    bagaj kapağı değişen F1 → satır 1 ❌ ALINMAZ. structural_ok: listelenmeyen yapısal parçalar orijinal
+    (bagaj havuzu raporda işlemli olarak listeli).
+    Tramer nominal (ana oturum kararı 30.11.2026): 230.000 / güncel kasko = %19 → F2 (TÜFE'li hesapla %31 → R idi); ret bagaj havuzu düzeltmesinden (R), gerekçe listesinde artık tramer R yok.

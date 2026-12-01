@@ -1,0 +1,147 @@
+{#- Ayarlar → Profil (release 1.1, kelepir.ui.profile_page). Included by ayarlar.html with `profil`. -#}
+{% if profil %}
+{% set p = profil.profile %}
+{% set f = p.filters %}
+<section class="box" id="profil">
+  <h3>Arama profili</h3>
+  <p class="small">Durum: {% if profil.exists %}profil dosyası kullanılıyor (<code>{{ profil.path }}</code>){% else %}profil dosyası yok — <code>config/settings.yaml</code> değerleri geçerli; kaydedince <code>{{ profil.path }}</code> oluşur{% endif %}{% if profil.reevaluating %} · ilanlar yeni ayarlarla yeniden değerlendiriliyor…{% endif %}</p>
+  <p class="muted small">Kaydedince kayıtlı ilanlar arka planda yeni ayarlarla yeniden değerlendirilir; bildirim gönderilmez. "Paneldeki değişiklikler" listesindeki bir değer burada değiştirdiğiniz alanı kapatıyorsa o panel değişikliği kaldırılır.</p>
+  <form method="post" action="/ayarlar/profil" class="stack profile-form">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+
+    <fieldset>
+      <legend>Fiyat ve bütçe</legend>
+      <div class="profile-grid">
+        <label>En düşük fiyat (TL)<input type="text" name="price_min" inputmode="numeric" value="{{ f.price_min }}" required></label>
+        <label>En yüksek fiyat (TL)<input type="text" name="price_max" inputmode="numeric" value="{{ f.price_max }}" required></label>
+        <label>Pazarlık sonrası bütçe (TL; boş = en yüksek fiyat)<input type="text" name="budget" inputmode="numeric" value="{{ f.budget if f.budget is not none else '' }}"></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Yıl, km, şanzıman, uzaklık</legend>
+      <div class="profile-grid">
+        <label>En eski model yılı (boş = sınır yok)<input type="text" name="year_min" inputmode="numeric" value="{{ f.year_min if f.year_min is not none else '' }}"></label>
+        <label>En yeni model yılı (boş = sınır yok)<input type="text" name="year_max" inputmode="numeric" value="{{ f.year_max if f.year_max is not none else '' }}"></label>
+        <label>En yüksek km (boş = sınır yok; üstü gösterilmez)<input type="text" name="km_max" inputmode="numeric" value="{{ f.km_max if f.km_max is not none else '' }}"></label>
+        <label>Uzaklık referansı (il; boş = uzaklık kuralı yok)
+          {% if profil.cities %}
+          <select name="base_city">
+            <option value=""{% if not f.base_city %} selected{% endif %}>— yok —</option>
+            {% for name in profil.cities %}<option value="{{ name }}"{% if name == f.base_city %} selected{% endif %}>{{ name }}</option>{% endfor %}
+          </select>
+          {% else %}
+          <input type="text" name="base_city" value="{{ f.base_city or '' }}">
+          {% endif %}
+        </label>
+      </div>
+      <label class="radio"><input type="checkbox" name="automatic_only" value="1"{% if f.automatic_only %} checked{% endif %}> Yalnız otomatik (manuel ve tek kavramalı robotize gösterilmez)</label>
+      {% if profil.shown_families %}
+      <details>
+        <summary class="small">km sınırından muaf modeller ({{ f.km_max_exempt|length }} seçili)</summary>
+        <div class="checklist">
+          {% for fam in profil.shown_families %}
+          <label class="radio"><input type="checkbox" name="km_exempt" value="{{ fam.key }}"{% if fam.key in f.km_max_exempt %} checked{% endif %}> {{ fam.label }}{% if fam.years %} · {{ fam.years }}{% endif %}</label>
+          {% endfor %}
+        </div>
+      </details>
+      {% endif %}
+    </fieldset>
+
+    <fieldset>
+      <legend>Markalar ve favoriler</legend>
+      {% if profil.makes %}
+      <p class="muted small">Hiç marka seçmezseniz listedeki bütün markalar değerlendirilir; seçerseniz yalnız onlar.</p>
+      <div class="checklist">
+        {% for make in profil.makes %}
+        <label class="radio"><input type="checkbox" name="make" value="{{ make }}"{% if make in f.makes %} checked{% endif %}> {{ make }}</label>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% if profil.shown_families %}
+      <details{% if f.favourites %} open{% endif %}>
+        <summary class="small">Favori modeller ({{ f.favourites|length }} seçili) — önce gösterilir, ⭐ Favori rozeti alır</summary>
+        <div class="checklist">
+          {% for fam in profil.shown_families %}
+          <label class="radio"><input type="checkbox" name="favourite" value="{{ fam.key }}"{% if fam.key in f.favourites %} checked{% endif %}> {{ fam.label }}{% if fam.years %} · {{ fam.years }}{% endif %} <span class="muted">({{ fam.tier }})</span></label>
+          {% endfor %}
+        </div>
+      </details>
+      {% endif %}
+    </fieldset>
+
+    {% if profil.risky %}
+    <fieldset>
+      <legend>Kronik sorunlu kombinasyonlar</legend>
+      <p class="muted small">Bunları kronik sorunları yüzünden göstermiyorum. "Göster" işaretlerseniz ilan gösterilir: en sıkı fiyat kademesiyle (P3) değerlendirilir ve sorun uyarı olarak yazılır.</p>
+      <div class="table-wrap">
+      <table class="list">
+        <thead><tr><th>Göster</th><th>Kombinasyon ve sebep</th></tr></thead>
+        <tbody>
+        {% for r in profil.risky %}
+        <tr>
+          <td><input type="checkbox" name="risky" value="{{ r.id }}" id="risky_{{ r.id }}" aria-label="Göster: {{ r.label }}"{% if r.id in f.show_risky %} checked{% endif %}></td>
+          <td><label for="risky_{{ r.id }}">{{ r.label }}</label><span class="risky-reason">{{ r.reason }}</span></td>
+        </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      </div>
+    </fieldset>
+    {% endif %}
+
+    <fieldset>
+      <legend>Boya kuralları</legend>
+      <label class="radio"><input type="checkbox" name="hide_hood_roof" value="1"{% if f.paint.hide_hood_roof %} checked{% endif %}> Kaput veya tavan boyalı/değişen araçları gösterme (kapatırsanız yalnız uyarı; böyle bir araç asla ✅ olmaz)</label>
+      <label class="radio"><input type="checkbox" name="hide_heavy_paint" value="1"{% if f.paint.hide_heavy_paint %} checked{% endif %}> Büyük ölçüde boyalı/değişen ya da komple boyalı araçları gösterme (kapatırsanız yalnız uyarı)</label>
+      <label class="radio"><input type="checkbox" checked disabled> Direk, şasi, podye, taban ve kesme/kaynak işlemi olan araçları gösterme (her zaman açık, kapatılamaz)</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Yapay zekâ</legend>
+      <div class="profile-grid">
+        <label>Sağlayıcı
+          <select name="ai_provider">
+            {% for key, label in profil.providers %}{% set unavailable = key == 'claude_cli' and not profil.cli_available and key != p.ai.provider %}<option value="{{ key }}"{% if key == p.ai.provider %} selected{% endif %}{% if unavailable %} disabled{% endif %}>{{ label }}{% if key == 'claude_cli' and not profil.cli_available %} — claude programı bulunamadı{% endif %}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Model (boş = sağlayıcının varsayılanı)<input type="text" name="ai_model" spellcheck="false" value="{{ p.ai.model or '' }}"></label>
+        <label>Günlük otomatik analiz sınırı<input type="text" name="ai_daily_limit" inputmode="numeric" value="{{ p.ai.daily_limit }}" required></label>
+        <label>Saatlik elle analiz sınırı<input type="text" name="ai_hourly_limit" inputmode="numeric" value="{{ p.ai.hourly_user_limit }}" required></label>
+      </div>
+      <p class="muted small">API anahtarları yalnız <code>secrets.yaml</code> dosyasında durur; burada gösterilmez.</p>
+      {% if not profil.cli_available %}<p class="muted small">Claude aboneliği (claude programı) seçilemez: {{ profil.cli_missing_text }}</p>{% endif %}
+    </fieldset>
+
+    <fieldset>
+      <legend>Gözcü ve çalışma saatleri</legend>
+      <div class="checklist">
+        {% for key, label in profil.platforms %}
+        <label class="radio"><input type="checkbox" name="platform" value="{{ key }}"{% if key in p.platforms %} checked{% endif %}> {{ label }}</label>
+        {% endfor %}
+      </div>
+      <div class="profile-grid">
+        <label>Başlangıç<input type="time" name="active_start" value="{{ p.schedule.active_hours.start }}" required></label>
+        <label>Bitiş (24:00 = gece yarısı)<input type="text" name="active_end" value="{{ p.schedule.active_hours.end }}" pattern="[0-2]?[0-9]:[0-5][0-9]" required></label>
+      </div>
+      <div class="checklist">
+        {% for key, label in profil.weekdays %}
+        <label class="radio"><input type="checkbox" name="day" value="{{ key }}"{% if key in p.schedule.days %} checked{% endif %}> {{ label }}</label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Kurulum</legend>
+      {% for key, label in profil.modes %}
+      <label class="radio"><input type="radio" name="mode" value="{{ key }}"{% if key == p.mode %} checked{% endif %}> {{ label }}</label>
+      {% endfor %}
+      <label for="profil_data_dir" class="small">Veri klasörü (boş = varsayılan <code>data/</code>; değişiklik yeniden kurulumla geçerli olur)</label>
+      <input id="profil_data_dir" type="text" name="data_dir" spellcheck="false" value="{{ p.storage.data_dir or '' }}">
+      <label class="radio"><input type="checkbox" name="telegram" value="1"{% if p.notify.telegram %} checked{% endif %}> Telegram bildirimleri açık (bot token ve chat_id aşağıdaki Telegram bölümünden)</label>
+    </fieldset>
+
+    <button type="submit">Profili kaydet</button>
+  </form>
+</section>
+{% endif %}

@@ -1,0 +1,71 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "063"
+title: "Corolla 1.8 Hybrid Dream 2020: sağ C direği boyalı (lokal değil) + sağ arka kapı boyalı"
+why: "C/D direkte yalnız lokal/küçük işlem X; boya, macun, kaynak, değişim R (spec 6.1). 030/031'deki lokal boyanın karşılığı → ❌ ALINMAZ."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.8-hybrid-dream-2020-1300000063/detay"
+  listing_title: "COROLLA 1.8 HYBRID DREAM 2020 UYGUN FİYAT"
+  make: Toyota
+  model: Corolla
+  version: "1.8 Hybrid Dream"
+  model_year: 2020
+  km: 140000
+  price_tl: 1040000
+  fuel: Hibrit
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Gri
+  seller_type: private
+  city: Konya
+  district: Karatay
+  description: |
+    Sağ arka kapı boyalı, başka işlem yok diye aldım; ekspertizde sağ C direğinde de boya çıktı, rapor ekte.
+    Fiyatı buna göre düşürdüm. Hibrit sistem sorunsuz.
+  damage:
+    default: orijinal
+    parts:
+      - {part: rear_right_door, status: boyali}
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+  ekspertiz:
+    firm: "Örnek Ekspertiz (sentetik)"
+    report_no: "SNT-2611-063"
+    date: "2026-11-23"
+    default_status: orijinal
+    structural_ok: true
+    parts:
+      - {part: rear_right_door, status: boyali}
+      - {part: c_pillar_right, status: boyali}
+    microns: {hood: 94, roof: 90, trunk_lid: 96, front_left_fender: 93, front_right_fender: 97, front_left_door: 91, front_right_door: 95, rear_left_door: 98, rear_right_door: 236, rear_left_fender: 101, rear_right_fender: 99, c_pillar_right: 280}
+    tramer_none: true
+    obd: []
+    comment: "Sağ arka kapı boyalı. Sağ C direğinde boya (280 µm, lokal değil)."
+market:
+  p50_tl: 1184000
+  p25_tl: 1126000
+  p75_tl: 1242000
+  p50_clean_tl: 1240000
+  dealer_p50_tl: 1240000
+  n: 12
+  confidence: medium
+  k_tl: 1499955
+  source: "priority_models.json: otonomi 2020 Dream 193 bin km 1,195 M (bayi); kasko_ratio_prior hybrid_18 önseli 140 bin km'de 1,247 M; TSB 202611R3 COROLLA 1.8 HYBRID DREAM E-CVT 2020 = 1.499.955"
+  calc: "bayi 1.240.000 × 0,95 (sahibinden) = 1.178.000; boyalı kapı −%2,25, boyalı C direği −%2,25 → 1.125.000 · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  category: ALINMAZ
+  rule_row: 1
+  delivery: silent
+  hidden: true
+  auto_card: none
+  must_include_reasons:
+    - {severity: R, part: c_pillar_right, text_any: ["c direği"]}
+  must_not_trigger:
+    - {severity: X, part: c_pillar_right}
+    - {category: RISKLI_UCUZ}
+  reject_reasons: []
+  call_questions_expected: false
+  notes: >-
+    Spec 6.1 C/D direk satırı: lokal/küçük işlem X; paint, putty, weld, replaced R. Rapor 'boyalı' (280 µm panel
+    bandı) → R → satır 1 ❌ (fiyat r = −%7,6 sonucu değiştirmez). Kapı boyası her durumda A.

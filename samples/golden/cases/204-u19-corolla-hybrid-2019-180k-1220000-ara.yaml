@@ -1,0 +1,64 @@
+# Golden case (synthetic, staging 2026-11-30). Format: samples/golden/README.md
+# Beklenti anahtarları depodaki koşucunun biçimine çevrildi (entegrasyon, 30.11.2026).
+id: '204'
+title: Corolla 1.8 Hybrid Dream 2019, 180 bin km, 1.220.000 TL (U19 örneği)
+why: 'Favori: istek fiyatı 1,2 M tavanının üstünde → 📞 ARA, olur 🟢, teklif ~1,17 M.'
+input:
+  channel: user_text
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.8-hybrid-dream-1300000106/detay
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  listing_title: COROLLA 1.8 HYBRID DREAM 2019 180 BİN
+  price_tl: 1220000
+  description: Sağ arka kapı ve sağ arka çamurluk boyalı, başka işlem yok. Tramer 35.000 TL. Bakımlar Toyota'da.
+  make: Toyota
+  model: Corolla
+  version: 1.8 Hybrid Dream
+  model_year: 2019
+  km: 180000
+  fuel: Hibrit
+  body: Sedan
+  color: Gri
+  damage:
+    default: orijinal
+    parts:
+    - part: rear_right_door
+      status: boyali
+    - part: rear_right_fender
+      status: boyali
+    tramer_text: 35.000 TL
+    heavy_damage_text: Hayır
+market:
+  p50_tl: 1250000
+  p25_tl: 1188000
+  p75_tl: 1312000
+  p50_clean_tl: 1264000
+  n: 12
+  confidence: medium
+  k_tl: 1481372
+  source: uygulama önseli (TSB 1.481.372 × corolla hybrid 2019 @180 bin km) 1.264.000; toyota-hibrit.md tipik ilan 2019 1,20–1,45
+    M
+  calc: temiz 1.264.000; sağ arka kapı boyası piyasa normali, sağ arka çamurluk boyası −%1 → 1.250.000
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ARA
+  ai_pending: true
+  rule_row: 8
+  delivery: silent
+  offer_tl: [1155000, 1185000]
+  favourite: true
+  olur: yuksek
+  must_include_reasons:
+  - code_any:
+    - ara_*
+  must_not_trigger:
+  - severity: R
+  - category: ALINIR
+  - category: ALINMAZ
+  reject_reasons: []
+  call_questions_expected: true
+  notes: 'U19 kabul örneği. Corolla 1.8 Hybrid favori: tavan 1.200.000, 220 bin km''ye kadar km cezası yok. 1,22 M tavanın üstünde (kalibrasyon ilke 1) → 📞 ''ara, teklif ver''. Tramer nominal (ana oturum kararı): 35.000/1.481.372 = %2,4 → A. Teklif formülü 1.220.000 − 36.600 → 1.180.000 (≈1,17 M). U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ARA (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

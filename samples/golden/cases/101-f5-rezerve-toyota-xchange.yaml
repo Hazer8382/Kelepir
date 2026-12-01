@@ -1,0 +1,62 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "101"
+title: "Toyota Xchange Corolla 1.8 Hybrid Dream 2020, kurumsal ekspertiz dökümü temiz, ilan 'Rezerve'"
+why: "Karar (2026-11-30): saklı 'Rezerve'/'Satıldı' rozeti ✅'yi durdurur → 📞 ARA, ilk soru 'Araç hâlâ satışta mı?'. Kurumsal döküm kaput, tavan ve A/B direklerini kapsıyor (K12 kurumsal kanıt): rozet olmasa ✅ olurdu."
+input:
+  channel: corporate
+  url: "https://www.toyota.com.tr/ikinci-el/arac-detay.corolla-1-8-hybrid-dream-2020-tx0000101"
+  listing_title: "Toyota Corolla 1.8 Hybrid Dream e-CVT 2020"
+  make: Toyota
+  model: Corolla
+  version: "1.8 Hybrid Dream e-CVT"
+  model_year: 2020
+  km: 95000
+  price_text: "1.090.000 TL"
+  fuel: Hibrit
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Beyaz
+  seller_type: corporate_fixed
+  seller_text: "Toyota Xchange bayi"
+  city: Konya
+  description: |
+    Toyota onaylı ikinci el. Hibrit sistem kontrolünden geçti. Boya-değişen yok.
+  badges: {reserved: true}
+  damage:
+    default: orijinal
+    parts:
+      - {part: a_pillar_left, status: orijinal}
+      - {part: a_pillar_right, status: orijinal}
+      - {part: b_pillar_left, status: orijinal}
+      - {part: b_pillar_right, status: orijinal}
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1300000
+  p25_tl: 1235000
+  p75_tl: 1365000
+  dealer_p50_tl: 1300000
+  n: 10
+  confidence: medium
+  k_tl: 1499955
+  source: "README plan örneği: Corolla Hybrid 2020 Dream bayi ≈ 1,26 M (124 bin km); 95 bin km için ≈ 1,30 M (kasko_ratio_prior km eğimi); TSB 202611R3 COROLLA 1.8 HYBRID DREAM E-CVT 2020 = 1.499.955 (bayi/K ≈ 0,87)"
+  calc: "kurumsal sabit fiyat: satıcı farkı 0 → 1.300.000; hasar yok"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ARA
+  ai_pending: true
+  rule_row: 7
+  delivery: silent
+  must_include_reasons:
+    - {severity: F2, code_any: ["rezerve*"], text_any: ["rezerve"]}
+  must_not_trigger:
+    - {severity: R}
+    - {category: ALINIR}
+    - {severity: F2, code_any: ["ekspertiz_yok*"]}
+  reject_reasons: []
+  call_questions_expected: true
+  must_ask:
+    - {code_any: ["soru_rezerve*"], text_any: ["hala satista"]}
+  normalized: {price_status: nakit, gearbox_class: e_cvt, seller_type: corporate_fixed}
+  notes: 'r = 1.090.000/1.300.000 − 1 = −%16,2 ≤ P1 −%8; kurumsal pazarlık %0–2, fiyat 1.150.000 altında → P = 1. Kurumsal ekspertiz dökümü kaput, tavan ve A/B direklerini orijinal gösteriyor → K12 kanıtı ''kurumsal'' (rapor belgesi gerekmez). Kapı temiz; tek açık kalem rozet: Toyota vehicleStatus ''Rezerve'' → F2 ''rezerve'' + ilk soru (öncelik 1) ''Araç hâlâ satışta mı?'' → satır 7 📞 ARA, kurumsal → paket bildirim. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ARA (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

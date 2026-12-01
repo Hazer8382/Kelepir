@@ -1,0 +1,85 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "082"
+title: "Egea 1.6 Multijet DCT Urban 2023, 68 bin km, temiz rapor → kullanıcı notu: 'TÜVTÜRK kaydına göre km düşürülmüş'"
+why: "Belgeli km düşürme R (spec 6.1 kayıtlar; spec 3: rapor/TÜVTÜRK/kullanıcı belgesi). İlk karar ✅, kullanıcının TÜVTÜRK notu gelince deterministik olarak ❌."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-fiat-egea-1.6-multijet-urban-dct-2023-1300000082/detay"
+  listing_title: "SAHİBİNDEN EGEA 1.6 MULTIJET URBAN DCT 2023 68 BİN KM"
+  listing_date: "2026-11-29"
+  make: Fiat
+  model: Egea
+  version: "1.6 Multijet Urban DCT"
+  model_year: 2023
+  km: 68000
+  price_tl: 985000
+  fuel: Dizel
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Beyaz
+  seller_type: private
+  city: Konya
+  district: Selçuklu
+  description: |
+    İlk sahibinden Egea Urban 1.6 Multijet DCT, km düşük, bakımları yetkili serviste. Boyasız, değişensiz,
+    tramer yok. Ekspertiz raporu ektedir. Takas olmaz.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+  ekspertiz:
+    firm: "Örnek Ekspertiz Merkezi (sentetik)"
+    report_no: "SNT-2611-082"
+    date: "2026-11-27"
+    default_status: orijinal
+    structural_ok: true
+    microns: {hood: 124, roof: 120, trunk_lid: 126, front_left_fender: 122, front_right_fender: 125, front_left_door: 119, front_right_door: 123, rear_left_door: 121, rear_right_door: 118, rear_left_fender: 127, rear_right_fender: 120}
+    tramer_none: true
+    obd: []
+    comment: "Kaporta, şasi ve direkler orijinal. Km kontrolü raporun kapsamı dışında."
+market:
+  p50_tl: 1220000
+  p25_tl: 1158000
+  p75_tl: 1281000
+  dealer_p50_tl: 1220000
+  n: 12
+  confidence: medium
+  k_tl: 1332501
+  source: "models.yaml egea_16_mjet_130_dct price_hints 2023: Otokoç Urban 50–66 bin km 1,21–1,24 M (bayi); TSB 202611R3 EGEA SEDAN URBAN 1.6 M.JET 130 DCT 2023 = 1.332.501"
+  calc: "bayi 1.220.000 (68 bin km) × 0,95 (sahibinden) = 1.159.000; hasar yok · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINIR
+  ai_pending: true
+  rule_row: 6
+  delivery: silent
+  must_include_reasons: []
+  must_not_trigger:
+    - {severity: R}
+    - {keyword_group: km_rollback}
+  reject_reasons: []
+  call_questions_expected: false
+  normalized: {price_status: nakit, gearbox_class: dct_dry, seller_type: private}
+  notes: 'r = 985.000/1.159.000 − 1 = −%15,0 ≤ −%8 (pay 7 puan), fiyat bütçe altında → P = 1; kapı temiz, rapor var, dizel (LPG kapısı yok) → satır 6 ✅ sesli. İlanda km şüphesi yazmıyor (km_rollback anahtar kelimesi yok). U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ALINIR (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'
+followup:
+  label: "Kullanıcı TÜVTÜRK muayene geçmişine baktı"
+  note: "TÜVTÜRK muayene kayıtlarına göre km düşürülmüş (2025 muayenesinde 142 bin görünüyor)"
+  note_source: user
+  expect:
+    stops_at: null
+    category: ALINMAZ
+    rule_row: 1
+    delivery: silent
+    hidden: true
+    auto_card: none
+    must_include_reasons:
+      - {severity: R, code_any: ["desen_km_rollback*"], text_any: ["km"]}
+    must_not_trigger:
+      - {category: ALINIR}
+    reject_reasons: []
+    call_questions_expected: false
+    notes: >-
+      facts_from_note: 'km düşürülmüş' → km_rollback = documented (kaynak user). Spec 3: km düşüşü yalnız belgeyle
+      (rapor/TÜVTÜRK/kullanıcı) R'dir → satır 1 ❌. İlan metnindeki 'km düşürülmüş' ise yalnız F2 + soru olurdu
+      (keywords.yaml km_dusurulmus).

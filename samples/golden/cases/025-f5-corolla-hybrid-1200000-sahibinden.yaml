@@ -1,0 +1,82 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "025"
+title: "Temiz Corolla 1.8 Hybrid Dream 2022, 1.200.000 TL, sahibinden (plan doğrulaması)"
+why: "Planın 'temiz Corolla Hybrid 1,2 M → alınır' örneği: sahibinden fiyatı piyasanın %14 altında ve özel satıcının pazarlık payı (%5–8) fiyatı bütçeye indirir."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-toyota-sahibinden-temiz-corolla-1.8-hybrid-dream-1300000025/detay"
+  listing_title: "SAHİBİNDEN 2022 COROLLA 1.8 HYBRID DREAM 60 BİN KM HATASIZ"
+  listing_date: "2026-11-27"
+  make: Toyota
+  model: Corolla
+  version: "1.8 Hybrid Dream"
+  model_year: 2022
+  km: 60000
+  price_tl: 1200000
+  fuel: Hibrit
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Beyaz
+  engine_power: "122 hp"
+  warranty: "Yok"
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  description: |
+    İlk sahibinden Corolla 1.8 Hybrid Dream, tüm bakımlar Toyota Plaza'da yapıldı 🧾
+    Ağır hasar kaydı yoktur. LPG yoktur. Ön tamponda park sürtmesi boyası var, başka işlem yok.
+    2025'te tampon için 9.800 TL tramer var. Hibrit batarya sağlık testi yapıldı, sorun yok.
+    Ekspertiz raporu ektedir. Takas olur, ciddi alıcılar arasın.
+  damage:
+    default: orijinal
+    parts:
+      - {part: front_bumper, status: boyali}
+    tramer_text: "9.800 TL (2025, ön tampon)"
+    heavy_damage_text: "Hayır"
+  ekspertiz:
+    firm: "Örnek Oto Ekspertiz Merkezi (sentetik)"
+    report_no: "SNT-2611-025"
+    date: "2026-11-24"
+    default_status: orijinal
+    structural_ok: true
+    parts:
+      - {part: front_bumper, status: boyali}
+    microns: {hood: 98, roof: 92, trunk_lid: 95, front_left_fender: 101, front_right_fender: 97, front_left_door: 94, front_right_door: 99, rear_left_door: 96, rear_right_door: 93, rear_left_fender: 104, rear_right_fender: 100}
+    tramer_records:
+      - {amount_tl: 9800, year: 2025, note: "ön tampon"}
+    bolt_on_only: true
+    obd: []
+    tyres_mm: {on_sol: 5.8, on_sag: 5.9, arka_sol: 6.4, arka_sag: 6.3}
+    comment: "Kaporta ve şasi kontrolünde işlem tespit edilmedi. Ön tampon boyalı (plastik). Hibrit sistem uyarı kodu yok."
+market:
+  p50_tl: 1520000
+  p25_tl: 1442000
+  p75_tl: 1595000
+  dealer_p50_tl: 1520000
+  n: 14
+  confidence: medium
+  k_tl: 1721407
+  source: "priority_models.json: Otokoç (eski filo) 2022 Hybrid Dream 80–156 bin km 1,39–1,49 M; verify_valuation_market.json: aynı ilanlar K'nın 0,807–0,865'i; kasko_ratio_prior hybrid_18 önseli 60 bin km'de 1,56 M; TSB 202611R3 COROLLA 1.8 HYBRID DREAM E-CVT 2022 = 1.721.407"
+  calc: "bayi 1.520.000 (60 bin km) × 0,95 (sahibinden) = 1.444.000; tampon boyası değeri etkilemez · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+artifacts:
+  ekspertiz_pdf: two_column
+  ilan_png: true
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINIR
+  ai_pending: true
+  rule_row: 6
+  delivery: silent
+  must_include_reasons: []
+  must_not_trigger:
+    - {severity: R}
+    - {severity: X}
+    - {keyword_group: heavy_damage}
+    - {keyword_group: lpg}
+    - {fact: heavy_damage, value: true}
+  reject_reasons: []
+  call_questions_expected: false
+  normalized: {price_status: nakit, price_cash: 1200000, gearbox_class: e_cvt, seller_type: private}
+  notes: 'r = 1.200.000/1.444.000 − 1 = −%16,9 ≤ P1 −%8 (Konya +0; bayi okumasıyla −%21,1). 2022, models.yaml''da corolla_e210_sedan_hybrid için ''extension_years'' (rules/decision.py en sıkı eşiği, −%15, uygular; README boşluk 20): o okumada da pay 1,9 puan. Sahibinden pazarlık %5–8: gereken indirim %4,2 → en kötü senaryoda bile 1.140.000 → P(≤ 1,15 M) = 1. Kapı: ağır hasar Hayır, kaput/tavan orijinal, hibrit (LPG kapısı uygulanmaz). Tramer 9.800 (2025) ×1,26 / K 1,721 M = %0,7 → A. Tampon boyası önemsiz (tampon ''her durum A''). ''Takas olur'' fiyat durumunu değiştirmez. Aynı 1,2 M bir 2020 Dream''de (124 bin km, önsel p50 ≈ 1,26 M bayi / 1,20 M sahibinden) eşik geçilmez → satır 10; plan örneği ancak piyasanın belirgin altındaki bir araçla ✅ olur (README boşluk 17). U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ALINIR (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

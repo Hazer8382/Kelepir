@@ -1,0 +1,3528 @@
+{
+  "group": "Renault / Dacia",
+  "generated": "2026-11-29",
+  "scope": "Megane 4, Clio 5, Captur 2, Taliant, Sandero 3 otomatikleri + tanınması gereken Asla/Dikkat varyantları",
+  "severity_scale": "yüksek = aracı durdurabilir veya ~100 bin TL+; orta = 10-100 bin TL ya da sürüşü bozar; düşük = <10 bin TL/konfor",
+  "price_basis": "TSB kasko Kasım 2026 (202611R3) trim aralığı x 0,85-1,00 (Taliant/Sandero x 0,85-1,05); kurumsal stok (Renew, Otokoç; 29.11.2026) ile teyit. sahibinden/arabam kullanılmadı.",
+  "cost_basis": "Kasım 2026 TL tahmini. Parça: akakce.com listeleri (11/2026). İşçilik: yetkili ~3.100 TL+KDV/saat (Hyundai TR Mart 2026 tavsiyesi; Renault için benzer varsayıldı), bağımsız ~1.500-2.500 TL/saat (varsayım). confidence='düşük' satırlarında TR fiyatı bulunamadı; teklif alınmalı.",
+  "recall_lookup": {
+    "renault": "https://gdfsorgurenault.mais.com.tr/ (şasi no) · Renault Diyalog 444 66 22",
+    "dacia": "https://gdfsorgudacia.mais.com.tr/ (şasi no) · Dacia Diyalog 444 99 44",
+    "note": "Listelenen geri çağırmalar AB (Rapex/KBA) ve araclo kayıtlarıdır; TR kapsamı şasiyle teyit edilir."
+  },
+  "power_kw": {
+    "1.5 dCi 110": 81,
+    "1.5 Blue dCi 115": 85,
+    "1.2 TCe 130": 96,
+    "1.3 TCe 140": 103,
+    "1.3 TCe 130": 96,
+    "1.3 TCe 155": 114,
+    "1.0 TCe 100": 74,
+    "1.0 TCe 90": 67,
+    "1.2 TCe 120 (Clio 4/Captur 1)": 88,
+    "1.5 dCi 90": 66
+  },
+  "recognition_traps": [
+    "2019 Megane dizel EDC: dCi 110 (kuru DC4, 81 kW) ve Blue dCi 115 (ıslak EDC7, 85 kW) birlikte var; 2020 '1.5 dCi EDC' = Blue dCi.",
+    "Clio 4'te 1.3 TCe yok; '1.3 TCe EDC' = Clio 5 (MY2019 Icon nadir, MY2020). 2021+ 'Clio 1.3 EDC' yok.",
+    "Clio 1.2 TCe EDC 115 (MY2025+) = Clio 6, bant dışı; Clio 1.2 TCe EDC 120 = Clio 4 (Asla).",
+    "Clio 5 1.5 Blue dCi yalnız manuel; Clio 5 E-Tech 145 (2023-2025) bant dışı.",
+    "2016 Megane: Megane 3 (RENAULT (OYAK) 'HB GT-LINE/TOUCH PLUS', '1.6 16V 115 CVT') ile Megane 4 (Joy/Touch/Icon) karışır.",
+    "Megane 4'te X-Tronic/CVT yok; Megane GT 1.6 TCe 205 EDC (TSB 2016 'MEGANE HB GT 1.7 TCE EDC (205)') nadir, sportif → listede olmayan otomatik (Dikkat).",
+    "'Yarı otomatik' etiketi EDC'de normal; Easy-R/Quickshift 'Otomatik' diye listelenebilir.",
+    "Fabrika LPG: Clio/Taliant 'ECO 100' (manuel), Sandero 'ECO-G' (2025-26 otomatik dahil) → F4.",
+    "Megane E-Tech (EV), Captur/Clio E-Tech hibrit ve mild hybrid 2022+ kapsam/bant dışı."
+  ],
+  "plan_alignment": [
+    "Megane 1.5 dCi 110 EDC: plan P1 → öneri P2 (kuru DC4; kavrama çıktısı zorunlu).",
+    "Clio 5 1.3 TCe EDC: plan 'yalnız 2020' → MY2019 Icon da var (TSB 122-1218).",
+    "Clio 5 X-Tronic (P1) ile Taliant/Sandero X-Tronic (Dikkat) aynı aktarma organı → gerekçe tutarlı yazılmalı.",
+    "Megane 1.2 TCe: 2016 üretim Asla gibi, 2017-2019 Dikkat.",
+    "Captur 1/Kadjar 1.2 TCe EDC → Asla önerisi; Megane 3 EDC/CVT planda yok → Asla önerisi."
+  ],
+  "variants": [
+    {
+      "key": "renault/megane/iv/1.3-tce-140-edc7/2019-2026",
+      "make": "Renault",
+      "model": "Megane 4 Sedan (HB 2019-2020)",
+      "generation": "Megane IV faz 1 sonu + FAZ2 (Ocak 2021); Sedan Bursa, HB ithal",
+      "engine": "1.3 TCe 140 (H5Ht) benzin turbo, direkt enjeksiyon, zincir",
+      "power_kw": [
+        103
+      ],
+      "gearbox": "EDC 7 ileri ıslak çift kavrama (Getrag 7DCT300)",
+      "gearbox_type": "dct_wet",
+      "years": "Sedan MY2019-2026; HB MY2019-2020",
+      "budget_years": "2019-2021 Joy/Touch (90-150 bin km); 2022 Joy sınırda",
+      "tsb_names": [
+        "MEGANE SEDAN {JOY|JOY PLUS|JOY COMFORT|TOUCH|ICON} 1.3 TCE EDC 140 [FAZ2] (122-1210/1212/1214, 1243/1246/1249/1252/1256)",
+        "MEGANE HB {TOUCH|ICON} 1.3 TCE 140 EDC (123-2186/2187)"
+      ],
+      "tsb_kasko_202611": {
+        "2019": [
+          1208963,
+          1332883
+        ],
+        "2020": [
+          1233635,
+          1451005
+        ],
+        "2021": [
+          1250812,
+          1537883
+        ],
+        "2022": [
+          1302929,
+          1601963
+        ],
+        "2023": [
+          1329520,
+          1634655
+        ],
+        "HB2019": [
+          1148359,
+          1240229
+        ],
+        "HB2020": [
+          1250578,
+          1250578
+        ]
+      },
+      "typical_ask_tl": {
+        "2019": [
+          1030000,
+          1330000
+        ],
+        "2020": [
+          1050000,
+          1450000
+        ],
+        "2021": [
+          1060000,
+          1540000
+        ],
+        "2022": [
+          1110000,
+          1600000
+        ]
+      },
+      "kasko_ratio_observed": "0,88-1,08 (Renew 2021-2024, Otokoç 2023; 29.11.2026)",
+      "corporate_examples": [
+        "Renew 2021 Joy EDC 94-108 bin km: 1.285.000-1.345.000",
+        "Renew 2022 Joy EDC 104-141 bin km: 1.179.900-1.325.000",
+        "Otokoç 2023 Touch EDC 84-96 bin km: 1.300.000-1.335.000",
+        "Renew 2023 Touch EDC (11 ilan) medyan 1.310.000, ~102 bin km"
+      ],
+      "issues": [
+        {
+          "title": "1.3 TCe: termostat gövdesinden antifriz kaçağı",
+          "years": "2018-2020, 60-100 bin km",
+          "severity": "yüksek",
+          "check": "Antifriz seviyesi tam, termostat gövdesi çevresi kuru; değişim faturası. İhmalde motor riski.",
+          "cost_tl_min": 8000,
+          "cost_tl_max": 30000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar",
+            "https://www.alvolante.it/da_sapere/tecnica/motori/motori-renault-tce-e-sce-type-h-pregi-problemi-e-quali-auto-li-montano-404521"
+          ],
+          "cost_basis": "bağımsız 8-15 bin, yetkili 15-30 bin tahmini"
+        },
+        {
+          "title": "1.3 TCe: enjeksiyon arızası / yağa yakıt karışması (yazılım)",
+          "years": "2018-2019",
+          "severity": "orta",
+          "check": "Yağ seviyesi max üstüne çıkmamış; motor beyni yazılım güncellemesi servis kaydında.",
+          "cost_tl_min": 2000,
+          "cost_tl_max": 8000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "1.3 TCe: eksantrik faz ayarlayıcı / yağ kontrol valfi",
+          "years": "2019-2020, 25-90 bin km",
+          "severity": "orta",
+          "check": "Güç kaybı/arıza lambası yok; faz ayarlayıcı kodu ve değişim kaydı.",
+          "cost_tl_min": 15000,
+          "cost_tl_max": 50000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "1.3 TCe: yağ eksiltme, külbütör/zincir kapağı sızıntısı, turbo wastegate tıkırtısı",
+          "years": "30-95 bin km",
+          "severity": "düşük",
+          "check": "Bakım etiketi ile yağ seviyesi; motor önünde yağ izi; belirli devirde turbo tıkırtısı (bazısı garantiyle yeni nesil parçayla çözülmüş).",
+          "cost_tl_min": 3000,
+          "cost_tl_max": 15000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/renault-ve-dacia-kronik-sorunlari-2020-sonrasi-modeller",
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar",
+            "https://www.kayhangarage.com/blog/megane-4-sedan-1-3-tce-bakim-rehberi/"
+          ]
+        },
+        {
+          "title": "1.3 TCe: zincir gerginliği (geç yağ bakımında)",
+          "years": "yağ bakımı ihmalinde",
+          "severity": "orta",
+          "check": "Soğuk çalıştırmada metalik şakırtı yok.",
+          "cost_tl_min": 35000,
+          "cost_tl_max": 100000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.kayhangarage.com/blog/megane-4-sedan-1-3-tce-bakim-rehberi/"
+          ],
+          "cost_basis": "bağımsız 35-60 bin, yetkili 60-100 bin tahmini"
+        },
+        {
+          "title": "1.3 TCe: emme supaplarında karbon (direkt enjeksiyon)",
+          "years": "80 bin km üstü",
+          "severity": "düşük",
+          "check": "Sıcak rölanti düzgün, gaz tepkisi canlı.",
+          "cost_tl_min": 10000,
+          "cost_tl_max": 20000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "EDC7 (ıslak): kalkışta silkeleme, sert/gecikmeli geçiş",
+          "years": "tüm yıllar; soğukta belirgin",
+          "severity": "orta",
+          "check": "Soğuk motorla 10-15 dk dur-kalk + hafif rampa; servis kaydında yazılım güncellemesi/adaptasyon. Normal: gazsız sürünme ve 1-2 geçişi pürüzsüz.",
+          "cost_tl_min": 2000,
+          "cost_tl_max": 8000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.kayhangarage.com/blog/renault-edc-sanziman-arizalari/",
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ],
+          "cost_basis": "1-2 saat cihaz+adaptasyon (Kayhan) x saat ücreti (bağımsız 1.500-2.500, yetkili ~3.700 TL KDV dahil)"
+        },
+        {
+          "title": "EDC7: kavrama paketi aşınması (hafif gazda 3→4 uğultu/silkeleme)",
+          "years": "raporlar 33-70 bin km",
+          "severity": "yüksek",
+          "check": "Sıcak motor, hafif gazda 3→4 geçişini dinle; garantide kavrama/yağ değişimi yapılmış mı sor. Normal: sessiz.",
+          "cost_tl_min": 80000,
+          "cost_tl_max": 250000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ],
+          "cost_basis": "TR fiyatı bulunamadı; bağımsız 80-150 bin, yetkili 150-250 bin tahmini"
+        },
+        {
+          "title": "EDC7: şanzıman beyni/mekatronik arızası (devir oynar, kısıtlı mod)",
+          "years": "yıl bağımsız, seyrek",
+          "severity": "yüksek",
+          "check": "Cihazla şanzıman beyni arıza hafızası; 'Şanzımanı kontrol ettirin' uyarısı geçmişi; değişim kaydı. Normal: kayıtlı arıza yok.",
+          "cost_tl_min": 40000,
+          "cost_tl_max": 250000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar",
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar"
+          ],
+          "cost_basis": "onarım 40-90 bin (bağımsız), yeni ünite 150-250 bin (yetkili) tahmini"
+        },
+        {
+          "title": "EDC7 yağı hiç değişmemiş",
+          "years": "60 bin km üstü",
+          "severity": "orta",
+          "check": "Fatura/servis kaydı; yoksa alımdan sonra değiştir (yakın masraf).",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 18000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/renault-megane-1.5-dci-incelemesi-yakit-tuketimi-kronik-sorunlar-ve-sahip-olma-maliyeti",
+            "https://club.autodoc.co.uk/manuals/maintenance/renault/megane",
+            "https://www.kayhangarage.com/blog/renault-edc-sanziman-arizalari/"
+          ],
+          "cost_basis": "araclo 2026: 4-6 bin TL (parça ağırlıklı) + işçilik; Renault resmi aralık vermiyor, uzman pratiği 60-80 bin km"
+        },
+        {
+          "title": "Megane 4: multimedya (R-Link) donma/kararma",
+          "years": "tüm yıllar",
+          "severity": "orta",
+          "check": "Ekranı 15 dk kullan, soğukta birkaç kez çalıştır; kamera, klima, telefon yansıtma çalışmalı.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 60000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar",
+            "https://www.araclo.com/blog/renault-megane-1.5-dci-incelemesi-yakit-tuketimi-kronik-sorunlar-ve-sahip-olma-maliyeti"
+          ],
+          "cost_basis": "yazılım ücretsiz/düşük; ünite değişimi 25-60 bin tahmin"
+        },
+        {
+          "title": "Megane 4: ABS/ESP/aktif fren/elektronik el freni uyarıları",
+          "years": "tüm yıllar",
+          "severity": "orta",
+          "check": "Arıza kayıtları; 20 km/s üstünde yol testi; e-el frenini birkaç kez çek-bırak. Normal: uyarı yok.",
+          "cost_tl_min": 3000,
+          "cost_tl_max": 90000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ],
+          "cost_basis": "soket onarımı/yazılım 3-8 bin; ABS ünitesi 40-90 bin tahmin"
+        },
+        {
+          "title": "Megane 4: bagaj ve stepne yuvasına su (stop lambası/bagaj fitili)",
+          "years": "bazı üretimler",
+          "severity": "düşük",
+          "check": "Bagaj tabanını kaldır: su, pas, küf yok.",
+          "cost_tl_min": 2000,
+          "cost_tl_max": 8000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar",
+            "https://www.araclo.com/blog/renault-megane-1.5-dci-incelemesi-yakit-tuketimi-kronik-sorunlar-ve-sahip-olma-maliyeti"
+          ]
+        },
+        {
+          "title": "Megane 4: klima debisi düşmesi, süspansiyon gıcırtısı/bağlantı çubuğu, far buğusu",
+          "years": "tüm yıllar",
+          "severity": "düşük",
+          "check": "Klimayı 20 dk çalıştır; hız kesicide ses dinle; lambaların içinde buğu yok.",
+          "cost_tl_min": 2000,
+          "cost_tl_max": 20000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Yakıt hattı hasar görebilir → kaçak/yangın (tip RFA/RFB/RFD; TR sedanını kapsadığı belirsiz)",
+          "build": "20.09.2018 - 20.06.2019 üretim",
+          "ref": "0D73, Rapex 35/2020",
+          "sources": [
+            "https://car-recalls.eu/recall/renault-megane-2018-fuel-leakage-fire/"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        },
+        {
+          "title": "Katalizör NOx'u yeterince süzmüyor (emisyon)",
+          "build": "2019",
+          "ref": "Rapex 07/2020",
+          "sources": [
+            "https://car-recalls.eu/model/Megane/page/2/"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        },
+        {
+          "title": "Megane Sedan: yakıt buharı havalandırma borusu hatalı → yangın riski",
+          "build": "2022",
+          "ref": "Rapex 06/2023",
+          "sources": [
+            "https://car-recalls.eu/model/Megane/"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        },
+        {
+          "title": "Megane Sedan: bijonlar yetersiz sıkılmış → teker gevşeyebilir",
+          "build": "2022-2023",
+          "ref": "Rapex 01/2023 ve 07/2023",
+          "sources": [
+            "https://car-recalls.eu/model/Megane/",
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        },
+        {
+          "title": "Megane Sedan: gövde deflektörü iyi sabitlenmemiş",
+          "build": "2023",
+          "ref": "araclo (geri çağırma kaydı)",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        }
+      ],
+      "checks": [
+        "Soğuk motorla 10-15 dk dur-kalk: gazsız sürünme pürüzsüz, 1→2→3 vuruntusuz.",
+        "Sıcak motorda hafif gazla 3→4: uğultu/silkeleme yok (varsa kavrama paketi).",
+        "Geri vites ve D 1 sn içinde, vuruntusuz; rampada kalkış geri kaçmadan.",
+        "Cihaz çıktısı: şanzıman beyni arıza hafızası, adaptasyon değerleri, aşırı ısınma kaydı; 'Şanzımanı kontrol ettirin' geçmişi yok.",
+        "EDC yağ değişim faturası (60 bin km civarı).",
+        "Soğuk çalıştırmada zincir şakırtısı yok.",
+        "Antifriz seviyesi tam, termostat gövdesi çevresi kuru.",
+        "Yağ çubuğu min-max arası: yükselmiş = yağa yakıt karışması; hızlı düşüş = tüketim/sızıntı.",
+        "Motor arıza kodu yok; motor beyni yazılım güncellemeleri servis kaydında.",
+        "Multimedya 15 dk; ABS/ESP/aktif fren/el freni uyarısı yok.",
+        "Stepne yuvası kuru; klima 20 dk; hız kesicide süspansiyon sesi yok.",
+        "Şasi no ile geri çağırma sorgusu (Renault/Dacia GDF) ve yetkili servis kayıt dökümü.",
+        "Ruhsat motor gücü (kW) ile varyant teyidi (bkz. power_kw).",
+        "LPG izi yok: gösterge düğmesi, depo kapağı yanında dolum ağzı, stepne yuvasında tank, ruhsatta LPG.",
+        "Kaput ve tavan boya mikronu (Renault fabrika ~100-145 µm), direk/podye/bagaj havuzu işlemsiz."
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (RN17 yağ + filtreler)",
+          "interval": "yılda bir veya 10-15 bin km",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 16000,
+          "note": "bağımsız 6-10 bin, yetkili 10-16 bin (yağ+filtre 4-6 bin araclo 2026 + işçilik; yetkili ~3.100 TL+KDV/saat)"
+        },
+        {
+          "item": "EDC7 yağı + filtre",
+          "interval": "~60 bin km (Renault resmi aralık vermiyor)",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 18000
+        },
+        {
+          "item": "1.3 TCe zinciri",
+          "interval": "aralık yok; yağ bakımına bağlı",
+          "cost_tl_min": 35000,
+          "cost_tl_max": 100000,
+          "note": "yalnız ses/arıza varsa"
+        }
+      ],
+      "seller_questions": [
+        "Bakımlar yetkili serviste mi? Şasi ile servis dökümünü paylaşır mısınız?",
+        "Filo/kiralık çıkışlı mı, kaçıncı sahibisiniz?",
+        "EDC yağı değişti mi, kaçıncı km'de? 'Şanzımanı kontrol ettirin' uyarısı hiç yandı mı?",
+        "Antifriz ya da yağ eksiltiyor mu? Termostat gövdesi değişti mi? Motor yazılımları yapıldı mı?",
+        "LPG hiç takıldı mı ya da söküldü mü?",
+        "Kaput ve tavan orijinal mi? Tramer tutarı ve parça listesi nedir?",
+        "Geri çağırma/kampanyalar yapıldı mı?"
+      ],
+      "liquidity": "çok yüksek — Megane Sedan TR'nin en çok ilan verilen modellerinden; Touch/Icon değer korur, Joy filo ağırlıklı",
+      "plan_group": "P1",
+      "verdict": "P1 uygun: grubun en dengeli otomatiği; 2020+ ve yazılımları yapılmış, antifriz kaçağı olmayan araç tercih.",
+      "disagreement": null,
+      "sources": [
+        "TSB kasko listesi Kasım 2026 (202611R3) https://www.tsb.org.tr/content/InsuranceExcelFiles/202611R3.xlsx",
+        "docs/research/priority_models.json",
+        "docs/research/models_shortlist.json",
+        "https://media.renault.com/?p=51532",
+        "https://renewturkiye.com/otomobil/renault/megane",
+        "https://www.otokocikinciel.com/ikinci-el/renault/megane",
+        "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar",
+        "https://www.kayhangarage.com/blog/megane-4-sedan-1-3-tce-bakim-rehberi/",
+        "https://www.kayhangarage.com/blog/renault-edc-sanziman-arizalari/",
+        "https://www.alvolante.it/da_sapere/tecnica/motori/motori-renault-tce-e-sce-type-h-pregi-problemi-e-quali-auto-li-montano-404521"
+      ],
+      "confidence": "orta-yüksek (varlık/fiyat), orta-düşük (masraf)"
+    },
+    {
+      "key": "renault/megane/iv/1.5-blue-dci-115-edc7/2019-2026",
+      "make": "Renault",
+      "model": "Megane 4 Sedan",
+      "generation": "Megane IV Sedan (Ekim 2019 faz 1 sonu; FAZ2 Ocak 2021), Bursa",
+      "engine": "1.5 Blue dCi 115 (K9K, SCR/AdBlue) dizel, 260 Nm, triger kayışı",
+      "power_kw": [
+        85
+      ],
+      "gearbox": "EDC 7 ileri ıslak (Renault broşürü ve 27.10.2020 bülteni; 260 Nm kuru DC4'ün 250 Nm sınırını aşar)",
+      "gearbox_type": "dct_wet",
+      "years": "Sedan MY2019-2026 (Touch 2025'e, Icon 2026'ya kadar)",
+      "budget_years": "2019-2020 (çoğu 150 bin km+); 2021 yalnız çok yüksek km",
+      "tsb_names": [
+        "MEGANE SEDAN {JOY|JOY COMFORT|TOUCH|ICON} 1.5 BLUEDCI EDC 115 [FAZ2] (122-1211/1213/1215, 1244/1245/1247/1253)",
+        "EDC'siz '1.5 BLUEDCI 115' satırları manueldir (122-1216/1219/1220/1250/1257)"
+      ],
+      "tsb_kasko_202611": {
+        "2019": [
+          1215033,
+          1386027
+        ],
+        "2020": [
+          1239829,
+          1414315
+        ],
+        "2021": [
+          1389986,
+          1688509
+        ],
+        "2022": [
+          1447902,
+          1758860
+        ]
+      },
+      "typical_ask_tl": {
+        "2019": [
+          1030000,
+          1390000
+        ],
+        "2020": [
+          1050000,
+          1410000
+        ],
+        "2021": [
+          1180000,
+          1690000
+        ],
+        "2022": [
+          1230000,
+          1760000
+        ]
+      },
+      "kasko_ratio_observed": "0,84-1,11 (Renew 2020-2024, Otokoç 2022)",
+      "corporate_examples": [
+        "Renew 2020 Joy EDC 151 bin km: 1.155.000",
+        "Renew 2020 Touch EDC 100 bin km: 1.420.000",
+        "Renew 2022 Touch EDC 76-110 bin km: 1.405.000-1.630.000",
+        "Otokoç 2022 Icon EDC 111 bin km: 1.480.000"
+      ],
+      "issues": [
+        {
+          "title": "K9K dCi: triger / V kayışı ihmali → motor hasarı",
+          "years": "100-120 bin km veya 5-6 yıl",
+          "severity": "yüksek",
+          "check": "Triger + devirdaim + V kayışı faturası; yoksa alır almaz değiştir (yakın masraf).",
+          "cost_tl_min": 12000,
+          "cost_tl_max": 35000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.akakce.com/arama/?q=megane%204%201.5%20dci%20triger%20seti%20devirdaim",
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar",
+            "https://www.araclo.com/blog/renault-megane-1.5-dci-incelemesi-yakit-tuketimi-kronik-sorunlar-ve-sahip-olma-maliyeti"
+          ],
+          "cost_basis": "set 5.500-7.950 TL, komple bakım seti 17.039 TL (akakce 11/2026) + 2,5-3,5 saat; bağımsız 12-20, yetkili 22-35 bin"
+        },
+        {
+          "title": "K9K: DPF / EGR tıkanması (kısa şehir içi kullanım)",
+          "years": "60 bin km üstü",
+          "severity": "orta",
+          "check": "Cihazla DPF kurum yükü ve son rejenerasyon; EGR kodları; rölanti dalgası yok.",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 110000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar",
+            "https://www.akakce.com/arama/?q=megane%201.5%20dci%20partik%C3%BCl%20filtresi%20dpf"
+          ],
+          "cost_basis": "DPF temizlik 6-12 bin; yan sanayi DPF 25-45 bin; orijinal 60-110 bin; EGR 10-35 bin (tahmin; basınç sensörü 1.296-5.350 TL akakce)"
+        },
+        {
+          "title": "K9K: enjektör / yakıt pompası talaşı",
+          "years": "60 bin km üstü",
+          "severity": "yüksek",
+          "check": "Enjektör geri dönüş testi ve düzeltme değerleri; zor çalışma/siyah duman yok.",
+          "cost_tl_min": 20000,
+          "cost_tl_max": 100000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar"
+          ],
+          "cost_basis": "4 enjektör yenileme 20-36 bin, yeni 60-100 bin tahmini"
+        },
+        {
+          "title": "K9K: turbo (yağ bakımı ihmali)",
+          "years": "100 bin km üstü",
+          "severity": "orta",
+          "check": "Yükte ıslık ve mavi duman yok.",
+          "cost_tl_min": 40000,
+          "cost_tl_max": 90000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Blue dCi: AdBlue/SCR arızası (pompa, ısıtıcı, NOx sensörü)",
+          "years": "2019 ve sonrası",
+          "severity": "orta",
+          "check": "AdBlue uyarısı ve 'X km sonra motor çalışmayacak' mesajı yok; SCR/NOx arıza kodu yok.",
+          "cost_tl_min": 8000,
+          "cost_tl_max": 110000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.akakce.com/arama/?q=megane%204%20adblue%20pompas%C4%B1",
+            "https://www.araclo.com/blog/renault-ve-dacia-kronik-sorunlari-2020-sonrasi-modeller",
+            "https://www.araclo.com/blog/renault-megane-1.5-dci-incelemesi-yakit-tuketimi-kronik-sorunlar-ve-sahip-olma-maliyeti"
+          ],
+          "cost_basis": "AdBlue pompası 20.460 TL, enjektör 2.562-11.626 TL (akakce 11/2026); NOx sensörü 8-25 bin; orijinal depo-pompa modülü 60-110 bin (tahmin)"
+        },
+        {
+          "title": "EDC7 (ıslak): kalkışta silkeleme, sert/gecikmeli geçiş",
+          "years": "tüm yıllar; soğukta belirgin",
+          "severity": "orta",
+          "check": "Soğuk motorla 10-15 dk dur-kalk + hafif rampa; servis kaydında yazılım güncellemesi/adaptasyon. Normal: gazsız sürünme ve 1-2 geçişi pürüzsüz.",
+          "cost_tl_min": 2000,
+          "cost_tl_max": 8000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.kayhangarage.com/blog/renault-edc-sanziman-arizalari/",
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ],
+          "cost_basis": "1-2 saat cihaz+adaptasyon (Kayhan) x saat ücreti (bağımsız 1.500-2.500, yetkili ~3.700 TL KDV dahil)"
+        },
+        {
+          "title": "EDC7: kavrama paketi aşınması (hafif gazda 3→4 uğultu/silkeleme)",
+          "years": "raporlar 33-70 bin km",
+          "severity": "yüksek",
+          "check": "Sıcak motor, hafif gazda 3→4 geçişini dinle; garantide kavrama/yağ değişimi yapılmış mı sor. Normal: sessiz.",
+          "cost_tl_min": 80000,
+          "cost_tl_max": 250000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ],
+          "cost_basis": "TR fiyatı bulunamadı; bağımsız 80-150 bin, yetkili 150-250 bin tahmini"
+        },
+        {
+          "title": "EDC7: şanzıman beyni/mekatronik arızası (devir oynar, kısıtlı mod)",
+          "years": "yıl bağımsız, seyrek",
+          "severity": "yüksek",
+          "check": "Cihazla şanzıman beyni arıza hafızası; 'Şanzımanı kontrol ettirin' uyarısı geçmişi; değişim kaydı. Normal: kayıtlı arıza yok.",
+          "cost_tl_min": 40000,
+          "cost_tl_max": 250000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar",
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar"
+          ],
+          "cost_basis": "onarım 40-90 bin (bağımsız), yeni ünite 150-250 bin (yetkili) tahmini"
+        },
+        {
+          "title": "EDC7 yağı hiç değişmemiş",
+          "years": "60 bin km üstü",
+          "severity": "orta",
+          "check": "Fatura/servis kaydı; yoksa alımdan sonra değiştir (yakın masraf).",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 18000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/renault-megane-1.5-dci-incelemesi-yakit-tuketimi-kronik-sorunlar-ve-sahip-olma-maliyeti",
+            "https://club.autodoc.co.uk/manuals/maintenance/renault/megane",
+            "https://www.kayhangarage.com/blog/renault-edc-sanziman-arizalari/"
+          ],
+          "cost_basis": "araclo 2026: 4-6 bin TL (parça ağırlıklı) + işçilik; Renault resmi aralık vermiyor, uzman pratiği 60-80 bin km"
+        },
+        {
+          "title": "Megane 4: multimedya (R-Link) donma/kararma",
+          "years": "tüm yıllar",
+          "severity": "orta",
+          "check": "Ekranı 15 dk kullan, soğukta birkaç kez çalıştır; kamera, klima, telefon yansıtma çalışmalı.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 60000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar",
+            "https://www.araclo.com/blog/renault-megane-1.5-dci-incelemesi-yakit-tuketimi-kronik-sorunlar-ve-sahip-olma-maliyeti"
+          ],
+          "cost_basis": "yazılım ücretsiz/düşük; ünite değişimi 25-60 bin tahmin"
+        },
+        {
+          "title": "Megane 4: ABS/ESP/aktif fren/elektronik el freni uyarıları",
+          "years": "tüm yıllar",
+          "severity": "orta",
+          "check": "Arıza kayıtları; 20 km/s üstünde yol testi; e-el frenini birkaç kez çek-bırak. Normal: uyarı yok.",
+          "cost_tl_min": 3000,
+          "cost_tl_max": 90000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ],
+          "cost_basis": "soket onarımı/yazılım 3-8 bin; ABS ünitesi 40-90 bin tahmin"
+        },
+        {
+          "title": "Megane 4: bagaj ve stepne yuvasına su (stop lambası/bagaj fitili)",
+          "years": "bazı üretimler",
+          "severity": "düşük",
+          "check": "Bagaj tabanını kaldır: su, pas, küf yok.",
+          "cost_tl_min": 2000,
+          "cost_tl_max": 8000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar",
+            "https://www.araclo.com/blog/renault-megane-1.5-dci-incelemesi-yakit-tuketimi-kronik-sorunlar-ve-sahip-olma-maliyeti"
+          ]
+        },
+        {
+          "title": "Megane 4: klima debisi düşmesi, süspansiyon gıcırtısı/bağlantı çubuğu, far buğusu",
+          "years": "tüm yıllar",
+          "severity": "düşük",
+          "check": "Klimayı 20 dk çalıştır; hız kesicide ses dinle; lambaların içinde buğu yok.",
+          "cost_tl_min": 2000,
+          "cost_tl_max": 20000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Katalizör NOx'u yeterince süzmüyor (emisyon)",
+          "build": "2019",
+          "ref": "Rapex 07/2020",
+          "sources": [
+            "https://car-recalls.eu/model/Megane/page/2/"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        },
+        {
+          "title": "Megane Sedan: yakıt buharı havalandırma borusu hatalı → yangın riski",
+          "build": "2022",
+          "ref": "Rapex 06/2023",
+          "sources": [
+            "https://car-recalls.eu/model/Megane/"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        },
+        {
+          "title": "Megane Sedan: bijonlar yetersiz sıkılmış → teker gevşeyebilir",
+          "build": "2022-2023",
+          "ref": "Rapex 01/2023 ve 07/2023",
+          "sources": [
+            "https://car-recalls.eu/model/Megane/",
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        },
+        {
+          "title": "Megane Sedan: gövde deflektörü iyi sabitlenmemiş",
+          "build": "2023",
+          "ref": "araclo (geri çağırma kaydı)",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        }
+      ],
+      "checks": [
+        "Soğuk motorla 10-15 dk dur-kalk: gazsız sürünme pürüzsüz, 1→2→3 vuruntusuz.",
+        "Sıcak motorda hafif gazla 3→4: uğultu/silkeleme yok (varsa kavrama paketi).",
+        "Geri vites ve D 1 sn içinde, vuruntusuz; rampada kalkış geri kaçmadan.",
+        "Cihaz çıktısı: şanzıman beyni arıza hafızası, adaptasyon değerleri, aşırı ısınma kaydı; 'Şanzımanı kontrol ettirin' geçmişi yok.",
+        "EDC yağ değişim faturası (60 bin km civarı).",
+        "Soğuk marş temiz, vuruntu ve duman yok.",
+        "DPF kurum yükü ve son rejenerasyon (cihaz); EGR kodu yok; rölanti sabit.",
+        "Enjektör düzeltme değerleri/geri dönüş testi tolerans içinde.",
+        "Yükte turbo ıslığı ve mavi duman yok; triger+devirdaim faturası.",
+        "AdBlue/SCR uyarısı ve NOx sensörü kodu yok; AdBlue seviyesi normal.",
+        "Multimedya 15 dk; ABS/ESP/aktif fren/el freni uyarısı yok.",
+        "Stepne yuvası kuru; klima 20 dk; hız kesicide süspansiyon sesi yok.",
+        "Şasi no ile geri çağırma sorgusu (Renault/Dacia GDF) ve yetkili servis kayıt dökümü.",
+        "Ruhsat motor gücü (kW) ile varyant teyidi (bkz. power_kw).",
+        "LPG izi yok: gösterge düğmesi, depo kapağı yanında dolum ağzı, stepne yuvasında tank, ruhsatta LPG.",
+        "Kaput ve tavan boya mikronu (Renault fabrika ~100-145 µm), direk/podye/bagaj havuzu işlemsiz."
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (yağ + filtreler; dizelde yakıt filtresi 30-40 bin km)",
+          "interval": "yılda bir veya 10-15 bin km",
+          "cost_tl_min": 8000,
+          "cost_tl_max": 20000,
+          "note": "yakıt filtresi +2.000-3.500 TL (araclo 2026)"
+        },
+        {
+          "item": "EDC7 yağı + filtre",
+          "interval": "~60 bin km (Renault resmi aralık vermiyor)",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 18000
+        },
+        {
+          "item": "Triger + devirdaim + V kayışı (K9K)",
+          "interval": "100-120 bin km veya 5-6 yıl; faturasızsa hemen",
+          "cost_tl_min": 12000,
+          "cost_tl_max": 35000
+        },
+        {
+          "item": "DPF temizlik / değişim",
+          "interval": "kısa şehir içi kullanımda 100 bin km+",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 110000,
+          "note": "temizlik 6-12 bin; değişim 25-110 bin"
+        },
+        {
+          "item": "AdBlue dolumu",
+          "interval": "12-18 bin km",
+          "cost_tl_min": 1500,
+          "cost_tl_max": 2500
+        }
+      ],
+      "seller_questions": [
+        "Bakımlar yetkili serviste mi? Şasi ile servis dökümünü paylaşır mısınız?",
+        "Filo/kiralık çıkışlı mı, kaçıncı sahibisiniz?",
+        "EDC yağı değişti mi, kaçıncı km'de? 'Şanzımanı kontrol ettirin' uyarısı hiç yandı mı?",
+        "Triger seti kaçta değişti (fatura)? DPF ya da EGR arızası oldu mu?",
+        "AdBlue arızası/uyarısı oldu mu?",
+        "LPG hiç takıldı mı ya da söküldü mü?",
+        "Kaput ve tavan orijinal mi? Tramer tutarı ve parça listesi nedir?",
+        "Geri çağırma/kampanyalar yapıldı mı?"
+      ],
+      "liquidity": "çok yüksek — uzun yol kullanıcısının tercihi; yüksek km'li filo araçları bol",
+      "plan_group": "P1",
+      "verdict": "P1 uygun: ıslak EDC7 teyitli; DPF/AdBlue/triger kullanıcı kuralına göre 'yakın masraf' satırına yazılır.",
+      "disagreement": null,
+      "sources": [
+        "TSB kasko listesi Kasım 2026 (202611R3) https://www.tsb.org.tr/content/InsuranceExcelFiles/202611R3.xlsx",
+        "https://cdn.group.renault.com/ren/ma/brochure/brochure-nouvelle-megane-sedan.pdf",
+        "https://media.renault.com/?p=51532",
+        "docs/research/priority_models.json",
+        "docs/research/models_shortlist.json",
+        "https://renewturkiye.com/otomobil/renault/megane",
+        "https://www.otokocikinciel.com/ikinci-el/renault/megane",
+        "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar",
+        "https://www.araclo.com/blog/renault-megane-1.5-dci-incelemesi-yakit-tuketimi-kronik-sorunlar-ve-sahip-olma-maliyeti",
+        "https://www.akakce.com/arama/?q=megane%204%201.5%20dci%20triger%20seti%20devirdaim",
+        "https://www.akakce.com/arama/?q=megane%204%20adblue%20pompas%C4%B1"
+      ],
+      "confidence": "yüksek (vites), orta-düşük (masraf)"
+    },
+    {
+      "key": "renault/megane/iv/1.5-dci-110-edc6/2016-2019",
+      "make": "Renault",
+      "model": "Megane 4 Sedan / HB",
+      "generation": "Megane IV faz 1; Sedan Bursa, HB ithal",
+      "engine": "1.5 dCi 110 (K9K, SCR yok) dizel, 250 Nm (EDC), triger kayışı",
+      "power_kw": [
+        81
+      ],
+      "gearbox": "EDC 6 ileri KURU çift kavrama (DC4 / Getrag 6DCT250 ailesi — Ford PowerShift DPS6 ile aynı aile)",
+      "gearbox_type": "dct_dry",
+      "years": "Sedan MY2016-2019; HB MY2016-2018",
+      "budget_years": "tümü; bant içi ilanların çoğu 150-270 bin km",
+      "tsb_names": [
+        "MEGANE SEDAN {JOY|JOY PLUS|TOUCH|ICON} 1.5 DCI EDC 110 (122-1155/1158/1161/1200)",
+        "MEGANE HB {JOY|TOUCH|ICON|TOUCHROME} 1.5 DCI EDC 110, MEGANE HB GT LINE 1.5 EDC 110 (123-2107/2110/2113/2114/2142)"
+      ],
+      "tsb_kasko_202611": {
+        "2016": [
+          1014978,
+          1179106
+        ],
+        "2017": [
+          1068398,
+          1241166
+        ],
+        "2018": [
+          1094069,
+          1306490
+        ],
+        "2019": [
+          1139657,
+          1360927
+        ],
+        "HB2016": [
+          967392,
+          1180017
+        ],
+        "HB2017": [
+          1018304,
+          1242124
+        ],
+        "HB2018": [
+          1071901,
+          1245235
+        ]
+      },
+      "typical_ask_tl": {
+        "2016": [
+          860000,
+          1180000
+        ],
+        "2017": [
+          910000,
+          1240000
+        ],
+        "2018": [
+          930000,
+          1310000
+        ],
+        "2019": [
+          970000,
+          1360000
+        ]
+      },
+      "kasko_ratio_observed": "kurumsal stokta bu yıllar yok; yüksek km nedeniyle TSB x 0,80-0,90 beklenir",
+      "corporate_examples": [],
+      "issues": [
+        {
+          "title": "DC4 kuru kavrama aşınması / kalkış titremesi",
+          "years": "2011-2019 kutular; şehir içinde 100-200 bin km",
+          "severity": "yüksek",
+          "check": "Cihazla kavrama aşınma ve temas noktası (kiss point) değerleri + adaptasyon, yazılı çıktı iste; soğuk ve sıcak dur-kalk, rampa kalkışı; trafikten sonra yanık koku. Normal: titreşimsiz kalkış, koku yok, değerler tolerans içinde.",
+          "cost_tl_min": 90000,
+          "cost_tl_max": 190000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.akakce.com/arama/?q=megane%201.5%20dci%20edc%20debriyaj%20seti",
+            "https://www.kayhangarage.com/blog/renault-edc-sanziman-arizalari/",
+            "https://www.renaultfanclub.com/threads/edc-sanziman-kavrama-omru.107922/page-2",
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar"
+          ],
+          "cost_basis": "LuK EDC kavrama seti 88.000 TL (akakce 11/2026) + ~1 gün işçilik (Kayhan); 2022 bayi teklifi ~44 bin TL x 3-4 (kur/TÜFE) = 130-175 bin. Bağımsız 90-130 bin, yetkili 130-190 bin"
+        },
+        {
+          "title": "DC4: çift kütleli volan (kavramayla birlikte)",
+          "years": "yüksek km",
+          "severity": "orta",
+          "check": "Rölantide/kapatırken vuruntu; kavrama değişiminde volanı ölçtür.",
+          "cost_tl_min": 40000,
+          "cost_tl_max": 80000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.akakce.com/arama/?q=megane%201.5%20dci%20edc%20debriyaj%20seti"
+          ],
+          "cost_basis": "volan 40.751-48.893 TL (akakce 11/2026) + aynı söküm"
+        },
+        {
+          "title": "DC4: şanzıman beyni (TCU) / kavrama aktüatörü arızası",
+          "years": "2011-2018",
+          "severity": "yüksek",
+          "check": "Arıza hafızası; 'Şanzımanı kontrol ettirin', aniden boşa düşme geçmişi; beyin/aktüatör değişim kaydı.",
+          "cost_tl_min": 15000,
+          "cost_tl_max": 120000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar",
+            "https://www.kayhangarage.com/blog/renault-edc-sanziman-arizalari/"
+          ],
+          "cost_basis": "TR fiyatı bulunamadı; elektronik onarım 15-40 bin, yeni ünite 60-120 bin tahmini"
+        },
+        {
+          "title": "K9K dCi: triger / V kayışı ihmali → motor hasarı",
+          "years": "100-120 bin km veya 5-6 yıl",
+          "severity": "yüksek",
+          "check": "Triger + devirdaim + V kayışı faturası; yoksa alır almaz değiştir (yakın masraf).",
+          "cost_tl_min": 12000,
+          "cost_tl_max": 35000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.akakce.com/arama/?q=megane%204%201.5%20dci%20triger%20seti%20devirdaim",
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar",
+            "https://www.araclo.com/blog/renault-megane-1.5-dci-incelemesi-yakit-tuketimi-kronik-sorunlar-ve-sahip-olma-maliyeti"
+          ],
+          "cost_basis": "set 5.500-7.950 TL, komple bakım seti 17.039 TL (akakce 11/2026) + 2,5-3,5 saat; bağımsız 12-20, yetkili 22-35 bin"
+        },
+        {
+          "title": "K9K: DPF / EGR tıkanması (kısa şehir içi kullanım)",
+          "years": "60 bin km üstü",
+          "severity": "orta",
+          "check": "Cihazla DPF kurum yükü ve son rejenerasyon; EGR kodları; rölanti dalgası yok.",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 110000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar",
+            "https://www.akakce.com/arama/?q=megane%201.5%20dci%20partik%C3%BCl%20filtresi%20dpf"
+          ],
+          "cost_basis": "DPF temizlik 6-12 bin; yan sanayi DPF 25-45 bin; orijinal 60-110 bin; EGR 10-35 bin (tahmin; basınç sensörü 1.296-5.350 TL akakce)"
+        },
+        {
+          "title": "K9K: enjektör / yakıt pompası talaşı",
+          "years": "60 bin km üstü",
+          "severity": "yüksek",
+          "check": "Enjektör geri dönüş testi ve düzeltme değerleri; zor çalışma/siyah duman yok.",
+          "cost_tl_min": 20000,
+          "cost_tl_max": 100000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar"
+          ],
+          "cost_basis": "4 enjektör yenileme 20-36 bin, yeni 60-100 bin tahmini"
+        },
+        {
+          "title": "K9K: turbo (yağ bakımı ihmali)",
+          "years": "100 bin km üstü",
+          "severity": "orta",
+          "check": "Yükte ıslık ve mavi duman yok.",
+          "cost_tl_min": 40000,
+          "cost_tl_max": 90000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Megane 4: multimedya (R-Link) donma/kararma",
+          "years": "tüm yıllar",
+          "severity": "orta",
+          "check": "Ekranı 15 dk kullan, soğukta birkaç kez çalıştır; kamera, klima, telefon yansıtma çalışmalı.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 60000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar",
+            "https://www.araclo.com/blog/renault-megane-1.5-dci-incelemesi-yakit-tuketimi-kronik-sorunlar-ve-sahip-olma-maliyeti"
+          ],
+          "cost_basis": "yazılım ücretsiz/düşük; ünite değişimi 25-60 bin tahmin"
+        },
+        {
+          "title": "Megane 4: ABS/ESP/aktif fren/elektronik el freni uyarıları",
+          "years": "tüm yıllar",
+          "severity": "orta",
+          "check": "Arıza kayıtları; 20 km/s üstünde yol testi; e-el frenini birkaç kez çek-bırak. Normal: uyarı yok.",
+          "cost_tl_min": 3000,
+          "cost_tl_max": 90000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ],
+          "cost_basis": "soket onarımı/yazılım 3-8 bin; ABS ünitesi 40-90 bin tahmin"
+        },
+        {
+          "title": "Megane 4: bagaj ve stepne yuvasına su (stop lambası/bagaj fitili)",
+          "years": "bazı üretimler",
+          "severity": "düşük",
+          "check": "Bagaj tabanını kaldır: su, pas, küf yok.",
+          "cost_tl_min": 2000,
+          "cost_tl_max": 8000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar",
+            "https://www.araclo.com/blog/renault-megane-1.5-dci-incelemesi-yakit-tuketimi-kronik-sorunlar-ve-sahip-olma-maliyeti"
+          ]
+        },
+        {
+          "title": "Megane 4: klima debisi düşmesi, süspansiyon gıcırtısı/bağlantı çubuğu, far buğusu",
+          "years": "tüm yıllar",
+          "severity": "düşük",
+          "check": "Klimayı 20 dk çalıştır; hız kesicide ses dinle; lambaların içinde buğu yok.",
+          "cost_tl_min": 2000,
+          "cost_tl_max": 20000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Arka çocuk kilidi kapı kapanırken kendiliğinden devreden çıkabilir (HB/Sport Tourer)",
+          "build": "2016",
+          "ref": "Rapex 04/2017",
+          "sources": [
+            "https://car-recalls.eu/model/Megane/page/2/",
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        },
+        {
+          "title": "Yan perde hava yastığı şişirici karışımı hatalı → açılmayabilir",
+          "build": "2016",
+          "ref": "Rapex 06/2017",
+          "sources": [
+            "https://car-recalls.eu/model/Megane/page/2/",
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        },
+        {
+          "title": "ABS/ESP hidrolik ünitesine partikül girişi",
+          "build": "2016",
+          "ref": "araclo (geri çağırma kaydı)",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        },
+        {
+          "title": "Radyatör fanı elektronik kartında kondansatör çatlağı → fan çalışmaz, hararet/yangın riski",
+          "build": "2018",
+          "ref": "Rapex 04/2019",
+          "sources": [
+            "https://car-recalls.eu/model/Megane/page/2/",
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        },
+        {
+          "title": "Yakıt hattı hasar görebilir → kaçak/yangın (tip RFA/RFB/RFD; TR sedanını kapsadığı belirsiz)",
+          "build": "20.09.2018 - 20.06.2019 üretim",
+          "ref": "0D73, Rapex 35/2020",
+          "sources": [
+            "https://car-recalls.eu/recall/renault-megane-2018-fuel-leakage-fire/"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        }
+      ],
+      "checks": [
+        "Cihazla kavrama aşınma ve temas noktası değerleri (yazılı çıktı) + arıza hafızası; değerler Renault toleransında.",
+        "Soğuk ve sıcak dur-kalk, rampa kalkışı: titreme/kayma yok; trafikten sonra yanık koku yok.",
+        "Kavrama/volan değişim faturası varsa kaçıncı km'de yapıldığı.",
+        "Soğuk marş temiz, vuruntu ve duman yok.",
+        "DPF kurum yükü ve son rejenerasyon (cihaz); EGR kodu yok; rölanti sabit.",
+        "Enjektör düzeltme değerleri/geri dönüş testi tolerans içinde.",
+        "Yükte turbo ıslığı ve mavi duman yok; triger+devirdaim faturası.",
+        "Multimedya 15 dk; ABS/ESP/aktif fren/el freni uyarısı yok.",
+        "Stepne yuvası kuru; klima 20 dk; hız kesicide süspansiyon sesi yok.",
+        "Şasi no ile geri çağırma sorgusu (Renault/Dacia GDF) ve yetkili servis kayıt dökümü.",
+        "Ruhsat motor gücü (kW) ile varyant teyidi (bkz. power_kw).",
+        "LPG izi yok: gösterge düğmesi, depo kapağı yanında dolum ağzı, stepne yuvasında tank, ruhsatta LPG.",
+        "Kaput ve tavan boya mikronu (Renault fabrika ~100-145 µm), direk/podye/bagaj havuzu işlemsiz.",
+        "2019 dizel EDC: '110'/81 kW = kuru DC4, 'Blue'/115/85 kW = ıslak EDC7; 2020 '1.5 dCi EDC' yazan ilan Blue dCi'dir."
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (yağ + filtreler; dizelde yakıt filtresi 30-40 bin km)",
+          "interval": "yılda bir veya 10-15 bin km",
+          "cost_tl_min": 8000,
+          "cost_tl_max": 20000,
+          "note": "yakıt filtresi +2.000-3.500 TL (araclo 2026)"
+        },
+        {
+          "item": "DC4 kuru kavrama seti",
+          "interval": "kullanıma bağlı, şehir içinde 100-200 bin km",
+          "cost_tl_min": 90000,
+          "cost_tl_max": 190000,
+          "note": "çift kütleli volan gerekirse +40-80 bin"
+        },
+        {
+          "item": "Triger + devirdaim + V kayışı (K9K)",
+          "interval": "100-120 bin km veya 5-6 yıl; faturasızsa hemen",
+          "cost_tl_min": 12000,
+          "cost_tl_max": 35000
+        },
+        {
+          "item": "DPF temizlik / değişim",
+          "interval": "kısa şehir içi kullanımda 100 bin km+",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 110000,
+          "note": "temizlik 6-12 bin; değişim 25-110 bin"
+        }
+      ],
+      "seller_questions": [
+        "Bakımlar yetkili serviste mi? Şasi ile servis dökümünü paylaşır mısınız?",
+        "Filo/kiralık çıkışlı mı, kaçıncı sahibisiniz?",
+        "Kavrama (ve volan) değişti mi, kaçıncı km'de, fatura var mı? Ekspertizde kavrama aşınma çıktısı alabilir miyiz?",
+        "Triger seti kaçta değişti (fatura)? DPF ya da EGR arızası oldu mu?",
+        "LPG hiç takıldı mı ya da söküldü mü?",
+        "Kaput ve tavan orijinal mi? Tramer tutarı ve parça listesi nedir?",
+        "Geri çağırma/kampanyalar yapıldı mı?"
+      ],
+      "liquidity": "yüksek — çok ilan var ama yüksek km ve kuru EDC itibarı fiyatı baskılar",
+      "plan_group": "P1",
+      "verdict": "Plan P1; kanıt P2'ye işaret ediyor. Kavrama aşınma çıktısı ve 90-190 bin TL masraf payı olmadan ALINIR verilmemeli.",
+      "disagreement": "Kuru DC4, plandaki 'Asla' Ford PowerShift (Getrag 6DCT250) ile aynı ailede ve aynı kutuyu kullanan Clio 4/Fluence planda 'Asla'. Bant içindekiler çoğunlukla 150-270 bin km; kavrama 90-190 bin TL. Öneri: P2 (ya da P1 + zorunlu kavrama çıktısı ve fiyattan masraf düşülmesi). Renault DC4 için Ford'daki gibi toplu dava/sistemik kusur kaydı bulunmadı.",
+      "sources": [
+        "TSB kasko listesi Kasım 2026 (202611R3) https://www.tsb.org.tr/content/InsuranceExcelFiles/202611R3.xlsx",
+        "docs/research/priority_models.json",
+        "docs/research/models_shortlist.json",
+        "https://gearboxlist.com/getrag/6dct250/",
+        "https://www.akakce.com/arama/?q=megane%201.5%20dci%20edc%20debriyaj%20seti",
+        "https://www.kayhangarage.com/blog/renault-edc-sanziman-arizalari/",
+        "https://www.renaultfanclub.com/threads/edc-sanziman-kavrama-omru.107922/page-2",
+        "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar",
+        "https://www.akakce.com/arama/?q=megane%204%201.5%20dci%20triger%20seti%20devirdaim"
+      ],
+      "confidence": "yüksek (vites), orta (kavrama masrafı)"
+    },
+    {
+      "key": "renault/megane/iv/1.2-tce-130-edc7/2016-2019",
+      "make": "Renault",
+      "model": "Megane 4 Sedan / HB",
+      "generation": "Megane IV faz 1",
+      "engine": "1.2 TCe 130 (H5Ft) benzin turbo, zincir",
+      "power_kw": [
+        96
+      ],
+      "gearbox": "EDC 7 ileri ıslak (orta güven; fr.wikipedia 'auto 7', bir TR servis kaynağı DC4 diyor)",
+      "gearbox_type": "dct_wet",
+      "years": "Sedan MY2016-2019; HB MY2016-2018",
+      "budget_years": "tümü",
+      "tsb_names": [
+        "MEGANE SEDAN {TOUCH|ICON} 1.2 TCE EDC 130 (122-1156/1159)",
+        "MEGANE HB {TOUCH|ICON|TOUCHROME} 1.2 TCE EDC 130 (123-2121/2122/2140)"
+      ],
+      "tsb_kasko_202611": {
+        "2016": [
+          1027240,
+          1129959
+        ],
+        "2017": [
+          1081305,
+          1189433
+        ],
+        "2018": [
+          1138215,
+          1252036
+        ],
+        "2019": [
+          1185640,
+          1304204
+        ],
+        "HB2016": [
+          979077,
+          1076983
+        ],
+        "HB2017": [
+          1024480,
+          1133669
+        ],
+        "HB2018": [
+          1084851,
+          1193335
+        ]
+      },
+      "typical_ask_tl": {
+        "2016": [
+          870000,
+          1130000
+        ],
+        "2017": [
+          920000,
+          1190000
+        ],
+        "2018": [
+          970000,
+          1250000
+        ],
+        "2019": [
+          1010000,
+          1300000
+        ]
+      },
+      "kasko_ratio_observed": "veri yok",
+      "corporate_examples": [],
+      "issues": [
+        {
+          "title": "1.2 TCe (H5Ft): aşırı yağ tüketimi (segman) → supap/motor hasarı",
+          "years": "motor üretimi 10/2012 - 07/2016",
+          "severity": "yüksek",
+          "check": "Motor üretim tarihi; yağ tüketim testi/servis kaydı; egzozda mavi duman; kompresyon; segman/motor değişim faturası.",
+          "cost_tl_min": 80000,
+          "cost_tl_max": 250000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.alvolante.it/da_sapere/tecnica/motori/motori-renault-tce-e-sce-type-h-pregi-problemi-e-quali-auto-li-montano-404521",
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-2-tce-130/kronik-sorunlar",
+            "docs/research/models_shortlist.json"
+          ],
+          "cost_basis": "maliyet tahmini (TR fiyatı yok): bağımsız 80-150 bin, yetkili 150-250 bin"
+        },
+        {
+          "title": "1.2 TCe: zincir uzaması / gergi",
+          "years": "-",
+          "severity": "orta",
+          "check": "Soğuk çalıştırmada şakırtı yok.",
+          "cost_tl_min": 25000,
+          "cost_tl_max": 60000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-2-tce-130/kronik-sorunlar",
+            "https://www.alvolante.it/da_sapere/tecnica/motori/motori-renault-tce-e-sce-type-h-pregi-problemi-e-quali-auto-li-montano-404521"
+          ]
+        },
+        {
+          "title": "EDC7 (ıslak): kalkışta silkeleme, sert/gecikmeli geçiş",
+          "years": "tüm yıllar; soğukta belirgin",
+          "severity": "orta",
+          "check": "Soğuk motorla 10-15 dk dur-kalk + hafif rampa; servis kaydında yazılım güncellemesi/adaptasyon. Normal: gazsız sürünme ve 1-2 geçişi pürüzsüz.",
+          "cost_tl_min": 2000,
+          "cost_tl_max": 8000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.kayhangarage.com/blog/renault-edc-sanziman-arizalari/",
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ],
+          "cost_basis": "1-2 saat cihaz+adaptasyon (Kayhan) x saat ücreti (bağımsız 1.500-2.500, yetkili ~3.700 TL KDV dahil)"
+        },
+        {
+          "title": "EDC7: kavrama paketi aşınması (hafif gazda 3→4 uğultu/silkeleme)",
+          "years": "raporlar 33-70 bin km",
+          "severity": "yüksek",
+          "check": "Sıcak motor, hafif gazda 3→4 geçişini dinle; garantide kavrama/yağ değişimi yapılmış mı sor. Normal: sessiz.",
+          "cost_tl_min": 80000,
+          "cost_tl_max": 250000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ],
+          "cost_basis": "TR fiyatı bulunamadı; bağımsız 80-150 bin, yetkili 150-250 bin tahmini"
+        },
+        {
+          "title": "EDC7: şanzıman beyni/mekatronik arızası (devir oynar, kısıtlı mod)",
+          "years": "yıl bağımsız, seyrek",
+          "severity": "yüksek",
+          "check": "Cihazla şanzıman beyni arıza hafızası; 'Şanzımanı kontrol ettirin' uyarısı geçmişi; değişim kaydı. Normal: kayıtlı arıza yok.",
+          "cost_tl_min": 40000,
+          "cost_tl_max": 250000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar",
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar"
+          ],
+          "cost_basis": "onarım 40-90 bin (bağımsız), yeni ünite 150-250 bin (yetkili) tahmini"
+        },
+        {
+          "title": "EDC7 yağı hiç değişmemiş",
+          "years": "60 bin km üstü",
+          "severity": "orta",
+          "check": "Fatura/servis kaydı; yoksa alımdan sonra değiştir (yakın masraf).",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 18000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/renault-megane-1.5-dci-incelemesi-yakit-tuketimi-kronik-sorunlar-ve-sahip-olma-maliyeti",
+            "https://club.autodoc.co.uk/manuals/maintenance/renault/megane",
+            "https://www.kayhangarage.com/blog/renault-edc-sanziman-arizalari/"
+          ],
+          "cost_basis": "araclo 2026: 4-6 bin TL (parça ağırlıklı) + işçilik; Renault resmi aralık vermiyor, uzman pratiği 60-80 bin km"
+        },
+        {
+          "title": "Megane 4: multimedya (R-Link) donma/kararma",
+          "years": "tüm yıllar",
+          "severity": "orta",
+          "check": "Ekranı 15 dk kullan, soğukta birkaç kez çalıştır; kamera, klima, telefon yansıtma çalışmalı.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 60000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar",
+            "https://www.araclo.com/blog/renault-megane-1.5-dci-incelemesi-yakit-tuketimi-kronik-sorunlar-ve-sahip-olma-maliyeti"
+          ],
+          "cost_basis": "yazılım ücretsiz/düşük; ünite değişimi 25-60 bin tahmin"
+        },
+        {
+          "title": "Megane 4: ABS/ESP/aktif fren/elektronik el freni uyarıları",
+          "years": "tüm yıllar",
+          "severity": "orta",
+          "check": "Arıza kayıtları; 20 km/s üstünde yol testi; e-el frenini birkaç kez çek-bırak. Normal: uyarı yok.",
+          "cost_tl_min": 3000,
+          "cost_tl_max": 90000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ],
+          "cost_basis": "soket onarımı/yazılım 3-8 bin; ABS ünitesi 40-90 bin tahmin"
+        },
+        {
+          "title": "Megane 4: bagaj ve stepne yuvasına su (stop lambası/bagaj fitili)",
+          "years": "bazı üretimler",
+          "severity": "düşük",
+          "check": "Bagaj tabanını kaldır: su, pas, küf yok.",
+          "cost_tl_min": 2000,
+          "cost_tl_max": 8000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar",
+            "https://www.araclo.com/blog/renault-megane-1.5-dci-incelemesi-yakit-tuketimi-kronik-sorunlar-ve-sahip-olma-maliyeti"
+          ]
+        },
+        {
+          "title": "Megane 4: klima debisi düşmesi, süspansiyon gıcırtısı/bağlantı çubuğu, far buğusu",
+          "years": "tüm yıllar",
+          "severity": "düşük",
+          "check": "Klimayı 20 dk çalıştır; hız kesicide ses dinle; lambaların içinde buğu yok.",
+          "cost_tl_min": 2000,
+          "cost_tl_max": 20000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Arka çocuk kilidi kapı kapanırken kendiliğinden devreden çıkabilir (HB/Sport Tourer)",
+          "build": "2016",
+          "ref": "Rapex 04/2017",
+          "sources": [
+            "https://car-recalls.eu/model/Megane/page/2/",
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        },
+        {
+          "title": "Yan perde hava yastığı şişirici karışımı hatalı → açılmayabilir",
+          "build": "2016",
+          "ref": "Rapex 06/2017",
+          "sources": [
+            "https://car-recalls.eu/model/Megane/page/2/",
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        },
+        {
+          "title": "ABS/ESP hidrolik ünitesine partikül girişi",
+          "build": "2016",
+          "ref": "araclo (geri çağırma kaydı)",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        },
+        {
+          "title": "Radyatör fanı elektronik kartında kondansatör çatlağı → fan çalışmaz, hararet/yangın riski",
+          "build": "2018",
+          "ref": "Rapex 04/2019",
+          "sources": [
+            "https://car-recalls.eu/model/Megane/page/2/",
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        },
+        {
+          "title": "Yakıt hattı hasar görebilir → kaçak/yangın (tip RFA/RFB/RFD; TR sedanını kapsadığı belirsiz)",
+          "build": "20.09.2018 - 20.06.2019 üretim",
+          "ref": "0D73, Rapex 35/2020",
+          "sources": [
+            "https://car-recalls.eu/recall/renault-megane-2018-fuel-leakage-fire/"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        }
+      ],
+      "checks": [
+        "Motor üretim tarihi (07/2016 sonrası tercih); yağ tüketim testi kaydı.",
+        "Soğuk marşta ve gaz açınca mavi duman yok; kompresyon testi.",
+        "Segman/motor değişimi faturası varsa olumlu.",
+        "Soğuk motorla 10-15 dk dur-kalk: gazsız sürünme pürüzsüz, 1→2→3 vuruntusuz.",
+        "Sıcak motorda hafif gazla 3→4: uğultu/silkeleme yok (varsa kavrama paketi).",
+        "Geri vites ve D 1 sn içinde, vuruntusuz; rampada kalkış geri kaçmadan.",
+        "Cihaz çıktısı: şanzıman beyni arıza hafızası, adaptasyon değerleri, aşırı ısınma kaydı; 'Şanzımanı kontrol ettirin' geçmişi yok.",
+        "EDC yağ değişim faturası (60 bin km civarı).",
+        "Multimedya 15 dk; ABS/ESP/aktif fren/el freni uyarısı yok.",
+        "Stepne yuvası kuru; klima 20 dk; hız kesicide süspansiyon sesi yok.",
+        "Şasi no ile geri çağırma sorgusu (Renault/Dacia GDF) ve yetkili servis kayıt dökümü.",
+        "Ruhsat motor gücü (kW) ile varyant teyidi (bkz. power_kw).",
+        "LPG izi yok: gösterge düğmesi, depo kapağı yanında dolum ağzı, stepne yuvasında tank, ruhsatta LPG.",
+        "Kaput ve tavan boya mikronu (Renault fabrika ~100-145 µm), direk/podye/bagaj havuzu işlemsiz."
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (RN17 yağ + filtreler)",
+          "interval": "yılda bir veya 10-15 bin km",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 16000,
+          "note": "bağımsız 6-10 bin, yetkili 10-16 bin (yağ+filtre 4-6 bin araclo 2026 + işçilik; yetkili ~3.100 TL+KDV/saat)"
+        },
+        {
+          "item": "EDC7 yağı + filtre",
+          "interval": "~60 bin km (Renault resmi aralık vermiyor)",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 18000
+        }
+      ],
+      "seller_questions": [
+        "Bakımlar yetkili serviste mi? Şasi ile servis dökümünü paylaşır mısınız?",
+        "Filo/kiralık çıkışlı mı, kaçıncı sahibisiniz?",
+        "Yağ eksiltiyor mu (1.000 km'de ne kadar)? Motor/segman değişimi yapıldı mı? Motor üretim tarihi?",
+        "EDC yağı değişti mi, kaçıncı km'de? 'Şanzımanı kontrol ettirin' uyarısı hiç yandı mı?",
+        "LPG hiç takıldı mı ya da söküldü mü?",
+        "Kaput ve tavan orijinal mi? Tramer tutarı ve parça listesi nedir?",
+        "Geri çağırma/kampanyalar yapıldı mı?"
+      ],
+      "liquidity": "orta-düşük — 1.2 TCe yağ yakma şöhreti satışı zorlaştırır",
+      "plan_group": "Dikkat",
+      "verdict": "Dikkat uygun; 2016 üretim (motor 07/2016 öncesi) pratikte Asla, 2017-2019 yağ testi ve indirimle.",
+      "disagreement": "İnce ayar: risk motor üretim tarihine bağlı (10/2012-07/2016, alVolante). 2016 üretim = Asla gibi; 2017-2019 = Dikkat.",
+      "sources": [
+        "TSB kasko listesi Kasım 2026 (202611R3) https://www.tsb.org.tr/content/InsuranceExcelFiles/202611R3.xlsx",
+        "docs/research/priority_models.json",
+        "docs/research/models_shortlist.json",
+        "docs/research/verify_priority_models.json",
+        "https://www.alvolante.it/da_sapere/tecnica/motori/motori-renault-tce-e-sce-type-h-pregi-problemi-e-quali-auto-li-montano-404521",
+        "https://www.araclo.com/vehicles/renault-megane/megane4/1-2-tce-130/kronik-sorunlar",
+        "https://www.kayhangarage.com/blog/renault-edc-sanziman-arizalari/"
+      ],
+      "confidence": "orta"
+    },
+    {
+      "key": "renault/megane/iv/1.6-sce-x-tronic/tr-yok",
+      "make": "Renault",
+      "model": "Megane 4",
+      "generation": "Megane IV",
+      "engine": "1.6 SCe 115",
+      "power_kw": [
+        84
+      ],
+      "gearbox": "X-Tronic CVT (Türkiye'de satılmadı)",
+      "gearbox_type": "cvt",
+      "years": "TR'de yok (TSB 2016-2026 ve arabalar.com.tr'de satır yok)",
+      "budget_years": "-",
+      "tsb_names": [
+        "Yok. 'MEGANE HB ... 1.6 16V 115 CVT' (122-1106/1110/1114/1134/1138/1144) satırları Megane 3'tür."
+      ],
+      "tsb_kasko_202611": {},
+      "typical_ask_tl": {},
+      "issues": [],
+      "recalls": [],
+      "checks": [
+        "Megane + CVT/X-Tronic ilanı = veri hatası: Megane 3 1.6 CVT (2016'ya kadar) veya Fluence 1.6 CVT olabilir; ruhsatta model yılı, kasa ve motor gücü sorulur."
+      ],
+      "maintenance": [],
+      "seller_questions": [
+        "Ruhsattaki model yılı ve motor gücü (kW) nedir? Araç Megane 3 mü?"
+      ],
+      "liquidity": "-",
+      "plan_group": "yok (TR'de satılmadı)",
+      "verdict": "Veri hatası olarak işaretle; Megane 3/Fluence CVT çıkarsa 'listede olmayan otomatik' (Dikkat), bant altında kalır.",
+      "disagreement": null,
+      "sources": [
+        "docs/research/priority_models.json",
+        "docs/research/verify_priority_models.json",
+        "TSB kasko listesi Kasım 2026 (202611R3) https://www.tsb.org.tr/content/InsuranceExcelFiles/202611R3.xlsx"
+      ],
+      "confidence": "yüksek"
+    },
+    {
+      "key": "renault/clio/v/1.3-tce-130-edc7/2019-2020",
+      "make": "Renault",
+      "model": "Clio 5 HB",
+      "generation": "Clio V faz 1 (Bursa)",
+      "engine": "1.3 TCe 130 (H5Ht) benzin turbo, zincir",
+      "power_kw": [
+        96
+      ],
+      "gearbox": "EDC 7 ileri ıslak",
+      "gearbox_type": "dct_wet",
+      "years": "MY2020 (Touch, Icon, RS Line); MY2019 tek satır 'CLIO HB ICON 1.3 TCE EDC 130' (122-1218) = erken Clio 5",
+      "budget_years": "tümü",
+      "tsb_names": [
+        "CLIO {TOUCH|ICON|RS LINE} 1.3 TCE EDC 130 (122-1232/1229/1255)",
+        "CLIO HB ICON 1.3 TCE EDC 130 (122-1218, MY2019)"
+      ],
+      "tsb_kasko_202611": {
+        "2019": [
+          1169764,
+          1169764
+        ],
+        "2020": [
+          1114173,
+          1268963
+        ]
+      },
+      "typical_ask_tl": {
+        "2019": [
+          990000,
+          1170000
+        ],
+        "2020": [
+          950000,
+          1270000
+        ]
+      },
+      "kasko_ratio_observed": "0,83 (Otokoç, 176 bin km) - 1,08 (Renew, 77 bin km, garantili)",
+      "corporate_examples": [
+        "Renew 2020 Touch EDC 77 bin km: 1.199.900",
+        "Otokoç 2020 Touch EDC 176 bin km: 925.000"
+      ],
+      "issues": [
+        {
+          "title": "1.3 TCe: termostat gövdesinden antifriz kaçağı",
+          "years": "2018-2020, 60-100 bin km",
+          "severity": "yüksek",
+          "check": "Antifriz seviyesi tam, termostat gövdesi çevresi kuru; değişim faturası. İhmalde motor riski.",
+          "cost_tl_min": 8000,
+          "cost_tl_max": 30000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar",
+            "https://www.alvolante.it/da_sapere/tecnica/motori/motori-renault-tce-e-sce-type-h-pregi-problemi-e-quali-auto-li-montano-404521"
+          ],
+          "cost_basis": "bağımsız 8-15 bin, yetkili 15-30 bin tahmini"
+        },
+        {
+          "title": "1.3 TCe: enjeksiyon arızası / yağa yakıt karışması (yazılım)",
+          "years": "2018-2019",
+          "severity": "orta",
+          "check": "Yağ seviyesi max üstüne çıkmamış; motor beyni yazılım güncellemesi servis kaydında.",
+          "cost_tl_min": 2000,
+          "cost_tl_max": 8000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "1.3 TCe: eksantrik faz ayarlayıcı / yağ kontrol valfi",
+          "years": "2019-2020, 25-90 bin km",
+          "severity": "orta",
+          "check": "Güç kaybı/arıza lambası yok; faz ayarlayıcı kodu ve değişim kaydı.",
+          "cost_tl_min": 15000,
+          "cost_tl_max": 50000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "1.3 TCe: yağ eksiltme, külbütör/zincir kapağı sızıntısı, turbo wastegate tıkırtısı",
+          "years": "30-95 bin km",
+          "severity": "düşük",
+          "check": "Bakım etiketi ile yağ seviyesi; motor önünde yağ izi; belirli devirde turbo tıkırtısı (bazısı garantiyle yeni nesil parçayla çözülmüş).",
+          "cost_tl_min": 3000,
+          "cost_tl_max": 15000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/renault-ve-dacia-kronik-sorunlari-2020-sonrasi-modeller",
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar",
+            "https://www.kayhangarage.com/blog/megane-4-sedan-1-3-tce-bakim-rehberi/"
+          ]
+        },
+        {
+          "title": "1.3 TCe: zincir gerginliği (geç yağ bakımında)",
+          "years": "yağ bakımı ihmalinde",
+          "severity": "orta",
+          "check": "Soğuk çalıştırmada metalik şakırtı yok.",
+          "cost_tl_min": 35000,
+          "cost_tl_max": 100000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.kayhangarage.com/blog/megane-4-sedan-1-3-tce-bakim-rehberi/"
+          ],
+          "cost_basis": "bağımsız 35-60 bin, yetkili 60-100 bin tahmini"
+        },
+        {
+          "title": "1.3 TCe: emme supaplarında karbon (direkt enjeksiyon)",
+          "years": "80 bin km üstü",
+          "severity": "düşük",
+          "check": "Sıcak rölanti düzgün, gaz tepkisi canlı.",
+          "cost_tl_min": 10000,
+          "cost_tl_max": 20000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "EDC7 (ıslak): kalkışta silkeleme, sert/gecikmeli geçiş",
+          "years": "tüm yıllar; soğukta belirgin",
+          "severity": "orta",
+          "check": "Soğuk motorla 10-15 dk dur-kalk + hafif rampa; servis kaydında yazılım güncellemesi/adaptasyon. Normal: gazsız sürünme ve 1-2 geçişi pürüzsüz.",
+          "cost_tl_min": 2000,
+          "cost_tl_max": 8000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.kayhangarage.com/blog/renault-edc-sanziman-arizalari/",
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ],
+          "cost_basis": "1-2 saat cihaz+adaptasyon (Kayhan) x saat ücreti (bağımsız 1.500-2.500, yetkili ~3.700 TL KDV dahil)"
+        },
+        {
+          "title": "EDC7: kavrama paketi aşınması (hafif gazda 3→4 uğultu/silkeleme)",
+          "years": "raporlar 33-70 bin km",
+          "severity": "yüksek",
+          "check": "Sıcak motor, hafif gazda 3→4 geçişini dinle; garantide kavrama/yağ değişimi yapılmış mı sor. Normal: sessiz.",
+          "cost_tl_min": 80000,
+          "cost_tl_max": 250000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ],
+          "cost_basis": "TR fiyatı bulunamadı; bağımsız 80-150 bin, yetkili 150-250 bin tahmini"
+        },
+        {
+          "title": "EDC7: şanzıman beyni/mekatronik arızası (devir oynar, kısıtlı mod)",
+          "years": "yıl bağımsız, seyrek",
+          "severity": "yüksek",
+          "check": "Cihazla şanzıman beyni arıza hafızası; 'Şanzımanı kontrol ettirin' uyarısı geçmişi; değişim kaydı. Normal: kayıtlı arıza yok.",
+          "cost_tl_min": 40000,
+          "cost_tl_max": 250000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar",
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar"
+          ],
+          "cost_basis": "onarım 40-90 bin (bağımsız), yeni ünite 150-250 bin (yetkili) tahmini"
+        },
+        {
+          "title": "EDC7 yağı hiç değişmemiş",
+          "years": "60 bin km üstü",
+          "severity": "orta",
+          "check": "Fatura/servis kaydı; yoksa alımdan sonra değiştir (yakın masraf).",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 18000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/renault-megane-1.5-dci-incelemesi-yakit-tuketimi-kronik-sorunlar-ve-sahip-olma-maliyeti",
+            "https://club.autodoc.co.uk/manuals/maintenance/renault/megane",
+            "https://www.kayhangarage.com/blog/renault-edc-sanziman-arizalari/"
+          ],
+          "cost_basis": "araclo 2026: 4-6 bin TL (parça ağırlıklı) + işçilik; Renault resmi aralık vermiyor, uzman pratiği 60-80 bin km"
+        },
+        {
+          "title": "Clio 5: park halinde akü boşalması",
+          "years": "2020-2021",
+          "severity": "orta",
+          "check": "Akü testi; konfor beyni yazılımı ve kapı kontağı düzeltmesi servis kaydında.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 10000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-clio/clio5/1-0-tce/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Clio 5: Easy Link siyah ekran / yeniden başlama, SOS uyarısı (yazılım)",
+          "years": "2019-2023",
+          "severity": "düşük",
+          "check": "Ekranı 15 dk kullan, geri vitese birkaç kez tak; panelde SOS uyarısı sönmeli.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 5000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-clio/clio5/1-0-tce/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Clio 5: klima kompresörü devreye girmiyor",
+          "years": "2020-2021",
+          "severity": "orta",
+          "check": "Klima en soğukta 10 dk: orta ızgaradan soğuk hava.",
+          "cost_tl_min": 15000,
+          "cost_tl_max": 45000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-clio/clio5/1-0-tce/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Clio 5: start-stop motoru geç/hiç çalıştırmıyor; sürüş destek yersiz uyarı",
+          "years": "2020",
+          "severity": "düşük",
+          "check": "Test sürüşünde start-stop'u birkaç kez devreye sok; şehir içi/otoyolda ADAS uyarılarını izle.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 15000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-clio/clio5/1-0-tce/kronik-sorunlar"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Elektrikli direksiyon kolonu motor kontrolü arızası → direksiyon desteği kaybı (Captur/Zoe tipleri de)",
+          "build": "04/2019 - 10/2019 üretim (araclo: Nisan-Kasım 2019)",
+          "ref": "0D9V, Rapex 8/2020",
+          "sources": [
+            "https://car-recalls.eu/recall/renault-clio-v-2019-2/",
+            "https://www.araclo.com/vehicles/renault-clio/clio5/1-0-tce/kronik-sorunlar"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        },
+        {
+          "title": "SOS/eCall sistemi yazılımı",
+          "build": "2019-2020",
+          "ref": "araclo (geri çağırma kaydı)",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-clio/clio5/1-0-tce/kronik-sorunlar"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        },
+        {
+          "title": "Easy Link siyah ekran / kendiliğinden yeniden başlama yazılımı",
+          "build": "2020-2023",
+          "ref": "araclo",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-clio/clio5/1-0-tce/kronik-sorunlar"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        }
+      ],
+      "checks": [
+        "Soğuk motorla 10-15 dk dur-kalk: gazsız sürünme pürüzsüz, 1→2→3 vuruntusuz.",
+        "Sıcak motorda hafif gazla 3→4: uğultu/silkeleme yok (varsa kavrama paketi).",
+        "Geri vites ve D 1 sn içinde, vuruntusuz; rampada kalkış geri kaçmadan.",
+        "Cihaz çıktısı: şanzıman beyni arıza hafızası, adaptasyon değerleri, aşırı ısınma kaydı; 'Şanzımanı kontrol ettirin' geçmişi yok.",
+        "EDC yağ değişim faturası (60 bin km civarı).",
+        "Soğuk çalıştırmada zincir şakırtısı yok.",
+        "Antifriz seviyesi tam, termostat gövdesi çevresi kuru.",
+        "Yağ çubuğu min-max arası: yükselmiş = yağa yakıt karışması; hızlı düşüş = tüketim/sızıntı.",
+        "Motor arıza kodu yok; motor beyni yazılım güncellemeleri servis kaydında.",
+        "Start-stop birkaç kez; SOS lambası sönük; klima 10 dk; akü testi.",
+        "2019 üretimde direksiyon kolonu kampanyası yapılmış (şasi sorgusu).",
+        "Şasi no ile geri çağırma sorgusu (Renault/Dacia GDF) ve yetkili servis kayıt dökümü.",
+        "Ruhsat motor gücü (kW) ile varyant teyidi (bkz. power_kw).",
+        "LPG izi yok: gösterge düğmesi, depo kapağı yanında dolum ağzı, stepne yuvasında tank, ruhsatta LPG.",
+        "Kaput ve tavan boya mikronu (Renault fabrika ~100-145 µm), direk/podye/bagaj havuzu işlemsiz.",
+        "Clio 4'te 1.3 TCe yok: '1.3 TCe' = Clio 5. 2021 ve sonrası 'Clio 1.3 EDC' yoktur (yıl hatası)."
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (RN17 yağ + filtreler)",
+          "interval": "yılda bir veya 10-15 bin km",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 16000,
+          "note": "bağımsız 6-10 bin, yetkili 10-16 bin (yağ+filtre 4-6 bin araclo 2026 + işçilik; yetkili ~3.100 TL+KDV/saat)"
+        },
+        {
+          "item": "EDC7 yağı + filtre",
+          "interval": "~60 bin km (Renault resmi aralık vermiyor)",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 18000
+        },
+        {
+          "item": "1.3 TCe zinciri",
+          "interval": "aralık yok; yağ bakımına bağlı",
+          "cost_tl_min": 35000,
+          "cost_tl_max": 100000,
+          "note": "yalnız ses/arıza varsa"
+        }
+      ],
+      "seller_questions": [
+        "Bakımlar yetkili serviste mi? Şasi ile servis dökümünü paylaşır mısınız?",
+        "Filo/kiralık çıkışlı mı, kaçıncı sahibisiniz?",
+        "EDC yağı değişti mi, kaçıncı km'de? 'Şanzımanı kontrol ettirin' uyarısı hiç yandı mı?",
+        "Antifriz ya da yağ eksiltiyor mu? Termostat gövdesi değişti mi? Motor yazılımları yapıldı mı?",
+        "LPG hiç takıldı mı ya da söküldü mü?",
+        "Kaput ve tavan orijinal mi? Tramer tutarı ve parça listesi nedir?",
+        "Geri çağırma/kampanyalar yapıldı mı?"
+      ],
+      "liquidity": "orta — nadir varyant; alıcı bulur ama karşılaştırma ilanı az",
+      "plan_group": "P1",
+      "verdict": "P1 uygun; 2019 Icon kaydı da kabul edilmeli (yıl teyidi sorusuyla).",
+      "disagreement": "Plan 'yalnız 2020' diyor; TSB'de MY2019 Icon satırı var (122-1218) ve Clio 4'te 1.3 TCe hiç yok. Önceki doğrulama bu satırı Clio 4 saymıştı (orta güven); TSB'de aynı yıl Clio 5 motorları (1.0 TCe 100, 1.0 SCe 72, Blue dCi 115) da MY2019 olarak var. 2019'u veri hatası sayma, 'yıl teyit' sor.",
+      "sources": [
+        "TSB kasko listesi Kasım 2026 (202611R3) https://www.tsb.org.tr/content/InsuranceExcelFiles/202611R3.xlsx",
+        "https://sorgu.com.tr/kasko/arac/2020/RENAULT%20%28OYAK%29",
+        "docs/research/priority_models.json",
+        "docs/research/verify_priority_models.json",
+        "https://renewturkiye.com/otomobil/renault/clio",
+        "https://www.otokocikinciel.com/ikinci-el/renault/clio",
+        "https://www.araclo.com/vehicles/renault-clio/clio5/1-0-tce/kronik-sorunlar",
+        "https://car-recalls.eu/recall/renault-clio-v-2019-2/"
+      ],
+      "confidence": "yüksek (varlık), orta (fiyat)"
+    },
+    {
+      "key": "renault/clio/v/1.0-tce-x-tronic/2020-2026",
+      "make": "Renault",
+      "model": "Clio 5 HB",
+      "generation": "Clio V faz 1 (2020-2022) ve makyajlı (2023+), Bursa",
+      "engine": "1.0 TCe (H4Dt) 3 silindir turbo: 100 hp (MY2020 ve 2021 RS Line), 90 hp (MY2021+)",
+      "power_kw": [
+        74,
+        67
+      ],
+      "gearbox": "X-Tronic CVT (Jatco JF015E: kayış + 2 kademeli planet alt kutu, tork konvertörlü; tork sınırı 160 Nm)",
+      "gearbox_type": "cvt",
+      "years": "MY2020-2026 (2026 'Evolution' devam; Clio 6 ile birlikte)",
+      "budget_years": "2020-2023; 2024 sınırda",
+      "tsb_names": [
+        "CLIO {JOY|TOUCH|ICON|RS LINE} 1.0 TCE X-TRONIC|XTRONIC 100|90 (122-1222/1225/1228/1254/1236/1239/1240)",
+        "CLIO {EQUILIBRE|EVOLUTION|TECHNO ESPRIT ALPINE} 1.0 TCE X-TRONIC 90 (122-1259/1260/1261)"
+      ],
+      "tsb_kasko_202611": {
+        "2020": [
+          1028891,
+          1208537
+        ],
+        "2021": [
+          1064530,
+          1272144
+        ],
+        "2022": [
+          1108886,
+          1208743
+        ],
+        "2023": [
+          1167248,
+          1356368
+        ],
+        "2024": [
+          1297684,
+          1456868
+        ]
+      },
+      "typical_ask_tl": {
+        "2020": [
+          870000,
+          1210000
+        ],
+        "2021": [
+          900000,
+          1270000
+        ],
+        "2022": [
+          940000,
+          1210000
+        ],
+        "2023": [
+          990000,
+          1360000
+        ],
+        "2024": [
+          1100000,
+          1460000
+        ]
+      },
+      "kasko_ratio_observed": "0,95-1,04 (Renew medyanları), Otokoç 2022 Touch 0,91-1,01",
+      "corporate_examples": [
+        "Renew 2020 Joy 80 bin km: 1.075.000",
+        "Renew 2021 Touch (3) 1.035.000-1.170.000",
+        "Renew 2022 Joy (7) 999.000-1.159.950, medyan 1.095.000, ~70 bin km",
+        "Renew 2023 Joy (10) 965.900-1.199.000, medyan 1.115.450, ~104 bin km",
+        "Renew 2024 Evolution (18) medyan 1.297.375, ~51 bin km",
+        "Otokoç 2022 Touch 1.055.000-1.170.000"
+      ],
+      "issues": [
+        {
+          "title": "X-Tronic (Jatco JF015E): düşük hızda titreme / kalkış sarsıntısı",
+          "years": "yaşla; yağı değişmemiş araçta",
+          "severity": "orta",
+          "check": "20-40 km/s hafif gaz ve rampa kalkışında titreme/kayma yok; D/R geçişi 1 sn içinde. Devrin önden gitmesi ('lastik bant' hissi) CVT'de normaldir.",
+          "cost_tl_min": 7000,
+          "cost_tl_max": 20000,
+          "confidence": "orta",
+          "sources": [
+            "https://gearboxlist.com/jatco/jf015e/",
+            "https://www.araclo.com/blog/renault-ve-dacia-kronik-sorunlari-2020-sonrasi-modeller"
+          ],
+          "cost_basis": "ilk adım yağ değişimi: NS-3 4,5-7,2 L + işçilik (tahmin)"
+        },
+        {
+          "title": "X-Tronic: kasnak rulmanı uğultusu / valf gövdesi solenoidleri (kirli yağ)",
+          "years": "tipik ömür ~160 bin km",
+          "severity": "yüksek",
+          "check": "60-90 km/s sabit hızda uğultu yok; CVT arıza kodu yok; yağ faturası (40-60 bin km).",
+          "cost_tl_min": 60000,
+          "cost_tl_max": 130000,
+          "confidence": "düşük",
+          "sources": [
+            "https://gearboxlist.com/jatco/jf015e/"
+          ],
+          "cost_basis": "CVT uzmanında revizyon tahmini; yeni ünite (yetkili) 200 bin+"
+        },
+        {
+          "title": "1.0 TCe: zincir uzaması / gergi",
+          "years": "yaşla; yağ bakımına bağlı",
+          "severity": "orta",
+          "check": "Soğuk motorda ilk saniyelerde şakırtı yok.",
+          "cost_tl_min": 18000,
+          "cost_tl_max": 50000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.alvolante.it/da_sapere/tecnica/motori/motori-renault-tce-e-sce-type-h-pregi-problemi-e-quali-auto-li-montano-404521",
+            "https://www.akakce.com/arama/?q=clio%205%201.0%20tce%20eksantrik%20zincir%20seti"
+          ],
+          "cost_basis": "Mais zincir seti 10.585 TL, yan sanayi 3.014-16.598 TL (akakce 11/2026) + 4-6 saat; bağımsız 18-30, yetkili 35-50 bin"
+        },
+        {
+          "title": "1.0 TCe: enjeksiyon uyarısı, ara ara güç kaybı (yazılım / turbo hava hortumu)",
+          "years": "2019-2023",
+          "severity": "orta",
+          "check": "Arıza kodu yok; yazılım ve turbo hava hortumu değişim kaydı.",
+          "cost_tl_min": 2000,
+          "cost_tl_max": 8000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-clio/clio5/1-0-tce/kronik-sorunlar",
+            "https://www.araclo.com/vehicles/renault-taliant/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "1.0 TCe: turbo wastegate bağlantısında metalik tıkırtı",
+          "years": "2019-2022, 20-90 bin km",
+          "severity": "düşük",
+          "check": "Gaz bırakıp devir düşerken hafif tıkırtı çoğu zaman zararsız.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 15000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-clio/clio5/1-0-tce/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "1.0 TCe: rölanti/düşük hız titreşimi (takoz, buji, bobin)",
+          "years": "-",
+          "severity": "düşük",
+          "check": "3 silindirde hafif titreşim normal; artan titreşim/tekleme = takoz veya bobin.",
+          "cost_tl_min": 3000,
+          "cost_tl_max": 12000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/blog/renault-ve-dacia-kronik-sorunlari-2020-sonrasi-modeller"
+          ]
+        },
+        {
+          "title": "Clio 5: park halinde akü boşalması",
+          "years": "2020-2021",
+          "severity": "orta",
+          "check": "Akü testi; konfor beyni yazılımı ve kapı kontağı düzeltmesi servis kaydında.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 10000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-clio/clio5/1-0-tce/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Clio 5: Easy Link siyah ekran / yeniden başlama, SOS uyarısı (yazılım)",
+          "years": "2019-2023",
+          "severity": "düşük",
+          "check": "Ekranı 15 dk kullan, geri vitese birkaç kez tak; panelde SOS uyarısı sönmeli.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 5000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-clio/clio5/1-0-tce/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Clio 5: klima kompresörü devreye girmiyor",
+          "years": "2020-2021",
+          "severity": "orta",
+          "check": "Klima en soğukta 10 dk: orta ızgaradan soğuk hava.",
+          "cost_tl_min": 15000,
+          "cost_tl_max": 45000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-clio/clio5/1-0-tce/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Clio 5: start-stop motoru geç/hiç çalıştırmıyor; sürüş destek yersiz uyarı",
+          "years": "2020",
+          "severity": "düşük",
+          "check": "Test sürüşünde start-stop'u birkaç kez devreye sok; şehir içi/otoyolda ADAS uyarılarını izle.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 15000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-clio/clio5/1-0-tce/kronik-sorunlar"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Elektrikli direksiyon kolonu motor kontrolü arızası → direksiyon desteği kaybı (Captur/Zoe tipleri de)",
+          "build": "04/2019 - 10/2019 üretim (araclo: Nisan-Kasım 2019)",
+          "ref": "0D9V, Rapex 8/2020",
+          "sources": [
+            "https://car-recalls.eu/recall/renault-clio-v-2019-2/",
+            "https://www.araclo.com/vehicles/renault-clio/clio5/1-0-tce/kronik-sorunlar"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        },
+        {
+          "title": "SOS/eCall sistemi yazılımı",
+          "build": "2019-2020",
+          "ref": "araclo (geri çağırma kaydı)",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-clio/clio5/1-0-tce/kronik-sorunlar"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        },
+        {
+          "title": "Easy Link siyah ekran / kendiliğinden yeniden başlama yazılımı",
+          "build": "2020-2023",
+          "ref": "araclo",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-clio/clio5/1-0-tce/kronik-sorunlar"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        },
+        {
+          "title": "Emniyet sistemi (kemer/hava yastığı) hatası",
+          "build": "27.12.2022 - 14.01.2023 üretim",
+          "ref": "car-recalls.eu",
+          "sources": [
+            "https://car-recalls.eu/?s=renault+clio"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        },
+        {
+          "title": "Kusurlu kaynak dikişi yolcu korumasını azaltabilir",
+          "build": "2022-2023",
+          "ref": "KBA (car-recalls.eu)",
+          "sources": [
+            "https://car-recalls.eu/?s=renault+clio"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        }
+      ],
+      "checks": [
+        "20-40 km/s hafif gazda titreme/sarsıntı yok; rampada kalkışta kayma yok.",
+        "60-90 km/s sabit hızda uğultu yok (kasnak rulmanı).",
+        "D/R geçişi 1 sn içinde; devrin önden gitmesi normal.",
+        "CVT yağ faturası (40-60 bin km) ve CVT arıza kodu yok.",
+        "Soğuk çalıştırmada zincir şakırtısı yok.",
+        "Rölantide hafif 3 silindir titreşimi normal; artan titreşim/tekleme yok.",
+        "Yavaşlarken hafif metalik tıkırtı (wastegate) çoğunlukla zararsız; enjeksiyon uyarısı yok.",
+        "Start-stop birkaç kez; SOS lambası sönük; klima 10 dk; akü testi.",
+        "2019 üretimde direksiyon kolonu kampanyası yapılmış (şasi sorgusu).",
+        "Şasi no ile geri çağırma sorgusu (Renault/Dacia GDF) ve yetkili servis kayıt dökümü.",
+        "Ruhsat motor gücü (kW) ile varyant teyidi (bkz. power_kw).",
+        "LPG izi yok: gösterge düğmesi, depo kapağı yanında dolum ağzı, stepne yuvasında tank, ruhsatta LPG.",
+        "Kaput ve tavan boya mikronu (Renault fabrika ~100-145 µm), direk/podye/bagaj havuzu işlemsiz.",
+        "Fabrika LPG'li 'ECO 100' ve 'Eco Equilibre' manueldir; X-Tronic'te LPG = sonradan takma (F4)."
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (RN17 yağ + filtreler)",
+          "interval": "yılda bir veya 10-15 bin km",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 16000,
+          "note": "bağımsız 6-10 bin, yetkili 10-16 bin (yağ+filtre 4-6 bin araclo 2026 + işçilik; yetkili ~3.100 TL+KDV/saat)"
+        },
+        {
+          "item": "X-Tronic yağı (Nissan NS-3, 4,5-7,2 L)",
+          "interval": "40-60 bin km",
+          "cost_tl_min": 7000,
+          "cost_tl_max": 20000
+        },
+        {
+          "item": "1.0 TCe zinciri",
+          "interval": "aralık yok; yağ bakımına bağlı",
+          "cost_tl_min": 18000,
+          "cost_tl_max": 50000,
+          "note": "yalnız ses/arıza varsa"
+        }
+      ],
+      "seller_questions": [
+        "Bakımlar yetkili serviste mi? Şasi ile servis dökümünü paylaşır mısınız?",
+        "Filo/kiralık çıkışlı mı, kaçıncı sahibisiniz?",
+        "CVT yağı değişti mi? Kalkışta titreme ya da uğultu var mı?",
+        "Akü/start-stop ya da klima şikayeti oldu mu?",
+        "LPG hiç takıldı mı ya da söküldü mü?",
+        "Kaput ve tavan orijinal mi? Tramer tutarı ve parça listesi nedir?",
+        "Geri çağırma/kampanyalar yapıldı mı?"
+      ],
+      "liquidity": "çok yüksek — en yaygın otomatik Clio; Joy/Touch filo çıkışı bol (Renew'de 177 Clio)",
+      "plan_group": "P1",
+      "verdict": "Plan P1 (kullanıcı tercihi); kanıt P2'ye daha yakın. CVT yağı ve titreme/uğultu testi şart.",
+      "disagreement": "Aynı motor+şanzıman (1.0 TCe 90 + Jatco JF015E) Taliant ve Sandero'da planda 'Dikkat'. JF015E tipik ömrü ~160 bin km, yağ 40 bin km (gearboxlist). Tutarlılık için ya Clio P2'ye inmeli ya da Taliant/Sandero'nun 'Dikkat' gerekçesi mekanik değil gövde/boya/değer kaybı olarak yazılmalı.",
+      "sources": [
+        "TSB kasko listesi Kasım 2026 (202611R3) https://www.tsb.org.tr/content/InsuranceExcelFiles/202611R3.xlsx",
+        "docs/research/priority_models.json",
+        "docs/research/models_shortlist.json",
+        "https://gearboxlist.com/jatco/jf015e/",
+        "https://www.alvolante.it/da_sapere/tecnica/motori/motori-renault-tce-e-sce-type-h-pregi-problemi-e-quali-auto-li-montano-404521",
+        "https://renewturkiye.com/otomobil/renault/clio",
+        "https://www.otokocikinciel.com/ikinci-el/renault/clio",
+        "https://www.araclo.com/vehicles/renault-clio/clio5/1-0-tce/kronik-sorunlar",
+        "https://www.araclo.com/vehicles/renault-clio/clio5-makyajli/1-0-tce-90/kronik-sorunlar",
+        "https://www.akakce.com/arama/?q=clio%205%201.0%20tce%20eksantrik%20zincir%20seti",
+        "https://car-recalls.eu/recall/renault-clio-v-2019-2/",
+        "https://car-recalls.eu/?s=renault+clio"
+      ],
+      "confidence": "orta"
+    },
+    {
+      "key": "renault/captur/ii/1.3-tce-edc7/2020-2022",
+      "make": "Renault",
+      "model": "Captur 2",
+      "generation": "Captur II (ithal; TSB markası RENAULT)",
+      "engine": "1.3 TCe 130 / 140 / 155 (H5Ht) benzin turbo; 2022+ mild hybrid (bant dışı)",
+      "power_kw": [
+        96,
+        103,
+        114
+      ],
+      "gearbox": "EDC 7 ileri ıslak",
+      "gearbox_type": "dct_wet",
+      "years": "MY2020-2022 (hibritsiz); mild hybrid EDC MY2022-2026",
+      "budget_years": "2020-2021 Joy/Touch, yüksek km",
+      "tsb_names": [
+        "CAPTUR {JOY|TOUCH|ICON|RS LINE} 1.3 TCE EDC 130|140|155 (123-2212/2213/2217/2219/2221/2222/2224/2237/2238)",
+        "CAPTUR ... 1.3 MILD HYBRID EDC 140|155|160 (2022+, bant dışı); CAPTUR ... 1.5 BLUEDCI EDC 115 (2020, bant dışı)"
+      ],
+      "tsb_kasko_202611": {
+        "2020": [
+          1222074,
+          1587275
+        ],
+        "2021": [
+          1259872,
+          1539226
+        ],
+        "2022": [
+          1458183,
+          1603359
+        ]
+      },
+      "typical_ask_tl": {
+        "2020": [
+          1040000,
+          1590000
+        ],
+        "2021": [
+          1070000,
+          1540000
+        ],
+        "2022": [
+          1240000,
+          1600000
+        ]
+      },
+      "kasko_ratio_observed": "2020-21 kurumsal örnek yok; Renew 2023 Icon 113-134 bin km 1.310.000-1.470.000",
+      "corporate_examples": [
+        "Renew 2023 Icon EDC 113-134 bin km: 1.310.000-1.470.000"
+      ],
+      "issues": [
+        {
+          "title": "1.3 TCe: termostat gövdesinden antifriz kaçağı",
+          "years": "2018-2020, 60-100 bin km",
+          "severity": "yüksek",
+          "check": "Antifriz seviyesi tam, termostat gövdesi çevresi kuru; değişim faturası. İhmalde motor riski.",
+          "cost_tl_min": 8000,
+          "cost_tl_max": 30000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar",
+            "https://www.alvolante.it/da_sapere/tecnica/motori/motori-renault-tce-e-sce-type-h-pregi-problemi-e-quali-auto-li-montano-404521"
+          ],
+          "cost_basis": "bağımsız 8-15 bin, yetkili 15-30 bin tahmini"
+        },
+        {
+          "title": "1.3 TCe: enjeksiyon arızası / yağa yakıt karışması (yazılım)",
+          "years": "2018-2019",
+          "severity": "orta",
+          "check": "Yağ seviyesi max üstüne çıkmamış; motor beyni yazılım güncellemesi servis kaydında.",
+          "cost_tl_min": 2000,
+          "cost_tl_max": 8000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "1.3 TCe: eksantrik faz ayarlayıcı / yağ kontrol valfi",
+          "years": "2019-2020, 25-90 bin km",
+          "severity": "orta",
+          "check": "Güç kaybı/arıza lambası yok; faz ayarlayıcı kodu ve değişim kaydı.",
+          "cost_tl_min": 15000,
+          "cost_tl_max": 50000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "1.3 TCe: yağ eksiltme, külbütör/zincir kapağı sızıntısı, turbo wastegate tıkırtısı",
+          "years": "30-95 bin km",
+          "severity": "düşük",
+          "check": "Bakım etiketi ile yağ seviyesi; motor önünde yağ izi; belirli devirde turbo tıkırtısı (bazısı garantiyle yeni nesil parçayla çözülmüş).",
+          "cost_tl_min": 3000,
+          "cost_tl_max": 15000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/renault-ve-dacia-kronik-sorunlari-2020-sonrasi-modeller",
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar",
+            "https://www.kayhangarage.com/blog/megane-4-sedan-1-3-tce-bakim-rehberi/"
+          ]
+        },
+        {
+          "title": "1.3 TCe: zincir gerginliği (geç yağ bakımında)",
+          "years": "yağ bakımı ihmalinde",
+          "severity": "orta",
+          "check": "Soğuk çalıştırmada metalik şakırtı yok.",
+          "cost_tl_min": 35000,
+          "cost_tl_max": 100000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.kayhangarage.com/blog/megane-4-sedan-1-3-tce-bakim-rehberi/"
+          ],
+          "cost_basis": "bağımsız 35-60 bin, yetkili 60-100 bin tahmini"
+        },
+        {
+          "title": "1.3 TCe: emme supaplarında karbon (direkt enjeksiyon)",
+          "years": "80 bin km üstü",
+          "severity": "düşük",
+          "check": "Sıcak rölanti düzgün, gaz tepkisi canlı.",
+          "cost_tl_min": 10000,
+          "cost_tl_max": 20000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "EDC7 (ıslak): kalkışta silkeleme, sert/gecikmeli geçiş",
+          "years": "tüm yıllar; soğukta belirgin",
+          "severity": "orta",
+          "check": "Soğuk motorla 10-15 dk dur-kalk + hafif rampa; servis kaydında yazılım güncellemesi/adaptasyon. Normal: gazsız sürünme ve 1-2 geçişi pürüzsüz.",
+          "cost_tl_min": 2000,
+          "cost_tl_max": 8000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.kayhangarage.com/blog/renault-edc-sanziman-arizalari/",
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ],
+          "cost_basis": "1-2 saat cihaz+adaptasyon (Kayhan) x saat ücreti (bağımsız 1.500-2.500, yetkili ~3.700 TL KDV dahil)"
+        },
+        {
+          "title": "EDC7: kavrama paketi aşınması (hafif gazda 3→4 uğultu/silkeleme)",
+          "years": "raporlar 33-70 bin km",
+          "severity": "yüksek",
+          "check": "Sıcak motor, hafif gazda 3→4 geçişini dinle; garantide kavrama/yağ değişimi yapılmış mı sor. Normal: sessiz.",
+          "cost_tl_min": 80000,
+          "cost_tl_max": 250000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+          ],
+          "cost_basis": "TR fiyatı bulunamadı; bağımsız 80-150 bin, yetkili 150-250 bin tahmini"
+        },
+        {
+          "title": "EDC7: şanzıman beyni/mekatronik arızası (devir oynar, kısıtlı mod)",
+          "years": "yıl bağımsız, seyrek",
+          "severity": "yüksek",
+          "check": "Cihazla şanzıman beyni arıza hafızası; 'Şanzımanı kontrol ettirin' uyarısı geçmişi; değişim kaydı. Normal: kayıtlı arıza yok.",
+          "cost_tl_min": 40000,
+          "cost_tl_max": 250000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar",
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar"
+          ],
+          "cost_basis": "onarım 40-90 bin (bağımsız), yeni ünite 150-250 bin (yetkili) tahmini"
+        },
+        {
+          "title": "EDC7 yağı hiç değişmemiş",
+          "years": "60 bin km üstü",
+          "severity": "orta",
+          "check": "Fatura/servis kaydı; yoksa alımdan sonra değiştir (yakın masraf).",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 18000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/renault-megane-1.5-dci-incelemesi-yakit-tuketimi-kronik-sorunlar-ve-sahip-olma-maliyeti",
+            "https://club.autodoc.co.uk/manuals/maintenance/renault/megane",
+            "https://www.kayhangarage.com/blog/renault-edc-sanziman-arizalari/"
+          ],
+          "cost_basis": "araclo 2026: 4-6 bin TL (parça ağırlıklı) + işçilik; Renault resmi aralık vermiyor, uzman pratiği 60-80 bin km"
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Direksiyon desteği arızası",
+          "build": "2019",
+          "ref": "car-recalls.eu (Captur II 2019)",
+          "sources": [
+            "https://car-recalls.eu/model/Captur/"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        },
+        {
+          "title": "Panoramik cam tavan yapıştırması hatalı → tavan ayrılabilir (nesil belirtilmemiş)",
+          "build": "2019",
+          "ref": "Rapex 07/2020",
+          "sources": [
+            "https://car-recalls.eu/model/Captur/"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        }
+      ],
+      "checks": [
+        "Soğuk motorla 10-15 dk dur-kalk: gazsız sürünme pürüzsüz, 1→2→3 vuruntusuz.",
+        "Sıcak motorda hafif gazla 3→4: uğultu/silkeleme yok (varsa kavrama paketi).",
+        "Geri vites ve D 1 sn içinde, vuruntusuz; rampada kalkış geri kaçmadan.",
+        "Cihaz çıktısı: şanzıman beyni arıza hafızası, adaptasyon değerleri, aşırı ısınma kaydı; 'Şanzımanı kontrol ettirin' geçmişi yok.",
+        "EDC yağ değişim faturası (60 bin km civarı).",
+        "Soğuk çalıştırmada zincir şakırtısı yok.",
+        "Antifriz seviyesi tam, termostat gövdesi çevresi kuru.",
+        "Yağ çubuğu min-max arası: yükselmiş = yağa yakıt karışması; hızlı düşüş = tüketim/sızıntı.",
+        "Motor arıza kodu yok; motor beyni yazılım güncellemeleri servis kaydında.",
+        "Şasi no ile geri çağırma sorgusu (Renault/Dacia GDF) ve yetkili servis kayıt dökümü.",
+        "Ruhsat motor gücü (kW) ile varyant teyidi (bkz. power_kw).",
+        "LPG izi yok: gösterge düğmesi, depo kapağı yanında dolum ağzı, stepne yuvasında tank, ruhsatta LPG.",
+        "Kaput ve tavan boya mikronu (Renault fabrika ~100-145 µm), direk/podye/bagaj havuzu işlemsiz."
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (RN17 yağ + filtreler)",
+          "interval": "yılda bir veya 10-15 bin km",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 16000,
+          "note": "bağımsız 6-10 bin, yetkili 10-16 bin (yağ+filtre 4-6 bin araclo 2026 + işçilik; yetkili ~3.100 TL+KDV/saat)"
+        },
+        {
+          "item": "EDC7 yağı + filtre",
+          "interval": "~60 bin km (Renault resmi aralık vermiyor)",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 18000
+        },
+        {
+          "item": "1.3 TCe zinciri",
+          "interval": "aralık yok; yağ bakımına bağlı",
+          "cost_tl_min": 35000,
+          "cost_tl_max": 100000,
+          "note": "yalnız ses/arıza varsa"
+        }
+      ],
+      "seller_questions": [
+        "Bakımlar yetkili serviste mi? Şasi ile servis dökümünü paylaşır mısınız?",
+        "Filo/kiralık çıkışlı mı, kaçıncı sahibisiniz?",
+        "EDC yağı değişti mi, kaçıncı km'de? 'Şanzımanı kontrol ettirin' uyarısı hiç yandı mı?",
+        "Antifriz ya da yağ eksiltiyor mu? Termostat gövdesi değişti mi? Motor yazılımları yapıldı mı?",
+        "LPG hiç takıldı mı ya da söküldü mü?",
+        "Kaput ve tavan orijinal mi? Tramer tutarı ve parça listesi nedir?",
+        "Geri çağırma/kampanyalar yapıldı mı?"
+      ],
+      "liquidity": "yüksek — B-SUV talebi güçlü; fiyat bandın üst sınırında",
+      "plan_group": "P2",
+      "verdict": "P2 uygun; bant içinde yalnız 2020-2021 Joy/Touch yüksek km araçlar.",
+      "disagreement": null,
+      "sources": [
+        "TSB kasko listesi Kasım 2026 (202611R3) https://www.tsb.org.tr/content/InsuranceExcelFiles/202611R3.xlsx",
+        "docs/research/b_segment_suv.json",
+        "docs/research/models_shortlist.json",
+        "https://renewturkiye.com/otomobil/renault/captur",
+        "https://car-recalls.eu/model/Captur/",
+        "https://www.araclo.com/vehicles/renault-megane/megane4-makyajli/1-3-tce-140/kronik-sorunlar"
+      ],
+      "confidence": "orta"
+    },
+    {
+      "key": "renault/taliant/i/1.0-tce-90-x-tronic/2021-2024",
+      "make": "Renault",
+      "model": "Taliant (B sedan)",
+      "generation": "Taliant 1. nesil (Bursa, CMF-B LS)",
+      "engine": "1.0 TCe 90 (H4Dt) 3 silindir turbo",
+      "power_kw": [
+        67
+      ],
+      "gearbox": "X-Tronic CVT (Sandero 3 ile ortak; Jatco JF015E, orta-yüksek güven)",
+      "gearbox_type": "cvt",
+      "years": "MY2021-2024 (TSB'de 2025-26 satırı yok)",
+      "budget_years": "2022-2024; 2021 çoğu 950 bin TL altında (F2 dışı)",
+      "tsb_names": [
+        "TALIANT {JOY|TOUCH} 1.0 TURBO X-TRONIC 90 (123-2226/2231)",
+        "TALIANT ... 1.0 TURBO ECO 100 = fabrika LPG (F4); 1.0 SCE 65 / 1.0 TURBO 90 = manuel"
+      ],
+      "tsb_kasko_202611": {
+        "2021": [
+          935552,
+          982331
+        ],
+        "2022": [
+          1018677,
+          1039506
+        ],
+        "2023": [
+          1072294,
+          1094216
+        ],
+        "2024": [
+          1128726,
+          1151804
+        ]
+      },
+      "typical_ask_tl": {
+        "2021": [
+          800000,
+          1030000
+        ],
+        "2022": [
+          870000,
+          1090000
+        ],
+        "2023": [
+          910000,
+          1150000
+        ],
+        "2024": [
+          960000,
+          1210000
+        ]
+      },
+      "kasko_ratio_observed": "0,92-1,05 (Renew 2022-2024)",
+      "corporate_examples": [
+        "Renew 2022 Joy 58 bin km 1.090.000; Touch 82 bin km 1.060.000",
+        "Renew 2023 Joy (5) 915.000-1.222.000, medyan 1.090.000",
+        "Renew 2024 Joy otomatik (5) 970.000-1.100.000, medyan 1.055.000"
+      ],
+      "issues": [
+        {
+          "title": "X-Tronic (Jatco JF015E): düşük hızda titreme / kalkış sarsıntısı",
+          "years": "yaşla; yağı değişmemiş araçta",
+          "severity": "orta",
+          "check": "20-40 km/s hafif gaz ve rampa kalkışında titreme/kayma yok; D/R geçişi 1 sn içinde. Devrin önden gitmesi ('lastik bant' hissi) CVT'de normaldir.",
+          "cost_tl_min": 7000,
+          "cost_tl_max": 20000,
+          "confidence": "orta",
+          "sources": [
+            "https://gearboxlist.com/jatco/jf015e/",
+            "https://www.araclo.com/blog/renault-ve-dacia-kronik-sorunlari-2020-sonrasi-modeller"
+          ],
+          "cost_basis": "ilk adım yağ değişimi: NS-3 4,5-7,2 L + işçilik (tahmin)"
+        },
+        {
+          "title": "X-Tronic: kasnak rulmanı uğultusu / valf gövdesi solenoidleri (kirli yağ)",
+          "years": "tipik ömür ~160 bin km",
+          "severity": "yüksek",
+          "check": "60-90 km/s sabit hızda uğultu yok; CVT arıza kodu yok; yağ faturası (40-60 bin km).",
+          "cost_tl_min": 60000,
+          "cost_tl_max": 130000,
+          "confidence": "düşük",
+          "sources": [
+            "https://gearboxlist.com/jatco/jf015e/"
+          ],
+          "cost_basis": "CVT uzmanında revizyon tahmini; yeni ünite (yetkili) 200 bin+"
+        },
+        {
+          "title": "1.0 TCe: zincir uzaması / gergi",
+          "years": "yaşla; yağ bakımına bağlı",
+          "severity": "orta",
+          "check": "Soğuk motorda ilk saniyelerde şakırtı yok.",
+          "cost_tl_min": 18000,
+          "cost_tl_max": 50000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.alvolante.it/da_sapere/tecnica/motori/motori-renault-tce-e-sce-type-h-pregi-problemi-e-quali-auto-li-montano-404521",
+            "https://www.akakce.com/arama/?q=clio%205%201.0%20tce%20eksantrik%20zincir%20seti"
+          ],
+          "cost_basis": "Mais zincir seti 10.585 TL, yan sanayi 3.014-16.598 TL (akakce 11/2026) + 4-6 saat; bağımsız 18-30, yetkili 35-50 bin"
+        },
+        {
+          "title": "1.0 TCe: enjeksiyon uyarısı, ara ara güç kaybı (yazılım / turbo hava hortumu)",
+          "years": "2019-2023",
+          "severity": "orta",
+          "check": "Arıza kodu yok; yazılım ve turbo hava hortumu değişim kaydı.",
+          "cost_tl_min": 2000,
+          "cost_tl_max": 8000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-clio/clio5/1-0-tce/kronik-sorunlar",
+            "https://www.araclo.com/vehicles/renault-taliant/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "1.0 TCe: turbo wastegate bağlantısında metalik tıkırtı",
+          "years": "2019-2022, 20-90 bin km",
+          "severity": "düşük",
+          "check": "Gaz bırakıp devir düşerken hafif tıkırtı çoğu zaman zararsız.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 15000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-clio/clio5/1-0-tce/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "1.0 TCe: rölanti/düşük hız titreşimi (takoz, buji, bobin)",
+          "years": "-",
+          "severity": "düşük",
+          "check": "3 silindirde hafif titreşim normal; artan titreşim/tekleme = takoz veya bobin.",
+          "cost_tl_min": 3000,
+          "cost_tl_max": 12000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/blog/renault-ve-dacia-kronik-sorunlari-2020-sonrasi-modeller"
+          ]
+        },
+        {
+          "title": "Taliant/Sandero: akü boşalması ve çoklu uyarılar (şarj dinamosu)",
+          "years": "3-50 bin km",
+          "severity": "orta",
+          "check": "Soğuk marş hızlı; akü/şarj testi; erken akü veya dinamo değişimi kaydı.",
+          "cost_tl_min": 5000,
+          "cost_tl_max": 25000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-taliant/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Taliant/Sandero: SOS modülü uyarısı, multimedya donması",
+          "years": "2021-2025",
+          "severity": "düşük",
+          "check": "Kontak açılınca SOS uyarısı birkaç saniyede sönmeli; ekran 15 dk sorunsuz.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 20000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-taliant/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Taliant/Sandero: cam motorları, klima fanı düzensizliği",
+          "years": "4-45 bin km",
+          "severity": "düşük",
+          "check": "Tüm camları birkaç kez aç-kapa; klimayı tüm kademelerde 15 dk çalıştır.",
+          "cost_tl_min": 3000,
+          "cost_tl_max": 15000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-taliant/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Taliant/Sandero: ince boya, taş izinde erken pas",
+          "years": "-",
+          "severity": "düşük",
+          "check": "Kaput ön kenarı, ön tampon, kapı altları ve marşpiyelde taş izi/pas başlangıcı.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 10000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-taliant/kronik-sorunlar"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Araclo'da kayıt yok; motor/platform Sandero III ile ortak (2020-21 yakıt kaçağı kampanyası) → şasiyle sorgula",
+          "build": "2021-2024",
+          "ref": "-",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-taliant/kronik-sorunlar",
+            "https://car-recalls.eu/model/Sandero/"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        }
+      ],
+      "checks": [
+        "20-40 km/s hafif gazda titreme/sarsıntı yok; rampada kalkışta kayma yok.",
+        "60-90 km/s sabit hızda uğultu yok (kasnak rulmanı).",
+        "D/R geçişi 1 sn içinde; devrin önden gitmesi normal.",
+        "CVT yağ faturası (40-60 bin km) ve CVT arıza kodu yok.",
+        "Soğuk çalıştırmada zincir şakırtısı yok.",
+        "Rölantide hafif 3 silindir titreşimi normal; artan titreşim/tekleme yok.",
+        "Yavaşlarken hafif metalik tıkırtı (wastegate) çoğunlukla zararsız; enjeksiyon uyarısı yok.",
+        "Akü/şarj testi; tüm camlar; klima fanı tüm kademeler.",
+        "Taş izlerinde pas; filo/kiralık geçmişi (Joy, beyaz, 30 bin km/yıl üstü).",
+        "Şasi no ile geri çağırma sorgusu (Renault/Dacia GDF) ve yetkili servis kayıt dökümü.",
+        "Ruhsat motor gücü (kW) ile varyant teyidi (bkz. power_kw).",
+        "LPG izi yok: gösterge düğmesi, depo kapağı yanında dolum ağzı, stepne yuvasında tank, ruhsatta LPG.",
+        "Kaput ve tavan boya mikronu (Renault fabrika ~100-145 µm), direk/podye/bagaj havuzu işlemsiz."
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (RN17 yağ + filtreler)",
+          "interval": "yılda bir veya 10-15 bin km",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 16000,
+          "note": "bağımsız 6-10 bin, yetkili 10-16 bin (yağ+filtre 4-6 bin araclo 2026 + işçilik; yetkili ~3.100 TL+KDV/saat)"
+        },
+        {
+          "item": "X-Tronic yağı (Nissan NS-3, 4,5-7,2 L)",
+          "interval": "40-60 bin km",
+          "cost_tl_min": 7000,
+          "cost_tl_max": 20000
+        },
+        {
+          "item": "1.0 TCe zinciri",
+          "interval": "aralık yok; yağ bakımına bağlı",
+          "cost_tl_min": 18000,
+          "cost_tl_max": 50000,
+          "note": "yalnız ses/arıza varsa"
+        }
+      ],
+      "seller_questions": [
+        "Bakımlar yetkili serviste mi? Şasi ile servis dökümünü paylaşır mısınız?",
+        "Filo/kiralık çıkışlı mı, kaçıncı sahibisiniz?",
+        "CVT yağı değişti mi? Kalkışta titreme ya da uğultu var mı?",
+        "Akü/şarj ya da SOS uyarısı sorunu oldu mu?",
+        "LPG hiç takıldı mı ya da söküldü mü?",
+        "Kaput ve tavan orijinal mi? Tramer tutarı ve parça listesi nedir?",
+        "Geri çağırma/kampanyalar yapıldı mı?"
+      ],
+      "liquidity": "orta — filo/kiralık ağırlıklı; kasko değerine yakın satılıyor ama alıcı kitlesi bütçe odaklı",
+      "plan_group": "Dikkat",
+      "verdict": "Dikkat uygun; gerekçe mekanik değil (Clio X-Tronic ile aynı): gövde/boya kalitesi, filo geçmişi, ikinci el değeri.",
+      "disagreement": "Plan gerekçesi 'Taliant/Sandero CVT' diyor; aktarma organı P1'deki Clio 5 X-Tronic ile aynı. Gerekçe gövde ve değer kaybı olarak düzeltilmeli.",
+      "sources": [
+        "TSB kasko listesi Kasım 2026 (202611R3) https://www.tsb.org.tr/content/InsuranceExcelFiles/202611R3.xlsx",
+        "docs/research/c_d_segment.json",
+        "docs/research/models_shortlist.json",
+        "https://renewturkiye.com/otomobil/renault/taliant",
+        "https://www.araclo.com/vehicles/renault-taliant/kronik-sorunlar",
+        "https://gearboxlist.com/jatco/jf015e/"
+      ],
+      "confidence": "orta"
+    },
+    {
+      "key": "dacia/sandero/iii/1.0-tce-90-x-tronic/2020-2025",
+      "make": "Dacia",
+      "model": "Sandero 3 / Sandero Stepway 3",
+      "generation": "Sandero III (CMF-B LS)",
+      "engine": "1.0 TCe 90 (H4Dt) 3 silindir turbo",
+      "power_kw": [
+        67
+      ],
+      "gearbox": "X-Tronic / CVT (Jatco JF015E — gearboxlist Sandero 3 için listeliyor)",
+      "gearbox_type": "cvt",
+      "years": "MY2020 (Stepway, erken) - MY2025",
+      "budget_years": "2021-2023 (Sandero Comfort 2021 bant altında kalabilir)",
+      "tsb_names": [
+        "SANDERO [STEPWAY] {COMFORT|PRESTIGE} 1.0 TURBO X-TRONIC|XTRONIC 90 (445-1133/1136/1138/1140)",
+        "SANDERO [STEPWAY] {ESSENTIAL|EXPRESSION|EXTREME} TCE 90 CVT (445-1172/1175/1176/1184/1189)",
+        "SANDERO STEPWAY EXTREME ECO-G 120 AUTO (445-1199, 2025-26) = fabrika LPG → F4"
+      ],
+      "tsb_kasko_202611": {
+        "2020": [
+          1027486,
+          1056374
+        ],
+        "2021": [
+          893286,
+          1118981
+        ],
+        "2022": [
+          1077217,
+          1207682
+        ],
+        "2023": [
+          1149475,
+          1324499
+        ],
+        "2024": [
+          1155258,
+          1361681
+        ]
+      },
+      "typical_ask_tl": {
+        "2021": [
+          760000,
+          1170000
+        ],
+        "2022": [
+          920000,
+          1270000
+        ],
+        "2023": [
+          980000,
+          1390000
+        ],
+        "2024": [
+          980000,
+          1430000
+        ]
+      },
+      "kasko_ratio_observed": "0,95-1,07 (Renew Stepway)",
+      "corporate_examples": [
+        "Renew 2021 Stepway Prestige X-Tronic 34-53 bin km: 1.139.950-1.200.000",
+        "Renew 2023 Stepway Essential CVT (3) 1.139.900-1.212.900",
+        "Renew 2024 Stepway Expression CVT 1.245.000-1.289.900"
+      ],
+      "issues": [
+        {
+          "title": "X-Tronic (Jatco JF015E): düşük hızda titreme / kalkış sarsıntısı",
+          "years": "yaşla; yağı değişmemiş araçta",
+          "severity": "orta",
+          "check": "20-40 km/s hafif gaz ve rampa kalkışında titreme/kayma yok; D/R geçişi 1 sn içinde. Devrin önden gitmesi ('lastik bant' hissi) CVT'de normaldir.",
+          "cost_tl_min": 7000,
+          "cost_tl_max": 20000,
+          "confidence": "orta",
+          "sources": [
+            "https://gearboxlist.com/jatco/jf015e/",
+            "https://www.araclo.com/blog/renault-ve-dacia-kronik-sorunlari-2020-sonrasi-modeller"
+          ],
+          "cost_basis": "ilk adım yağ değişimi: NS-3 4,5-7,2 L + işçilik (tahmin)"
+        },
+        {
+          "title": "X-Tronic: kasnak rulmanı uğultusu / valf gövdesi solenoidleri (kirli yağ)",
+          "years": "tipik ömür ~160 bin km",
+          "severity": "yüksek",
+          "check": "60-90 km/s sabit hızda uğultu yok; CVT arıza kodu yok; yağ faturası (40-60 bin km).",
+          "cost_tl_min": 60000,
+          "cost_tl_max": 130000,
+          "confidence": "düşük",
+          "sources": [
+            "https://gearboxlist.com/jatco/jf015e/"
+          ],
+          "cost_basis": "CVT uzmanında revizyon tahmini; yeni ünite (yetkili) 200 bin+"
+        },
+        {
+          "title": "1.0 TCe: zincir uzaması / gergi",
+          "years": "yaşla; yağ bakımına bağlı",
+          "severity": "orta",
+          "check": "Soğuk motorda ilk saniyelerde şakırtı yok.",
+          "cost_tl_min": 18000,
+          "cost_tl_max": 50000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.alvolante.it/da_sapere/tecnica/motori/motori-renault-tce-e-sce-type-h-pregi-problemi-e-quali-auto-li-montano-404521",
+            "https://www.akakce.com/arama/?q=clio%205%201.0%20tce%20eksantrik%20zincir%20seti"
+          ],
+          "cost_basis": "Mais zincir seti 10.585 TL, yan sanayi 3.014-16.598 TL (akakce 11/2026) + 4-6 saat; bağımsız 18-30, yetkili 35-50 bin"
+        },
+        {
+          "title": "1.0 TCe: enjeksiyon uyarısı, ara ara güç kaybı (yazılım / turbo hava hortumu)",
+          "years": "2019-2023",
+          "severity": "orta",
+          "check": "Arıza kodu yok; yazılım ve turbo hava hortumu değişim kaydı.",
+          "cost_tl_min": 2000,
+          "cost_tl_max": 8000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-clio/clio5/1-0-tce/kronik-sorunlar",
+            "https://www.araclo.com/vehicles/renault-taliant/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "1.0 TCe: turbo wastegate bağlantısında metalik tıkırtı",
+          "years": "2019-2022, 20-90 bin km",
+          "severity": "düşük",
+          "check": "Gaz bırakıp devir düşerken hafif tıkırtı çoğu zaman zararsız.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 15000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-clio/clio5/1-0-tce/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "1.0 TCe: rölanti/düşük hız titreşimi (takoz, buji, bobin)",
+          "years": "-",
+          "severity": "düşük",
+          "check": "3 silindirde hafif titreşim normal; artan titreşim/tekleme = takoz veya bobin.",
+          "cost_tl_min": 3000,
+          "cost_tl_max": 12000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/blog/renault-ve-dacia-kronik-sorunlari-2020-sonrasi-modeller"
+          ]
+        },
+        {
+          "title": "Taliant/Sandero: akü boşalması ve çoklu uyarılar (şarj dinamosu)",
+          "years": "3-50 bin km",
+          "severity": "orta",
+          "check": "Soğuk marş hızlı; akü/şarj testi; erken akü veya dinamo değişimi kaydı.",
+          "cost_tl_min": 5000,
+          "cost_tl_max": 25000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-taliant/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Taliant/Sandero: SOS modülü uyarısı, multimedya donması",
+          "years": "2021-2025",
+          "severity": "düşük",
+          "check": "Kontak açılınca SOS uyarısı birkaç saniyede sönmeli; ekran 15 dk sorunsuz.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 20000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-taliant/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Taliant/Sandero: cam motorları, klima fanı düzensizliği",
+          "years": "4-45 bin km",
+          "severity": "düşük",
+          "check": "Tüm camları birkaç kez aç-kapa; klimayı tüm kademelerde 15 dk çalıştır.",
+          "cost_tl_min": 3000,
+          "cost_tl_max": 15000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-taliant/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "Taliant/Sandero: ince boya, taş izinde erken pas",
+          "years": "-",
+          "severity": "düşük",
+          "check": "Kaput ön kenarı, ön tampon, kapı altları ve marşpiyelde taş izi/pas başlangıcı.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 10000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-taliant/kronik-sorunlar"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Yüksek basınçlı yakıt sistemi kaçağı → yangın riski",
+          "build": "2020-2021",
+          "ref": "car-recalls.eu 10/2021",
+          "sources": [
+            "https://car-recalls.eu/model/Sandero/"
+          ],
+          "check": "Şasi no ile https://gdfsorgudacia.mais.com.tr/ (Dacia Diyalog 444 99 44)"
+        },
+        {
+          "title": "Kaput kilit karşılığı teli hatalı → kaput sürüşte açılabilir",
+          "build": "2020-2021",
+          "ref": "car-recalls.eu 05/2021",
+          "sources": [
+            "https://car-recalls.eu/model/Sandero/"
+          ],
+          "check": "Şasi no ile https://gdfsorgudacia.mais.com.tr/ (Dacia Diyalog 444 99 44)"
+        }
+      ],
+      "checks": [
+        "20-40 km/s hafif gazda titreme/sarsıntı yok; rampada kalkışta kayma yok.",
+        "60-90 km/s sabit hızda uğultu yok (kasnak rulmanı).",
+        "D/R geçişi 1 sn içinde; devrin önden gitmesi normal.",
+        "CVT yağ faturası (40-60 bin km) ve CVT arıza kodu yok.",
+        "Soğuk çalıştırmada zincir şakırtısı yok.",
+        "Rölantide hafif 3 silindir titreşimi normal; artan titreşim/tekleme yok.",
+        "Yavaşlarken hafif metalik tıkırtı (wastegate) çoğunlukla zararsız; enjeksiyon uyarısı yok.",
+        "Akü/şarj testi; tüm camlar; klima fanı tüm kademeler.",
+        "Taş izlerinde pas; filo/kiralık geçmişi (Joy, beyaz, 30 bin km/yıl üstü).",
+        "Şasi no ile geri çağırma sorgusu (Renault/Dacia GDF) ve yetkili servis kayıt dökümü.",
+        "Ruhsat motor gücü (kW) ile varyant teyidi (bkz. power_kw).",
+        "LPG izi yok: gösterge düğmesi, depo kapağı yanında dolum ağzı, stepne yuvasında tank, ruhsatta LPG.",
+        "Kaput ve tavan boya mikronu (Renault fabrika ~100-145 µm), direk/podye/bagaj havuzu işlemsiz.",
+        "'Eco-G' yazan Sandero (2025-26 otomatik dahil) fabrika LPG'lidir → F4.",
+        "Sandero 2 'Easy-R' (2016-2020) robotize tek kavramadır; Renew bile 'Otomatik' diye listeliyor → Asla."
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (RN17 yağ + filtreler)",
+          "interval": "yılda bir veya 10-15 bin km",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 16000,
+          "note": "bağımsız 6-10 bin, yetkili 10-16 bin (yağ+filtre 4-6 bin araclo 2026 + işçilik; yetkili ~3.100 TL+KDV/saat)"
+        },
+        {
+          "item": "X-Tronic yağı (Nissan NS-3, 4,5-7,2 L)",
+          "interval": "40-60 bin km",
+          "cost_tl_min": 7000,
+          "cost_tl_max": 20000
+        },
+        {
+          "item": "1.0 TCe zinciri",
+          "interval": "aralık yok; yağ bakımına bağlı",
+          "cost_tl_min": 18000,
+          "cost_tl_max": 50000,
+          "note": "yalnız ses/arıza varsa"
+        }
+      ],
+      "seller_questions": [
+        "Bakımlar yetkili serviste mi? Şasi ile servis dökümünü paylaşır mısınız?",
+        "Filo/kiralık çıkışlı mı, kaçıncı sahibisiniz?",
+        "CVT yağı değişti mi? Kalkışta titreme ya da uğultu var mı?",
+        "Akü/şarj sorunu oldu mu?",
+        "LPG hiç takıldı mı ya da söküldü mü?",
+        "Kaput ve tavan orijinal mi? Tramer tutarı ve parça listesi nedir?",
+        "Geri çağırma/kampanyalar yapıldı mı?"
+      ],
+      "liquidity": "orta — Stepway daha kolay satılır; bütçe odaklı alıcı",
+      "plan_group": "Dikkat",
+      "verdict": "Dikkat uygun; Taliant ile aynı gerekçe. Eco-G (LPG) ve Easy-R ilanlarını ayrıca yakala.",
+      "disagreement": "Taliant ile aynı: aktarma organı Clio 5 X-Tronic (P1) ile aynı.",
+      "sources": [
+        "TSB kasko listesi Kasım 2026 (202611R3) https://www.tsb.org.tr/content/InsuranceExcelFiles/202611R3.xlsx",
+        "docs/research/b_segment_suv.json",
+        "docs/research/c_d_segment.json",
+        "docs/research/models_shortlist.json",
+        "https://renewturkiye.com/otomobil/dacia/sandero",
+        "https://gearboxlist.com/jatco/jf015e/",
+        "https://car-recalls.eu/model/Sandero/",
+        "https://www.araclo.com/vehicles/renault-taliant/kronik-sorunlar"
+      ],
+      "confidence": "orta"
+    },
+    {
+      "key": "renault-dacia/captur-i-kadjar-duster/kuru-edc6/2013-2022",
+      "make": "Renault / Dacia",
+      "model": "Captur 1, Kadjar, Duster (kuru EDC)",
+      "generation": "Captur I 2013-2019; Kadjar 2015-2018; Duster 2017-2018 ve 2021-2022",
+      "engine": "1.5 dCi 90/110 (K9K); 1.2 TCe 120/130 (H5Ft); Duster 1.3 TCe 150",
+      "power_kw": [
+        66,
+        81,
+        88,
+        96,
+        110
+      ],
+      "gearbox": "EDC 6 ileri kuru (DC4); Duster 1.3 TCe 150 EDC kuru/ıslak belirsiz (orta)",
+      "gearbox_type": "dct_dry",
+      "years": "Captur 1 dCi EDC 2013-2019, 1.2 TCe EDC 2013-2018; Kadjar dCi/1.2 TCe EDC 2015-2018; Duster dCi EDC 2017-2018, 1.3 TCe EDC 2021-2024",
+      "budget_years": "Captur 1 dCi 2016-2019; Duster 2018 ve 2021; Kadjar 2016-2017 sınırda",
+      "tsb_names": [
+        "CAPTUR {TOUCH|ICON|OUTDOOR} 1.5 DCI (EDC) 90 / 1.2 TURBO (EDC) 120 (123-2047/2050/2072/2073/2080/2082)",
+        "KADJAR ... 1.5 DCI 110 EDC / 1.2 TCE EDC 130 (123-2089/2091/2123/2124/2131/2133/2145/2147)",
+        "DACIA DUSTER ... 1.5 DCI (110) EDC (445-1067/1068/1075/1080); DUSTER ... 1.3 TURBO 150 EDC 4x2 (445-1156/1160/1162)",
+        "Kadjar 1.3 TCe 140/160 EDC (2018-2022) ıslak EDC7'dir ama bant dışı (TSB 1,30-1,66 M)"
+      ],
+      "tsb_kasko_202611": {
+        "Captur1-dCi-2018": [
+          1157114,
+          1209612
+        ],
+        "Captur1-dCi-2019": [
+          1205328,
+          1260013
+        ],
+        "Captur1-1.2TCe-2018": [
+          1098820,
+          1143210
+        ],
+        "Kadjar-dCi-2017": [
+          1193284,
+          1379794
+        ],
+        "Duster-dCi-2018": [
+          1054676,
+          1112943
+        ],
+        "Duster-1.3TCe-2021": [
+          1185471,
+          1429371
+        ]
+      },
+      "typical_ask_tl": {
+        "Captur1-dCi-2017": [
+          930000,
+          1150000
+        ],
+        "Captur1-dCi-2019": [
+          1020000,
+          1260000
+        ],
+        "Duster-dCi-2018": [
+          900000,
+          1110000
+        ],
+        "Kadjar-dCi-2017": [
+          1010000,
+          1380000
+        ]
+      },
+      "issues": [
+        {
+          "title": "DC4 kuru kavrama aşınması / kalkış titremesi",
+          "years": "2011-2019 kutular; şehir içinde 100-200 bin km",
+          "severity": "yüksek",
+          "check": "Cihazla kavrama aşınma ve temas noktası (kiss point) değerleri + adaptasyon, yazılı çıktı iste; soğuk ve sıcak dur-kalk, rampa kalkışı; trafikten sonra yanık koku. Normal: titreşimsiz kalkış, koku yok, değerler tolerans içinde.",
+          "cost_tl_min": 90000,
+          "cost_tl_max": 190000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.akakce.com/arama/?q=megane%201.5%20dci%20edc%20debriyaj%20seti",
+            "https://www.kayhangarage.com/blog/renault-edc-sanziman-arizalari/",
+            "https://www.renaultfanclub.com/threads/edc-sanziman-kavrama-omru.107922/page-2",
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar"
+          ],
+          "cost_basis": "LuK EDC kavrama seti 88.000 TL (akakce 11/2026) + ~1 gün işçilik (Kayhan); 2022 bayi teklifi ~44 bin TL x 3-4 (kur/TÜFE) = 130-175 bin. Bağımsız 90-130 bin, yetkili 130-190 bin"
+        },
+        {
+          "title": "DC4: çift kütleli volan (kavramayla birlikte)",
+          "years": "yüksek km",
+          "severity": "orta",
+          "check": "Rölantide/kapatırken vuruntu; kavrama değişiminde volanı ölçtür.",
+          "cost_tl_min": 40000,
+          "cost_tl_max": 80000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.akakce.com/arama/?q=megane%201.5%20dci%20edc%20debriyaj%20seti"
+          ],
+          "cost_basis": "volan 40.751-48.893 TL (akakce 11/2026) + aynı söküm"
+        },
+        {
+          "title": "DC4: şanzıman beyni (TCU) / kavrama aktüatörü arızası",
+          "years": "2011-2018",
+          "severity": "yüksek",
+          "check": "Arıza hafızası; 'Şanzımanı kontrol ettirin', aniden boşa düşme geçmişi; beyin/aktüatör değişim kaydı.",
+          "cost_tl_min": 15000,
+          "cost_tl_max": 120000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar",
+            "https://www.kayhangarage.com/blog/renault-edc-sanziman-arizalari/"
+          ],
+          "cost_basis": "TR fiyatı bulunamadı; elektronik onarım 15-40 bin, yeni ünite 60-120 bin tahmini"
+        },
+        {
+          "title": "K9K dCi: triger / V kayışı ihmali → motor hasarı",
+          "years": "100-120 bin km veya 5-6 yıl",
+          "severity": "yüksek",
+          "check": "Triger + devirdaim + V kayışı faturası; yoksa alır almaz değiştir (yakın masraf).",
+          "cost_tl_min": 12000,
+          "cost_tl_max": 35000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.akakce.com/arama/?q=megane%204%201.5%20dci%20triger%20seti%20devirdaim",
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar",
+            "https://www.araclo.com/blog/renault-megane-1.5-dci-incelemesi-yakit-tuketimi-kronik-sorunlar-ve-sahip-olma-maliyeti"
+          ],
+          "cost_basis": "set 5.500-7.950 TL, komple bakım seti 17.039 TL (akakce 11/2026) + 2,5-3,5 saat; bağımsız 12-20, yetkili 22-35 bin"
+        },
+        {
+          "title": "K9K: DPF / EGR tıkanması (kısa şehir içi kullanım)",
+          "years": "60 bin km üstü",
+          "severity": "orta",
+          "check": "Cihazla DPF kurum yükü ve son rejenerasyon; EGR kodları; rölanti dalgası yok.",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 110000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar",
+            "https://www.akakce.com/arama/?q=megane%201.5%20dci%20partik%C3%BCl%20filtresi%20dpf"
+          ],
+          "cost_basis": "DPF temizlik 6-12 bin; yan sanayi DPF 25-45 bin; orijinal 60-110 bin; EGR 10-35 bin (tahmin; basınç sensörü 1.296-5.350 TL akakce)"
+        },
+        {
+          "title": "K9K: enjektör / yakıt pompası talaşı",
+          "years": "60 bin km üstü",
+          "severity": "yüksek",
+          "check": "Enjektör geri dönüş testi ve düzeltme değerleri; zor çalışma/siyah duman yok.",
+          "cost_tl_min": 20000,
+          "cost_tl_max": 100000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar"
+          ],
+          "cost_basis": "4 enjektör yenileme 20-36 bin, yeni 60-100 bin tahmini"
+        },
+        {
+          "title": "K9K: turbo (yağ bakımı ihmali)",
+          "years": "100 bin km üstü",
+          "severity": "orta",
+          "check": "Yükte ıslık ve mavi duman yok.",
+          "cost_tl_min": 40000,
+          "cost_tl_max": 90000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar"
+          ]
+        },
+        {
+          "title": "1.2 TCe (H5Ft): aşırı yağ tüketimi (segman) → supap/motor hasarı",
+          "years": "motor üretimi 10/2012 - 07/2016",
+          "severity": "yüksek",
+          "check": "Motor üretim tarihi; yağ tüketim testi/servis kaydı; egzozda mavi duman; kompresyon; segman/motor değişim faturası.",
+          "cost_tl_min": 80000,
+          "cost_tl_max": 250000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.alvolante.it/da_sapere/tecnica/motori/motori-renault-tce-e-sce-type-h-pregi-problemi-e-quali-auto-li-montano-404521",
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-2-tce-130/kronik-sorunlar",
+            "docs/research/models_shortlist.json"
+          ],
+          "cost_basis": "maliyet tahmini (TR fiyatı yok): bağımsız 80-150 bin, yetkili 150-250 bin"
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Captur 2013-2019: akü artı kutbu alternatör soğutucusuna değebilir → yangın riski",
+          "build": "2013-2019",
+          "ref": "Rapex 03/2020",
+          "sources": [
+            "https://car-recalls.eu/model/Captur/"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        }
+      ],
+      "checks": [
+        "Cihazla kavrama aşınma ve temas noktası değerleri (yazılı çıktı) + arıza hafızası; değerler Renault toleransında.",
+        "Soğuk ve sıcak dur-kalk, rampa kalkışı: titreme/kayma yok; trafikten sonra yanık koku yok.",
+        "Kavrama/volan değişim faturası varsa kaçıncı km'de yapıldığı.",
+        "Soğuk marş temiz, vuruntu ve duman yok.",
+        "DPF kurum yükü ve son rejenerasyon (cihaz); EGR kodu yok; rölanti sabit.",
+        "Enjektör düzeltme değerleri/geri dönüş testi tolerans içinde.",
+        "Yükte turbo ıslığı ve mavi duman yok; triger+devirdaim faturası.",
+        "Şasi no ile geri çağırma sorgusu (Renault/Dacia GDF) ve yetkili servis kayıt dökümü.",
+        "Ruhsat motor gücü (kW) ile varyant teyidi (bkz. power_kw).",
+        "LPG izi yok: gösterge düğmesi, depo kapağı yanında dolum ağzı, stepne yuvasında tank, ruhsatta LPG.",
+        "Kaput ve tavan boya mikronu (Renault fabrika ~100-145 µm), direk/podye/bagaj havuzu işlemsiz."
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (yağ + filtreler; dizelde yakıt filtresi 30-40 bin km)",
+          "interval": "yılda bir veya 10-15 bin km",
+          "cost_tl_min": 8000,
+          "cost_tl_max": 20000,
+          "note": "yakıt filtresi +2.000-3.500 TL (araclo 2026)"
+        },
+        {
+          "item": "DC4 kuru kavrama seti",
+          "interval": "kullanıma bağlı, şehir içinde 100-200 bin km",
+          "cost_tl_min": 90000,
+          "cost_tl_max": 190000,
+          "note": "çift kütleli volan gerekirse +40-80 bin"
+        },
+        {
+          "item": "Triger + devirdaim + V kayışı (K9K)",
+          "interval": "100-120 bin km veya 5-6 yıl; faturasızsa hemen",
+          "cost_tl_min": 12000,
+          "cost_tl_max": 35000
+        }
+      ],
+      "seller_questions": [
+        "Bakımlar yetkili serviste mi? Şasi ile servis dökümünü paylaşır mısınız?",
+        "Filo/kiralık çıkışlı mı, kaçıncı sahibisiniz?",
+        "Kavrama (ve volan) değişti mi, kaçıncı km'de, fatura var mı? Ekspertizde kavrama aşınma çıktısı alabilir miyiz?",
+        "Triger seti kaçta değişti (fatura)? DPF ya da EGR arızası oldu mu?",
+        "LPG hiç takıldı mı ya da söküldü mü?",
+        "Kaput ve tavan orijinal mi? Tramer tutarı ve parça listesi nedir?",
+        "Geri çağırma/kampanyalar yapıldı mı?"
+      ],
+      "liquidity": "yüksek (Captur, Duster), orta (Kadjar)",
+      "plan_group": "Dikkat",
+      "verdict": "Dikkat uygun (dCi'li olanlar); 1.2 TCe EDC'li Captur 1/Kadjar Asla gibi değerlendirilmeli.",
+      "disagreement": "1.2 TCe + kuru EDC birleşimi, plandaki 'Asla' Clio 4 1.2 TCe EDC ile aynı mantık (H5Ft yağ yakma + DC4) → Asla önerisi.",
+      "sources": [
+        "TSB kasko listesi Kasım 2026 (202611R3) https://www.tsb.org.tr/content/InsuranceExcelFiles/202611R3.xlsx",
+        "docs/research/b_segment_suv.json",
+        "docs/research/verify_b_segment_suv.json",
+        "docs/research/models_shortlist.json",
+        "https://www.kayhangarage.com/blog/renault-edc-sanziman-arizalari/",
+        "https://www.alvolante.it/da_sapere/tecnica/motori/motori-renault-tce-e-sce-type-h-pregi-problemi-e-quali-auto-li-montano-404521",
+        "https://car-recalls.eu/model/Captur/"
+      ],
+      "confidence": "orta"
+    },
+    {
+      "key": "renault/clio/iv/kuru-edc6/2013-2019",
+      "make": "Renault",
+      "model": "Clio 4 HB / Sport Tourer",
+      "generation": "Clio IV (Bursa)",
+      "engine": "1.2 TCe 120 (H5Ft) ve 1.5 dCi 90 (K9K)",
+      "power_kw": [
+        88,
+        66
+      ],
+      "gearbox": "EDC 6 ileri kuru (DC4)",
+      "gearbox_type": "dct_dry",
+      "years": "MY2013-2019",
+      "budget_years": "2018-2019 bant alt sınırında",
+      "tsb_names": [
+        "CLIO HB {JOY|TOUCH|ICON} 1.2 TURBO (EDC) 120, CLIO ... 1.5 DCI EDC 90, CLIO SPORT TOURER ..., CLIO GT LINE ..., '... FAZ1', CLIO TOUCHROME 1.2 EDC 120"
+      ],
+      "tsb_kasko_202611": {
+        "1.2TCe-2019": [
+          917995,
+          1114062
+        ],
+        "dCi-2019": [
+          997617,
+          1053717
+        ],
+        "1.2TCe-2016": [
+          795352,
+          1002816
+        ]
+      },
+      "typical_ask_tl": {
+        "2016-2019": [
+          710000,
+          1110000
+        ]
+      },
+      "issues": [
+        {
+          "title": "DC4 kuru kavrama aşınması / kalkış titremesi",
+          "years": "2011-2019 kutular; şehir içinde 100-200 bin km",
+          "severity": "yüksek",
+          "check": "Cihazla kavrama aşınma ve temas noktası (kiss point) değerleri + adaptasyon, yazılı çıktı iste; soğuk ve sıcak dur-kalk, rampa kalkışı; trafikten sonra yanık koku. Normal: titreşimsiz kalkış, koku yok, değerler tolerans içinde.",
+          "cost_tl_min": 90000,
+          "cost_tl_max": 190000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.akakce.com/arama/?q=megane%201.5%20dci%20edc%20debriyaj%20seti",
+            "https://www.kayhangarage.com/blog/renault-edc-sanziman-arizalari/",
+            "https://www.renaultfanclub.com/threads/edc-sanziman-kavrama-omru.107922/page-2",
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar"
+          ],
+          "cost_basis": "LuK EDC kavrama seti 88.000 TL (akakce 11/2026) + ~1 gün işçilik (Kayhan); 2022 bayi teklifi ~44 bin TL x 3-4 (kur/TÜFE) = 130-175 bin. Bağımsız 90-130 bin, yetkili 130-190 bin"
+        },
+        {
+          "title": "DC4: çift kütleli volan (kavramayla birlikte)",
+          "years": "yüksek km",
+          "severity": "orta",
+          "check": "Rölantide/kapatırken vuruntu; kavrama değişiminde volanı ölçtür.",
+          "cost_tl_min": 40000,
+          "cost_tl_max": 80000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.akakce.com/arama/?q=megane%201.5%20dci%20edc%20debriyaj%20seti"
+          ],
+          "cost_basis": "volan 40.751-48.893 TL (akakce 11/2026) + aynı söküm"
+        },
+        {
+          "title": "DC4: şanzıman beyni (TCU) / kavrama aktüatörü arızası",
+          "years": "2011-2018",
+          "severity": "yüksek",
+          "check": "Arıza hafızası; 'Şanzımanı kontrol ettirin', aniden boşa düşme geçmişi; beyin/aktüatör değişim kaydı.",
+          "cost_tl_min": 15000,
+          "cost_tl_max": 120000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar",
+            "https://www.kayhangarage.com/blog/renault-edc-sanziman-arizalari/"
+          ],
+          "cost_basis": "TR fiyatı bulunamadı; elektronik onarım 15-40 bin, yeni ünite 60-120 bin tahmini"
+        },
+        {
+          "title": "1.2 TCe (H5Ft): aşırı yağ tüketimi (segman) → supap/motor hasarı",
+          "years": "motor üretimi 10/2012 - 07/2016",
+          "severity": "yüksek",
+          "check": "Motor üretim tarihi; yağ tüketim testi/servis kaydı; egzozda mavi duman; kompresyon; segman/motor değişim faturası.",
+          "cost_tl_min": 80000,
+          "cost_tl_max": 250000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.alvolante.it/da_sapere/tecnica/motori/motori-renault-tce-e-sce-type-h-pregi-problemi-e-quali-auto-li-montano-404521",
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-2-tce-130/kronik-sorunlar",
+            "docs/research/models_shortlist.json"
+          ],
+          "cost_basis": "maliyet tahmini (TR fiyatı yok): bağımsız 80-150 bin, yetkili 150-250 bin"
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Clio 2012-2019 kaydı (car-recalls.eu) — şasiyle sorgula",
+          "build": "2012-2019",
+          "ref": "car-recalls.eu",
+          "sources": [
+            "https://car-recalls.eu/?s=renault+clio"
+          ],
+          "check": "Şasi no ile https://gdfsorgurenault.mais.com.tr/ (Renault Diyalog 444 66 22) ve yetkili servis kampanya kaydı"
+        }
+      ],
+      "checks": [
+        "Clio 4 tanıma: 0.9 TCe / 1.2 / 1.2 TCe EDC 120 / 1.5 dCi motorları; 1.0 TCe, 1.3 TCe, Blue dCi 115 ve X-Tronic Clio 5'tir."
+      ],
+      "maintenance": [],
+      "seller_questions": [],
+      "liquidity": "çok yüksek (ama yaşlı ve kuru EDC)",
+      "plan_group": "Asla",
+      "verdict": "Asla uygun (kuru DC4; 1.2 TCe'de ayrıca H5Ft yağ yakma).",
+      "disagreement": null,
+      "sources": [
+        "TSB kasko listesi Kasım 2026 (202611R3) https://www.tsb.org.tr/content/InsuranceExcelFiles/202611R3.xlsx",
+        "docs/research/b_segment_suv.json",
+        "docs/research/priority_models.json",
+        "docs/research/models_shortlist.json",
+        "https://www.kayhangarage.com/blog/renault-edc-sanziman-arizalari/",
+        "https://www.alvolante.it/da_sapere/tecnica/motori/motori-renault-tce-e-sce-type-h-pregi-problemi-e-quali-auto-li-montano-404521"
+      ],
+      "confidence": "yüksek"
+    },
+    {
+      "key": "renault/fluence/i/1.5-dci-110-edc6/2012-2016",
+      "make": "Renault",
+      "model": "Fluence",
+      "generation": "Fluence (Bursa)",
+      "engine": "1.5 dCi 110 (K9K); ayrıca 1.6 16V 115 CVT",
+      "power_kw": [
+        81,
+        84
+      ],
+      "gearbox": "EDC 6 ileri kuru (DC4); 1.6'da eski CVT",
+      "gearbox_type": "dct_dry",
+      "years": "MY2012-2016",
+      "budget_years": "yok (TSB 2016: 0,79-0,88 M; bant altı)",
+      "tsb_names": [
+        "FLUENCE {JOY|TOUCH|TOUCH PLUS|ICON} 1.5 DCI (110) EDC; FLUENCE ... 1.6 16V 115 CVT"
+      ],
+      "tsb_kasko_202611": {
+        "EDC-2016": [
+          792876,
+          884577
+        ],
+        "EDC-2015": [
+          729445,
+          813811
+        ],
+        "CVT-2016": [
+          771964,
+          771964
+        ]
+      },
+      "typical_ask_tl": {
+        "2015-2016": [
+          620000,
+          880000
+        ]
+      },
+      "issues": [
+        {
+          "title": "DC4 kuru kavrama aşınması / kalkış titremesi",
+          "years": "2011-2019 kutular; şehir içinde 100-200 bin km",
+          "severity": "yüksek",
+          "check": "Cihazla kavrama aşınma ve temas noktası (kiss point) değerleri + adaptasyon, yazılı çıktı iste; soğuk ve sıcak dur-kalk, rampa kalkışı; trafikten sonra yanık koku. Normal: titreşimsiz kalkış, koku yok, değerler tolerans içinde.",
+          "cost_tl_min": 90000,
+          "cost_tl_max": 190000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.akakce.com/arama/?q=megane%201.5%20dci%20edc%20debriyaj%20seti",
+            "https://www.kayhangarage.com/blog/renault-edc-sanziman-arizalari/",
+            "https://www.renaultfanclub.com/threads/edc-sanziman-kavrama-omru.107922/page-2",
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar"
+          ],
+          "cost_basis": "LuK EDC kavrama seti 88.000 TL (akakce 11/2026) + ~1 gün işçilik (Kayhan); 2022 bayi teklifi ~44 bin TL x 3-4 (kur/TÜFE) = 130-175 bin. Bağımsız 90-130 bin, yetkili 130-190 bin"
+        },
+        {
+          "title": "DC4: çift kütleli volan (kavramayla birlikte)",
+          "years": "yüksek km",
+          "severity": "orta",
+          "check": "Rölantide/kapatırken vuruntu; kavrama değişiminde volanı ölçtür.",
+          "cost_tl_min": 40000,
+          "cost_tl_max": 80000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.akakce.com/arama/?q=megane%201.5%20dci%20edc%20debriyaj%20seti"
+          ],
+          "cost_basis": "volan 40.751-48.893 TL (akakce 11/2026) + aynı söküm"
+        },
+        {
+          "title": "DC4: şanzıman beyni (TCU) / kavrama aktüatörü arızası",
+          "years": "2011-2018",
+          "severity": "yüksek",
+          "check": "Arıza hafızası; 'Şanzımanı kontrol ettirin', aniden boşa düşme geçmişi; beyin/aktüatör değişim kaydı.",
+          "cost_tl_min": 15000,
+          "cost_tl_max": 120000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar",
+            "https://www.kayhangarage.com/blog/renault-edc-sanziman-arizalari/"
+          ],
+          "cost_basis": "TR fiyatı bulunamadı; elektronik onarım 15-40 bin, yeni ünite 60-120 bin tahmini"
+        }
+      ],
+      "recalls": [],
+      "checks": [
+        "Fluence 1.6 CVT 'listede olmayan otomatik' sayılır (Dikkat) ama yaşı ve fiyatı nedeniyle bant altında kalır."
+      ],
+      "maintenance": [],
+      "seller_questions": [],
+      "liquidity": "yüksek (yaşlı)",
+      "plan_group": "Asla",
+      "verdict": "Asla uygun (EDC); 1.6 CVT Dikkat ama bant altı.",
+      "disagreement": null,
+      "sources": [
+        "TSB kasko listesi Kasım 2026 (202611R3) https://www.tsb.org.tr/content/InsuranceExcelFiles/202611R3.xlsx",
+        "docs/research/c_d_segment.json",
+        "docs/research/models_shortlist.json"
+      ],
+      "confidence": "yüksek"
+    },
+    {
+      "key": "renault/megane/iii/edc6-cvt/2012-2016",
+      "make": "Renault",
+      "model": "Megane 3 HB / Sport Tourer / Coupe",
+      "generation": "Megane III (2016 MY satırları Bursa HB)",
+      "engine": "1.5 dCi 110 (K9K) EDC; 1.6 16V 115 CVT",
+      "power_kw": [
+        81,
+        84
+      ],
+      "gearbox": "EDC 6 ileri kuru (DC4) / eski CVT",
+      "gearbox_type": "dct_dry",
+      "years": "MY2012-2016 (TSB 'MEGANE HB GT-LINE/TOUCH PLUS ... EDC' ve '1.6 16V 115 CVT', marka RENAULT (OYAK))",
+      "budget_years": "2016 MY sınırda (TSB 0,92-1,06 M)",
+      "tsb_names": [
+        "MEGANE HB GT-LINE 1.5 DCI 110 EDC E5 (122-1089), MEGANE HB TOUCH PLUS 1.5 DCI 110 EDC (122-1146)",
+        "MEGANE HB {JOY|TOUCH|ICON|PLAY|GT LINE|TOUCH PLUS} 1.6 16V 115 CVT (122-1106/1110/1114/1134/1138/1144)"
+      ],
+      "tsb_kasko_202611": {
+        "EDC-2016": [
+          973861,
+          1058544
+        ],
+        "CVT-2016": [
+          923156,
+          971741
+        ]
+      },
+      "typical_ask_tl": {
+        "2016": [
+          780000,
+          1060000
+        ]
+      },
+      "issues": [
+        {
+          "title": "DC4 kuru kavrama aşınması / kalkış titremesi",
+          "years": "2011-2019 kutular; şehir içinde 100-200 bin km",
+          "severity": "yüksek",
+          "check": "Cihazla kavrama aşınma ve temas noktası (kiss point) değerleri + adaptasyon, yazılı çıktı iste; soğuk ve sıcak dur-kalk, rampa kalkışı; trafikten sonra yanık koku. Normal: titreşimsiz kalkış, koku yok, değerler tolerans içinde.",
+          "cost_tl_min": 90000,
+          "cost_tl_max": 190000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.akakce.com/arama/?q=megane%201.5%20dci%20edc%20debriyaj%20seti",
+            "https://www.kayhangarage.com/blog/renault-edc-sanziman-arizalari/",
+            "https://www.renaultfanclub.com/threads/edc-sanziman-kavrama-omru.107922/page-2",
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar"
+          ],
+          "cost_basis": "LuK EDC kavrama seti 88.000 TL (akakce 11/2026) + ~1 gün işçilik (Kayhan); 2022 bayi teklifi ~44 bin TL x 3-4 (kur/TÜFE) = 130-175 bin. Bağımsız 90-130 bin, yetkili 130-190 bin"
+        },
+        {
+          "title": "DC4: çift kütleli volan (kavramayla birlikte)",
+          "years": "yüksek km",
+          "severity": "orta",
+          "check": "Rölantide/kapatırken vuruntu; kavrama değişiminde volanı ölçtür.",
+          "cost_tl_min": 40000,
+          "cost_tl_max": 80000,
+          "confidence": "orta",
+          "sources": [
+            "https://www.akakce.com/arama/?q=megane%201.5%20dci%20edc%20debriyaj%20seti"
+          ],
+          "cost_basis": "volan 40.751-48.893 TL (akakce 11/2026) + aynı söküm"
+        },
+        {
+          "title": "DC4: şanzıman beyni (TCU) / kavrama aktüatörü arızası",
+          "years": "2011-2018",
+          "severity": "yüksek",
+          "check": "Arıza hafızası; 'Şanzımanı kontrol ettirin', aniden boşa düşme geçmişi; beyin/aktüatör değişim kaydı.",
+          "cost_tl_min": 15000,
+          "cost_tl_max": 120000,
+          "confidence": "düşük",
+          "sources": [
+            "https://www.araclo.com/vehicles/renault-megane/megane4/1-5-dci-1-5-blue-dci/kronik-sorunlar",
+            "https://www.kayhangarage.com/blog/renault-edc-sanziman-arizalari/"
+          ],
+          "cost_basis": "TR fiyatı bulunamadı; elektronik onarım 15-40 bin, yeni ünite 60-120 bin tahmini"
+        }
+      ],
+      "recalls": [],
+      "checks": [
+        "2016 Megane: Megane 3 ile Megane 4 karışır. Megane 4 trimleri Joy/Touch/Icon (HB'de TSB markası RENAULT); Megane 3'te Touch Plus/GT-Line ve CVT."
+      ],
+      "maintenance": [],
+      "seller_questions": [
+        "Ruhsattaki tip/model yılı nedir, araç Megane 3 mü 4 mü?"
+      ],
+      "liquidity": "orta",
+      "plan_group": "plan belirtmiyor → Asla önerisi",
+      "verdict": "Clio 4/Fluence ile aynı kuru DC4 dönemi → Asla; 1.6 CVT 'listede olmayan otomatik' (Dikkat).",
+      "disagreement": "Planda Megane 3 hiç yok; kuru EDC'li Megane 3 de Clio 4/Fluence gibi Asla listesine eklenmeli.",
+      "sources": [
+        "TSB kasko listesi Kasım 2026 (202611R3) https://www.tsb.org.tr/content/InsuranceExcelFiles/202611R3.xlsx",
+        "docs/research/verify_priority_models.json",
+        "docs/research/models_shortlist.json"
+      ],
+      "confidence": "yüksek"
+    },
+    {
+      "key": "renault-dacia/easy-r-quickshift/robotize/2012-2020",
+      "make": "Renault / Dacia",
+      "model": "Symbol, Sandero/Stepway 2, Logan 2 (Easy-R); Clio 3/Twingo (Quickshift)",
+      "generation": "çeşitli",
+      "engine": "0.9 TCe 90, 1.5 dCi 90, 1.2 16V 75",
+      "power_kw": [
+        66,
+        55
+      ],
+      "gearbox": "Robotize tek kavrama (AMT)",
+      "gearbox_type": "amt",
+      "years": "Symbol 1.5 dCi 90 Easy-R 2016-2018; Sandero Stepway 0.9 TCe / 1.5 dCi Easy-R 2016-2020; Clio 3 Quickshift 2012",
+      "budget_years": "yok (çoğu bant altı)",
+      "tsb_names": [
+        "SYMBOL TOUCH 1.5 DCI 90 EASY-R (123-2128)",
+        "SANDERO STEPWAY [STYLE] TURBO 90 [E6] EASY-R [E6D TEMP] (445-1058/1082/1123); SANDERO STEPWAY [STYLE] 1.5 DCI 90 EASY-R (445-1059/1084)",
+        "CLIO III HB EXTREME 1.2 16V QUICKSHIFT (122-471); yazım hataları: ESASY-R, EASY R"
+      ],
+      "tsb_kasko_202611": {
+        "Symbol-2018": [
+          805699,
+          805699
+        ],
+        "Stepway-2020": [
+          833631,
+          833631
+        ]
+      },
+      "typical_ask_tl": {
+        "Renew 2020 Stepway 0.9 TCe Easy-R": [
+          919750,
+          935000
+        ]
+      },
+      "issues": [],
+      "recalls": [],
+      "checks": [
+        "İlan 'Otomatik' dese de Easy-R/Quickshift = manuel sayılır (F3). Dacia ve Symbol'de MY2021 öncesi otomatik = Easy-R."
+      ],
+      "maintenance": [],
+      "seller_questions": [],
+      "liquidity": "-",
+      "plan_group": "Asla",
+      "verdict": "Asla uygun (robotize tek kavrama).",
+      "disagreement": null,
+      "sources": [
+        "TSB kasko listesi Kasım 2026 (202611R3) https://www.tsb.org.tr/content/InsuranceExcelFiles/202611R3.xlsx",
+        "docs/research/c_d_segment.json",
+        "docs/research/models_shortlist.json",
+        "https://renewturkiye.com/otomobil/dacia/sandero"
+      ],
+      "confidence": "yüksek"
+    }
+  ]
+}

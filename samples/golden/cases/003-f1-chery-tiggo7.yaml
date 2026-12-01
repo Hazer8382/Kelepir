@@ -1,0 +1,38 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "003"
+title: "Chery Tiggo 7 Pro 1.6 TGDI DCT, bant içinde"
+why: "Hariç genç marka (Chery) fiyat ve vites uygun olsa da F1'de elenir."
+input:
+  channel: user_text
+  url: "https://www.arabam.com/ilan/galeriden-satilik-chery-tiggo-7-pro-1-6-tgdi-luxury/sifir-ayarinda/31000003"
+  listing_title: "2023 CHERY TIGGO 7 PRO 1.6 TGDI LUXURY DCT 38.000 KM"
+  make: Chery
+  model: "Tiggo 7 Pro"
+  version: "1.6 TGDI Luxury"
+  model_year: 2023
+  km: 38000
+  price_tl: 1240000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: SUV
+  color: Siyah
+  seller_type: gallery
+  city: Konya
+  district: Selçuklu
+  description: |
+    Galerimizden 2023 Tiggo 7 Pro Luxury, 7 ileri çift kavrama DCT 🔥
+    Garantisi devam ediyor, hatasız boyasız. Kredi ve takas imkanı vardır.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+expect:
+  stops_at: F1
+  reject_reasons:
+    - {step: F1, code_any: ["x_marka", "x_chery*"], text_any: ["marka", "chery"]}
+  category: null
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  normalized: {tier: X}
+  notes: "Plan ❌ markalar: MG, Chery, BYD, Geely, Togg. DCT (gerçek otomatik) olması F1'i değiştirmez."

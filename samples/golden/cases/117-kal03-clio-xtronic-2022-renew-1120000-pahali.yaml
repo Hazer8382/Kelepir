@@ -1,0 +1,39 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: '117'
+title: 'Kalibrasyon #3: Renew Clio 5 1.0 TCe X-Tronic Touch 2022, 60 bin km, temiz, raporlu, 1.120.000 TL → ❌ çok pahalı'
+why: 'Kullanıcı: ''çok daha düşük olmalı'' (azami 900.000). Clio X-Tronic piyasa isteklerinin ~%20 altında değerleniyor
+  (kalibrasyon ilkesi 2).'
+input:
+  channel: corporate
+  url: https://renewturkiye.com/arac/renault-clio-1-0-tce-touch-x-tronic-2022-rn117
+  listing_title: RENAULT CLIO 1.0 TCE 90 X-TRONIC TOUCH 2022
+  make: Renault
+  model: Clio
+  version: 1.0 TCe 90 X-Tronic Touch
+  model_year: 2022
+  km: 60000
+  price_tl: 1120000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: Hatchback
+  color: Beyaz
+  seller_type: corporate_fixed
+  city: Konya
+  damage: {default: orijinal, tramer_text: Yok, heavy_damage_text: Hayır}
+  ekspertiz: {firm: Renew (sentetik), report_no: SNT-2611-117, date: '2026-11-20', default_status: orijinal, structural_ok: true,
+    tramer_none: true}
+market: {p50_tl: 1212000, p25_tl: 1151000, p75_tl: 1273000, n: 12, confidence: medium, k_tl: 1162518, app_prior_tl: 1212000,
+  source: 'docs/kullanici-kalibrasyon.md #3 ve azami fiyat (Clio 1.0 X-Tronic 2022 60 bin km: 900.000); TSB 202611R3
+    CLIO TOUCH 1.0 TCE X-TRONIC 90 2022 = 1.162.518', calc: 'uygulama önseli 1.212.000 (piyasa = tipik istek fiyatı)', calibration: 'U23 (30.11.2026): 1.0 motorlu araç F1''de elenir (kalibrasyon #3 ve X-Tronic azami fiyatı geçersiz); piyasa yeniden tipik istek fiyatı (U17)'}
+expect:
+  stops_at: F1
+  category: null
+  hidden: true
+  reject_reasons:
+  - step: F1
+    code_any: ['x_engine_10_litre', 'x_clio_xtronic_10']
+    text_any: ['1.0']
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  notes: 'U23 (30.11.2026, kullanıcı): 1.0 litre motorlu araç alınmaz → F1''de elenir (gizli, Elenenler; AI ve kart yok). Vaka silinmedi; U23 öncesi beklenti: ALINMAZ satır 10. Eski not: r = 1.120.000/945.000 − 1 = +%18,5 > +%10 → ❌ (P1/favori için 📞 düşük öncelik sınırı +%10). Kullanıcı ''ARA değil'' dedi.'

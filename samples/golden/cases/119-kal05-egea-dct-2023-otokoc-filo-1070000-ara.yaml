@@ -1,0 +1,61 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: '119'
+title: 'Kalibrasyon #5: Otokoç Egea 1.6 MJ DCT Easy 2023, 95 bin km, filo çıkışı, bir çamurluk boyalı, tramer 20 bin,
+  raporlu, 1.070.000 TL → 📞 Ara + teklif'
+why: 'Kullanıcı: ''Ara + teklif''. Egea 1.6 MJ DCT piyasa isteklerinin ~%8–10 altında değerleniyor (ilke 2).'
+input:
+  channel: corporate
+  url: https://www.otokocikinciel.com/ilan/fiat-egea-1-6-multijet-easy-dct-2023-ot119
+  listing_title: FIAT EGEA 1.6 MULTIJET 130 DCT EASY 2023
+  make: Fiat
+  model: Egea
+  version: 1.6 Multijet 130 DCT Easy
+  model_year: 2023
+  km: 95000
+  price_tl: 1070000
+  fuel: Dizel
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Beyaz
+  seller_type: corporate_fixed
+  city: Konya
+  description: Otokoç filo çıkışlı (kiralık) araç. Sol ön çamurluk boyalı. Tramer 20.000 TL. Ekspertiz raporu mevcut.
+  damage:
+    default: orijinal
+    parts:
+    - {part: front_left_fender, status: boyali}
+    tramer_text: 20.000 TL
+    heavy_damage_text: Hayır
+  ekspertiz:
+    firm: Otokoç (sentetik)
+    report_no: SNT-2611-119
+    date: '2026-11-21'
+    default_status: orijinal
+    structural_ok: true
+    parts:
+    - {part: front_left_fender, status: boyali}
+    tramer_records:
+    - {amount_tl: 20000, year: 2025, note: sol ön çamurluk}
+    bolt_on_only: true
+market: {p50_tl: 1124000, p25_tl: 1068000, p75_tl: 1180000, n: 12, confidence: medium, k_tl: 1209602, app_prior_tl: 1124000,
+  source: 'docs/kullanici-kalibrasyon.md #5 ve azami fiyat (Egea DCT Urban 2023 80 bin km: 1.050.000); TSB 202611R3 EGEA
+    SEDAN EASY 1.6 M.JET 130 DCT 2023 = 1.209.602', calc: 'uygulama önseli 1.124.000 = piyasa (tipik istek fiyatı)', calibration: 'docs/kullanici-kalibrasyon.md #5 ve azami fiyat: kullanıcı Egea 1.6 MJ DCT''yi piyasanın ~%9 altında değerliyor; çarpan 0,91 kodda (models.yaml extensions.appeal, rules.decision r = fiyat / (piyasa × 0,91) − 1), piyasa = tipik istek fiyatı (uygulama önseli 1.124.000); kullanıcı değeri 1.023.000'}
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ARA
+  ai_pending: true
+  rule_row: 8
+  hidden: false
+  price_band: ara
+  favourite: false
+  offer_tl: [1030000, 1040000]
+  auto_card: none
+  must_not_trigger:
+  - {severity: R}
+  - {category: ALINIR}
+  normalized: {price_status: nakit, tier: P1, seller_type: corporate_fixed}
+  notes: 'r = 1.070.000/1.023.000 − 1 = +%4,6 → 📞 ''ara, teklif ver'' (satır 8). Filo geçmişi not (U1). Teklif 1.070.000 − 32.100 = 1.037.900 → 1.035.000. Otomatik kart yok: r > −%3 ve favori değil. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ARA (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'
+  reject_reasons: []
+  must_include_reasons: []
+  call_questions_expected: false

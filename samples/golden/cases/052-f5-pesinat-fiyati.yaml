@@ -1,0 +1,57 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "052"
+title: "Egea 1.6 Multijet DCT Urban 2022, '390.000 TL' ama ilandaki fiyat peşinat"
+why: "Peşinat fiyatı nakit değildir: F2'de 'bant altı' diye elenmemeli; kullanıcı gönderdiği için 📞 'nakit fiyatı sor' (satır 2)."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-fiat-egea-1.6-multijet-urban-dct-pesinatla-1300000052/detay"
+  listing_title: "GALERİDEN EGEA 1.6 MULTİJET URBAN DCT 2022 SENETLE"
+  make: Fiat
+  model: Egea
+  version: "1.6 Multijet Urban DCT"
+  model_year: 2022
+  km: 90000
+  price_text: "390.000 TL"
+  fuel: Dizel
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Beyaz
+  seller_type: gallery
+  seller_text: Galeriden
+  city: Konya
+  district: Karatay
+  description: |
+    İlandaki fiyat peşinattır, kalanı 36 ay senetle ödenir. Kefilsiz, kolay ödeme 📄
+    Egea Urban 1.6 Multijet 130 hp DCT, boyasız, tramer yok. Nakit fiyat için arayınız.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1150000
+  p25_tl: 1090000
+  p75_tl: 1210000
+  dealer_p50_tl: 1150000
+  n: 13
+  confidence: medium
+  k_tl: 1245278
+  source: "priority_models.json: Egea 130 DCT 2022 Urban 111–157 bin km 1,025–1,085 M, 69 bin km 1,235 M (bayi); TSB 202611R3 EGEA SEDAN URBAN 1.6 M.JET 130 DCT 2022 = 1.245.278"
+  calc: "galeri: satıcı farkı 0; nakit fiyat bilinmediği için r hesaplanmaz"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ARA
+  ai_pending: true
+  rule_row: 2
+  delivery: silent
+  must_include_reasons: []
+  must_not_trigger:
+    - {stops_at: F2}
+    - {category: ALINIR}
+    - {severity: R}
+  reject_reasons: []
+  call_questions_expected: true
+  must_ask:
+    - {text_any: ["nakit", "peşin", "pesin"]}
+  normalized: {price_status: pesinat, price_cash: null}
+  notes: 'Spec 5.1: peşinat fiyatı nakit değildir, F2''ye girmez (390.000 bant altı diye elenmez). Spec 6.6 satır 2: yem/yer tutucu fiyat → kullanıcı gönderdiyse 📞 ''nakit fiyatı sor'', sessiz. ''Nakit fiyat için arayınız'' tutar içermediği için açık nakit fiyat değildir. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ARA (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

@@ -1,0 +1,69 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "056"
+title: "Corolla 1.8 Hybrid Dream 2021: ilanda kaput orijinal, raporda 'sökülüp takılmış'"
+why: "Kaput sökülüp takılmış = F2 (spec 6.1) → 📞 ARA + kaput sorusu. İlan 'orijinal' dese de rapordaki daha ağır bulgu geçerli (en yüksek şiddet)."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.8-hybrid-dream-2021-1300000056/detay"
+  listing_title: "COROLLA 1.8 HYBRID DREAM 2021 70 BİN KM"
+  make: Toyota
+  model: Corolla
+  version: "1.8 Hybrid Dream"
+  model_year: 2021
+  km: 70000
+  price_tl: 1120000
+  fuel: Hibrit
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Beyaz
+  seller_type: private
+  city: Konya
+  district: Meram
+  description: |
+    Hatasız boyasız Corolla Hybrid Dream, Toyota Plaza bakımlı. Ekspertiz raporunda kaput sökülüp takılmış
+    yazıyor (ön cam değişiminde söküldü, boya yok). Tramer yok, ağır hasar kaydı yoktur.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+  ekspertiz:
+    firm: "Örnek Ekspertiz Merkezi (sentetik)"
+    report_no: "SNT-2611-056"
+    date: "2026-11-27"
+    default_status: orijinal
+    structural_ok: true
+    parts:
+      - {part: hood, status: sokulup_takilmis}
+    microns: {hood: 96, roof: 91, trunk_lid: 97, front_left_fender: 94, front_right_fender: 98, front_left_door: 93, front_right_door: 95, rear_left_door: 99, rear_right_door: 96, rear_left_fender: 102, rear_right_fender: 97}
+    tramer_none: true
+    obd: []
+    comment: "Kaput menteşe cıvatalarında söküm izi; boya ölçümü fabrika seviyesinde."
+market:
+  p50_tl: 1374000
+  p25_tl: 1305000
+  p75_tl: 1442000
+  p50_clean_tl: 1380000
+  dealer_p50_tl: 1380000
+  n: 12
+  confidence: medium
+  k_tl: 1573924
+  source: "priority_models.json: otonomi 2021 Dream 128 bin km 1,299 M (bayi); kasko_ratio_prior hybrid_18 önseli 70 bin km'de 1,41 M; TSB 202611R3 COROLLA 1.8 HYBRID DREAM E-CVT 2021 = 1.573.924"
+  calc: "bayi 1.380.000 (70 bin km) × 0,95 (sahibinden) = 1.311.000; kaput sök-tak −%0,45 → 1.305.000 · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ARA
+  ai_pending: true
+  rule_row: 7
+  delivery: silent
+  must_include_reasons:
+    - {severity: F2, part: hood}
+  must_not_trigger:
+    - {severity: R}
+    - {category: ALINIR}
+    - {category: ALINMAZ}
+  reject_reasons: []
+  call_questions_expected: true
+  must_ask:
+    - {code_any: ["soru_hood*", "soru_kw_kaput*"], text_any: ["kaput"]}
+  notes: 'Spec 6.1 kaput satırı: sökülüp takılmış → F2 (soru). İlan şeması ''orijinal'', rapor ''sökülüp takılmış'' → en yüksek şiddet geçerli (spec 6.1/§7). Kaput 96 µm fabrika (boya yok). r = 1.120.000/1.305.000 − 1 = −%14,2 ≤ −%8 (pay 6,2 puan), P = 1 → satır 7 📞 ARA; Konya + sahibinden + r ≤ −%10 → sesli. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ARA (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

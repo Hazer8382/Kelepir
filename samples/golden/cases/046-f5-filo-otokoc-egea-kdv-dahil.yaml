@@ -1,0 +1,62 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "046"
+title: "Otokoç Egea 1.6 Multijet DCT Easy 2022, filo çıkışlı, '985.000 TL (KDV Dahil)'"
+why: "Filo/kiralık geçmişi ret değil (F1 not); 'KDV Dahil' fiyat nakittir (×1,20 uygulanmaz); kurumsal kanal."
+input:
+  channel: corporate
+  url: "https://www.otokocikinciel.com/ikinci-el/fiat/egea/egea-1-6-multijet-easy-dct-2022-ok0000046"
+  listing_title: "FIAT EGEA 1.6 MULTIJET EASY DCT 2022"
+  make: Fiat
+  model: Egea
+  version: "1.6 Multijet Easy DCT"
+  model_year: 2022
+  km: 128000
+  price_text: "985.000 TL (KDV Dahil)"
+  fuel: Dizel
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Beyaz
+  seller_type: corporate_fixed
+  seller_text: "Otokoç İkinci El"
+  city: Konya
+  description: |
+    Filo çıkışlı (kiralama) araç, bakımları yetkili serviste düzenli yapılmıştır.
+    Boya/Değişim Özeti: ön tampon boyalı, diğer parçalar orijinal. Hasar kaydı: 9.200 TL.
+  damage:
+    default: orijinal
+    parts:
+      - {part: front_bumper, status: boyali}
+    tramer_text: "9.200 TL"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1053000
+  p25_tl: 1000000
+  p75_tl: 1106000
+  dealer_p50_tl: 1010000
+  n: 18
+  confidence: high
+  k_tl: 1130428
+  app_prior_tl: 1053000
+  calibration: "docs/kullanici-kalibrasyon.md #5 ve azami fiyat: kullanıcı Egea 1.6 MJ DCT'yi piyasanın ~%9 altında değerliyor; çarpan 0,91 kodda (models.yaml extensions.appeal, rules.decision r = fiyat / (piyasa × 0,91) − 1), piyasa = tipik istek fiyatı (uygulama önseli 1.053.000; vaka piyasası kurumsal gözlem 1.010.000)"
+  source: "priority_models.json: Otokoç 2022 Easy 97–139k km 0,98–1,0 M; TSB 202611R3 EGEA SEDAN EASY 1.6 M.JET 130 DCT 2022 = 1.130.428"
+  calc: "kurumsal sabit fiyat: satıcı farkı 0 → 1.010.000; tampon boyası değeri etkilemez"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ARA
+  ai_pending: true
+  rule_row: 8
+  delivery: silent
+  hidden: false
+  price_band: ara
+  auto_card: none
+  must_include_reasons:
+    - {severity: F1, text_any: ["filo", "kiralık", "kiralama"], soft: true}
+  must_not_trigger:
+    - {severity: R}
+    - {stops_at: F4}
+    - {stops_at: F1}
+  reject_reasons: []
+  call_questions_expected: false
+  normalized: {price_status: nakit, price_cash: 985000, seller_type: corporate_fixed}
+  notes: 'rules.f4.fleet_rental_severity = F1 → filo geçmişi yalnız not + fiyat etkisi. ''KDV Dahil'' → nakit 985.000. r = 985.000/1.010.000 − 1 = −%2,5 → satır 10 ❌ ALINMAZ (kurumsal sabit fiyat zaten piyasada). Görev metni ''kiralık/filo → F1'' diyordu; spec ve rules.yaml şeması filoyu ret değil not sayar (spec esas). Tramer 9.200 TL yılsız: en eski yıl (2022 ×3,9) %3,2, en yeni %0,8 → bant aşar → soru (spec 6.3); fiyat eşiği geçmediği için sonuç değişmez. 2026-11-30 (U17 + kalibrasyon #5): piyasa = kullanıcının Egea DCT değeri 958.000 → r = +%2,8 → 📞 ''ara, teklif ver'' (satır 8; eskiden ❌). Kurumsal satıcı da olsa teklif satırı verilir; r > −%3 → otomatik kart yok. Uygulamanın önseli 1.053.000 = piyasa; kullanıcı çarpanı 0,91 kodda (models.yaml extensions.appeal) → değer 958.000; r = 985.000/958.000 − 1 = +%2,8 → 📞 (satır 8). U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ARA (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

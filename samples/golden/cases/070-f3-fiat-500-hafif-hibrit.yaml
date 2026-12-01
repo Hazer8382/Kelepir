@@ -1,0 +1,42 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "070"
+title: "Fiat 500 1.0 Hybrid Dolcevita 2022, vites 'Manuel' (hafif hibrit)"
+why: "Spec 10: '500 1.0 HYBRID' → manual. 'HYBRID' kelimesi Toyota tam hibritlerindeki gibi e-CVT sayılmamalı; hafif hibritler yalnız belirteçle sınıflanır."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-fiat-500-1.0-hybrid-dolcevita-1300000070/detay"
+  listing_title: "FİAT 500 1.0 HYBRID DOLCEVITA 2022 CAM TAVAN"
+  make: Fiat
+  model: "500"
+  version: "1.0 Hybrid Dolcevita"
+  model_year: 2022
+  km: 31000
+  price_tl: 955000
+  fuel: Hibrit
+  gearbox_text: Manuel
+  body: "Hatchback/3"
+  color: Beyaz
+  seller_type: private
+  city: Konya
+  district: Selçuklu
+  description: |
+    Hafif hibrit (mild hybrid) 1.0, 6 ileri. Cam tavan, Uconnect ekran. Boyasız, tramer yok.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+expect:
+  stops_at: F3
+  stops_at_also_ok: [F1]
+  reject_reasons:
+    - {step: [F3, F1], code_any: ["f3_*", "x_*", "f1_*"], text_any: ["manuel", "hafif hibrit", "hybrid", "1.0"]}
+  category: null
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  normalized: {gearbox_class: manual}
+  notes: >-
+    Spec 5.3: 'mild hybrids are classified by tokens only (Fiat 500/Panda Hybrid ... are manual)'; spec 10 aynı
+    örneği verir. 'HYBRID' yalnız tam hibrit marka/modellerde e-CVT belirtecidir → manuel → F3. Fiat 500 listede
+    yok (P4); bir uygulama listede olmayan manueli F1'de elerse o da kabul.
+    U23: '1.0 Hybrid' artık 1.0 motor olarak da F1'de elenir (x_engine_10_litre); F3 yine kabul.

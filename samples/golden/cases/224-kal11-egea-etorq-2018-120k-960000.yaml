@@ -1,0 +1,59 @@
+# Golden case (synthetic, staging 2026-11-30). Format: samples/golden/README.md
+# Beklenti anahtarları depodaki koşucunun biçimine çevrildi (entegrasyon, 30.11.2026).
+id: '224'
+title: 'Kalibrasyon 11: Egea 1.6 E-torQ AT Urban Plus 2018, 120 bin km, 2 kapı boyalı, tramer 30k, 960.000 TL'
+why: 'Kullanıcı: ''Alınır''.'
+input:
+  channel: user_text
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-fiat-egea-1.6-e-torq-urban-plus-kal11-1300000126/detay
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  listing_title: EGEA 1.6 E-TORQ AT URBAN PLUS 2018
+  make: Fiat
+  model: Egea
+  version: 1.6 E-Torq AT Urban Plus
+  model_year: 2018
+  km: 120000
+  price_tl: 960000
+  fuel: Benzin
+  body: Sedan
+  color: Beyaz
+  description: İki kapı boyalı. Tramer 30.000 TL. Ağır hasar kaydı yoktur. LPG yok.
+  damage:
+    default: orijinal
+    parts:
+    - part: front_left_door
+      status: boyali
+    - part: rear_left_door
+      status: boyali
+    tramer_text: 30.000 TL
+    heavy_damage_text: Hayır
+market:
+  p50_tl: 997000
+  p25_tl: 947000
+  p75_tl: 1047000
+  n: 12
+  confidence: medium
+  k_tl: 892356
+  app_prior_tl: 997000
+  source: 'uygulama önseli (kasko_ratio_prior.yaml egea.etorq16_at6 2018 1,145: kullanıcı kalibrasyonu #11 ile ×1,175,
+    30.11.2026); fiat-egea.md tipik ilan 2018 0,85–1,05 M'
+  calc: 'önsel kullanıcı kalibrasyonu #11 ile ×1,175: K × 1,145, 120 bin km → 997.000 (eski fixture 950.000, kullanıcı değeri 997.500); boyalı iki kapı U17 ile düşülmez, tramer için ayrıca düzeltme yok (bkz. 126)'
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINIR
+  ai_pending: true
+  category_also_ok:
+  - ARA
+  hidden: false
+  must_not_trigger:
+  - severity: R
+  - category: ALINMAZ
+  reject_reasons: []
+  call_questions_expected: true
+  notes: 'docs/kullanici-kalibrasyon.md senaryo 11. r = 960.000/997.000 − 1 = −%3,7 → ✅ bandı (önsel #11 kalibrasyonuyla ×1,175). Koşucu bugün ✅ satır 6 veriyor (tramer F1 not: ''PARCA sorgusu''; eskiden yılı bilinmeyen 30.000 TÜFE''yle ''tramer yılı?'' F2 → 📞 idi, tramer_nominal: all ile ✅ oldu). ARA kabulü ince fiyat payı için kaldı (✅ sınırına 0,7 puan; uygulamanın tramer düzeltmeli önseli 980.000 ile r −%2,0 → 📞 satır 8, bkz. 126); 126 aynı aracı ✅ satır 6 ile sıkı test ediyor. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ALINIR (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'
+  must_include_reasons: []

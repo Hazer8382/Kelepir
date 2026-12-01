@@ -1,0 +1,96 @@
+﻿{
+    "verdicts":  [
+                     {
+                         "claim":  "1. On 2026-11-29 a plain HTTP GET to https://www.arabam.com/ikinci-el/otomobil/toyota-corolla returned HTTP 403 with \u0027cf-mitigated: challenge\u0027 (Cloudflare managed challenge, CF-RAY ...-IST). From the same Istanbul IP the homepage and /sitemap/sitemap.xml were also challenged, so unattended non-browser polling of arabam does not work.",
+                         "verdict":  "confirmed",
+                         "evidence":  "I reproduced it on 2026-11-29 with my own plain Invoke-WebRequest GETs from this machine. /ikinci-el/otomobil/toyota-corolla returned 403 with \u0027Cf-Mitigated: challenge\u0027, \u0027Server: cloudflare\u0027 and \u0027CF-RAY: a6224f574f0bd60f-IST\u0027. The homepage, /sitemap/sitemap.xml and /robots.txt each returned 403 with the same challenge header and an IST ray. A second client (WebFetch, on different and probably non-Turkish infrastructure) also got 403 on the category page and on a listing detail page (/ilan/.../44532220). That same client did get the homepage, robots.txt, the sitemap index (86 child sitemaps, 24 of them advert_N.xml), the help pages and the membership agreement. So whether a page is challenged depends on the path and on the client\u0027s IP. Listing and detail pages were blocked from both networks, so the practical conclusion holds. Confidence: high for the observations, medium-high for the generalisation.",
+                         "sources":  [
+                                         "https://www.arabam.com/ikinci-el/otomobil/toyota-corolla",
+                                         "https://www.arabam.com/",
+                                         "https://www.arabam.com/sitemap/sitemap.xml",
+                                         "https://www.arabam.com/robots.txt",
+                                         "https://www.arabam.com/ilan/galeriden-satilik-mercedes-benz-e-180-elite/2013-model-mercedes-e180-elite-navigasyon-koltuk-isitma/44532220"
+                                     ]
+                     },
+                     {
+                         "claim":  "2. arabam.com\u0027s Bireysel Üyelik Sözleşmesi clause 6.2 forbids accessing listings in bulk or systematically, copying them, or transferring them to other databases; robots.txt disallows ?sort=, ?take=, ?minPrice=, ?maxPrice=, ?minYear=, ?gear, ?fuel=, ?days= and /ikinci-el/arama*.",
+                         "verdict":  "confirmed",
+                         "evidence":  "Clause 6.2 sits under \u0027VI. Fikri Mülkiyet Ve Gizlilik\u0027. It prohibits \u0027veri tabanı üzerinden belirli bir sayıda veya bütününe yönelik olarak ilanlara ulaşılmaya çalışılması, ilanların kısmen veya tamamen kopyalanması, bunların başka mecralarda doğrudan veya dolaylı olarak yayınlanması, derlenmesi, işlenmesi, başka veri tabanlarına aktarılması, ... arabam.com üzerindeki ilanlara link verilmesi\u0027. \u0027Bulk\u0027 fairly paraphrases \u0027belirli bir sayıda veya bütününe yönelik\u0027; the words \u0027sistematik\u0027, \u0027bot\u0027 and \u0027robot\u0027 do not appear. The agreement shows no version date, and the footer has no separate Kullanım Koşulları page. Exact robots.txt patterns under \u0027User-agent: *\u0027: \u0027*?sort=*\u0027, \u0027/*?take=*\u0027, \u0027*?minPrice=*\u0027, \u0027*?maxPrice=*\u0027, \u0027*?minYear=*\u0027, \u0027*?gear*\u0027, \u0027*?fuel=*\u0027, \u0027*?days=*\u0027, \u0027/ikinci-el/arama*\u0027. Many more are disallowed, e.g. \u0027*?maxYear=*\u0027, \u0027*?city=*\u0027, \u0027*?minkm=*\u0027, \u0027*?damagestatus=*\u0027, \u0027*?searchText=*\u0027, \u0027/sifir-km/arama*\u0027, \u0027/ilan/favori*\u0027, \u0027/panelim*\u0027. There are no Allow lines, and no rule covers /ikinci-el/otomobil/... category pages or /ilan/ detail pages. \u0027Disallow: /\u0027 applies to MJ12bot, trendictionbot, bingbot, PetalBot, GPTBot and meta-externalagent. Confidence: high.",
+                         "sources":  [
+                                         "https://www.arabam.com/bireysel-uyelik-sozlesmesi",
+                                         "https://www.arabam.com/robots.txt"
+                                     ]
+                     },
+                     {
+                         "claim":  "3. arabam.com\u0027s saved search (\u0027Aramayı kaydet\u0027 + \u0027Bildirim almak istiyorum\u0027) sends e-mail or mobile notifications when a new matching listing is published, at user-chosen intervals (https://www.arabam.com/yardim/ilan-ara).",
+                         "verdict":  "confirmed",
+                         "evidence":  "The help page says that with \u0027Aramayı kaydet\u0027 and \u0027Bildirim almak istiyorum\u0027 ticked, the user gets \u0027kriterlerinize uygun yeni bir araç yayınlandığında belirttiğiniz periyotlar dahilinde e-mail veya mobil bildirimler\u0027. The page calls the feature \u0027favori arama\u0027, managed in Kokpit under \u0027Favori aramalarım\u0027. It does not list the interval options. Price-drop alerts are a separate feature for favourite listings. Confidence: high for the help text; real delivery latency is unknown.",
+                         "sources":  [
+                                         "https://www.arabam.com/yardim/ilan-ara"
+                                     ]
+                     },
+                     {
+                         "claim":  "4. Since 3 Feb 2025 plates are mandatory in Turkish vehicle listings; both arabam.com (yardim/eids-bireysel) and sahibinden.com (help article 18249924986140) state the plate appears when a galeri publishes and is hidden when the owner or a close relative publishes.",
+                         "verdict":  "partially_correct",
+                         "evidence":  "arabam\u0027s /yardim/eids-bireysel page says plate entry is required \u00273 Şubat 2025 itibarıyla\u0027. When a dealer publishes under the owner\u0027s authorisation, \u0027plaka numarası ilanda yer alır\u0027. When the owner or a first- or second-degree relative (or the spouse) lists the car, \u0027araç plakası ilanda gösterilmez\u0027. /yardim/eids-kurumsal says: \u00273 Şubat 2025 tarihinden itibaren araç ilanı verirken plaka bilgisinin paylaşılması zorunlu hale geldi\u0027. The same page adds that since 2 June 2025 dealers may list only vehicles they own or that the owner authorised through e-Devlet EİDS. The sahibinden article could not be read: both WebFetch and a plain GET got 403 with \u0027cf-mitigated: challenge\u0027 (CF-RAY ...-IST). I could not check the regulation text itself. Confidence: high for arabam; the sahibinden part is unverified.",
+                         "correction":  "Confirmed for arabam.com only. Since 3 Feb 2025 a plate is mandatory when listing a vehicle. It is shown when a galeri lists the car under the owner\u0027s EİDS authorisation, and hidden when the owner, a first- or second-degree relative, or the spouse lists it. Since 2 June 2025, EİDS authorisation is also required for every vehicle a dealer lists that it does not own. The sahibinden.com help article 18249924986140 blocks automated access (Cloudflare 403), so the claim that sahibinden says the same is unverified.",
+                         "sources":  [
+                                         "https://www.arabam.com/yardim/eids-bireysel",
+                                         "https://www.arabam.com/yardim/eids-kurumsal",
+                                         "https://yardim.sahibinden.com/hc/tr/articles/18249924986140"
+                                     ]
+                     },
+                     {
+                         "claim":  "5. arabam.com detail pages mark each body part in a \u0027Boya, Değişen ve Tramer\u0027 section as Orijinal, Boyalı, Lokal Boyalı, Değişmiş or Belirtilmemiş, and show a \u0027Tramer tutarı\u0027 line (e.g. \u002741.000 TL\u0027, \u0027Tramer tutarı yok\u0027, \u0027Belirtilmemiş\u0027); the data is entered by the seller.",
+                         "verdict":  "unverifiable",
+                         "evidence":  "Category and detail pages returned 403 to both WebFetch and a plain GET, so I could not see the section heading, the five status labels or the \u0027Tramer tutarı\u0027 line. None of the help pages I read uses those labels: ilan-ver, ilan-ver-kurumsal, arac-alirken-dikkat, arabam-kac-para, trink-sat, garaj. Only the seller-entry part is supported. /yardim/ilan-ver step 6 reads \u0027Boya, değişen, tramer bilgisi ve ek donanımlarını seçin\u0027, and arabam says \u0027Girmiş olduğunuz ilana dair bilgiler teknik ekibimiz tarafından kontrol edilecek\u0027 (it checks what the seller enters). robots.txt has a \u0027*?damagestatus=*\u0027 filter parameter. I found nothing that contradicts the claim.",
+                         "sources":  [
+                                         "https://www.arabam.com/yardim/ilan-ver",
+                                         "https://www.arabam.com/yardim/ilan-ver-kurumsal",
+                                         "https://www.arabam.com/robots.txt"
+                                     ]
+                     },
+                     {
+                         "claim":  "6. https://renewturkiye.com/otomobil/renault (456 Renault of ~881 listings) embeds per-car JSON in window.__remixContext with plaka, sasi (last 3 masked), hasaradedi, hasartutari, ekspertizdosya (PDF URL), per-panel eksper* codes and satisfiyati; robots.txt disallows only /login, /favorites, /profile and /car/compare.",
+                         "verdict":  "confirmed",
+                         "evidence":  "The GET returned 200 (about 1.06 MB) and contains window.__remixContext. Page text says \u0027456 araç\u0027; https://renewturkiye.com/otomobil says \u0027881 araç\u0027. Each car object has: \u0027plaka\u0027 (full plate, pattern 99AAA999); \u0027sasi\u0027 (17 characters, last three \u0027***\u0027); \u0027hasaradedi\u0027; \u0027hasartutari\u0027 (e.g. \"81330\" or null); \u0027ekspertizdosya\u0027 (a PDF on cdn.zugo.live/File/AracHavuzDosya/..., or empty); 19 per-panel eksper* keys from eksperOncamurluksol to eksperSagstop; \u0027satisfiyati\u0027 (e.g. 1059000). They also carry motorno, rehin, haciz, personelgsm, yetkinumarasi, inspectionFindings and lokasyon* fields. Only one page of cars is embedded per response: 42 on /otomobil/renault, 21 on /otomobil. robots.txt: \u0027User-agent: *\u0027 and Googlebot disallow only /login, /favorites, /profile and /car/compare. It also has \u0027User-agent: PetalBot / Disallow: /\u0027 and names https://renewturkiye.com/sitemap.xml as its sitemap. Confidence: high.",
+                         "sources":  [
+                                         "https://renewturkiye.com/otomobil/renault",
+                                         "https://renewturkiye.com/otomobil",
+                                         "https://renewturkiye.com/robots.txt"
+                                     ]
+                     },
+                     {
+                         "claim":  "7. https://www.otokocikinciel.com/sitemap/adverts.xml listed all 1,165 active Otokoç 2. El adverts on 2026-11-29; detail pages show \u0027Plaka No\u0027 and a part-by-part \u0027Boya/Değişim Özeti\u0027, so detecting new listings costs one request per poll.",
+                         "verdict":  "confirmed",
+                         "evidence":  "adverts.xml returned 200 (153,867 bytes, application/xml) with exactly 1,165 \u003cloc\u003e entries (/ilan/\u003cslug\u003e-\u003cid\u003e) and no \u003clastmod\u003e. The site\u0027s own page https://www.otokocikinciel.com/ikinci-el shows \u00271165 araç\u0027, which matches. The detail page /ilan/vasita-sedan-fiat-egea-fiat-egea-16-mjet-130hp-easy-dct-74066 shows \u0027Plaka No\u0027 followed by a plate, and a \u0027Boya/Değişim Özeti\u0027 block with Orijinal/Boyalı legends. The homepage says \u0027İlanlarda yer alan plaka bilgisi sayesinde 5664 araç sorgulama sistemi...\u0027; 5664 is the SMS vehicle-query service, not a stock count. Confidence: high. How quickly the sitemap updates is unknown (medium), but it matched the live count.",
+                         "sources":  [
+                                         "https://www.otokocikinciel.com/sitemap/adverts.xml",
+                                         "https://www.otokocikinciel.com/ikinci-el",
+                                         "https://www.otokocikinciel.com/ilan/vasita-sedan-fiat-egea-fiat-egea-16-mjet-130hp-easy-dct-74066",
+                                         "https://www.otokocikinciel.com/robots.txt"
+                                     ]
+                     },
+                     {
+                         "claim":  "8. Spoticar TR listed 2,041 cars, of which 1,130 at or under 1.3M TL and 283 of those automatic; Xchange by Toyota (toyota.com.tr/ikinci-el) renders stock client-side via usc-webcomponents.toyota-europe.com/v1/api; arabasepeti.com redirects to a GoDaddy for-sale parked page.",
+                         "verdict":  "confirmed",
+                         "evidence":  "Spoticar, via WebFetch: the homepage showed \u00272031 adet araç\u0027, not 2,041; live stock moves (facets: Manuel 879, Otomatik 1095, Yarı otomatik 57). /ikinci-el-araclar?page=1\u0026sort=relevance\u0026filters%5B0%5D%5Bmax_price%5D=1300000 showed \u00271130 adet araç\u0027 with Otomatik 283, Manuel 828 and Yarı otomatik 19, an exact match. That page also showed an \u0027Arama tamamlanamadı\u0027 notice and one car at 1,320,000 TL. Toyota: the toyota.com.tr/ikinci-el HTML contains \u0027\"apiEndpoint\":\"https://usc-webcomponents.toyota-europe.com/v1/api\"\u0027 and car-filter-toyota JS from usc-webcomponents, and says \u0027Xchange by Toyota\u0027 34 times. Its initial HTML has no used-car prices; the TL figures there are new-car \u0027Başlangıç fiyatı\u0027 in the menu. arabasepeti.com returns 200 with a JS redirect (window.location.href=\"/lander\"). /lander answers 307 with Location https://forsale.godaddy.com/forsale/arabasepeti.com?utm_source=TDFS_BINNS2\u0026utm_medium=parkedpages... Confidence: high. The 2,041 total is a timing difference, not an error.",
+                         "sources":  [
+                                         "https://www.spoticar.com.tr/",
+                                         "https://www.spoticar.com.tr/ikinci-el-araclar?page=1\u0026sort=relevance\u0026filters%5B0%5D%5Bmax_price%5D=1300000",
+                                         "https://www.toyota.com.tr/ikinci-el",
+                                         "https://arabasepeti.com/lander"
+                                     ]
+                     }
+                 ],
+    "additional_warnings":  [
+                                "Method limit: the WebSearch budget for this turn was used up, so I could not search for newer 2025-2026 news that might contradict these claims. Everything was checked by fetching the primary sites directly. The sahibinden help article and the arabam detail-page labels (claim 5) remain unverified.",
+                                "arabam ToS clause 6.2 goes further than claim 2 says. It also forbids publishing, compiling or processing listings elsewhere, opening them to third parties, and even linking to arabam listings (\u0027ilanlara link verilmesi\u0027). Storing arabam data in the app or deep-linking to listings conflicts with it. arabam\u0027s own saved-search notifications are the compliant route.",
+                                "arabam\u0027s Cloudflare blocking depends on the path and the client\u0027s IP. From this Istanbul IP even /robots.txt was challenged. From WebFetch\u0027s network the homepage, robots.txt, sitemap index (24 advert_N.xml child sitemaps) and help pages loaded, but category and detail pages returned 403. Do not build on the arabam sitemaps: clause 6.2 forbids systematic access anyway.",
+                                "Spoticar TR is behind Akamai. Plain GETs from this Istanbul machine to /, /robots.txt and /ikinci-el-araclar all returned 403 (Server: AkamaiGHost); only WebFetch got through. Polling Spoticar may run into the same bot blocking as arabam. Filter parameters seen via WebFetch (medium confidence): filters[0][max_price], filters[0][max_km], filters[0][energy], filters[0][brand], filters[1][model], sort, page. Its robots.txt is the Drupal default and does not disallow /ikinci-el-araclar.",
+                                "Toyota offers a cheaper route than its API. https://www.toyota.com.tr/sitemap-cars.xml lists 679 used-car detail URLs (/ikinci-el/arac-detay.\u003cslug\u003e-\u003cuuid\u003e). Detail pages are server-rendered with schema.org JSON-LD (offers.price 2235000 TRY, mileageFromOdometer 34000 KMT) and embedded price.sellingPriceInclVAT. toyota.com.tr robots.txt disallows /api/, /search and \u0027*brand=toyota\u0026uscContext*\u0027. usc-webcomponents.toyota-europe.com has no robots.txt (404).",
+                                "Renew Türkiye embeds only one page of cars per HTML response (42 on /otomobil/renault, 21 on /otomobil). ?page=2 returned 42 cars, 11 of which repeated page 1 (matched on masked VIN), so pagination or ordering is unstable. Covering all 456 Renaults takes several requests plus de-duplication. The JSON includes personal or sensitive fields (full plaka, personelgsm staff phone numbers, motorno, rehin/haciz); keep only what the app needs, for KVKK.",
+                                "Otokoç robots.txt disallows /api/ for all user agents. adverts.xml has no \u003clastmod\u003e and no prices, so it catches new and removed adverts only. Spotting price drops needs detail-page fetches; category pages show about 12-15 adverts each. The checked Otokoç detail page contains no \u0027Tramer\u0027 string, so do not assume tramer amounts there (medium confidence).",
+                                "EİDS change since 2 June 2025 (arabam /yardim/eids-kurumsal): dealers may list only vehicles they own or that the owner authorised through e-Devlet \u0027EİDS Taşıt / Araç İlanı Yetkilendirme İşlemleri\u0027. This reinforces that dealer listings carry plates and private-owner listings do not."
+                            ]
+}

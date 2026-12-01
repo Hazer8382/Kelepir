@@ -1,0 +1,97 @@
+--- a/src/kelepir/ai/schema/extract.json
++++ b/src/kelepir/ai/schema/extract.json
+@@ -695,5 +695,6 @@
+           "kaynak",
+           "guven",
+-          "kanit"
++          "kanit",
++          "not"
+         ],
+         "properties": {
+@@ -782,4 +783,11 @@
+             ],
+             "description": "Nerede goruldu (or. boya semasi 'B', rapor s.2)"
++          },
++          "not": {
++            "type": [
++              "string",
++              "null"
++            ],
++            "description": "Parcanin yanindaki aciklama/not aynen (or. 'HASAR MEVCUTTUR', 'Plastik', 'Islemli', 'Cizik'); yoksa null"
+           }
+         }
+@@ -988,5 +996,7 @@
+         "kontrol_edilemeyen",
+         "notlar",
+-        "guven"
++        "guven",
++        "obd_kodlari",
++        "lastikler"
+       ],
+       "properties": {
+@@ -1041,4 +1051,65 @@
+         "guven": {
+           "type": "number"
++        },
++        "obd_kodlari": {
++          "type": "array",
++          "description": "OBD ariza kodlari (kod + kisa aciklama), en fazla 10, once motor/sanziman/fren/hava yastigi; yoksa bos",
++          "items": {
++            "type": "object",
++            "additionalProperties": false,
++            "required": [
++              "kod",
++              "aciklama"
++            ],
++            "properties": {
++              "kod": {
++                "type": "string"
++              },
++              "aciklama": {
++                "type": [
++                  "string",
++                  "null"
++                ]
++              }
++            }
++          }
++        },
++        "lastikler": {
++          "type": "array",
++          "description": "Lastik dis derinlikleri (konum: sol_on/sag_on/sol_arka/sag_arka)",
++          "items": {
++            "type": "object",
++            "additionalProperties": false,
++            "required": [
++              "konum",
++              "dis_mm",
++              "not"
++            ],
++            "properties": {
++              "konum": {
++                "type": "string",
++                "enum": [
++                  "sol_on",
++                  "sag_on",
++                  "sol_arka",
++                  "sag_arka",
++                  "yedek",
++                  "diger"
++                ]
++              },
++              "dis_mm": {
++                "type": [
++                  "number",
++                  "null"
++                ]
++              },
++              "not": {
++                "type": [
++                  "string",
++                  "null"
++                ]
++              }
++            }
++          }
+         }
+       }

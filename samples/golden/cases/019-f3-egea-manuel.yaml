@@ -1,0 +1,40 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "019"
+title: "Egea 1.6 Multijet Urban 2022, manuel (plan doğrulaması)"
+why: "Planın 'manuel → hiç bakılmaz' örneği: listedeki aile, bantta fiyat, ama vites manuel → F3."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-fiat-egea-1.6-multijet-urban-manuel-1300000019/detay"
+  listing_title: "FİAT EGEA 1.6 MULTİJET URBAN 2022 MANUEL"
+  make: Fiat
+  model: Egea
+  version: "1.6 Multijet Urban"
+  model_year: 2022
+  km: 104000
+  price_tl: 1020000
+  fuel: Dizel
+  gearbox_text: Manuel
+  body: Sedan
+  color: Beyaz
+  seller_type: private
+  city: Konya
+  district: Selçuklu
+  description: |
+    Egea Urban 1.6 Multijet 130 hp, 6 ileri manuel. Servis bakımlı, hatasız.
+    Ön tampon boyalı. Fiyatta pazarlık payı var.
+  damage:
+    default: orijinal
+    parts:
+      - {part: front_bumper, status: boyali}
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+expect:
+  stops_at: F3
+  reject_reasons:
+    - {step: F3, code_any: ["f3_manuel"], text_any: ["manuel"]}
+  category: null
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  normalized: {gearbox_class: manual}
+  notes: "F1 geçer (Egea listede), F2 geçer (1.020.000), F3 manuel → gösterilmez."

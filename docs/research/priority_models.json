@@ -1,0 +1,612 @@
+﻿{
+    "summary":  "Turkish-market knowledge base for the buyer\u0027s four model families, automatic versions only. Sources: TSB kasko lists for the Dec-2026 period (read through the sorgu.com.tr mirror), arabalar.com.tr version archives, Turkish press (motor1 TR, DonanımHaber, Habertürk, Renault media, karar/log) and live Nov-2026 asking prices on otonomi.com (a dealer marketplace) and otokocikinciel.com (ex-Avis/Budget fleet cars). arabam.com and sahibinden.com returned HTTP 403. The shared WebSearch budget ran out partway through the task, so the later evidence comes from direct fetches of known URLs. No files were written.\n\nWHAT EXISTS IN TURKEY\n- Corolla E210 sedan: 1.6 Valvematic Multidrive S CVT for MY2019-2020, replaced by the 3-cylinder 1.5 Dynamic Force Multidrive S from Nov 2020 (MY2021+).\n- Corolla 1.8 Hybrid e-CVT: 122 hp for MY2019-2022. The facelift on sale from 24 Feb 2023 has the 140 hp 5th-gen hybrid.\n- Other Toyota 1.8 hybrids in the TSB lists: Auris Hybrid only MY2017-2018, Corolla HB hybrid MY2019+, Corolla Touring Sports hybrid only MY2019, C-HR hybrid MY2017-2023, Corolla Cross MY2022+.\n- Clio 5: the 1.3 TCe 130 EDC (7-speed wet) exists only for MY2020. The common automatic Clio 5 is the 1.0 TCe X-Tronic CVT (100 hp in MY2020, 90 hp from MY2021). The E-Tech 145 hybrid was MY2023-2024 only. The 1.5 Blue dCi was manual only. Clio 6 went on sale in Feb 2026.\n- Megane 4:\n  - 1.5 dCi 110 EDC (2016-2019) uses the 6-speed dry DC4 gearbox.\n  - 1.2 TCe 130 EDC (2016-2019) is 7-speed, probably wet.\n  - 1.3 TCe 140 EDC and 1.5 Blue dCi 115 EDC (2019/2020+) are 7-speed wet.\n  - The facelifted sedan (\u0027FAZ2\u0027) arrived Jan 2021.\n  - No 1.6 SCe X-Tronic was sold in Turkey.\n- Fiat Egea:\n  - 1.6 E-torQ AT6 (torque converter) only MY2016-2019.\n  - 1.6 Multijet DCT: 120 hp MY2016-2020, 130 hp MY2021-2026.\n  - 1.5 T4 hybrid AT (7-speed DCT, 48V) MY2022-2024.\n  - 1.3 Multijet, 1.4 Fire, 1.4 T-Jet and 1.0 FireFly were manual only; no automatic or Dualogic 1.3 Multijet ever existed.\n  - Production ended 30 June 2026.\n\nBUDGET REALITY (maximum 1.15M TL after negotiation)\n- Inside the band: Egea DCT and E-torQ, Clio X-Tronic and Clio 1.3 EDC, Megane dCi EDC, and Megane 1.3 TCe EDC 2019-2021.\n- Corolla E210 (hybrid or 1.6) mostly asks 1.25-1.5M. It is reachable only at high km: hybrids with 120-200k km ask about 1.2-1.3M. The 1.2M sale the buyer saw was at the bottom of the market.\n- C-HR, Corolla HB, facelift Corollas and Corolla Cross are effectively out of budget.\n- TSB kasko values sit about 0-20% above current asks, so they work as a monthly price anchor.\n- Ex-fleet supply is heavy for Corolla Hybrid Dream, Egea Multijet DCT Easy/Urban, Clio X-Tronic and Megane 1.3 TCe EDC.\n\nTOYOTA TÜRKIYE WARRANTY TERMS (official pages)\n- Hybrid components are covered for 5 years or 100,000 km.\n- Each passed Hybrid System Check adds 1 year or 15,000 km of battery assurance, renewable up to 10 years.\n- Garanti ON covers hybrids for 1 year or 15,000 km per authorized service, up to 10 years or 160,000 km, and second owners are eligible.\n\nRepair costs in 2026 TL could not be sourced. The only figures found are from June 2022: a Renault EDC clutch job at a dealer quoted at about 32.8k TL, roughly 44k TL total.",
+    "variants":  [
+                     {
+                         "make":  "Toyota",
+                         "model":  "Corolla sedan",
+                         "generation":  "E210 pre-facelift, built in Sakarya",
+                         "engine":  "1.8 Hybrid (2ZR-FXE petrol engine plus electric motor), 122 hp system output, 4th-gen hybrid system",
+                         "transmission":  "e-CVT (planetary power-split). TSB names: \u0027COROLLA 1.8 HYBRID \u003cTRIM\u003e E-CVT\u0027",
+                         "transmission_type":  "hybrid_ecvt",
+                         "years_offered_tr":  "MY2019-2022. Trims: Vision, Dream, Flame, Flame X-Pack, Passion, Passion X-Pack. Replaced by the 140 hp facelift on sale from 24 Feb 2023.",
+                         "tier":  "A",
+                         "in_budget_years":  "2019-2021, realistically only with about 120-200k km or minor non-structural history. Clean, lower-km 2019-2021 cars ask 1.3-1.45M. 2022 is mostly above budget (ex-fleet cars start at 1.39M). Watch asks up to about 1.30-1.35M and expect 5-10% negotiation.",
+                         "price_by_year":  "Estimated Nov-2026 asks for clean cars in mainstream trims:\n- 2019: about 1.25-1.45M\n- 2020: about 1.25-1.50M\n- 2021: about 1.30-1.50M\n- 2022: about 1.40-1.65M\n\nAsking-price evidence:\n- otonomi.com, 18-29 Nov 2026: 2020 Dream 193k km 1.195M; 2020 Flame 132k km 1.3685M; 2021 Dream 128k km 1.299M and 148k km 1.425M; 2022 Dream 115-119k km 1.48-1.50M; 2022 Flame X-Pack 107-135k km 1.599-1.685M.\n- otokocikinciel.com (ex-Avis/Budget fleet), Nov 2026: ten 2022 white Dreams with 80-156k km at 1.39-1.49M.\n- arabam.com listings from Feb-Apr 2026 (search snippets): 2020 Flame X-Pack 45-153k km 1.355-1.77M.\n\nTSB kasko values (Dec-2026 period): 2019 1.377-1.667M; 2020 1.449-1.688M; 2021 1.461-1.781M; 2022 1.598-1.947M.\n\nWithin the 900k-1.3M band: only high-km 2019-2021 cars.",
+                         "known_issues":  "Very robust: no clutch, no timing belt (chain). Issues that come with age:\n- Hybrid battery wear. Failures appear uncommon below about 200k km (low confidence). Replacement cost in 2026 is unknown; get a Toyota quote.\n- A weak 12V battery can stop the car entering READY mode.\n- The battery-cooling intake fan can clog with dust.\n- Brake feel changes at the regen-to-hydraulic handover; this is normal.\n- Occasional ABS, driver-assist and infotainment software complaints.\n- Costs rise at the heavy service around 90k km.\n(All per araclo, 30 Aug 2026.)\nAt high km, check coolant loss and EGR condition. EGR-cooler clogging is a 2ZR-FXE family issue reported mainly on older Prius models (low confidence).",
+                         "inspection_checklist":  "- Toyota service history.\n- Hybrid System Check reports: free up to 4 years/85k km; a passed check gives 1 year/15k km of battery assurance, renewable up to 10 years from registration.\n- Garanti ON eligibility: under 10 years/160k km, open to second owners, previous maintenance need not have been at Toyota.\n- OBD hybrid scan, e.g. with a Hybrid Assistant-type app: check the spread between battery block voltages and look for P0A80-type fault codes.\n- Clean and check the battery-cooling fan.\n- Load-test the 12V battery.\n- Check for commercial or taxi history (the Toyota programmes exclude taxis).\n- Usual body checks: hood paint, structural parts.",
+                         "liquidity":  "very_high",
+                         "notes":  "Service items:\n- About 90k km: heavy service (spark plugs, fluids).\n- 12V battery every 4-6 years.\n- e-CVT fluid and inverter coolant at long intervals.\n- No timing belt.\n\nEx-rental: very common (Otokoç has many white 2022 Dreams). Signs:\n- white or grey Dream\n- 25-40k km per year\n- corporate seller, \u0027%20 KDV\u0027 or \u0027faturalı\u0027 in the ad\n- several identical cars from one seller\n\nNew-car reference, Nov 2026: Hybrid Dream X-Pack campaign price 2.54M.",
+                         "confidence":  "medium",
+                         "sources":  [
+                                         "https://tr.motor1.com/news/654286/yeni-toyota-corolla-satisa-sunuldu/",
+                                         "https://sorgu.com.tr/kasko/arac/2020/TOYOTA",
+                                         "https://sorgu.com.tr/kasko/arac/2022/TOYOTA",
+                                         "https://otonomi.com/ikinci-el/otomobil/toyota/corolla?page=3",
+                                         "https://www.otokocikinciel.com/ikinci-el/toyota/corolla",
+                                         "https://www.arabam.com/ilan/galeriden-satilik-toyota-corolla-1-8-hybrid-flame/akinci-otomotiv-den-1-8-hybrid-flame-garantili-hatasiz/40010839",
+                                         "https://www.toyota.com.tr/elektrikli-araclar/hibrit-arabalar/hibrit-sistem-kontrolu",
+                                         "https://www.toyota.com.tr/satis-sonrasi-hizmetler/toyota-garanti-sistemi/toyota-garanti-on",
+                                         "https://www.araclo.com/blog/toyota-kronik-sorunlari-2020-sonrasi-modeller-gercekten-sorunsuz-mu"
+                                     ]
+                     },
+                     {
+                         "make":  "Toyota",
+                         "model":  "Corolla sedan",
+                         "generation":  "E210 pre-facelift",
+                         "engine":  "1.6 Valvematic petrol, 132 hp, 159 Nm (1ZR-FAE), port injection, timing chain",
+                         "transmission":  "Multidrive S CVT. TSB names: \u0027COROLLA 1.6 \u003cTRIM\u003e MULTIDRIVE S\u0027",
+                         "transmission_type":  "cvt",
+                         "years_offered_tr":  "MY2019-2020. Trims: Vision, Dream, Flame, Flame X-Pack, Passion, Passion X-Pack. Replaced by the 1.5 Dynamic Force, announced 18 Nov 2020.",
+                         "tier":  "A",
+                         "in_budget_years":  "2019-2020, but in budget only with high km, Vision/Dream trims or paint history. Many asks are 1.3-1.6M.",
+                         "price_by_year":  "Estimated asks: 2019 about 1.25-1.45M; 2020 about 1.30-1.50M.\n\nAsking-price evidence:\n- otonomi, Nov 2026 (one Ankara dealer with high prices): 2019 Vision LPG 96k km 1.495M; 2020 Dream 66k km 1.598M, 110k km LPG 1.595M, 169.5k km 1.445M; 2020 Flame X-Pack LPG 133.5k km 1.665M.\n- arabam (2026 search snippets): 2019 Flame 164.9k km with two painted doors 1.4095M; 2019 Flame 78-123k km 1.35-1.73M.\n\nTSB kasko values (Dec-2026), Multidrive S versions:\n- 2019: Vision 1.147M, Flame 1.228M, Dream 1.265M, Passion X-Pack 1.434M\n- 2020: Vision 1.205M, Flame 1.251M, Dream 1.304M, Passion X-Pack 1.498M\n\nSome dealer asks for the 1.6 exceed same-year high-km hybrids, so always compare against live medians.",
+                         "known_issues":  "Generally trouble-free.\n- CVT judder or whine at high km if the fluid was never changed (medium-low confidence).\n- Water-pump seepage and rising oil use at high km on the 1ZR family (low confidence).\n- LPG retrofits are very common (port injection makes conversion easy); check valve health and that the conversion is registered.",
+                         "inspection_checklist":  "- Pull-away and light-throttle 40-60 km/h test for CVT judder.\n- CVT fluid change record; specialists advise about 60-100k km.\n- If LPG: is it entered on the registration (ruhsat), is there a conversion project document, compression test.\n- Oil consumption.\n- Toyota service history.\n- Garanti ON eligibility: conventional cars get 1 year/10k km per authorized service, up to 10 years/160k km.",
+                         "liquidity":  "very_high",
+                         "notes":  "Timing chain, no belt. Spark plugs around 90-100k km.\n\nEx-rental: medium-high in 2019-2020 fleets (Vision/Dream). LPG-fitted high-km cars may be ex-taxi or ex-commercial.\n\nVerdict: at a similar price, a high-km 1.8 Hybrid is often the better buy.",
+                         "confidence":  "medium",
+                         "sources":  [
+                                         "https://tr.motor1.com/news/455145/toyota-corolla-sedan-15-motora-kavustu/",
+                                         "https://sorgu.com.tr/kasko/arac/2019/TOYOTA",
+                                         "https://sorgu.com.tr/kasko/arac/2020/TOYOTA",
+                                         "https://otonomi.com/ikinci-el/otomobil/toyota/corolla?page=2",
+                                         "https://otonomi.com/ikinci-el/otomobil/toyota/corolla?page=3",
+                                         "https://www.arabam.com/ilan/galeriden-satilik-toyota-corolla-1-6-flame/avek-otomotiv-den-2019-toyota-corolla-1-6-benzin-flame/39479402",
+                                         "https://www.toyota.com.tr/satis-sonrasi-hizmetler/toyota-garanti-sistemi/toyota-garanti-on"
+                                     ]
+                     },
+                     {
+                         "make":  "Toyota",
+                         "model":  "Corolla sedan",
+                         "generation":  "E210 pre-facelift (2021-2022) and facelift (2023-2026)",
+                         "engine":  "1.5 Dynamic Force 3-cylinder petrol, 123 hp / 153 Nm at launch, 125 hp after the facelift, timing chain",
+                         "transmission":  "Multidrive S CVT. TSB names: \u0027COROLLA 1.5 \u003cTRIM\u003e MULTIDRIVE S\u0027 and, after the facelift, \u0027... MULTIDRIVE S FL\u0027",
+                         "transmission_type":  "cvt",
+                         "years_offered_tr":  "MY2021-2026 (announced 18 Nov 2020; still on sale in Nov 2026). Facelift trims: Vision, Vision Plus, Dream, Dream X-Pack, Flame X-Pack, Passion X-Pack.",
+                         "tier":  "C",
+                         "in_budget_years":  "Essentially none. Only cars with 200k+ km get near budget (2022 Dream with 227k km asks 1.12M). Not on the buyer\u0027s list.",
+                         "price_by_year":  "Asks, Nov 2026:\n- 2021: about 1.30-1.47M (otonomi: Dream 98k km 1.395M; Flame X-Pack 130k km 1.465M)\n- 2022: about 1.35-1.54M (otonomi: Dream 70k km 1.38-1.535M, 115-139k km 1.35-1.37M; Otokoç: Dream 87k km 1.38M)\n- 2023 facelift: about 1.44-1.70M (Otokoç: Dream 131k km 1.44M; otonomi: Flame X-Pack 36k km 1.669M)\n- 2024-2025: 1.6M+\n\nTSB kasko (Dec-2026): 2021 1.261-1.644M; 2022 1.380-1.798M; 2023 FL 1.424-1.945M; 2024 FL 1.555-1.985M.\n\nNew-car campaign price, Nov 2026: 1.5 Vision Plus 1.965M.",
+                         "known_issues":  "Young engine with little Turkish data on chronic faults. Reports of 3-cylinder idle vibration (low confidence). CVT notes as for the 1.6.",
+                         "inspection_checklist":  "- Idle vibration and engine mounts.\n- CVT behaviour.\n- Toyota service history and Garanti ON status.\n- Ex-fleet signs.",
+                         "liquidity":  "very_high",
+                         "notes":  "Ex-rental: high (Otokoç sells 2022-2025 1.5 Dream Multidrive S cars). Timing chain.",
+                         "confidence":  "medium",
+                         "sources":  [
+                                         "https://tr.motor1.com/news/455145/toyota-corolla-sedan-15-motora-kavustu/",
+                                         "https://tr.motor1.com/news/654286/yeni-toyota-corolla-satisa-sunuldu/",
+                                         "https://sorgu.com.tr/kasko/arac/2021/TOYOTA",
+                                         "https://sorgu.com.tr/kasko/arac/2023/TOYOTA",
+                                         "https://otonomi.com/ikinci-el/otomobil/toyota/corolla",
+                                         "https://www.otokocikinciel.com/ikinci-el/toyota/corolla",
+                                         "https://www.tamindir.com/haber/toyota-corolla-fiyat-listesi-kasim-2026_112665/"
+                                     ]
+                     },
+                     {
+                         "make":  "Toyota",
+                         "model":  "Corolla sedan (facelift)",
+                         "generation":  "E210 facelift",
+                         "engine":  "1.8 Hybrid, 140 hp / 185 Nm, 5th-gen hybrid system",
+                         "transmission":  "e-CVT. TSB names: \u0027COROLLA HYBRID 1.8 \u003cTRIM\u003e E-CVT FL\u0027",
+                         "transmission_type":  "hybrid_ecvt",
+                         "years_offered_tr":  "MY2023-2026 (on sale from 24 Feb 2023)",
+                         "tier":  "C",
+                         "in_budget_years":  "None. Cheapest asks are about 1.59M.",
+                         "price_by_year":  "Asks, Nov 2026:\n- 2023: about 1.59-1.78M (otonomi Dream 63-139k km 1.589-1.775M)\n- 2024: about 1.63-1.81M (Otokoç Dream 51-90k km 1.63-1.75M)\n- 2025: about 1.71-1.84M\n\nTSB kasko (Dec-2026): 2023 1.782-2.161M; 2024 1.727-2.205M.\n\nNew-car campaign prices, Nov 2026: Dream X-Pack 2.54M, Flame X-Pack 2.775M.",
+                         "known_issues":  "Same robust hybrid architecture as the 122 hp car. Many cars are still under the 5-year/100k km hybrid warranty.",
+                         "inspection_checklist":  "Same as the 122 hp hybrid.",
+                         "liquidity":  "very_high",
+                         "notes":  "Market reference only for this buyer. Ex-fleet: very common.",
+                         "confidence":  "medium",
+                         "sources":  [
+                                         "https://tr.motor1.com/news/654286/yeni-toyota-corolla-satisa-sunuldu/",
+                                         "https://sorgu.com.tr/kasko/arac/2023/TOYOTA",
+                                         "https://sorgu.com.tr/kasko/arac/2024/TOYOTA",
+                                         "https://www.otokocikinciel.com/ikinci-el/toyota/corolla?page=2",
+                                         "https://www.tamindir.com/haber/toyota-corolla-fiyat-listesi-kasim-2026_112665/"
+                                     ]
+                     },
+                     {
+                         "make":  "Toyota",
+                         "model":  "Corolla sedan (fallback)",
+                         "generation":  "E170, facelift in 2016",
+                         "engine":  "1.6 Valvematic petrol, 132 hp (1ZR-FAE), timing chain",
+                         "transmission":  "Multidrive S CVT. TSB names: \u0027COROLLA 1.6 \u003cTRIM\u003e MULTIDRIVE S\u0027",
+                         "transmission_type":  "cvt",
+                         "years_offered_tr":  "MY2013-2018. Trims: Touch, Active, Advance, Premium, Premium 50. Yıl (with or without Navi).",
+                         "tier":  "B",
+                         "in_budget_years":  "All years. 2013-2014 cars may sit just under 900k.",
+                         "price_by_year":  "TSB kasko (Dec-2026), 1.6 Multidrive S versions:\n- 2013: 0.765-0.843M\n- 2014: 0.825-0.889M\n- 2015: 0.905-0.965M\n- 2016: 0.981-1.069M\n- 2017: 1.042-1.198M\n- 2018: 1.116-1.273M\n\nDealer asks (otonomi, Ankara, high prices): 2016 Advance automatic 105k km 1.28M; 2017 140k km 1.28M; 2018 132k km 1.419M.\n\nEstimated private asks: 2013-2015 about 0.85-1.05M; 2016-2018 about 1.0-1.3M.",
+                         "known_issues":  "Same powertrain notes as the E210 1.6: CVT fluid, water pump, oil use at high km (low-medium confidence). Age items: suspension, A/C. LPG retrofits are common.",
+                         "inspection_checklist":  "- Same CVT and LPG checks as the E210 1.6.\n- Make sure it is the Multidrive S CVT and not a 1.4 D-4D \u0027M/M\u0027 MultiMode car (a single-clutch robotized gearbox).\n- Garanti ON is only possible under 10 years/160k km, which excludes most 2013-2016 cars.",
+                         "liquidity":  "high",
+                         "notes":  "Sensible only at about 1.0M or less with documented history. Otherwise a high-km 2019-2021 E210 Hybrid at 1.2-1.3M is usually better value.\n\nEx-rental: medium (low confidence).",
+                         "confidence":  "medium",
+                         "sources":  [
+                                         "https://sorgu.com.tr/kasko/arac/2013/TOYOTA",
+                                         "https://sorgu.com.tr/kasko/arac/2016/TOYOTA",
+                                         "https://sorgu.com.tr/kasko/arac/2018/TOYOTA",
+                                         "https://otonomi.com/ikinci-el/otomobil/toyota/corolla",
+                                         "https://otonomi.com/ikinci-el/otomobil/toyota/corolla?page=2"
+                                     ]
+                     },
+                     {
+                         "make":  "Toyota",
+                         "model":  "Auris HB / Auris Touring Sports",
+                         "generation":  "E180 facelift",
+                         "engine":  "1.8 Hybrid (2ZR-FXE), 136 hp system output, 3rd-gen hybrid system",
+                         "transmission":  "e-CVT. TSB names: \u0027AURIS 1.8 HYBRID E-CVT \u003cTRIM\u003e\u0027 and \u0027AURIS TS 1.8 HYBRID E-CVT ...\u0027",
+                         "transmission_type":  "hybrid_ecvt",
+                         "years_offered_tr":  "Only MY2017-2018 in the TSB lists. No Auris hybrid rows for MY2013-2016. Trims: Active, Active Skypack, Advance, Advance Skypack, Premium; TS: Advance Skypack, Premium.",
+                         "tier":  "A",
+                         "in_budget_years":  "2017-2018",
+                         "price_by_year":  "TSB kasko (Dec-2026): 2017 1.088-1.237M; 2018 1.131-1.279M.\n\nNo hybrid among the 24 Auris listings on otonomi and none in Otokoç stock (Nov 2026), so these cars are rare.\n\nEstimated asks: about 1.05-1.30M.",
+                         "known_issues":  "Robust (same hybrid family as the Prius 3). Age-related: hybrid battery and 12V battery. On the 3rd-gen 2ZR-FXE abroad there are reports of inverter coolant pump failures and head-gasket failures linked to EGR-cooler clogging (low confidence).",
+                         "inspection_checklist":  "- Same as the Corolla Hybrid: Toyota history, Hybrid System Check, OBD scan of battery blocks, cooling fan.\n- Coolant loss and misfire.\n- Garanti ON eligibility (under 10 years/160k km).",
+                         "liquidity":  "medium",
+                         "notes":  "Rare, so do not expect many alerts. Ex-rental: low. Timing chain.",
+                         "confidence":  "medium",
+                         "sources":  [
+                                         "https://sorgu.com.tr/kasko/arac/2017/TOYOTA",
+                                         "https://sorgu.com.tr/kasko/arac/2018/TOYOTA",
+                                         "https://sorgu.com.tr/kasko/arac/2015/TOYOTA",
+                                         "https://sorgu.com.tr/kasko/arac/2016/TOYOTA",
+                                         "https://otonomi.com/ikinci-el/otomobil/toyota/auris",
+                                         "https://www.otokocikinciel.com/ikinci-el/toyota/auris"
+                                     ]
+                     },
+                     {
+                         "make":  "Toyota",
+                         "model":  "C-HR",
+                         "generation":  "1st gen, built in Sakarya. Pre-facelift 2017-2019, facelift 2020-2023",
+                         "engine":  "1.8 Hybrid, 122 hp",
+                         "transmission":  "e-CVT. TSB names: \u0027C-HR 1.8 HYBRID \u003cTRIM\u003e E-CVT\u0027",
+                         "transmission_type":  "hybrid_ecvt",
+                         "years_offered_tr":  "MY2017-2023. Trims: Advance, Dynamic (Premium/Techno/JBL), Diamond (Premium/JBL) until 2019; Flame, Passion, Passion X-Pack from 2020. Second generation (TSB \u0027C-HR 1.8 (140)\u0027) from MY2023-2024.",
+                         "tier":  "C",
+                         "in_budget_years":  "Rarely; only high-km 2017-2018 cars near the top of the band.",
+                         "price_by_year":  "otonomi asks, Nov 2026: 2017 Diamond Premium 65k km 1.519M; 2019 Dynamic 185k km 1.53M; 2020 Flame 110k km 1.639M; 2020 Passion X-Pack 137k km 1.695M.\n\nTSB kasko (Dec-2026): 2017 1.367-1.452M; 2018 1.414-1.640M; 2019 1.487-1.683M; 2020 1.610-1.846M; 2021 1.687-2.012M; 2022 1.846-2.201M.\n\nEstimated asks: 2017-2019 about 1.35-1.55M; 2020+ 1.6M or more.",
+                         "known_issues":  "Same 122 hp hybrid system as the E210; no chronic powertrain fault found (medium confidence).",
+                         "inspection_checklist":  "Same as the Corolla Hybrid.",
+                         "liquidity":  "high",
+                         "notes":  "Ex-rental: low.",
+                         "confidence":  "medium",
+                         "sources":  [
+                                         "https://otonomi.com/ikinci-el/otomobil/toyota/c-hr",
+                                         "https://sorgu.com.tr/kasko/arac/2017/TOYOTA",
+                                         "https://sorgu.com.tr/kasko/arac/2019/TOYOTA",
+                                         "https://sorgu.com.tr/kasko/arac/2022/TOYOTA"
+                                     ]
+                     },
+                     {
+                         "make":  "Toyota",
+                         "model":  "Corolla Hatchback / Corolla Touring Sports",
+                         "generation":  "E210 (imported body styles)",
+                         "engine":  "1.8 Hybrid, 122 hp (HB facelift from 2023: 140 hp)",
+                         "transmission":  "e-CVT. TSB names: \u0027COROLLA HB 1.8 HYBRID \u003cTRIM\u003e E-CVT\u0027 and \u0027COROLLA TOURING SPORTS 1.8 HYBRID\u0027",
+                         "transmission_type":  "hybrid_ecvt",
+                         "years_offered_tr":  "HB: MY2019-2026 (still in the Nov-2026 price list as Flame, Passion X-Pack, GR Sport). Touring Sports: only MY2019 in the TSB lists.",
+                         "tier":  "C",
+                         "in_budget_years":  "Practically none.",
+                         "price_by_year":  "TSB kasko (Dec-2026):\n- TS 2019: 1.565M\n- HB 2020: 1.376-1.736M\n- HB 2021: 1.795-2.235M\n- HB 2022: 1.963-2.271M\n- HB facelift 2023: 1.780-1.958M\n\nFew listings seen. Estimated asks: 1.35M or more.",
+                         "known_issues":  "Same as the sedan hybrid.",
+                         "inspection_checklist":  "Same as the sedan hybrid.",
+                         "liquidity":  "medium",
+                         "notes":  "Low volume in Turkey. Ex-rental: low.",
+                         "confidence":  "low",
+                         "sources":  [
+                                         "https://sorgu.com.tr/kasko/arac/2019/TOYOTA",
+                                         "https://sorgu.com.tr/kasko/arac/2020/TOYOTA",
+                                         "https://sorgu.com.tr/kasko/arac/2021/TOYOTA",
+                                         "https://www.tamindir.com/haber/toyota-corolla-fiyat-listesi-kasim-2026_112665/"
+                                     ]
+                     },
+                     {
+                         "make":  "Toyota",
+                         "model":  "Corolla Cross",
+                         "generation":  "1st gen",
+                         "engine":  "1.8 Hybrid (140 hp in the current list)",
+                         "transmission":  "e-CVT",
+                         "transmission_type":  "hybrid_ecvt",
+                         "years_offered_tr":  "MY2022-2026",
+                         "tier":  "X",
+                         "in_budget_years":  "None",
+                         "price_by_year":  "TSB kasko (Dec-2026): 2022 1.985-2.348M; 2023 2.071-2.532M; 2024 2.114-2.583M. New-car campaign prices from 2.899M (Nov 2026).",
+                         "known_issues":  "Not assessed; out of budget.",
+                         "inspection_checklist":  "Not applicable.",
+                         "liquidity":  "high",
+                         "notes":  "Far above the 1.15M ceiling. Exclude from alerts.",
+                         "confidence":  "high",
+                         "sources":  [
+                                         "https://sorgu.com.tr/kasko/arac/2022/TOYOTA",
+                                         "https://sorgu.com.tr/kasko/arac/2023/TOYOTA",
+                                         "https://www.tamindir.com/haber/toyota-corolla-fiyat-listesi-kasim-2026_112665/"
+                                     ]
+                     },
+                     {
+                         "make":  "Renault",
+                         "model":  "Clio 5 (HB)",
+                         "generation":  "Clio V pre-facelift, built in Bursa",
+                         "engine":  "1.3 TCe petrol turbo, 130 hp, direct injection, timing chain",
+                         "transmission":  "EDC 7-speed wet dual clutch (7DCT300 family). TSB names: \u0027CLIO TOUCH/ICON/RS LINE 1.3 TCE EDC 130\u0027",
+                         "transmission_type":  "dct_wet",
+                         "years_offered_tr":  "Only MY2020 (Touch, Icon, RS Line). At the Feb-2020 launch it was offered in Icon only, later also Touch. Not present in MY2021-2024 lists.",
+                         "tier":  "A",
+                         "in_budget_years":  "2020",
+                         "price_by_year":  "TSB kasko (Dec-2026, MY2020): Touch 1.114M, Icon 1.217M, RS Line 1.269M.\n\nAsks: otokocikinciel, Nov 2026: 2020 Touch 176k km 925k.\n\nEstimated asks: about 0.92-1.15M depending on km.",
+                         "known_issues":  "Wet 7-speed EDC: mechatronic or solenoid faults, low-speed jerks and judder, fluid contamination (general Renault EDC7 issues, medium-low confidence). 1.3 TCe: oil-level drop and fuel dilution on short trips, coil or plug faults, turbo hoses (Kayhan Garage, Sep 2026). 2026 repair costs unknown.",
+                         "inspection_checklist":  "- Renault service records.\n- Renault CLIP diagnostic scan of the EDC: fault memory and clutch adaptation values.\n- Test creep, reverse engagement and 1-2/2-3 shifts, cold and warm.\n- EDC fluid change history (about 60k km is commonly advised; official interval unknown).\n- Avoid LPG conversions (direct-injection engine).",
+                         "liquidity":  "high",
+                         "notes":  "Rare variant. Do not confuse with the Clio 4 row \u0027CLIO HB ICON 1.3 TCE EDC 130\u0027 in the 2019 TSB list. Clio 4 TSB names start with \u0027CLIO HB\u0027; Clio 5 names do not. Ex-rental: low-medium (one 2020 Touch in Otokoç stock).",
+                         "confidence":  "medium",
+                         "sources":  [
+                                         "https://sorgu.com.tr/kasko/arac/2020/RENAULT%20%28OYAK%29",
+                                         "https://sorgu.com.tr/kasko/arac/2021/RENAULT%20%28OYAK%29",
+                                         "https://sorgu.com.tr/kasko/arac/2019/RENAULT%20%28OYAK%29",
+                                         "https://www.arabalar.com.tr/renault/clio/2020",
+                                         "https://www.arabalar.com.tr/renault/clio/2021",
+                                         "https://www.otokocikinciel.com/ikinci-el/renault/clio",
+                                         "https://www.kayhangarage.com/blog/megane-4-sedan-1-3-tce-bakim-rehberi/"
+                                     ]
+                     },
+                     {
+                         "make":  "Renault",
+                         "model":  "Clio 5 (HB)",
+                         "generation":  "Clio V pre-facelift (2020-2022) and facelift (2023-2026)",
+                         "engine":  "1.0 TCe 3-cylinder petrol turbo: 100 hp in MY2020, 90 hp from MY2021",
+                         "transmission":  "X-Tronic CVT (Jatco-sourced; exact type unverified). TSB names: \u0027CLIO \u003cTRIM\u003e 1.0 TCE X-TRONIC 100/90\u0027",
+                         "transmission_type":  "cvt",
+                         "years_offered_tr":  "MY2020-2026. Trims: Joy, Touch, Icon, RS Line (2020-2022); Equilibre, Evolution, Techno Esprit Alpine (2023+). Sold alongside Clio 6 in 2026 as \u0027Evolution 1.0 TCe X-Tronic 90\u0027 at 1.699M (Feb 2026).",
+                         "tier":  "B",
+                         "in_budget_years":  "2020-2024",
+                         "price_by_year":  "Asks, Nov 2026:\n- 2021 Joy 125-150k km: 0.989-1.075M (otonomi)\n- 2022 Joy 84-113k km: 1.06-1.065M (otonomi)\n- 2022 Touch 62-133k km: 1.055-1.17M (Otokoç)\n- 2023: Equilibre 78k km 1.179M; Evolution 74k km 1.23M; Techno Esprit Alpine 77k km 1.275M\n- 2024 Evolution 27-86k km: 1.16-1.33M\n- 2025 Evolution: 1.35-1.425M\n\nTSB kasko (Dec-2026): 2020 1.029-1.209M; 2021 1.065-1.272M; 2022 1.109-1.209M; 2023 1.167-1.356M.\n\nEstimated asks: 2020 about 0.95-1.10M; 2021 0.98-1.10M; 2022 1.03-1.17M; 2023 1.15-1.28M; 2024 1.16-1.33M.",
+                         "known_issues":  "Small turbo 3-cylinder with a CVT: low-speed judder or hesitation, CVT whine, fluid often never changed. Infotainment glitches. LPG conversions are common. (Low-medium confidence; no Turkish fault statistics found.)",
+                         "inspection_checklist":  "- Stop-and-go judder test and hill pull-away.\n- CVT fluid change and software update records.\n- Timing-chain rattle on cold start.\n- If LPG: is it entered on the registration.\n- Ex-fleet signs.",
+                         "liquidity":  "very_high",
+                         "notes":  "Not on the buyer\u0027s list, but it is the only common automatic Clio 5; ask the buyer whether to include it.\n\nEx-rental: very high (Otokoç lists many 2022-2026 Touch/Evolution cars).",
+                         "confidence":  "medium",
+                         "sources":  [
+                                         "https://sorgu.com.tr/kasko/arac/2020/RENAULT%20%28OYAK%29",
+                                         "https://sorgu.com.tr/kasko/arac/2022/RENAULT%20%28OYAK%29",
+                                         "https://sorgu.com.tr/kasko/arac/2023/RENAULT%20%28OYAK%29",
+                                         "https://www.otokocikinciel.com/ikinci-el/renault/clio",
+                                         "https://otonomi.com/ikinci-el/otomobil/renault/clio",
+                                         "https://otonomi.com/ikinci-el/otomobil/renault/clio?page=2",
+                                         "https://www.log.com.tr/yeni-renault-clio-icin-resmi-turkiye-fiyatlari-aciklandi/",
+                                         "https://www.karar.com/ekonomi-haberleri/yeni-renault-clio-turkiyede-2028061"
+                                     ]
+                     },
+                     {
+                         "make":  "Renault",
+                         "model":  "Clio 5 E-Tech (HB)",
+                         "generation":  "Clio V facelift",
+                         "engine":  "1.6 E-Tech full hybrid, 145 hp",
+                         "transmission":  "Multi-mode dog-clutch hybrid gearbox (not a CVT, not a DCT). TSB name: \u0027CLIO TECHNO ESPRIT ALPINE E-TECH F.HYBRID 145\u0027",
+                         "transmission_type":  "other",
+                         "years_offered_tr":  "MY2023-2024, Techno Esprit Alpine trim only",
+                         "tier":  "C",
+                         "in_budget_years":  "Top of the band only.",
+                         "price_by_year":  "TSB kasko (Dec-2026): 2023 = 1.482M. No live listing captured. Estimated asks about 1.30-1.50M.",
+                         "known_issues":  "Complex gearbox and software; small Turkish parc means less independent-workshop experience (low confidence).",
+                         "inspection_checklist":  "Renault scan for hybrid fault codes, software updates, 12V battery.",
+                         "liquidity":  "low",
+                         "notes":  "Ex-rental: low.",
+                         "confidence":  "low",
+                         "sources":  [
+                                         "https://sorgu.com.tr/kasko/arac/2023/RENAULT%20%28OYAK%29",
+                                         "https://www.arabalar.com.tr/renault/clio/2023",
+                                         "https://www.arabalar.com.tr/renault/clio/2024"
+                                     ]
+                     },
+                     {
+                         "make":  "Renault",
+                         "model":  "Megane 4 sedan / HB",
+                         "generation":  "Megane IV phase 1. Sedan built in Bursa; HB imported",
+                         "engine":  "1.5 dCi diesel (K9K), 110 hp, timing belt",
+                         "transmission":  "EDC 6-speed DRY dual clutch (DC4 / Getrag 6DCT250). TSB names: \u0027MEGANE SEDAN \u003cTRIM\u003e 1.5 DCI EDC 110\u0027 and \u0027MEGANE HB ...\u0027",
+                         "transmission_type":  "dct_dry",
+                         "years_offered_tr":  "Sedan MY2016-2019; HB MY2016-2018. Trims: Joy, Joy Plus, Touch, Touchrome, Icon, GT Line (HB).",
+                         "tier":  "B",
+                         "in_budget_years":  "All years (2016-2019).",
+                         "price_by_year":  "otonomi asks, Nov 2026 (mostly very high km):\n- 2016 Icon 170k km: 1.236M\n- 2017 Icon 200-268k km: 1.15-1.185M; Touch 201k km 1.048M\n- 2018 Touch 180-268k km: 0.999-1.13M; Icon 102k km 1.21M\n- 2019 Touch 150k km: 1.147M\narabam (Nov-2026 snippet): 2017-2018 Touch about 0.92-1.2M.\n\nTSB kasko (Dec-2026): 2016 HB 0.967-1.180M; 2017 sedan 1.068-1.241M; 2018 1.094-1.306M; 2019 1.140-1.361M.\n\nEstimated asks: 2016-2017 about 0.95-1.20M; 2018-2019 about 1.00-1.25M.",
+                         "known_issues":  "Dry DC4 gearbox:\n- clutch overheating and wear in traffic, judder on hills\n- control-unit (TCU) and actuator faults\n- reported failure to upshift on descents; software flashes help only temporarily (renaultfanclub, Jun 2022)\n- 2022 dealer clutch job about 32.8k TL, roughly 44k TL total (Talisman thread, historical only)\nK9K diesel:\n- timing belt and water pump due\n- DPF and EGR clogging in city use\n- injectors and turbo\n- older K9K crank-bearing failures (low confidence)",
+                         "inspection_checklist":  "- CLIP scan: clutch wear and adaptation values, EDC fault memory.\n- Hill-start and slow-traffic judder test.\n- Invoice for timing belt and water pump.\n- DPF soot load and regeneration frequency.\n- Injector leak-off test.\n- Listen for knocking on cold start.",
+                         "liquidity":  "high",
+                         "notes":  "Service: belt plus water pump at about 120k km or around 5 years unless invoiced (Renault schedules vary; verify); clutch typically around 100-150k km in city use (low confidence).\n\nEx-rental/leasing: high. Many listings have 200k+ km.",
+                         "confidence":  "medium",
+                         "sources":  [
+                                         "https://www.arabalar.com.tr/renault/megane/2017",
+                                         "https://www.arabalar.com.tr/renault/megane/2019",
+                                         "https://sorgu.com.tr/kasko/arac/2016/RENAULT",
+                                         "https://sorgu.com.tr/kasko/arac/2018/RENAULT%20%28OYAK%29",
+                                         "https://otonomi.com/ikinci-el/otomobil/renault/megane",
+                                         "https://otonomi.com/ikinci-el/otomobil/renault/megane?page=2",
+                                         "https://gearboxlist.com/getrag/6dct250/",
+                                         "https://www.auto-doc.ie/spares/renault/megane/megane-iv-b9a-m/117855-1-5-dci-110-b9a3",
+                                         "https://www.renaultfanclub.com/threads/edc-sanziman-kavrama-omru.107922/page-2"
+                                     ]
+                     },
+                     {
+                         "make":  "Renault",
+                         "model":  "Megane 4 sedan",
+                         "generation":  "Megane IV sedan, late phase 1 and phase 2 (\u0027FAZ2\u0027 facelift, Jan 2021)",
+                         "engine":  "1.5 Blue dCi diesel, 115 hp (260 Nm with EDC). SCR/AdBlue-type \u0027Blue\u0027 diesel. Timing belt",
+                         "transmission":  "EDC 7-speed WET dual clutch. TSB names: \u0027MEGANE SEDAN \u003cTRIM\u003e 1.5 BLUEDCI EDC 115 (FAZ2)\u0027",
+                         "transmission_type":  "dct_wet",
+                         "years_offered_tr":  "From the Oct-2019 launch (MY2019-2020) to MY2025. Trims: Joy, Joy Comfort, Touch, Icon.",
+                         "tier":  "B",
+                         "in_budget_years":  "2019-2020, usually with 150k+ km. 2021 only at very high km.",
+                         "price_by_year":  "Asks, Nov 2026:\n- 2019 Touch 178k km: 1.225M\n- 2020 Touch 195k km 1.0M, 215k km 1.199M; 2020 Icon 79k km 1.585M\n- 2021 Joy 242k km 1.075M, 110k km 1.375M; 2021 Icon 98k km 1.46M (otonomi)\n- 2022 Icon 111k km: 1.48M (Otokoç)\n\nTSB kasko (Dec-2026), EDC versions: 2019 1.215-1.386M; 2020 1.240-1.414M; 2021 1.390-1.689M; 2022 1.448-1.759M; 2023 1.477-1.795M.\n\nEstimated asks: 2019-2020 about 1.05-1.35M; 2021 about 1.15-1.46M.",
+                         "known_issues":  "- AdBlue/SCR: pump or heater faults, NOx sensor (medium-low confidence).\n- DPF and EGR clogging with city use.\n- Injectors, timing belt.\n- Wet 7-speed EDC: mechatronic or solenoid faults, fluid contamination.\nMany high-km fleet cars.",
+                         "inspection_checklist":  "- Scan for SCR/AdBlue and DPF fault codes.\n- AdBlue warnings on the dash.\n- Belt invoice.\n- EDC behaviour and fluid history.\n- km per year and ex-fleet signs.",
+                         "liquidity":  "high",
+                         "notes":  "Gearbox evidence: Renault 27 Oct 2020 release (\u00276-speed manual and 7-speed EDC\u0027); DonanımHaber 2019 price list; arabam listing titled \u0027EDC 7 ileri\u0027. Kayhan Garage\u0027s claim that the K9K uses the dry EDC6 applies to the older 110 hp engine.\n\nEx-rental: medium-high.",
+                         "confidence":  "medium",
+                         "sources":  [
+                                         "https://media.renault.com/?p=51532",
+                                         "https://www.donanimhaber.com/renault-megane-sedan-yeni-nesil-motorlara-kavustu-1-3-tce-ve-1-5-blue-dci--115422",
+                                         "https://www.arabam.com/ilan/galeriden-satilik-renault-megane-1-5-blue-dci-touch/2020-yeni-megane-1-5-bluedci-touch-edc-7-ileri-dizel/38049034",
+                                         "https://sorgu.com.tr/kasko/arac/2020/RENAULT%20%28OYAK%29",
+                                         "https://sorgu.com.tr/kasko/arac/2022/RENAULT%20%28OYAK%29",
+                                         "https://otonomi.com/ikinci-el/otomobil/renault/megane?page=2",
+                                         "https://www.otokocikinciel.com/ikinci-el/renault/megane"
+                                     ]
+                     },
+                     {
+                         "make":  "Renault",
+                         "model":  "Megane 4 sedan / HB",
+                         "generation":  "Megane IV late phase 1 and FAZ2. HB imported 2019-2020",
+                         "engine":  "1.3 TCe petrol turbo, 140 hp, direct injection, particulate filter, timing chain",
+                         "transmission":  "EDC 7-speed WET dual clutch. TSB names: \u0027MEGANE SEDAN \u003cTRIM\u003e 1.3 TCE EDC 140 (FAZ2)\u0027 and \u0027MEGANE HB TOUCH/ICON 1.3 TCE 140 EDC\u0027",
+                         "transmission_type":  "dct_wet",
+                         "years_offered_tr":  "Sedan MY2019-2026 (launched Oct 2019; still listed in 2025-2026); HB MY2019-2020. Trims: Joy, Joy Plus, Joy Comfort, Touch, Icon.",
+                         "tier":  "A",
+                         "in_budget_years":  "2019-2022. 2023 only at high km.",
+                         "price_by_year":  "otonomi asks, Nov 2026:\n- 2019 Touch 166k km: 1.075M\n- 2020 Touch 147k km: 1.159M\n- 2021 Joy 209k km 1.125M, 35k km 1.379M; 2021 Touch 139k km 1.25M\n- 2023 Joy 86-125k km 1.315-1.42M; 2023 Touch 86-185k km 1.23-1.40M\n- 2024 Icon 83k km: 1.549M\nOtokoç asks: 2023 Touch 84-96k km 1.30-1.335M; 2024 Icon 93-123k km 1.41-1.63M; 2025 Touch 70k km 1.565M.\n\nTSB kasko (Dec-2026), sedan EDC: 2019 1.209-1.333M; 2020 1.234-1.451M; 2021 1.251-1.538M; 2022 1.303-1.602M; 2023 1.330-1.635M. HB: 2019 1.148-1.240M; 2020 1.251M.\n\nEstimated asks: 2019-2020 about 1.05-1.30M; 2021-2022 about 1.12-1.40M; 2023 about 1.23-1.45M.",
+                         "known_issues":  "- Wet 7-speed EDC: mechatronic or solenoid faults, low-speed judder, fluid contamination (medium-low confidence).\n- 1.3 TCe: oil-level drop and fuel dilution on short trips, coil or plug faults, turbo-hose leaks; late oil changes can wear the chain tensioner (Kayhan Garage, Sep 2026).\n- LPG conversions are rare (direct injection).",
+                         "inspection_checklist":  "- CLIP scan of the EDC: faults and adaptations.\n- Cold and warm shift test including reverse.\n- EDC fluid record (about 60k km commonly advised; official interval unknown).\n- Oil consumption between services.\n- Cold-start chain rattle.\n- Ex-fleet signs.",
+                         "liquidity":  "high",
+                         "notes":  "The best Megane choice for this buyer.\n\nEx-rental: high for 2023-2025 (many Touch/Icon in Otokoç stock), medium for 2019-2021.",
+                         "confidence":  "medium",
+                         "sources":  [
+                                         "https://www.donanimhaber.com/renault-megane-sedan-yeni-nesil-motorlara-kavustu-1-3-tce-ve-1-5-blue-dci--115422",
+                                         "https://media.renault.com/?p=51532",
+                                         "https://sorgu.com.tr/kasko/arac/2019/RENAULT%20%28OYAK%29",
+                                         "https://sorgu.com.tr/kasko/arac/2021/RENAULT%20%28OYAK%29",
+                                         "https://sorgu.com.tr/kasko/arac/2023/RENAULT%20%28OYAK%29",
+                                         "https://otonomi.com/ikinci-el/otomobil/renault/megane",
+                                         "https://www.otokocikinciel.com/ikinci-el/renault/megane",
+                                         "https://www.kayhangarage.com/blog/megane-4-sedan-1-3-tce-bakim-rehberi/"
+                                     ]
+                     },
+                     {
+                         "make":  "Renault",
+                         "model":  "Megane 4 sedan / HB",
+                         "generation":  "Megane IV phase 1",
+                         "engine":  "1.2 TCe petrol turbo (H5Ft), 130 hp",
+                         "transmission":  "EDC 7-speed, wet (medium confidence; forum sources conflict). TSB names: \u0027MEGANE SEDAN \u003cTRIM\u003e 1.2 TCE EDC 130\u0027 and \u0027MEGANE HB ...\u0027",
+                         "transmission_type":  "dct_wet",
+                         "years_offered_tr":  "Sedan MY2016-2019; HB MY2016-2018. Trims: Touch, Touchrome, Icon.",
+                         "tier":  "C",
+                         "in_budget_years":  "All years, but tier C because of engine risk.",
+                         "price_by_year":  "otonomi asks, Nov 2026: 2018 Touch 168k km 1.065M; 2019 Icon 125k km 1.295M.\n\nTSB kasko (Dec-2026): 2016 HB 0.979-1.077M; 2017 sedan 1.081-1.189M; 2018 1.138-1.252M; 2019 1.186-1.304M.\n\nEstimated asks: about 0.95-1.25M.",
+                         "known_issues":  "The 1.2 TCe (H5Ft) family is known for excessive oil consumption from piston rings, mainly in 2012-2016 builds, sometimes ending in engine damage (medium-low confidence for Megane IV builds). EDC issues as for the 1.3 TCe.",
+                         "inspection_checklist":  "- Documented oil-consumption test.\n- Blue smoke at cold start.\n- Compression test.\n- History of engine or piston replacement.\n- Prefer 2018-2019 builds.",
+                         "liquidity":  "medium",
+                         "notes":  "Show only if exceptionally cheap and with proof of normal oil use. Ex-rental: low-medium.",
+                         "confidence":  "low",
+                         "sources":  [
+                                         "https://www.arabalar.com.tr/renault/megane/2018",
+                                         "https://sorgu.com.tr/kasko/arac/2017/RENAULT%20%28OYAK%29",
+                                         "https://sorgu.com.tr/kasko/arac/2016/RENAULT",
+                                         "https://otonomi.com/ikinci-el/otomobil/renault/megane?page=2",
+                                         "https://forum.donanimhaber.com/reno-edc-viteste-6-ileri-ile-7-ileri-farki--134572840"
+                                     ]
+                     },
+                     {
+                         "make":  "Fiat",
+                         "model":  "Egea sedan / HB / SW",
+                         "generation":  "Egea phase 1, built by Tofaş in Bursa",
+                         "engine":  "1.6 E-torQ petrol, 110 hp, timing chain (medium confidence)",
+                         "transmission":  "6-speed torque-converter automatic (Aisin; medium confidence). TSB names: \u0027EGEA SEDAN/HB/S.WAGON \u003cTRIM\u003e 1.6 E-TORQ 110 AT6\u0027",
+                         "transmission_type":  "torque_converter",
+                         "years_offered_tr":  "MY2016-2019 only; no E-torQ rows in the 2020 TSB list or on arabalar 2020. Trims: Easy, Urban, Lounge, Lounge Plus, Mirror (sedan); Easy Plus, Urban Plus, Lounge Plus, Mirror, S-Design, Sport, Street (HB/SW).",
+                         "tier":  "A",
+                         "in_budget_years":  "All years. 2018-2019 fall in the 900k-1.3M band; 2016-2017 are often just below 900k but still acceptable.",
+                         "price_by_year":  "TSB kasko (Dec-2026), sedan Urban/Lounge: 2016 0.826/0.892M; 2017 0.861/0.930M; 2018 0.892/0.964M; 2019 Easy 0.912M, Urban 0.980M, Lounge Plus 1.059M. All bodies: 0.760-1.090M.\n\nAsk: otonomi, Nov 2026: 2018 Urban 184k km 1.025M (dealer).\n\nEstimated asks: 2016-2017 about 0.70-0.90M; 2018-2019 about 0.80-1.00M.",
+                         "known_issues":  "- Thirsty in city driving.\n- LPG retrofits are very common; valve wear is a risk if not maintained.\n- E-torQ: oil-consumption and rough-idle reports (low confidence).\n- The 6-speed automatic is considered robust if the fluid is changed.\n2026 repair costs unknown.",
+                         "inspection_checklist":  "- Smooth shifts with no flare or delay.\n- Automatic fluid change record (about 60k km advised by specialists).\n- If LPG: on the registration, conversion project document, valve clearance and compression.\n- Oil consumption.\n- Check whether ex-fleet.",
+                         "liquidity":  "high",
+                         "notes":  "The simplest and most robust automatic Egea, but 7-10 years old. Ex-rental: medium (low confidence).",
+                         "confidence":  "medium",
+                         "sources":  [
+                                         "https://www.arabalar.com.tr/fiat/egea/2017",
+                                         "https://www.arabalar.com.tr/fiat/egea/2020",
+                                         "https://sorgu.com.tr/kasko/arac/2016/TOFAS-FIAT",
+                                         "https://sorgu.com.tr/kasko/arac/2018/TOFAS-FIAT",
+                                         "https://sorgu.com.tr/kasko/arac/2019/TOFAS-FIAT",
+                                         "https://sorgu.com.tr/kasko/arac/2020/TOFAS-FIAT",
+                                         "https://otonomi.com/ikinci-el/otomobil/fiat/egea?page=3"
+                                     ]
+                     },
+                     {
+                         "make":  "Fiat",
+                         "model":  "Egea sedan / HB / SW",
+                         "generation":  "Egea phase 1",
+                         "engine":  "1.6 Multijet diesel, 120 hp (Euro 6; \u0027E6D\u0027 versions from late 2019), timing belt",
+                         "transmission":  "6-speed DRY dual clutch (Fiat DDCT). TSB names: \u0027EGEA SEDAN \u003cTRIM\u003e 1.6 M.JET 120 DCT (E6D)\u0027",
+                         "transmission_type":  "dct_dry",
+                         "years_offered_tr":  "MY2016-2020. Trims: Easy, Comfort, Urban, Urban Plus, Lounge, Lounge Plus, Mirror, S-Design, Sport, Street, Long.",
+                         "tier":  "B",
+                         "in_budget_years":  "2019-2020 and good 2018 cars. 2016-2017 are below the band.",
+                         "price_by_year":  "otonomi asks, Nov 2026:\n- 2017 Comfort 236-249k km: 0.726-0.835M; 2017 Urban 227k km 0.825M\n- 2019 Easy 248k km: 0.749M\n- 2020 Mirror 119k km 1.115M; Urban Plus 100k km 1.03M; Easy 275k km 0.67M\narabam (snippet): 2018 Easy 234k km 0.70M.\n\nTSB kasko (Dec-2026), sedan DCT: 2016 0.822-0.937M; 2017 0.857-0.974M; 2018 0.860-1.010M; 2019 0.951-1.120M; 2020 0.996-1.197M.\n\nEstimated asks: 2016-2017 about 0.70-0.90M; 2018-2019 about 0.75-1.00M; 2020 about 0.90-1.12M.",
+                         "known_issues":  "- Dry DCT: clutch wear and judder in traffic, actuator or hydraulic unit, control unit (medium-low confidence; Webtekno, Jun 2026, calls the manual the lower-risk choice and stresses gearbox records).\n- 1.6 Multijet: timing belt, DPF and EGR clogging on short trips, injectors, turbo.\n2026 repair costs unknown.",
+                         "inspection_checklist":  "- Scan for DCT clutch wear and adaptation values plus faults (e.g. MultiECUScan).\n- Pull-away judder and hill-hold test.\n- Belt invoice (about 120k km, verify in the maintenance book).\n- DPF regeneration history.\n- Injector test.\n- Expect very high km on ex-fleet cars.",
+                         "liquidity":  "very_high",
+                         "notes":  "Ex-rental: very high.",
+                         "confidence":  "medium",
+                         "sources":  [
+                                         "https://www.arabalar.com.tr/fiat/egea/2016",
+                                         "https://www.arabalar.com.tr/fiat/egea/2019",
+                                         "https://sorgu.com.tr/kasko/arac/2017/TOFAS-FIAT",
+                                         "https://sorgu.com.tr/kasko/arac/2019/TOFAS-FIAT",
+                                         "https://sorgu.com.tr/kasko/arac/2020/TOFAS-FIAT",
+                                         "https://otonomi.com/ikinci-el/otomobil/fiat/egea",
+                                         "https://otonomi.com/ikinci-el/otomobil/fiat/egea?page=3",
+                                         "https://www.webtekno.com/1-6-multijet-fiat-egea-sedan-alinir-mi-h219255.html"
+                                     ]
+                     },
+                     {
+                         "make":  "Fiat",
+                         "model":  "Egea sedan / HB / Cross / Cross Wagon / SW",
+                         "generation":  "Egea facelift (from late 2020) to end of production",
+                         "engine":  "1.6 Multijet diesel, 130 hp, Euro 6d, timing belt. Whether it uses AdBlue is unverified",
+                         "transmission":  "6-speed DRY dual clutch. TSB names: \u0027EGEA SEDAN \u003cTRIM\u003e 1.6 M.JET 130 DCT (GSR)\u0027 and \u0027EGEA CROSS \u003cTRIM\u003e 1.6 M.JET 130DCTGSR TRAC+\u0027",
+                         "transmission_type":  "dct_dry",
+                         "years_offered_tr":  "MY2021-2026. Trims: Easy, Easy Plus, Urban, Lounge, Limited (2023+); HB Street/Urban (to 2022); Cross Street/Urban/Lounge/Limited; Cross Wagon (2022-2024). Production ended 30 Jun 2026; stock still sold in Nov 2026 (sedan automatic list price 1.851-1.991M).",
+                         "tier":  "A",
+                         "in_budget_years":  "Sedan 2021-2024; Cross 2021-2022 (high km).",
+                         "price_by_year":  "Asks, Nov 2026 (sedan):\n- 2022 Easy 97-139k km 0.98-1.0M; Urban 111-157k km 1.025-1.085M (Otokoç)\n- 2022 Urban 69k km 1.235M, 137k km 1.085M (otonomi)\n- 2023 Easy 77k km 1.075M (Otokoç), 111k km 1.105M (otonomi); Urban 50-66k km 1.21-1.24M\n- 2024 Easy 72-76k km 1.16-1.185M (Otokoç), 51k km 1.235M\nCross:\n- 2022 Street 49-107k km 1.32-1.339M; Street Plus 66k km 1.30M (Otokoç)\n- 2023 Urban/Lounge 74-167k km 1.215-1.455M\narabam (snippet): 2022 Easy 113k km 0.99M.\n\nTSB kasko (Dec-2026), sedan DCT: 2022 1.130-1.372M; 2023 1.210-1.485M; 2024 1.330-1.632M; 2025 1.408-1.612M. Cross 2022: 1.211-1.415M.\n\nEstimated asks: sedan 2021 about 0.95-1.08M; 2022 0.98-1.15M; 2023 1.05-1.25M; 2024 1.15-1.30M; Cross 2021-2022 1.15-1.35M.",
+                         "known_issues":  "Same dry-DCT and Multijet risks as the 120 hp car (clutch, actuator, DPF/EGR, belt). Newer and lower km within budget. Production has ended but the huge Turkish parc keeps parts and service plentiful.",
+                         "inspection_checklist":  "- Same as the 120 hp DCT.\n- Check whether the car has an AdBlue system and its status.\n- Ex-fleet checks (Easy/Urban, white/grey, VAT-invoice sale).",
+                         "liquidity":  "very_high",
+                         "notes":  "The 2021 TSB page showed no DCT rows; this looks like a naming or parsing gap, because 2021 DCT cars do exist.\n\nEx-rental: very high (Otokoç alone lists 218 Egeas).",
+                         "confidence":  "medium",
+                         "sources":  [
+                                         "https://www.otokocikinciel.com/ikinci-el/fiat/egea",
+                                         "https://www.otokocikinciel.com/ikinci-el/fiat/egea?page=2",
+                                         "https://otonomi.com/ikinci-el/otomobil/fiat/egea",
+                                         "https://otonomi.com/ikinci-el/otomobil/fiat/egea-cross",
+                                         "https://sorgu.com.tr/kasko/arac/2022/TOFAS-FIAT",
+                                         "https://sorgu.com.tr/kasko/arac/2024/TOFAS-FIAT",
+                                         "https://sorgu.com.tr/kasko/arac/2025/TOFAS-FIAT",
+                                         "https://www.gzt.com/teknoloji/fiat-fiyat-listesi-kasim-2026-fiat-egea-grande-panda-500e-topolino-ve-600-fiyat-listesi-4274925",
+                                         "https://tr.motor1.com/news/775952/fiat-egea-sedan-uretimi-duruyor/"
+                                     ]
+                     },
+                     {
+                         "make":  "Fiat",
+                         "model":  "Egea sedan / HB / Cross / Cross Wagon (hybrid)",
+                         "generation":  "Egea facelift",
+                         "engine":  "1.5 T4 FireFly turbo petrol, 130 hp / 240 Nm, with 48V battery and 15 kW electric motor (mild hybrid)",
+                         "transmission":  "7-speed dual clutch (dry or wet unverified). TSB names: \u0027EGEA SEDAN \u003cTRIM\u003e 1.5 T4 HIBRIT 130 AT\u0027",
+                         "transmission_type":  "dct_unknown",
+                         "years_offered_tr":  "MY2022-2024 (at dealers from April 2022; no hybrid rows in the 2025 TSB list or the Nov-2026 price list). Trims: Easy, Urban, Lounge, Limited; HB Urban; Cross Street/Urban/Lounge/Limited; Cross Wagon.",
+                         "tier":  "B",
+                         "in_budget_years":  "2022-2023. 2024 at the top of the band.",
+                         "price_by_year":  "Ask: otonomi, Nov 2026: Cross 2022 Lounge 80k km 1.215M.\n\nTSB kasko (Dec-2026): sedan 2022 1.079-1.278M; 2023 1.155-1.436M; 2024 1.269-1.578M. Cross 2022 1.150-1.368M; 2023 1.231-1.479M.\n\nEstimated asks: sedan 2022 about 0.95-1.12M; 2023 1.05-1.20M; 2024 1.15-1.30M; Cross 2022-2023 1.10-1.30M.",
+                         "known_issues":  "Short production run and limited independent-workshop experience. Possible issues: DCT behaviour at low speed, 48V battery, software (low confidence; no fault statistics found).",
+                         "inspection_checklist":  "- Dealer service and software-update history.\n- Scan for hybrid and DCT fault codes.\n- Low-speed shift test.",
+                         "liquidity":  "medium",
+                         "notes":  "Ex-rental: low-medium.",
+                         "confidence":  "medium",
+                         "sources":  [
+                                         "https://www.haberturk.com/fiat-egea-hibrit-motora-gecti-3351538-ekonomi",
+                                         "https://www.arabalar.com.tr/fiat/egea/2022",
+                                         "https://www.arabalar.com.tr/fiat/egea/2025",
+                                         "https://sorgu.com.tr/kasko/arac/2022/TOFAS-FIAT",
+                                         "https://sorgu.com.tr/kasko/arac/2025/TOFAS-FIAT",
+                                         "https://otonomi.com/ikinci-el/otomobil/fiat/egea-cross"
+                                     ]
+                     }
+                 ],
+    "exclusions":  [
+                       {
+                           "item":  "Fiat Egea 1.3 Multijet listed as \u0027otomatik\u0027, Dualogic or any automatic",
+                           "reason":  "Never offered in Turkey (high confidence). TSB TOFAS-FIAT lists for MY2016-2024 have no 1.3 M.JET row with AT/DCT, arabalar.com.tr shows the 1.3 Multijet without any automatic suffix, and every 1.3 Multijet listing on Otokoç and Otonomi is manual. Treat such a listing as a data error or a manual car."
+                       },
+                       {
+                           "item":  "Fiat Egea 1.4 Fire / 1.4 T-Jet / 1.0 FireFly listed as automatic",
+                           "reason":  "Manual-only in every TSB and arabalar list checked."
+                       },
+                       {
+                           "item":  "Renault Megane 4 1.6 SCe X-Tronic CVT (115 hp)",
+                           "reason":  "Not sold in Turkey: no X-Tronic or CVT Megane 4 row in the TSB RENAULT / RENAULT (OYAK) lists for 2016-2023 or on arabalar for 2016-2025. The 2016 \u00271.6 Touch Plus CVT\u0027 and \u0027GT Line CVT\u0027 entries are the previous-generation Megane 3 (out of scope). The Megane 4 1.6 16V 115 was manual only."
+                       },
+                       {
+                           "item":  "Renault Clio 5 1.5 Blue dCi, 1.0 SCe, manual 1.0 TCe, and 1.0 TCe ECO 100 (factory LPG) labelled automatic",
+                           "reason":  "Manual-only per TSB 2019-2023 (no EDC or X-Tronic suffix)."
+                       },
+                       {
+                           "item":  "Toyota single-clutch robotized gearboxes (MultiMode \u0027M/M\u0027, MMT): Corolla/Auris 1.4 D-4D M/M (TSB 2013-2018), E150 Corolla 1.6/1.33 MMT, Auris MMT",
+                           "reason":  "The buyer excludes single-clutch AMTs, but sites often show them as \u0027Otomatik\u0027. Examples: otonomi \u00271.4 D-4D Advance 2014 Otomatik Dizel\u0027; Otokoç \u0027COROLLA-1.6 ELEGANT MMT\u0027 2009."
+                       },
+                       {
+                           "item":  "Any Fiat Dualogic, Renault/Dacia Easy-R, Opel Easytronic model",
+                           "reason":  "Explicitly unwanted by the buyer, and none of these are in the four families."
+                       },
+                       {
+                           "item":  "Toyota Corolla Cross Hybrid",
+                           "reason":  "TSB 2022 values of 1.985M and up; far above the 1.15M ceiling."
+                       },
+                       {
+                           "item":  "Corolla facelift 1.8 Hybrid 140 hp and 1.5 facelift (MY2023+)",
+                           "reason":  "Nov-2026 asks are 1.44-1.84M, so they are out of budget. Keep only as market reference, because the buyer\u0027s hard rules exclude the damaged cars that might be cheap enough."
+                       },
+                       {
+                           "item":  "Megane 4 1.2 TCe 130 EDC, MY2016-2017 builds",
+                           "reason":  "Risk of excessive oil consumption from the H5Ft engine (low-medium confidence). Only consider 2018-2019 cars with proof of normal oil use."
+                       },
+                       {
+                           "item":  "Clio 4 (2013-2019), including the 1.2 TCe 120 EDC and the 2019 TSB row \u0027CLIO HB ICON 1.3 TCE EDC 130\u0027",
+                           "reason":  "Not a Clio 5. The 1.2 TCe EDC combines the H5Ft oil-consumption risk with the dry DC4 gearbox. The radar must tell Clio 4 (\u0027CLIO HB ...\u0027 in TSB names) apart from Clio 5."
+                       },
+                       {
+                           "item":  "Megane 4 GT 1.6 TCe 205 EDC, Megane RS, Megane 1.6 dCi 130 (manual)",
+                           "reason":  "Rare, sporty or manual; outside \u0027mainstream, trouble-free, easy to resell\u0027."
+                       },
+                       {
+                           "item":  "Renault Megane E-Tech Electric (2023+)",
+                           "reason":  "A different car (EV), not the Megane 4 family. Listings at 1.65-1.95M."
+                       },
+                       {
+                           "item":  "Renault Clio 6 (2026+, 1.2 TCe 115 with 6-speed EDC)",
+                           "reason":  "New generation; list price from 1.799M (Feb 2026), and a 10k km car asks 1.55M on otonomi."
+                       },
+                       {
+                           "item":  "Corolla HB 1.2 Turbo Multidrive S, C-HR 1.2 Turbo Multidrive S, Auris 1.6 Multidrive S",
+                           "reason":  "Automatics that are not on the buyer\u0027s list (only the E170 1.6 Multidrive S is kept, as a fallback). Enable only if the buyer widens the search."
+                       },
+                       {
+                           "item":  "Ex-taxi (commercial) Corollas",
+                           "reason":  "Toyota Türkiye excludes commercial taxis from its hybrid-check and warranty programmes, and taxis carry very hard use. Down-rank or exclude."
+                       },
+                       {
+                           "item":  "Manual Corolla 1.6 / 1.5 Vision and Corolla 1.33 Life",
+                           "reason":  "Manual transmission."
+                       }
+                   ],
+    "critical_claims":  [
+                            "Renault Clio 5\u0027s 1.3 TCe was sold in Turkey only as the 1.3 TCe 130 EDC of model year 2020 (TSB Dec-2026 values: CLIO TOUCH / ICON / RS LINE 1.3 TCE EDC 130 = 1.114M / 1.217M / 1.269M TL). MY2021-2026 automatic Clio 5s are the 1.0 TCe X-Tronic (100 hp in MY2020, 90 hp from MY2021) plus the 2023-2024 E-Tech 145 hybrid (https://sorgu.com.tr/kasko/arac/2020/RENAULT%20%28OYAK%29, https://www.arabalar.com.tr/renault/clio/2021).",
+                            "Fiat Egea automatics in Turkey were only: the 1.6 E-torQ 110 AT6 torque-converter (MY2016-2019; no 2020 TSB rows), the 1.6 Multijet DCT (120 hp MY2016-2020, 130 hp MY2021-2026) and the 1.5 T4 Hibrit 130 AT with 7-speed DCT and 48V system (MY2022-2024; no 2025 rows). The 1.3 Multijet, 1.4 Fire, 1.4 T-Jet and 1.0 FireFly were manual-only (https://sorgu.com.tr/kasko/arac/2019/TOFAS-FIAT, https://sorgu.com.tr/kasko/arac/2025/TOFAS-FIAT, https://www.haberturk.com/fiat-egea-hibrit-motora-gecti-3351538-ekonomi).",
+                            "The Turkish Corolla E210 sedan used the 1.6 Valvematic 132 hp Multidrive S for MY2019-2020. It was replaced by the 3-cylinder 1.5 Dynamic Force (123-125 hp) Multidrive S, announced 18 Nov 2020. The 122 hp 1.8 Hybrid e-CVT ran MY2019-2022, and the facelift that went on sale 24 Feb 2023 brought the 140 hp 5th-gen 1.8 Hybrid (https://tr.motor1.com/news/455145/toyota-corolla-sedan-15-motora-kavustu/, https://tr.motor1.com/news/654286/yeni-toyota-corolla-satisa-sunuldu/).",
+                            "Megane 4\u0027s 1.5 dCi 110 EDC (MY2016-2019) uses the 6-speed dry DC4 / Getrag 6DCT250. The 1.3 TCe 140 EDC and 1.5 Blue dCi 115 EDC use a 7-speed EDC (Renault Megane Sedan release of 27 Oct 2020, https://media.renault.com/?p=51532; DonanımHaber 28 Oct 2019). No Megane 4 1.6 SCe X-Tronic appears in Turkish TSB or arabalar.com.tr lists for 2016-2025.",
+                            "On 18-29 Nov 2026, Corolla 1.8 Hybrid 2019-2021 cars with 120-200k km asked about 1.2-1.45M TL (otonomi.com: 2020 Dream 193k km 1.195M; 2021 Dream 128k km 1.299M; 2020 Flame 132k km 1.3685M), and ex-Avis/Budget 2022 Hybrid Dreams with 80-156k km asked 1.39-1.49M TL (otokocikinciel.com). A Corolla Hybrid at 1.15M or less therefore needs high km and/or negotiation, and the buyer\u0027s observed 1.2M sale was at the bottom of the market.",
+                            "Squarely in-budget automatic candidates on Nov-2026 asks are: Egea 1.6 Multijet DCT 2019-2024 (ex-fleet 2022 Easy 0.98-1.0M, 2024 Easy 1.16-1.19M), Egea 1.6 E-torQ AT 2016-2019 (TSB 0.76-1.09M), Clio 5 1.0 TCe X-Tronic 2020-2023 (0.99-1.28M), Clio 5 1.3 TCe EDC 2020 (ex-fleet 176k km at 925k), Megane 4 1.5 dCi EDC 2016-2019 (about 1.0-1.24M) and Megane 4 1.3 TCe EDC 2019-2021 (1.075-1.38M).",
+                            "TSB kasko values for the Dec-2026 period (mirrored at https://sorgu.com.tr/kasko/arac/{YEAR}/{BRAND} with brands TOYOTA, RENAULT, \u0027RENAULT (OYAK)\u0027 and TOFAS-FIAT) run roughly 0-20% above current asks. Examples: 2022 Corolla 1.8 Hybrid Dream kasko 1.721M vs fleet asks 1.39-1.49M; 2022 Clio Touch X-Tronic 1.163M vs 1.055-1.17M; 2022 Egea Easy DCT 1.130M vs 0.98-1.0M. Kasko is therefore a usable monthly price anchor.",
+                            "arabam.com and sahibinden.com returned HTTP 403 to automated fetching on 29 Nov 2026, while otonomi.com (dealer marketplace, \u0027?page=N\u0027 paging), otokocikinciel.com (ex-Avis/Budget fleet, \u0027?page=N\u0027), arabalar.com.tr and sorgu.com.tr were fetchable."
+                        ],
+    "recommendations":  [
+                            "Build the radar\u0027s variant whitelist from this table and validate each listing\u0027s (model, engine, transmission, model year) combination. Examples: an automatic Clio 1.3 TCe must be MY2020; an automatic petrol Egea must be E-torQ MY2016-2019 or Hybrid MY2022-2024; an automatic Egea 1.3 Multijet means bad data. Flag impossible combinations instead of alerting on them.",
+                            "Treat both \u0027Otomatik\u0027 and \u0027Yarı Otomatik\u0027 as candidate transmission values (arabam has a \u0027yari-otomatik\u0027 category, e.g. /ikinci-el/otomobil/renault-clio-yari-otomatik-benzin-galeriden), then remove single-clutch AMTs by model rules: Toyota \u0027M/M\u0027/MMT, Dualogic, Easy-R, Easytronic.",
+                            "Detect hybrids from the fuel field (\u0027Hibrit\u0027) as well as the version text: otonomi shows Corolla hybrids as \u00271.8 Dream\u0027 with fuel \u0027Hibrit\u0027. Detect EDC/DCT from transmission fields, because arabam and otonomi version names often omit \u0027EDC\u0027/\u0027DCT\u0027.",
+                            "Price engine: compute live medians per variant, model year and km band from scraped listings, and anchor them to the monthly TSB kasko value (sorgu.com.tr mirror; TSB publishes monthly and the list covers 15 model years). Flag a deal when the ask is at or below about 0.85 x the variant median, or below about 0.80 x kasko. Show an expected negotiated price (5-10% below ask) against the 1.15M ceiling.",
+                            "Use variant-specific alert thresholds: Corolla E210 hybrid and 1.6 up to about a 1.30-1.35M ask (do not auto-reject Toyota hybrids at 150-200k km); other families up to about 1.25M.",
+                            "Risk-weight the score by gearbox and fuel for a buyer who wants trouble-free ownership: e-CVT / torque converter / wet DCT ahead of dry DCT; petrol or hybrid ahead of diesels with 150k+ km (DPF, EGR, AdBlue, belt). Default tiers: Corolla Hybrid, Auris Hybrid, Megane 1.3 TCe EDC, Clio 1.3 TCe EDC, Egea E-torQ, Egea 130 hp DCT = A; Megane dCi / Blue dCi EDC, Egea 120 hp DCT, Egea Hybrid, Clio X-Tronic, E170 = B.",
+                            "Attach variant-specific checklists to every alert: Toyota Hybrid System Check reports and Garanti ON eligibility (under 10 years/160k km, transferable); Renault CLIP or MultiECUScan clutch-wear and adaptation readout for EDC/DCT; belt invoice for K9K and Multijet; DPF/AdBlue fault codes; LPG entered on the registration.",
+                            "Add ex-fleet heuristics: seller names (Otokoç/Avis/Budget, Garenta, Enterprise, Sixt, leasing companies); ad text such as \u0027%20 KDV\u0027, \u0027faturalı\u0027, \u0027kurumsal\u0027, \u0027filo\u0027; more than about 30k km per year; batches of identical base-trim white or grey cars; Otokoç-style all-caps TSB version strings. Show ex-fleet status as information, not as a rejection, unless the buyer decides otherwise.",
+                            "Respect access controls. arabam.com and sahibinden.com blocked automated fetching (403), so use compliant routes: the sites\u0027 own saved-search notifications, official or partner APIs, or user-assisted capture. Scrape only sources that allow it (otonomi.com, otokocikinciel.com) after checking robots.txt and terms of service.",
+                            "Rebuild the price baselines monthly when the new TSB list appears, and track weekly median trends through the December 2026 - January 2027 buying window (January new-car price rises usually push used asks up).",
+                            "Tell the buyer that the \u0027Clio 5 1.3 TCe\u0027 he listed is a MY2020-only rarity, and ask whether the common 1.0 TCe X-Tronic should be watched instead. Also tell him that within his budget the E210 Corolla is realistic mainly as a high-km hybrid, and that a high-km 2019-2021 hybrid is usually a better buy than an E170 at a similar price."
+                        ],
+    "open_questions":  [
+                           "Should Clio 5 1.0 TCe X-Tronic (90/100 hp CVT) be included, given the requested 1.3 TCe EDC exists only for MY2020?",
+                           "Is the buyer willing to accept high-km diesels (Megane dCi / Blue dCi EDC, Egea Multijet DCT), ex-fleet/ex-rental cars, and LPG-converted petrol cars? LPG is very common on Corolla 1.6, Egea E-torQ and Clio 1.0 TCe.",
+                           "Should C-HR Hybrid and Corolla HB Hybrid (typically about 1.35-1.55M asks) trigger alerts at all under the 1.15M ceiling?",
+                           "2026 TL repair costs for the Toyota hybrid battery, Renault EDC6/EDC7 clutch and mechatronic, Fiat DCT clutch and actuator, and K9K/Multijet belt kits were not found. Only a June-2022 Renault dealer clutch figure (32.8k TL clutch, about 44k TL total) exists. Workshop quotes are needed before costs can be built into scoring.",
+                           "Does the Egea 1.6 Multijet 130 E6D use SCR/AdBlue? Unverified (fiat.com.tr returned 403).",
+                           "Is the Egea 1.5 Hybrid\u0027s 7-speed DCT a dry or wet unit? Unverified.",
+                           "Are Megane 4 1.2 TCe engines built from 2017 onward free of the H5Ft oil-consumption problem? Unverified.",
+                           "How far below the dealer-heavy otonomi/Otokoç asks do private sahibinden/arabam prices sit? Unverified because of the 403 blocks; the working assumption is 5-10% lower.",
+                           "Does Toyota\u0027s Extended Hybrid Battery Assurance still apply to a second owner if past annual checks were missed? The official page is silent; confirm by VIN with a Toyota dealer."
+                       ]
+}

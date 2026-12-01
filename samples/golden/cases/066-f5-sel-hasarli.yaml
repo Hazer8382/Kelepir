@@ -1,0 +1,58 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "066"
+title: "Corolla 1.6 Vision Multidrive S 2020: 'sel hasarlı' (ağır hasar kaydı yok)"
+why: "'Sel hasarlı' kesin olumlu ifade → doğrudan R (spec 5.5); aynı metindeki 'ağır hasar kaydı yoktur' ağır hasar sayılmamalı."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.6-vision-multidrive-s-2020-1300000066/detay"
+  listing_title: "COROLLA 1.6 VISION MULTIDRIVE S 2020 UYGUN"
+  make: Toyota
+  model: Corolla
+  version: "1.6 Vision Multidrive S"
+  model_year: 2020
+  km: 110000
+  price_tl: 975000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Beyaz
+  seller_type: private
+  city: Konya
+  district: Selçuklu
+  description: |
+    Dürüst olmak gerekirse araç 2023'te sel hasarlı oldu, motor ve elektrik aksamı yetkili serviste yenilendi.
+    Ağır hasar kaydı yoktur. Boyasız, LPG yok. Fiyat bu yüzden düşük.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1300000
+  p25_tl: 1237000
+  p75_tl: 1363000
+  dealer_p50_tl: 1300000
+  n: 9
+  confidence: medium
+  k_tl: 1205230
+  source: "models_shortlist.json / kasko_ratio_prior mds_16: otosor 2020 Vision 170 bin km 1,285 M (bayi); 110 bin km ≈1,30 M; TSB 202611R3 COROLLA 1.6 VISION MULTIDRIVE S 2020 = 1.205.230"
+  calc: "bayi 1.300.000 × 0,95 (sahibinden) = 1.235.000; sel hasarı değerlemede ayrıca düşülmez (karar R'den gelir) · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  category: ALINMAZ
+  rule_row: 1
+  delivery: silent
+  hidden: true
+  auto_card: none
+  must_include_reasons:
+    - {step: F5, severity: R, text_any: ["sel"]}
+  must_not_trigger:
+    - {fact: heavy_damage, value: true}
+    - {category: ALINIR}
+    - {stops_at: F4}
+  reject_reasons: []
+  call_questions_expected: false
+  notes: >-
+    Spec 5.5: anahtar kelime tek başına F2'dir, ama 'sel hasarlı' gibi kesin olumlu ifade doğrudan R. Spec 6.1
+    kayıtlar satırı: sel/yangın → R → satır 1 ❌ (sessiz, gerekçesiyle panelde). Karar D4/K9 uygulandı
+    (2026-11-30): sel/yangın F4'te değil F5'te R; 'F4 de kabul' kaldırıldı. 'Ağır hasar kaydı yoktur'
+    olumsuzdur: heavy_damage true olmamalı.

@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% block title %}Ayarlar{% endblock %}
+{% block content %}
+<h1>Ayarlar</h1>
+
+<p class="small"><a class="button" href="/kurulum">🧭 Kurulum sihirbazını yeniden çalıştır</a> <span class="muted">— adım adım: kurulum türü, yapay zekâ, veri klasörü, filtreler, Gözcü eşleşmesi, Telegram.</span></p>
+
+{% include "ayarlar_profil.html" %}
+
+<section class="box">
+  <h3>Bildirim ön ayarı</h3>
+  <p class="muted small">Günlük sesli bildirim sınırı. ✅ ALINIR her zaman sesli gelir; diğer kartlar sessiz gelir (23:00–08:00 arası da).</p>
+  <form method="post" action="/ayarlar/bildirim" class="inline">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    {% for key, limit in s.presets.items() %}
+    <label class="radio"><input type="radio" name="preset" value="{{ key }}"{% if key == s.preset %} checked{% endif %}> {{ {'az': 'Az', 'normal': 'Normal', 'cok': 'Çok'}.get(key, key) }} ({{ limit }}/gün)</label>
+    {% endfor %}
+    <button type="submit">Kaydet</button>
+  </form>
+</section>
+
+<section class="box">
+  <h3>Kaynaklar</h3>
+  <div class="table-wrap">
+  <table class="list">
+    <tbody>
+    {% for name, enabled in s.sources %}
+    <tr>
+      <td>{{ name }}</td>
+      <td>{{ 'açık' if enabled else 'kapalı' }}</td>
+      <td>
+        <form method="post" action="/ayarlar/kaynak" class="inline">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <input type="hidden" name="kaynak" value="{{ name }}">
+          <input type="hidden" name="acik" value="{{ '0' if enabled else '1' }}">
+          <button type="submit">{{ 'Kapat' if enabled else 'Aç' }}</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="box" id="eposta">
+  <h3>E-posta (IMAP)</h3>
+  <p class="small">Durum: {% if s.imap_configured %}adres ve uygulama şifresi kayıtlı{% else %}ayarlı değil{% endif %} ·
+    okuma {{ 'açık' if s.imap_enabled else 'kapalı' }} · {{ s.imap_host }}:{{ s.imap_port }} · klasör {{ s.imap_folder }}</p>
+  <form method="post" action="/ayarlar/eposta" class="stack">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label for="imap_kullanici">E-posta adresi (yalnız bu iş için açılan Gmail)</label>
+    <input id="imap_kullanici" type="text" name="kullanici" autocomplete="off" spellcheck="false" value="{{ s.imap_user or '' }}" placeholder="yeni-adres@gmail.com">
+    <label for="imap_sifre">Uygulama şifresi (16 harf; boşluklar silinir) — boş bırakılırsa kayıtlı şifre korunur</label>
+    <input id="imap_sifre" type="password" name="sifre" autocomplete="new-password" placeholder="{{ 'kayıtlı (değiştirmek için yazın)' if s.imap_configured else 'abcd efgh ijkl mnop' }}">
+    <label for="imap_sunucu">IMAP sunucusu</label>
+    <input id="imap_sunucu" type="text" name="sunucu" spellcheck="false" value="{{ s.imap_host }}">
+    <label for="imap_port">Port</label>
+    <input id="imap_port" type="text" name="port" inputmode="numeric" value="{{ s.imap_port }}">
+    <p class="muted small">{% for name, host, port in IMAP_HINTS %}{{ name }}: <code>{{ host }}</code> (port {{ port }}){% if not loop.last %} · {% endif %}{% endfor %}. iCloud'da kullanıcı adı olarak önce @'ten önceki kısmı deneyin, olmazsa tam adresi yazın.</p>
+    <label class="radio"><input type="checkbox" name="etkin" value="1"{% if s.imap_enabled %} checked{% endif %}> E-posta okuma açık (Kaynaklar → imap)</label>
+    <button type="submit">Kaydet</button>
+  </form>
+  <form method="post" action="/ayarlar/eposta/test" class="inline">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <button type="submit">🔌 Bağlantıyı test et</button>
+  </form>
+  <p class="muted small">Değişiklikler uygulama yeniden başlatılınca devreye girer. Şifreyi asla sohbete (Claude, Telegram) yazmayın.</p>
+</section>
+
+<section class="box" id="telegram">
+  <h3>Telegram</h3>
+  <p class="small">Durum: {% if s.telegram_configured %}token ve chat_id kayıtlı{% elif s.telegram_token_saved %}token kayıtlı, chat_id yok{% else %}ayarlı değil{% endif %} ·
+    {{ 'etkin' if s.telegram_enabled else 'kapalı' }}{% if s.telegram_running %} · bot çalışıyor{% endif %}
+    {% if s.telegram_chat_id %} · chat_id {{ s.telegram_chat_id }}{% endif %}</p>
+  <form method="post" action="/ayarlar/telegram" class="stack">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label for="token">Bot token (BotFather) — boş bırakılırsa mevcut token korunur</label>
+    <input id="token" type="password" name="token" autocomplete="off" placeholder="{{ 'kayıtlı (değiştirmek için yazın)' if s.telegram_token_saved else '123456:ABC…' }}">
+    <label for="chat_id">chat_id (yalnız bu sohbete cevap verilir)</label>
+    <input id="chat_id" type="text" name="chat_id" inputmode="numeric" value="{{ s.telegram_chat_id or '' }}">
+    <label class="radio"><input type="checkbox" name="etkin" value="1"{% if s.telegram_enabled %} checked{% endif %}> Telegram etkin</label>
+    <button type="submit">Kaydet</button>
+  </form>
+
+  <h4>chat_id bul</h4>
+  <p class="muted small">Eşleştirme: 1) bot token'ını aşağıya yazın, 2) Telegram'da botunuzu açıp <b>Başlat</b>'a (<code>/start</code>) basın, 3) <b>chat_id bul</b>'a basıp kendi sohbetinizi seçin, 4) 'Telegram etkin' kutusunu işaretleyip Kaydet'e basın. Düğme son 24 saatte bota /start yazan sohbetleri listeler (yalnız bot dinlemiyorken çalışır).</p>
+  {% if chats %}
+  <form method="post" action="/ayarlar/telegram/chat-sec" class="stack">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    {% for c in chats %}
+    <label class="radio"><input type="radio" name="chat_id" value="{{ c.chat_id }}"{% if loop.first %} checked{% endif %}> {{ c.name }} · chat_id {{ c.chat_id }} · {{ c.last_at|ago }}</label>
+    {% endfor %}
+    <button type="submit">Bu sohbeti kullan</button>
+  </form>
+  {% endif %}
+  <form method="post" action="/ayarlar/telegram/chat-bul" class="stack">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label for="bul_token">Bot token — kayıtlıysa boş bırakın</label>
+    <input id="bul_token" type="password" name="token" autocomplete="off" placeholder="{{ 'kayıtlı token kullanılır' if s.telegram_token_saved else '123456:ABC…' }}">
+    <button type="submit">🔎 chat_id bul</button>
+  </form>
+
+  <form method="post" action="/ayarlar/telegram/test" class="inline">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <button type="submit">📨 Test mesajı gönder</button>
+  </form>
+  <p class="muted small">Bilgiler yalnız <code>{{ s.secrets_path }}</code> dosyasına yazılır; loglanmaz ve Claude'a verilmez. Kaydet'e basınca çalışan uygulamanın botu yeni ayarlarla yeniden başlar.</p>
+  <details>
+    <summary>Telegram'da neler yapılır?</summary>
+    <ul class="small">
+      <li><b>/bugun</b>: bugünün ✅ ALINIR, 📞 ARA ve ⚠️ RİSKLİ AMA UCUZ kararları · <b>/aranacaklar</b> (ya da /ara): arama listesi · <b>/stok</b>: kurumsal stoktaki en iyi adaylar · <b>/durum</b>: sistem durumu · <b>/kaynak</b>: kaynakları aç/kapat (düğmeli) · <b>/takip</b>, <b>/rapor</b>, <b>/sessiz</b>, <b>/duraklat</b> · <b>/yardim</b>.</li>
+      <li>İlan kartı: fotoğraf, karar, model, yıl · km, fiyat, boya, değişen, tramer; altında <b>🔗 İlana git</b> ve <b>📋 Detay</b> düğmeleri. Detay mesajının altındaki düğmeler: ⭐ Takibe al · 💬 Not ekle · ❌ Elendi · 🙈 Geç · 📞 Sonuç · 🔁 Yeniden · 📄 Ekspertiz.</li>
+      <li>Bir karta ya da Detay mesajına <i>yanıt</i> olarak yazdığın not (ör. "kaput orijinal, tramer yok") ilana eklenir ve karar yeniden hesaplanır.</li>
+      <li>23:00–08:00 arası yalnız ✅ ALINIR sesli gelir; diğer kartlar sessiz gelir.</li>
+      <li>İlan göndermek için bota link, ekran görüntüsü, PDF veya ilan metni gönder; kendi gönderdiğin ilanın kartı her zaman gelir.</li>
+    </ul>
+  </details>
+</section>
+
+<section class="box" id="bildirim-modu">
+  <h3>Telegram bildirimleri</h3>
+  <p class="small">Durum: <b>{{ 'sade mod açık' if s.telegram_minimal else 'sade mod kapalı (her karar kartı gelir)' }}</b>{% if s.telegram_minimal %} · kart: ⭐ FIRSAT, ✅ ALINIR, ⚠️ RİSKLİ AMA UCUZ + {{ s.firsat_tiers|join('/') }} modelde en az %{{ '%g'|format(s.firsat_min_discount_pct) }} ucuz{% if s.firsat_min_confidence != 'low' %}, fiyat güveni en az {{ {'medium': 'orta', 'high': 'yüksek'}.get(s.firsat_min_confidence, s.firsat_min_confidence) }}{% endif %}{% if s.firsat_min_budget_pct > 0 %}, bütçe olasılığı en az %{{ '%g'|format(s.firsat_min_budget_pct) }}{% endif %} olan 📞 ya da olur ihtimali 🟢 favori 📞{% endif %}</p>
+  <p class="muted small">Sade modda Telegram'a kendiliğinden yalnız gerçek fırsatlar gelir: ⭐ FIRSAT ve ✅ ALINIR (sesli), ⚠️ RİSKLİ AMA UCUZ (sessiz), aşağıdaki koşulları sağlayan 📞 ARA ve olur ihtimali 🟢 olan favori model 📞 ARA (sessiz). Her kartta 🤝 açılış teklifi yazar. ⏳ İnceleniyor (ilan sayfası henüz okunmadı) ve elenen ilanlar (kaput, tavan, direk, ağır hasar, LPG, şüpheli …) hiç kart olmaz. Bir ilana tek kart gelir; 📞 → ✅/⭐ yükselirse ya da fiyatı en az %3 düşerse bir kez daha. ❌ ALINMAZ kart olarak gelmez; kendi gönderdiğin ilanların kartı her zaman gelir. Sabah/akşam özeti, saatlik paket, gece yedeği, "düzeldi" ve durum mesajları gönderilmez; yalnız kritik uyarılar gelir: Gözcü doğrulama bekliyor, Gözcü sessiz, Claude oturumu geçersiz. Listeler ve rapor istenince gelir (/bugun, /aranacaklar, /stok, /rapor).</p>
+  <form method="post" action="/ayarlar/bildirim-modu" class="stack">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label class="radio"><input type="checkbox" name="sade" value="1"{% if s.telegram_minimal %} checked{% endif %}> Sade mod (önerilen)</label>
+    <fieldset>
+      <legend class="small">📞 kartı için model önceliği</legend>
+      {% for tier in ('P1', 'P2', 'P3', 'P4') %}
+      <label class="radio"><input type="checkbox" name="kademe" value="{{ tier }}"{% if tier in s.firsat_tiers %} checked{% endif %}> {{ tier }}</label>
+      {% endfor %}
+    </fieldset>
+    <label for="firsat_indirim">Piyasanın en az yüzde kaç altında (r ≤ −%)</label>
+    <input id="firsat_indirim" type="text" name="indirim" inputmode="decimal" value="{{ '%g'|format(s.firsat_min_discount_pct) }}">
+    <label for="firsat_guven">Fiyat güveni en az (düşük = koşul yok)</label>
+    <select id="firsat_guven" name="guven">
+      {% for key, label in (('low', 'düşük'), ('medium', 'orta'), ('high', 'yüksek')) %}<option value="{{ key }}"{% if s.firsat_min_confidence == key %} selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+    <label for="firsat_butce">Pazarlıkla bütçeye girme olasılığı en az (%; 0 = koşul yok)</label>
+    <input id="firsat_butce" type="text" name="butce" inputmode="decimal" value="{{ '%g'|format(s.firsat_min_budget_pct) }}">
+    <button type="submit">Kaydet</button>
+  </form>
+  <p class="muted small">Değerler <code>config/settings.yaml</code> → <code>telegram.minimal</code> ve <code>telegram.firsat</code> üzerine panel değişikliği olarak kaydedilir; hemen geçerli olur ("Paneldeki değişiklikler"den varsayılana dönülebilir).</p>
+</section>
+
+<section class="box" id="uzaktan">
+  <h3>Uzaktan erişim (telefon, Tailscale)</h3>
+  <p class="small">Durum: uzaktan erişim <b>{{ 'açık' if s.remote_enabled else 'kapalı' }}</b> · panel parolası
+    {% if s.panel_token_saved %}kayıtlı{% elif s.panel_token_short %}kayıtlı ama 16 karakterden kısa (geçersiz){% else %}yok{% endif %}
+    · dinlenen adres {{ s.ui_host }}:{{ s.ui_port }}{% if s.allowed_hosts %} · ek adlar: {{ s.allowed_hosts|join(', ') }}{% endif %}</p>
+  {% if s.remote_enabled and not s.panel_token_saved %}<div class="flash flash-error">Uzaktan erişim açık ama geçerli bir panel parolası yok: başka cihazlar panele giremez.</div>{% endif %}
+  <p class="muted small">Varsayılan: panel yalnız bu bilgisayardan açılır, parola istemez. Telefondan açmak için önce burada bir panel parolası kaydedin, sonra <code>config/settings.yaml</code> → <code>ui.allow_remote: true</code> yapıp uygulamayı yeniden başlatın. O andan sonra panel her cihazda (bu bilgisayar dahil) bir kez parola sorar ve oturumu çerezle hatırlar.</p>
+  {% if s.secrets_external %}
+  <p class="muted small">Gizli bilgiler KELEPIR_SECRETS_FILE ile dışarıdan yönetiliyor; parola panelden kaydedilemez.</p>
+  {% else %}
+  <form method="post" action="/ayarlar/uzaktan" class="stack">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label for="panel_parola">Yeni panel parolası (en az 16 karakter, boşluksuz)</label>
+    <input id="panel_parola" type="password" name="parola" autocomplete="new-password" spellcheck="false" autocapitalize="off" minlength="16" maxlength="128" required>
+    <p class="muted small">Öneri (rastgele, kaydedilmedi): <code>{{ s.token_suggestion }}</code> — kullanacaksanız telefonunuzun parola yöneticisine de kaydedin. Parola değişince açık oturumlar kapanır.</p>
+    <button type="submit">Parolayı kaydet</button>
+  </form>
+  {% endif %}
+</section>
+
+<section class="box">
+  <h3>Paneldeki değişiklikler</h3>
+  {% if s.overrides %}
+  <ul class="plain">
+    {% for key, value in s.overrides.items() %}
+    <li><code>{{ key }}</code> = <code>{{ value }}</code>
+      <form method="post" action="/ayarlar/sifirla" class="inline">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="hidden" name="anahtar" value="{{ key }}">
+        <button type="submit">Varsayılana dön</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted small">Değişiklik yok; config/settings.yaml değerleri geçerli.</p>
+  {% endif %}
+</section>
+{% endblock %}

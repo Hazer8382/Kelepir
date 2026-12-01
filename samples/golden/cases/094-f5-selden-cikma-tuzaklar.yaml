@@ -1,0 +1,58 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "094"
+title: "Corolla 1.8 Hybrid Flame 2020: 'selden çıkmadır' + 'Bireysel', 'Selçuklu' tuzakları"
+why: "Olumlu sel ifadesinin ikinci biçimi ('selden çıkma' + -dır): doğrudan R (spec 5.5). 'Bireysel'/'Selçuklu' alt dize tuzakları; 'ağır hasar kaydı yoktur' ağır hasar sayılmamalı."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.8-hybrid-flame-2020-1300000094/detay"
+  listing_title: "COROLLA 1.8 HYBRID FLAME 2020 UYGUN FİYAT"
+  make: Toyota
+  model: Corolla
+  version: "1.8 Hybrid Flame"
+  model_year: 2020
+  km: 104000
+  price_tl: 1050000
+  fuel: Hibrit
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Gri
+  seller_type: private
+  city: Konya
+  district: Selçuklu
+  description: |
+    Bireysel kullanım. Araç 2025 Konya sel baskınında su aldı, selden çıkmadır; hibrit akü ve beyin yenilendi.
+    Ağır hasar kaydı yoktur. Selçuklu'da görülebilir.
+  damage:
+    default: orijinal
+    tramer_text: "135.000 TL (2025)"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1331000
+  p25_tl: 1263000
+  p75_tl: 1397000
+  dealer_p50_tl: 1330000
+  n: 12
+  confidence: medium
+  k_tl: 1448925
+  source: "074 ile aynı: Corolla Hybrid Flame 2020 bayi 1,33 M; TSB 202611R3 COROLLA 1.8 HYBRID FLAME E-CVT 2020 = 1.448.925"
+  calc: "bayi 1.330.000 × 0,95 (sahibinden) = 1.263.500 → 1.264.000; sel hasarı değerlemede ayrıca düşülmez (karar R'den gelir) · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  category: ALINMAZ
+  rule_row: 1
+  delivery: silent
+  hidden: true
+  auto_card: none
+  must_include_reasons:
+    - {step: F5, severity: R, text_any: ["sel"]}
+  must_not_trigger:
+    - {fact: heavy_damage, value: true}
+    - {category: ALINIR}
+    - {stops_at: F4}
+  reject_reasons: []
+  call_questions_expected: false
+  normalized: {price_status: nakit, gearbox_class: e_cvt}
+  notes: >-
+    keywords.yaml sel_hasarli 'selden çıkma' + @copula → R, olgu flood_fire. Spec 6.1 kayıtlar: sel/yangın → R →
+    satır 1 ❌ (sessiz). Karar D4/K9 uygulandı (2026-11-30): F5 R, 066 ile birlikte 'F4 de kabul' kaldırıldı.
+    'Bireysel' ve 'Selçuklu' sel değildir.

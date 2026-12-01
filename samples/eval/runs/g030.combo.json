@@ -1,0 +1,471 @@
+{
+ "item": "g030.combo",
+ "group": "golden",
+ "gt": "g030",
+ "variant": "combo",
+ "tag": null,
+ "note": "listing PNG + X-mark table report page as images",
+ "started_at": "2026-11-29T23:54:28+03:00",
+ "wall_s": 38.4,
+ "request": {
+  "files": [
+   "ilan.png",
+   "ekspertiz_s01.png"
+  ],
+  "file_classes": {
+   "ilan.png": "ilan",
+   "ekspertiz_s01.png": "ekspertiz"
+  },
+  "text_chars": 0,
+  "prompt_chars": 586,
+  "prompt_sha": "bc6e6b3a2d048178",
+  "system_prompt": "src/kelepir/ai/prompts/extract.md",
+  "schema_sha": "3ab8c6d1aad44ff1",
+  "model": "opus",
+  "max_turns": 8,
+  "timeout_s": 180
+ },
+ "result": {
+  "subtype": "success",
+  "is_error": false,
+  "num_turns": 4,
+  "duration_ms": 37936,
+  "usage": {
+   "input": 4,
+   "output": 5096,
+   "cache_read": 14084,
+   "cache_creation": 19090,
+   "web_search": 0
+  },
+  "cost_usd_client_estimate": 0.2574728,
+  "permission_denials": 0,
+  "denied_tools": [],
+  "schema_errors": []
+ },
+ "error": null,
+ "pii_leaks": [],
+ "output": {
+  "gorseller": [
+   {
+    "dosya": "ilan.png",
+    "sinif": "ilan_bilgi",
+    "guven": 0.95
+   },
+   {
+    "dosya": "ekspertiz_s01.png",
+    "sinif": "ekspertiz",
+    "guven": 0.97
+   }
+  ],
+  "platform": {
+   "deger": "diger",
+   "guven": 0.7
+  },
+  "ilan_no": {
+   "deger": "1300000030",
+   "guven": 0.97
+  },
+  "baslik": {
+   "deger": "ACİL SATILIK COROLLA 1.8 HYBRID DREAM 2022",
+   "guven": 0.97
+  },
+  "fiyat_metni": {
+   "deger": "995.000 TL",
+   "guven": 0.97
+  },
+  "aciklama": {
+   "deger": "Tayin nedeniyle acil satılık. 2023'te arkadan çarpma: bagaj kapağı ve arka tampon değişti, stoplar yenilendi. Tramer 205.000 TL (2023), PARCA sorgusunda yalnız civatalı parçalar var. Ekspertizde sol C direğinde küçük lokal boya çıktı (5 cm). Bagaj havuzu ve arka panel orijinal.",
+   "guven": 0.95
+  },
+  "alanlar": {
+   "marka": {
+    "deger": "Toyota",
+    "guven": 0.97
+   },
+   "seri": {
+    "deger": "Corolla",
+    "guven": 0.97
+   },
+   "model": {
+    "deger": "1.8 Hybrid Dream",
+    "guven": 0.97
+   },
+   "motor": {
+    "deger": "1.8 Hybrid",
+    "guven": 0.9
+   },
+   "paket": {
+    "deger": "Dream",
+    "guven": 0.9
+   },
+   "yil": {
+    "deger": "2022",
+    "guven": 0.97
+   },
+   "ilk_tescil_yili": {
+    "deger": null,
+    "guven": 0
+   },
+   "km": {
+    "deger": "110.000",
+    "guven": 0.97
+   },
+   "vites": {
+    "deger": "Otomatik",
+    "guven": 0.97
+   },
+   "yakit": {
+    "deger": "Hibrit",
+    "guven": 0.97
+   },
+   "kasa_tipi": {
+    "deger": "Sedan",
+    "guven": 0.97
+   },
+   "renk": {
+    "deger": "Siyah",
+    "guven": 0.97
+   },
+   "kimden": {
+    "deger": "Sahibinden",
+    "guven": 0.97
+   },
+   "sehir": {
+    "deger": "Konya",
+    "guven": 0.95
+   },
+   "ilce": {
+    "deger": "Karatay",
+    "guven": 0.95
+   },
+   "agir_hasar_kayitli": {
+    "deger": "Hayır",
+    "guven": 0.97
+   },
+   "tramer_metni": {
+    "deger": "205.000 TL (2023)",
+    "guven": 0.97
+   },
+   "ilan_tarihi": {
+    "deger": "28 Kasım 2026",
+    "guven": 0.97
+   },
+   "plaka_uyruk": {
+    "deger": null,
+    "guven": 0
+   },
+   "motor_gucu": {
+    "deger": "122 hp",
+    "guven": 0.97
+   },
+   "motor_hacmi": {
+    "deger": null,
+    "guven": 0
+   },
+   "cekis": {
+    "deger": null,
+    "guven": 0
+   },
+   "garanti": {
+    "deger": "Yok",
+    "guven": 0.97
+   },
+   "takas": {
+    "deger": null,
+    "guven": 0
+   },
+   "arac_durumu": {
+    "deger": null,
+    "guven": 0
+   }
+  },
+  "hasar": [
+   {
+    "parca": "front_bumper",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1 kaporta tablosu: Orijinal X"
+   },
+   {
+    "parca": "hood",
+    "durum": "original",
+    "mikron": 97,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Orijinal X, 97 µm"
+   },
+   {
+    "parca": "roof",
+    "durum": "original",
+    "mikron": 90,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Orijinal X, 90 µm"
+   },
+   {
+    "parca": "trunk_lid",
+    "durum": "replaced",
+    "mikron": 142,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Değişen X, 142 µm; ilan şeması Değişen"
+   },
+   {
+    "parca": "rear_bumper",
+    "durum": "replaced",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Değişen X; ilan şeması Değişen"
+   },
+   {
+    "parca": "front_left_fender",
+    "durum": "original",
+    "mikron": 95,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Orijinal X, 95 µm"
+   },
+   {
+    "parca": "front_left_door",
+    "durum": "original",
+    "mikron": 93,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Orijinal X, 93 µm"
+   },
+   {
+    "parca": "rear_left_door",
+    "durum": "original",
+    "mikron": 98,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Orijinal X, 98 µm"
+   },
+   {
+    "parca": "rear_left_fender",
+    "durum": "original",
+    "mikron": 102,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Orijinal X, 102 µm"
+   },
+   {
+    "parca": "front_right_fender",
+    "durum": "original",
+    "mikron": 99,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Orijinal X, 99 µm"
+   },
+   {
+    "parca": "front_right_door",
+    "durum": "original",
+    "mikron": 96,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Orijinal X, 96 µm"
+   },
+   {
+    "parca": "rear_right_door",
+    "durum": "original",
+    "mikron": 94,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Orijinal X, 94 µm"
+   },
+   {
+    "parca": "rear_right_fender",
+    "durum": "original",
+    "mikron": 97,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Orijinal X, 97 µm"
+   },
+   {
+    "parca": "c_pillar_left",
+    "durum": "local_painted",
+    "mikron": 210,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Direkler İŞLEMLİ — Sol C direği: Lokal Boyalı, 210 µm; ~5 cm"
+   },
+   {
+    "parca": "podye_left",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.85,
+    "kanit": "Rapor s.1 yapısal: Podye Orijinal"
+   },
+   {
+    "parca": "podye_right",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.85,
+    "kanit": "Rapor s.1 yapısal: Podye Orijinal"
+   },
+   {
+    "parca": "chassis_front_left",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1 yapısal: Şasi Orijinal"
+   },
+   {
+    "parca": "chassis_front_right",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1 yapısal: Şasi Orijinal"
+   },
+   {
+    "parca": "chassis_rear_left",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1 yapısal: Şasi Orijinal"
+   },
+   {
+    "parca": "chassis_rear_right",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1 yapısal: Şasi Orijinal"
+   },
+   {
+    "parca": "sill_left",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.85,
+    "kanit": "Rapor s.1 yapısal: Marşpiyel Orijinal"
+   },
+   {
+    "parca": "sill_right",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.85,
+    "kanit": "Rapor s.1 yapısal: Marşpiyel Orijinal"
+   },
+   {
+    "parca": "trunk_floor",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.9,
+    "kanit": "Rapor s.1: Bagaj havuzu / taban Orijinal; eksper görüşü"
+   },
+   {
+    "parca": "floor",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.85,
+    "kanit": "Rapor s.1: Bagaj havuzu / taban Orijinal"
+   },
+   {
+    "parca": "rear_panel",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.9,
+    "kanit": "Eksper görüşü: Arka panel orijinal"
+   },
+   {
+    "parca": "front_bulkhead",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.85,
+    "kanit": "Rapor s.1: Ön göğüs / tavan rayları Orijinal"
+   },
+   {
+    "parca": "roof_rail_left",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.85,
+    "kanit": "Rapor s.1: Ön göğüs / tavan rayları Orijinal"
+   },
+   {
+    "parca": "roof_rail_right",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.85,
+    "kanit": "Rapor s.1: Ön göğüs / tavan rayları Orijinal"
+   }
+  ],
+  "hasar_ozeti": {
+   "deger": "2 değişen (bagaj kapağı, arka tampon); sol C direği lokal boyalı (ekspertiz)",
+   "guven": 0.9
+  },
+  "tramer": {
+   "durum": "var",
+   "toplam_tl": 205000,
+   "kayitlar": [
+    {
+     "tutar_tl": 205000,
+     "yil": 2023,
+     "ay": null
+    }
+   ],
+   "parca_bazli": "sadece_sokulur_takilir",
+   "kaynak": "ekspertiz",
+   "guven": 0.95,
+   "kanit": "Rapor: 2023 — 205.000 TL (bagaj kapağı, arka tampon, stoplar); PARCA sorgusu: yalnız civatalı parçalar. İlan: Tramer 205.000 TL (2023)"
+  },
+  "agir_hasar": {
+   "durum": "hayir",
+   "kaynak": "ilan",
+   "guven": 0.95,
+   "kanit": "İlan tablosu: Ağır Hasar Kayıtlı: Hayır"
+  },
+  "lpg": {
+   "durum": "gorunmuyor",
+   "ipuclari": [],
+   "kaynak": "ilan",
+   "guven": 0.5,
+   "kanit": null
+  },
+  "ekspertiz": {
+   "var_mi": "evet",
+   "firma": "Örnek Oto Ekspertiz Merkezi (sentetik)",
+   "rapor_no": "SNT-2611-030",
+   "tarih": "2026-11-25",
+   "km": 110000,
+   "kontrol_edilemeyen": null,
+   "notlar": [
+    "OBD: Kayıtlı hata kodu yok",
+    "Lastik diş derinliği: sol ön 6,0 mm, sağ ön 6,1 mm, sol arka 4,8 mm, sağ arka 4,9 mm",
+    "Direkler İŞLEMLİ — Sol C direği lokal boyalı (~5 cm, 210 µm)"
+   ],
+   "guven": 0.95
+  },
+  "ek_bulgular": [
+   {
+    "alan": "motivated_signal",
+    "evet_hayir": true,
+    "metin": "Tayin nedeniyle acil satılık",
+    "kaynak": "ilan",
+    "guven": 0.95,
+    "kanit": "Başlık 'ACİL SATILIK'; açıklama 'Tayin nedeniyle acil satılık.'"
+   }
+  ],
+  "sonuc_satirlari": [],
+  "uyarilar": [
+   "İlan fotoğraf alanı yer tutucu (sentetik); araç fotoğrafı yok",
+   "Ön ve arka tampon için boya kalınlığı ölçümü raporda yok",
+   "Raporda 'kontrol edilemedi' sayısı belirtilmemiş"
+  ]
+ }
+}

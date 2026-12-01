@@ -1,0 +1,62 @@
+# Golden case (synthetic, staging 2026-11-30). Format: samples/golden/README.md
+# Beklenti anahtarları depodaki koşucunun biçimine çevrildi (entegrasyon, 30.11.2026).
+id: '214'
+title: 'Kalibrasyon 2: Corolla 1.8 Hybrid Flame 2019, 210 bin km, 1.100.000 TL'
+why: 'Kullanıcı: ''Alınır'' (yüksek km Toyota hibritte sorun değil; 3 boyalı parça, tramer 60k).'
+input:
+  channel: user_text
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.8-hybrid-flame-kal02-1300000116/detay
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  listing_title: COROLLA 1.8 HYBRID FLAME 2019
+  make: Toyota
+  model: Corolla
+  version: 1.8 Hybrid Flame
+  model_year: 2019
+  km: 210000
+  price_tl: 1100000
+  fuel: Hibrit
+  body: Sedan
+  color: Gri
+  description: Sol ön ve sol arka kapı ile sol arka çamurluk boyalı. Tramer 60.000 TL.
+  damage:
+    default: orijinal
+    parts:
+    - part: front_left_door
+      status: boyali
+    - part: rear_left_door
+      status: boyali
+    - part: rear_left_fender
+      status: boyali
+    tramer_text: 60.000 TL
+    heavy_damage_text: Hayır
+market:
+  p50_tl: 1158000
+  p25_tl: 1100000
+  p75_tl: 1216000
+  p50_clean_tl: 1170000
+  n: 12
+  confidence: medium
+  k_tl: 1434438
+  source: uygulama önseli 1.170.000 (TSB 1.434.438 × 0,816 @210 bin km)
+  calc: kapı boyaları piyasa normali; arka çamurluk boyası −%1 → 1.158.000
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINIR
+  ai_pending: true
+  rule_row: 6
+  delivery: silent
+  favourite: true
+  olur: yuksek
+  first_action_any: [Ekspertiz raporu iste]
+  must_not_trigger:
+  - severity: R
+  - severity: F2
+  reject_reasons: []
+  call_questions_expected: true
+  notes: 'docs/kullanici-kalibrasyon.md senaryo 2. r = −%5 → ✅; 210 bin km < 220 bin (favori km cezası yok). Tramer nominal 60.000/1.434.438 = %4,2 → F1 notu. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ALINIR (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'
+  must_include_reasons: []

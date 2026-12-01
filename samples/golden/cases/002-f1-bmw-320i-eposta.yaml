@@ -1,0 +1,22 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "002"
+title: "BMW 320i ED, e-posta uyarısı satırı, 1.450.000 TL"
+why: "Hariç marka (premium) F1'de elenir; fiyat da bant dışı ama durma adımı F2 değil F1 olmalı (sıra testi)."
+input:
+  channel: email_alert
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-bmw-320i-ed-luxury-line-1300000002/detay"
+  listing_title: "BMW 3 SERİSİ 320i ED LUXURY LINE 2014 OTOMATİK"
+  model_year: 2014
+  km: 212000
+  price_text: "1.450.000 TL"
+  city: Konya
+expect:
+  stops_at: F1
+  reject_reasons:
+    - {step: F1, code_any: ["x_marka", "x_brand", "x_bmw*"], text_any: ["marka", "bmw"]}
+  category: null
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  normalized: {tier: X, row_level: true}
+  notes: "Plan ❌ markalar: BMW (premium). Uyarı satırında yalnız başlık/fiyat/yıl/km/il var. 1,45 M bant dışı olsa da F1 önce gelir. Satırda marka alanı yok: marka başlıktan çıkarılır ve normalize tarafı 'x_brand' kodunu üretir (rules tarafının 'x_marka'sı yalnız marka alanı doluyken çalışır)."

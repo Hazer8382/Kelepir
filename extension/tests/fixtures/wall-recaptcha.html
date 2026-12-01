@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Arama sonuçları - Test</title>
+  <!-- Synthetic verification page with a visible reCAPTCHA checkbox (no real markup copied). The
+       iframe host is blocked in the test browser; only the element and its size matter. -->
+  <style>
+    .g-recaptcha iframe { width: 304px; height: 78px; border: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Bir adım kaldı</h1>
+    <p>Lütfen robot olmadığınızı doğrulayın.</p>
+    <form action="/dogrula" method="POST">
+      <div class="g-recaptcha" data-sitekey="test-site-key">
+        <iframe src="https://www.google.com/recaptcha/api2/anchor?ar=1&amp;k=test-site-key&amp;hl=tr&amp;size=normal" title="reCAPTCHA"></iframe>
+      </div>
+      <button type="submit">Devam</button>
+    </form>
+  </main>
+</body>
+</html>

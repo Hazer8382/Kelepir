@@ -1,0 +1,62 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: '103'
+title: 'U17 kabul: Clio 5 1.3 TCe EDC Touch 2020, iki kapı lokal boya, 1.100.000 TL → 📞 ARA (teklif ~1,07 M)'
+why: 'Kullanıcının U17 örneği: piyasa ~1,12 M, r = −%1,8 → 📞 ''ara, teklif ver''; açılış teklifi 1.100.000 − max(25.000,
+  %3) = 1.067.000 → 1.065.000 (''teklif ~1.070.000'').'
+input:
+  channel: user_text
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-renault-clio-1.3-tce-touch-edc-kirmizi-1300000103/detay
+  listing_title: SAHİBİNDEN CLIO 1.3 TCE EDC TOUCH 2020 KIRMIZI 100 BİN KM
+  price_tl: 1100000
+  make: Renault
+  model: Clio
+  version: 1.3 TCe EDC Touch
+  model_year: 2020
+  km: 100000
+  fuel: Benzin
+  body: Hatchback/5
+  color: Kırmızı
+  description: Clio 5 1.3 TCe EDC Touch, kırmızı. Sadece sol ön ve sol arka kapıda lokal boya var, başka boya değişen
+    yok. Tramer yok, ağır hasar kaydı yoktur. Bakımları yetkili serviste yapıldı.
+  damage:
+    default: orijinal
+    parts:
+    - {part: front_left_door, status: lokal_boyali}
+    - {part: rear_left_door, status: lokal_boyali}
+    tramer_text: Yok
+    heavy_damage_text: Hayır
+market: {p50_tl: 1120000, p25_tl: 1064000, p75_tl: 1176000, n: 12, confidence: medium, k_tl: 1114173, app_prior_tl: 1120000,
+  source: 'Kullanıcının U17 örneği (docs/kullanici-kalibrasyon.md A): piyasa ~1,12 M; TSB 202611R3 CLIO TOUCH 1.3 TCE
+    EDC 130 2020 = 1.114.173', calc: piyasa 1.120.000 (kullanıcı); iki kapıda lokal boya favori modelde düşülmez (3 civatalı
+    parçaya kadar piyasa normali), calibration: 'uygulamanın önseli (TSB K × kasko önseli, emsalsiz) artık kullanıcının piyasasıyla
+    aynı: 1.120.000 TL (kasko_ratio_prior.yaml clio5_hb.tce13_edc 2020 1,04 → 1,005, 30.11.2026; önceki önsel 1.159.000)'}
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ARA
+  ai_pending: true
+  rule_row: 8
+  hidden: false
+  pending_detail: false
+  price_band: ara
+  firsat: false
+  favourite: true
+  olur: yuksek
+  offer_tl: [1060000, 1075000]
+  budget_tl: 1170000
+  auto_card: none
+  must_include_reasons:
+  - code_any: [ara_teklif*]
+    text_any: [teklif ver]
+  must_not_trigger:
+  - {severity: R}
+  - {category: ALINIR}
+  normalized: {price_status: nakit, gearbox_class: dct_wet, tier: P1}
+  notes: 'r = 1.100.000/1.120.000 − 1 = −%1,8: −%3 < r ≤ +%5 → 📞 ARA (satır 8, ''teklif ver''); bant sınırına 1,2 puan (1 puan tolerans yetmez). Kapı lokal boyası A, tramer yok, kaput/tavan şemada orijinal; rapor yok ama U18: ilan temiz → raporsuzluk soru değil, ilk iş. Favori (Clio 5, tavan 1.170.000), olur 🟢 → U17 Telegram kuralı: favori + 🟢 📞 sessiz kart. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ARA (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'
+  reject_reasons: []
+  call_questions_expected: false

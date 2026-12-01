@@ -1,0 +1,168 @@
+# Test catalog for normalize.generation (NOT the real config/models.yaml, which workstream D owns).
+# Covers the spec 5.6 traps: Corolla E170 vs E210 1.6 MDS in 2019, Megane 3 vs 4 in 2016,
+# Clio 4 1.2 TCe EDC (X) vs Clio 6 1.2 TCe EDC (2025+), 2021 automatic Egea, Egea 1.3 MJ automatic.
+version: 1
+defaults: {unlisted_tier: P4}
+families:
+  - key: corolla_e170_sedan
+    tier: P2
+    make: Toyota
+    model: Corolla
+    generation: E170
+    body: [sedan]
+    years: {min: 2013, max: 2019}
+    tsb_brand_codes: [144]
+    variants:
+      - key: mds_16
+        engine: "1.6 Valvematic"
+        engine_tokens: ["1.6"]
+        fuel: [benzin]
+        years: {min: 2013, max: 2019}
+        gearbox_options:
+          - {gearbox: cvt, label: "Multidrive S"}
+          - {gearbox: manual}
+      - key: d4d_14
+        engine: "1.4 D-4D"
+        engine_tokens: ["1.4 d-4d", "1.4 d4d"]
+        fuel: [dizel]
+        years: {min: 2013, max: 2018}
+        gearbox_options:
+          - {gearbox: amt, label: "MMT"}
+          - {gearbox: manual}
+  - key: corolla_e210_sedan
+    tier: P1
+    make: Toyota
+    model: Corolla
+    generation: E210
+    body: [sedan]
+    years: {min: 2019, max: 2023}
+    extension_years: [2023]
+    tsb_brand_codes: [144]
+    variants:
+      - key: mds_16
+        engine: "1.6 Multidrive S"
+        engine_tokens: ["1.6"]
+        fuel: [benzin]
+        years: {min: 2019, max: 2020}
+        gearbox_options:
+          - {gearbox: cvt, label: "Multidrive S"}
+          - {gearbox: manual}
+      - key: hybrid_18
+        engine: "1.8 Hybrid"
+        engine_tokens: ["1.8 hybrid", "1.8 hibrit"]
+        fuel: [hibrit]
+        years: {min: 2019, max: 2023}
+        gearbox_options:
+          - {gearbox: e_cvt}
+  - key: clio_5
+    tier: P1
+    make: Renault
+    model: Clio
+    generation: Clio 5
+    body: [hatchback]
+    years: {min: 2019, max: 2024}
+    tsb_brand_codes: [122]
+    variants:
+      - key: tce_10_xtronic
+        engine: "1.0 TCe"
+        engine_tokens: ["1.0 tce"]
+        fuel: [benzin]
+        gearbox_options:
+          - {gearbox: cvt, years: {min: 2020}, label: "X-Tronic"}
+          - {gearbox: manual}
+      - key: tce_13_edc
+        engine: "1.3 TCe"
+        engine_tokens: ["1.3 tce"]
+        fuel: [benzin]
+        gearbox_options:
+          - {gearbox: dct_wet, label: "EDC"}
+  - key: clio_6
+    tier: P2
+    make: Renault
+    model: Clio
+    generation: Clio 6
+    body: [hatchback]
+    years: {min: 2025, max: 2026}
+    tsb_brand_codes: [122]
+    variants:
+      - key: tce_12_edc
+        engine: "1.2 TCe"
+        engine_tokens: ["1.2 tce"]
+        fuel: [benzin]
+        gearbox_options:
+          - {gearbox: dct_wet, label: "EDC"}
+  - key: megane_3
+    tier: P3
+    make: Renault
+    model: Megane
+    generation: Megane 3
+    body: [sedan, hatchback]
+    years: {min: 2010, max: 2016}
+    variants:
+      - key: dci_15_edc
+        engine: "1.5 dCi"
+        engine_tokens: ["1.5 dci"]
+        fuel: [dizel]
+        gearbox_options:
+          - {gearbox: dct_dry, label: "EDC"}
+          - {gearbox: manual}
+  - key: megane_4_sedan
+    tier: P1
+    make: Renault
+    model: Megane
+    generation: Megane 4
+    body: [sedan]
+    years: {min: 2016, max: 2024}
+    variants:
+      - key: dci_15_edc
+        engine: "1.5 dCi"
+        engine_tokens: ["1.5 dci", "1.5 bluedci"]
+        fuel: [dizel]
+        gearbox_options:
+          - {gearbox: dct_dry, label: "EDC"}
+          - {gearbox: manual}
+  - key: egea_sedan
+    tier: P1
+    make: Fiat
+    model: Egea
+    generation: phase1
+    body: [sedan]
+    years: {min: 2016, max: 2025}
+    variants:
+      - key: etorq_16
+        engine: "1.6 E-Torq"
+        engine_tokens: ["1.6 e-torq", "1.6 etorq"]
+        fuel: [benzin]
+        years: {min: 2016, max: 2020}
+        gearbox_options:
+          - {gearbox: torque_converter, label: "AT6"}
+      - key: mjet_16
+        engine: "1.6 Multijet"
+        engine_tokens: ["1.6 multijet", "1.6 mjet"]
+        fuel: [dizel]
+        gearbox_options:
+          - {gearbox: dct_dry, years: {min: 2016, max: 2020}, label: "DCT"}
+          - {gearbox: dct_dry, years: {min: 2022, max: 2025}, label: "DCT"}
+          - {gearbox: manual}
+      - key: mjet_13
+        engine: "1.3 Multijet"
+        engine_tokens: ["1.3 multijet", "1.3 mjet"]
+        fuel: [dizel]
+        gearbox_options:
+          - {gearbox: manual}
+x:
+  brands: [Jeep]
+  engines:
+    - {id: puretech_12, reason: "1.2 PureTech: yağ içinde çalışan triger kayışı", makes: [Peugeot, Citroen, Opel], tokens: ["1.2 puretech"]}
+    - {id: thp_16, reason: "1.6 THP: zincir/yağ tüketimi sorunları", makes: [Peugeot, Citroen], tokens: ["1.6 thp"]}
+    - id: clio4_12tce_edc
+      reason: "Clio 4 1.2 TCe (H5Ft) EDC: bilinen motor sorunları"
+      makes: [Renault]
+      models: [Clio]
+      tokens: ["1.2 tce"]
+      years: {min: 2013, max: 2018}
+  gearboxes:
+    - {id: powershift, reason: "Ford PowerShift (kuru çift kavrama) arızaları", makes: [Ford], tokens: [powershift]}
+impossible:
+  - {id: egea_2021_auto, reason: "2021 model otomatik Egea üretilmedi (TSB ile teyit)", makes: [Fiat], models: [Egea], years: {min: 2021, max: 2021}, automatic: true}
+  - {id: egea_13mj_auto, reason: "Egea 1.3 Multijet'in otomatiği hiç üretilmedi", makes: [Fiat], models: [Egea], tokens: ["1.3 multijet", "1.3 mjet"], automatic: true}

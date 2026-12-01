@@ -1,0 +1,60 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "096"
+title: "Yapıştırılan metin, şema ve rapor yok: 'Sağ arka çamurluk değişen' (Megane 4 1.3 TCe EDC Touch 2021)"
+why: "Spec 6.1: arka çamurluk değişimi kesme-kaynaktır; rapor C direği ve tavan rayını temiz göstermedikçe R. Metin okunmazsa araç temiz görünür ve fiyat eşiği geçtiği için yanlış ✅ çıkar."
+input:
+  channel: user_text
+  listing_title: "MEGANE 1.3 TCE TOUCH EDC 2021 110 BİN KM"
+  make: Renault
+  model: Megane
+  version: "1.3 TCe Touch"
+  model_year: 2021
+  km: 110000
+  price_tl: 965000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Beyaz
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Karatay
+  description: |
+    Kaput orijinal, tavan orijinal. Sağ arka çamurluk değişen, başka işlem yok. Tramer 2023'te 41.000 TL.
+    LPG yok, yakıt benzin.
+  damage:
+    tramer_text: "41.000 TL (2023)"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1171000
+  p25_tl: 1112000
+  p75_tl: 1229000
+  p50_clean_tl: 1300000
+  dealer_p50_tl: 1300000
+  n: 11
+  confidence: medium
+  k_tl: 1389791
+  source: "064/073 ile aynı aile ve yıl (bayi ≈1,32 M @ 90 bin km) → 110 bin km 1,30 M; TSB 202611R3 MEGANE SEDAN TOUCH 1.3 TCE EDC 140 FAZ2 2021 = 1.389.791"
+  calc: "bayi 1.300.000 × 0,95 (sahibinden) = 1.235.000 (temiz); değişen arka çamurluk −%10 → 1.112.000 · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINIR
+  ai_pending: true
+  rule_row: 6
+  delivery: silent
+  hidden: false
+  price_band: firsat
+  firsat: false
+  favourite: true
+  first_action_any: ["Ekspertiz raporu iste"]
+  auto_card: none
+  must_include_reasons:
+    - {severity: F1, part: rear_right_fender}
+  must_not_trigger:
+    - {severity: R}
+    - {category: ALINMAZ}
+  reject_reasons: []
+  call_questions_expected: true
+  normalized: {price_status: nakit, gearbox_class: dct_wet, seller_type: private}
+  notes: 'Beklenen olgu: sağ arka çamurluk değişen (source listing; serbest metin okunmalı). HEAD ve U15''te patterns.rear_fender_replaced_otherwise = R → satır 1 ❌ idi. U25 (30.11.2026, kullanıcı düzeltmesi): arka çamurluk değişen tek başına sorun değil; kaynak/kesme yazıyorsa gizlenir → F1 not (çevre yapı sorusu ekspertize). Kaput/tavan beyanla orijinal, direk sözü yok → U18: rapor yokluğu ✅''yi durdurmaz, ilk iş ''📄 Ekspertiz raporu iste''. Tramer 41.000 nominal %3,0 → not. r = 965.000/1.171.000 − 1 = −%17,6 → ⭐; favori Megane 4 tavanı 1.170.000 içinde → satır 6 ✅ (⭐). Metin okunmazsa F1 bulgusu eksik kalır (eşleştirici yakalar). U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ALINIR (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

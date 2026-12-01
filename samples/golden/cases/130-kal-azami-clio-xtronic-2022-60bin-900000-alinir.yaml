@@ -1,0 +1,38 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: '130'
+title: 'Kalibrasyon (azami fiyat): temiz Clio 5 1.0 TCe X-Tronic Touch 2022, 60 bin km, 900.000 TL → ✅ ALINIR'
+why: 'Kullanıcının bu araç için ödeyeceği en yüksek fiyat 900.000 (vaka 117: 1.120.000 çok pahalı).'
+input:
+  channel: user_text
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-renault-clio-1.0-tce-touch-x-tronic-1300000130/detay
+  listing_title: SAHİBİNDEN CLIO 1.0 TCE X-TRONIC TOUCH 2022 60 BİN KM
+  make: Renault
+  model: Clio
+  version: 1.0 TCe X-Tronic Touch
+  model_year: 2022
+  km: 60000
+  price_tl: 900000
+  fuel: Benzin
+  body: Hatchback/5
+  color: Beyaz
+  description: Boyasız değişensiz, tramer yok. Ağır hasar kaydı yoktur.
+  damage: {default: orijinal, tramer_text: Yok, heavy_damage_text: Hayır}
+market: {p50_tl: 1212000, p25_tl: 1151000, p75_tl: 1273000, n: 12, confidence: medium, k_tl: 1162518, app_prior_tl: 1212000,
+  source: 'docs/kullanici-kalibrasyon.md azami fiyat tablosu ve #3', calc: 'uygulama önseli 1.212.000 (piyasa = tipik istek fiyatı)', calibration: 'U23 (30.11.2026): 1.0 motorlu araç F1''de elenir (kalibrasyon #3 ve X-Tronic azami fiyatı geçersiz); piyasa yeniden tipik istek fiyatı (U17)'}
+expect:
+  stops_at: F1
+  category: null
+  hidden: true
+  reject_reasons:
+  - step: F1
+    code_any: ['x_engine_10_litre', 'x_clio_xtronic_10']
+    text_any: ['1.0']
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  notes: 'U23 (30.11.2026, kullanıcı): 1.0 litre motorlu araç alınmaz → F1''de elenir (gizli, Elenenler; AI ve kart yok). Vaka silinmedi; U23 öncesi beklenti: ALINIR satır 6. Karar P9 (band_min 850.000) U23 ile geri alındı: price.band_min 950.000 kalır. Eski not: r = 900.000/945.000 − 1 = −%4,8 → ✅ bandı. Bugün F2 bandı (950.000–1.300.000) aracı elerken kullanıcı bu araca en çok 900.000 veriyor: price.band_min kararı gerekiyor (P9).'

@@ -1,0 +1,25 @@
+# Kelepir Radar — panel malzemeleri (sahibi: workstream C / rules).
+# Şema: kelepir.config.schemas.PanelMaterialFile  ·  spec 6.2
+# - plastic / composite / glass: mikron değeri yok sayılır (manyetik ölçer okuyamaz).
+# - aluminium: 0 ya da ölçüm dışı (≥800) okuma "bilinmiyor" sayılır (ağır macun DEĞİL).
+# - Listede olmayan parçalar çelik kabul edilir.
+# Hedef aileler (Corolla E210, Clio 5, Megane 4, Egea) için alüminyum/plastik dış panel bilgisi
+# araştırmada doğrulanamadı (docs/research/damage_expert.json "open_questions"); doğrulanan
+# modeller aşağıya eklenmeli. En özel eşleşme kazanır (marka < model < nesil < yıl aralığı).
+
+version: 1
+default:
+  front_bumper: plastic
+  rear_bumper: plastic
+  windshield: glass
+  glass_roof: glass
+  headlight_left: plastic
+  headlight_right: plastic
+models:
+  # Toyota Prius: alüminyum kaput ve arka bagaj kapağı (hafifletme). Güven: orta, genel bilgi —
+  # ekspertiz raporuyla teyit edin.
+  - make: Toyota
+    model: Prius
+    panels: {hood: aluminium, trunk_lid: aluminium}
+  # Doğrulandıkça ekleyin, örnek:
+  # - {make: Volkswagen, model: Passat, years: {min: 2015}, panels: {hood: aluminium}}

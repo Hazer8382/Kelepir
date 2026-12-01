@@ -1,0 +1,39 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "013"
+title: "Fiat 500 1.2 Lounge Dualogic, vites alanı 'Otomatik'"
+why: "Dualogic (tek kavramalı robotize) 'Otomatik' yazsa da manuel sayılır → elenir."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-fiat-500-1.2-lounge-dualogic-1300000013/detay"
+  listing_title: "FİAT 500 1.2 LOUNGE DUALOGIC 2020 CAM TAVAN OTOMATİK"
+  make: Fiat
+  model: "500"
+  version: "1.2 Lounge Dualogic"
+  model_year: 2020
+  km: 54000
+  price_tl: 965000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: "Hatchback/3"
+  color: Beyaz
+  seller_type: private
+  city: Konya
+  district: Selçuklu
+  description: |
+    Dualogic otomatik vites, şehir içi çok rahat 👌 Cam tavan, Uconnect ekran.
+    Boyasız değişensiz. Vites robotu 50 binde bakımdan geçti, faturası var.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+expect:
+  stops_at: F3
+  stops_at_also_ok: [F1]
+  reject_reasons:
+    - {step: [F3, F1], code_any: ["f3_*", "x_*"], text_any: ["manuel", "robotize", "dualogic"]}
+  category: null
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  normalized: {gearbox_class: amt}
+  notes: "Spec 5.3 red token'ı: Dualogic. Plan ayrıca 'tüm robotize şanzımanlar'ı ❌ listesine koyuyor; bu yüzden F1 de kabul."

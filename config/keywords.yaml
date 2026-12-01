@@ -1,0 +1,1009 @@
+# Anahtar kelime motoru — owner: workstream A (normalize). Şema: kelepir.config.schemas.KeywordsFile
+#
+# Kurallar (spec 1.4, 5.5; docs/research/review_evaluation_correctness.json bulgu 1):
+# - İfadeler kelime sınırında eşleşir; asla ham alt-dize değil ("pert" ⊄ "ekspertiz",
+#   "sel" ⊄ "bireysel"/"Selçuklu", "direk" ⊄ "direksiyon"/"direkt", "şasi no" ≠ şasi işlemi).
+# - Karşılaştırma Türkçe katlama sonrası yapılır (ı→i, ş→s, ğ→g, ç→c, ö→o, ü→u); doğal yazın.
+# - "a|b" bir kelime için alternatif verir; tireli kelimeler bitişik hâliyle de eşleşir (eco-g ~ ecog).
+# - suffixes yalnız SON kelimeye eklenir ('' her zaman geçerli); "@copula" → extensions.suffix_sets.
+# - Olumsuzluk penceresi (window_tokens): isabetten sonraki ~4 kelimede yok/değil/-mamış/-madı/...
+#   isabeti iptal eder; "-sız/-siz" doğrudan kelimeye ekliyse ("LPG'siz", "boyasız") de iptal.
+#   Soru (mı/mi), koşul (varsa, çıkarsa), takas bağlamı ("LPG'li araçla takas yapılmaz") ve
+#   sorgu bağlamı ("ağır hasar sorgulatabilirsiniz") isabeti nötrler.
+# - R yalnız açık ve olumlu ifadelerde ("pert kayıtlı", "çekme belgeli", "ağır hasar kayıtlıdır",
+#   "sel hasarlı"). Bağlam belirsizse motor R'yi F2'ye düşürür (soru sorulur, sessiz R olmaz).
+#   Tek başına anahtar kelime → F2 + soru (Claude doğrular).
+# - severity boş = bilgi (info). fact: aktif isabette üretilen olgu (docs/contracts.md 4.1).
+# Kanonik grup adları: kelepir.core.enums.KeywordGroup. Test seti: tests/fixtures/texts_labelled.yaml
+# (hedef: sıfır yanlış R).
+
+version: 1
+
+negation:
+  window_tokens: 4
+  words:
+    - yok
+    - yoktur
+    - yoktu
+    - yokdur
+    - yoksa
+    - "değil*"            # değil, değildir, değiller
+    - hayır
+    - hayırdır            # "Ağır hasar kaydı hayırdır" (hayır* değil: "hayırlı olsun" olumsuzluk değildir)
+    - bulunmamaktadır
+    - bulunmamakta
+    - bulunmuyor
+    - bulunmaz
+    - olmayan
+    - olmamış
+    - olmamıştır
+    - olmadı
+    - olmaz
+    - hariç
+    - haricinde
+  # -sız/-siz/-suz/-süz kelimenin kendisine ekliyse olumsuzluk; diğerleri pencere içindeki
+  # fiil olumsuzluk ekleri (görmemiş, yapılmadı, yapılmaz, bulunmuyor, olmayan, almayın ...).
+  suffixes:
+    - sız
+    - siz
+    - suz
+    - süz
+    - mamış
+    - memiş
+    - madı
+    - medi
+    - maz
+    - mez
+    - mıyor
+    - miyor
+    - muyor
+    - müyor
+    - mayan
+    - meyen
+    - mamakta
+    - memekte
+    - mayın
+    - meyin
+    - masın
+    - mesin
+  phrases:
+    - "ile takas yapılmaz"
+    - "takasa alınmaz"
+    - "söz konusu değil"
+    - "kabul edilmez"
+    - "mevcut değil"
+
+groups:
+  # ------------------------------------------------------------------ kayıtlar (F4)
+  heavy_damage:
+    - id: agir_hasar_kayitli
+      phrases:
+        - "ağır hasar kayıtlı"
+        - "ağır hasar kayıtlı araç"
+        - "ağır hasarlı"
+        - "ağır hasarlı araç"
+        - "ağır hasar|hasarı kaydı|kayıtı|kayıdı var|mevcut|bulunmaktadır|bulunuyor"
+        - "ağır hasarı var|mevcut"
+      suffixes: ["@copula"]
+      severity: R
+      fact: {field: heavy_damage, value: true}
+    - id: agir_hasar_mention
+      phrases: ["ağır hasar", "ağır hasar kaydı|kayıt|kayıtı"]
+      suffixes: [i, a, da, dan, in, dir]
+      severity: F2
+      question: "Ağır hasar kaydı var mı? (SBM/TRAMER sorgusuyla teyit)"
+    - id: pert_kayitli
+      phrases:
+        - "pert kayıtlı"
+        - "pert kayıtlı araç"
+        - "pert kaydı|kayıtı var|mevcut|bulunmaktadır|bulunuyor"
+        - "pertten|perte çıkma|çıkmış"
+        - "pert olmuş"
+        - "pert raporlu|belgeli"
+        - "pert aracı"
+      suffixes: ["@copula"]
+      severity: R
+      fact: {field: heavy_damage, value: true}
+    - id: pert_mention
+      phrases: ["pert", "pert kaydı|kayıtı"]
+      suffixes: [e, i, ten, tir, ti, lik]
+      severity: F2
+      question: "Araçta pert (ağır hasar) kaydı var mı?"
+    - id: cekme_belgeli
+      phrases:
+        - "çekme belgeli"
+        - "çekme belgeli araç"
+        - "çekme belgesi var|mevcut|bulunmaktadır|bulunuyor"
+        - "trafikten çekilmiş|çekildi"
+        - "hurda belgeli|kayıtlı"
+        - "hurda belgesi var|mevcut"
+        - "sovtajdan|sovtaj çıkma|çıkmış"
+        - "hurdaya ayrılmış|çıkmış"
+      suffixes: ["@copula"]
+      severity: R
+      fact: {field: heavy_damage, value: true}
+    - id: cekme_mention
+      phrases: ["çekme belgesi", "hurda belgesi", "hurda kaydı", "sovtaj", "trafikten çekme"]
+      suffixes: [i, si, ye, ya, dan, den, dir, li]
+      severity: F2
+      question: "Çekme belgesi / hurda (sovtaj) kaydı var mı?"
+
+  flood_fire:
+    - id: sel_hasarli
+      phrases:
+        - "sel hasarlı"
+        - "sel hasarlı araç"
+        - "sel hasarı var|mevcut|bulunmaktadır"
+        - "selden çıkma|çıkmış"
+        - "sel|su baskınından çıkma|çıkmış"
+        - "yangın|yanık hasarlı"
+        - "yangın hasarı var|mevcut"
+        - "yangından çıkma|çıkmış"
+      suffixes: ["@copula"]
+      severity: R
+      fact: {field: flood_fire, value: true}
+    - id: sel_mention
+      phrases: ["sel", "sel hasarı", "sel görmüş|gördü", "su basmış|bastı", "su baskını", "sudan çıkma"]
+      suffixes: [den, de, zede, tir]
+      severity: F2
+      question: "Araç sel / su baskını gördü mü?"
+    - id: yangin_mention
+      phrases: ["yangın", "yangın geçirmiş|geçirdi", "yanık", "alev aldı|almış"]
+      suffixes: [dan, da, tir]
+      severity: F2
+      question: "Araçta yangın/yanma hasarı oldu mu?"
+
+  airbag:
+    - id: airbag_acmis
+      phrases:
+        - "airbag|airbagler|airbagleri|airbagi açmış|açtı|açıldı|açılmış|patlamış|patladı|değişmiş|değişti|değiştirilmiş|iptal|sahte"
+        - "hava yastığı|yastıkları açmış|açtı|açıldı|açılmış|patlamış|patladı|değişmiş|değişti|değiştirilmiş|iptal"
+      suffixes: ["@copula"]
+      severity: R
+      fact: {field: airbag_deployed, value: true}
+    - id: airbag_mention
+      phrases:
+        - "airbag lambası|ışığı|arızası|uyarısı"
+        - "hava yastığı lambası|ışığı|arızası"
+      severity: F2
+      question: "Airbag uyarı lambası yanıyor mu? Airbag hiç açtı mı?"
+
+  # ------------------------------------------------------------------ LPG (F4)
+  lpg:
+    - id: lpg_var
+      phrases:
+        - "lpg'li"
+        - "lpg|lpgsi takılı|var|mevcut|bulunmakta|bulunmaktadır"
+        - "lpg ruhsata işli"
+        - "ruhsata işli lpg"
+        - "lpg ruhsatlı"
+        - "lpg sistemi|sistemli|kiti|tüpü|tankı"
+        - "sıralı lpg"
+        - "sıralı sistem lpg"
+        - "otogaz|otogazlı"
+        - "eco-g"
+        - "bi-fuel"
+        - "lpgtec"
+        - "brc|prins|atiker|tomasetto|zavoli|lovato"
+        - "landi renzo"
+      suffixes: ["@copula"]
+      severity: R
+      fact: {field: lpg, value: present}
+    - id: lpg_mention
+      phrases: ["lpg"]
+      suffixes: [e, ye, ya, de, den, si, i, dir, le, yle]
+      severity: F2
+      question: "LPG var mı, hiç takıldı mı (söküldüyse ruhsattan düşürüldü mü)?"
+    - id: lpg_brand_weak
+      phrases: ["stag", "kme", "romano"]
+      severity: F2
+      question: "LPG var mı, hiç takıldı mı (söküldüyse ruhsattan düşürüldü mü)?"
+
+  lpg_removed:
+    - id: lpg_sokuldu
+      phrases:
+        - "lpg|lpgsi|lpgyi söküldü|sökülmüş|sökülerek|sökülüp|iptal|iptaldir|kaldırıldı|kaldırılmış|çıkarıldı|çıkarılmış|çıkartıldı|çıkartılmış"
+        - "lpg iptal edildi|edilmiş|ettirildi"
+        - "lpg ruhsattan düşürüldü|düşürülmüş|silindi|silinmiş|çıkarıldı"
+        - "lpg sistemi|tüpü|kiti söküldü|sökülmüş|iptal"
+      suffixes: ["@copula"]
+      severity: R
+      fact: {field: lpg, value: removed}
+      question: "LPG ne zaman söküldü, ruhsattan düşürüldü mü?"
+
+  # ------------------------------------------------------------------ diğer F4 kayıtları
+  taxi_commercial:
+    - id: taksi_cikma
+      phrases:
+        - "taksiden|taksi çıkma|çıkması|çıkmış|çıkışlı"
+        - "ticari taksiden çıkma"
+        - "ticari plakalı|plakadan|plakasından"
+        - "taksi plakalı|plakadan|plakasından"
+        - "taksi olarak kullanılmış|kullanıldı"
+        - "eski taksi"
+      suffixes: ["@copula"]
+      severity: R
+      fact: {field: taxi_commercial, value: true}
+    - id: taksi_mention
+      phrases: ["taksi", "ticari kullanım|kullanımda", "ticari amaçlı"]
+      suffixes: [den, ye, dir, lik]
+      severity: F2
+      question: "Araç taksi / ticari plaka geçmişi var mı? (SBM DETAY ile kontrol)"
+
+  fleet_rental:
+    - id: filo_kiralik
+      phrases:
+        - "rent a car"
+        - "rentacar"
+        - "rent a car çıkışlı|çıkışı|çıkma|çıkması"
+        - "kiralık araçtan çıkma"
+        - "kiralama şirketinden|firmasından|filosundan"
+        - "filo çıkışlı|çıkışı|aracı"
+        - "filodan|filo çıkma|çıkması|çıkmış"
+        - "kurumsal çıkışlı"
+        - "şirket aracı|çıkışlı"
+        - "leasing|leasingden çıkma|çıkışlı|aracı"
+        - "leasingden"
+      suffixes: ["@copula", dan, den]
+      severity: F1
+      fact: {field: fleet_rental, value: true}
+    - id: kiralik_not
+      # Yalnız kullanıcı/satıcı notunda (extensions.rule_options.kiralik_not.fields): "kiralık değil"
+      # → filo/kiralık geçmişi yok; ilan metninde "kiralık araç hizmeti" gibi reklamlar tetiklemez.
+      phrases: ["kiralık", "kiralama", "filo"]
+      suffixes: ["@copula", tan, ten, dan, den, da, de, ymış, ymiş, miş, mış]
+      severity: F1
+      fact: {field: fleet_rental, value: true}
+
+  ma_plate:
+    - id: ma_plaka
+      phrases:
+        - "ma plaka|plakalı|plakası"
+        - "mavi plaka|plakalı|plakası"
+        - "yabancı plaka|plakalı|plakası"
+        - "yabancı uyruklu plaka|plakalı"
+      suffixes: ["@copula"]
+      severity: R
+      fact: {field: ma_plate, value: true}
+
+  otv_exempt:
+    # Fact yok: 5 yıl kuralını rules (C) ilk tescil yılıyla uygular (spec 0, F4).
+    - id: otv_muaf
+      phrases:
+        - "ötv muafiyetli|muafiyetiyle|muafiyetle|muaf"
+        - "ötv'siz"
+        - "engelli raporuyla alınmış|alındı"
+        - "engelli raporu ile alınmış|alındı"
+        - "engelli aracı"
+        - "engelliden çıkma|alınmış|alındı"
+      suffixes: ["@copula"]
+      severity: R
+      question: "Araç ÖTV muafiyetiyle (engelli raporuyla) mı alındı? İlk tescilden bu yana 5 yıl doldu mu?"
+    - id: engelli_mention
+      phrases: ["engelli raporlu", "ötv muafiyeti"]
+      severity: F2
+      question: "Araç ÖTV muafiyetiyle (engelli raporuyla) mı alındı? İlk tescilden bu yana 5 yıl doldu mu?"
+
+  proxy_sale:
+    - id: vekaletle_satis
+      phrases:
+        - "vekaletle|vekaleten satılık|satış|satılır|satılacak|satılmaktadır|verilir|verilecek|devredilir"
+        - "vekalet ile satış|satılır|verilir"
+        - "vekaletname ile satış|satılır|verilir"
+      suffixes: ["@copula"]
+      severity: R
+      fact: {field: proxy_sale, value: true}
+    - id: vekalet_mention
+      phrases: ["vekalet", "vekaletle", "vekaleten", "vekaletname"]
+      suffixes: [i, le, dir]
+      severity: F2
+      question: "Satış ruhsat sahibi tarafından noterde mi yapılacak (vekaletle değil)?"
+
+  km_rollback:
+    # Belgeli düşürme (rapor/TÜVTÜRK) R'dir; ilan metni belge değildir → F2 + soru. Kullanıcı/satıcı
+    # notu ve rapor "belgeli" sayılır (spec 3; extensions.rule_options.km_dusurulmus.fact_sources).
+    - id: km_dusurulmus
+      phrases:
+        - "km|kilometre|kmsi|kilometresi düşürülmüş|düşürüldü|oynanmış|oynandı|değiştirilmiş|sıfırlanmış"
+        - "km|kilometre|kmsi|kilometresi geri alınmış|alındı"
+        - "km tutarsız|tutarsızlığı|tutarsızlık"
+        - "gösterge|kadran değişti|değişmiş|değiştirildi"
+      suffixes: ["@copula"]
+      severity: F2
+      fact: {field: km_rollback, value: documented}
+      question: "Kilometreyle oynandı mı? TÜVTÜRK muayene km geçmişi gösterilebilir mi?"
+
+  # ------------------------------------------------------------------ boya / hasar (F5)
+  full_repaint:
+    - id: komple_boyali
+      phrases:
+        - "komple|full|tamamen|tamamı|baştan boyalı|boyandı|boyanmış|boya"
+        - "baştan aşağı boyalı|boyandı|boyanmış"
+        - "tüm|bütün parçaları|parçalar boyalı"
+        - "her yeri boyalı"
+      suffixes: ["@copula"]
+      severity: F2
+      fact: {field: full_repaint, value: true}
+      question: "Komple boyada motor kaputu da boyalı mı? Ekspertiz raporu var mı?"
+
+  film_ppf:
+    - id: ppf_kaplama
+      phrases:
+        - "ppf"
+        - "ppf kaplı|kaplama|kaplandı|kaplanmış"
+        - "boya koruma filmi|filmli|folyosu|folyolu"
+        - "şeffaf folyo|kaplama"
+        - "komple folyo|kaplama|kaplı"
+        - "folyo kaplı|kaplama"
+      suffixes: [li, dir]
+      fact: {field: film_ppf, value: true}
+
+  structural:
+    - id: sasi_islemli
+      phrases:
+        - "şasi|şase|şasesi|şasisi|şasede|şaside işlemli|işlem|işlemi|düzeltme|düzeltmeli|düzeltilmiş|kaynaklı|kaynak|kaynağı|çekilmiş|çekme|değişen|değişmiş|ezik|hasarlı|onarımlı|tamirli"
+        - "şasi|şase kesme|kesik|kesilmiş"
+      suffixes: ["@copula"]
+      severity: R
+    - id: podye_islemli
+      phrases:
+        - "podye|podyesi|podya|podyası|podyeler|podyede|podyelerde işlemli|işlem|işlemi|düzeltme|düzeltmeli|düzeltilmiş|kaynaklı|kaynak|değişen|değişmiş|boyalı|boya|ezik|hasarlı|çekilmiş|onarımlı"
+        - "şase ucu|uçları işlemli|kaynaklı|düzeltmeli|değişen"
+        - "kılıç sacı|sacları işlemli|kaynaklı|düzeltmeli|değişen"
+      suffixes: ["@copula"]
+      severity: R
+    - id: ab_direk_islemli
+      phrases:
+        - "a|b|ön|orta direk|direği|direkler|direkte|direkleri|direğinde işlemli|işlem|işlemi|boyalı|boya|lokal|kaynaklı|kaynak|düzeltme|düzeltmeli|macun|macunlu|değişen|değişmiş|değişti|ezik|onarımlı"
+      suffixes: ["@copula"]
+      severity: R
+    - id: direk_agir_islem
+      # U15 (2026-11-30, "orta direk üst direk değişmiş gösterme"): hangi direk olursa olsun değişim, kaynak,
+      # kesme, macun, düzeltme ya da (lokal olmayan) boya R → gizli. A/B'de her işlem, C/D'de yalnız küçük
+      # lokal boya dışındaki her işlem R'dir (rules.yaml); tek istisna arka_direk_lokal.
+      phrases:
+        - "direk|direği|direğine|direkler|direklere|direkte|direkleri|direklerde|direğinde boyalı|boyanmış|boya|kaynaklı|kaynak|kaynağı|düzeltme|düzeltmeli|düzeltilmiş|macun|macunlu|değişen|değişmiş|değişti|değiştirilmiş|kesme|kesilmiş|kesik|çekilmiş"
+      suffixes: ["@copula"]
+      severity: R
+    - id: arka_direk_lokal
+      # U15 tek istisna: arka (C/D) direkte küçük LOKAL boya → X (temiz piyasanın %15+ altındaysa ⚠️ RİSKLİ AMA
+      # UCUZ, değilse gizli).
+      phrases:
+        - "c|d|arka direk|direği|direkte|direğinde|direkler|direkleri|direklerde lokal boyalı|boya|boyası|boyanmış|rötuş|rötuşlu"
+        - "c|d|arka üst direk|direği|direkte|direğinde|direkler|direkleri|direklerde lokal boyalı|boya|boyası|boyanmış|rötuş|rötuşlu"
+        - "c|d|arka direk|direği|direkte|direğinde|direkler|direkleri|direklerde küçük|ufak lokal boyalı|boya|boyası"
+        - "c|d|arka üst direk|direği|direkte|direğinde|direkler|direkleri|direklerde küçük|ufak lokal boyalı|boya|boyası"
+      suffixes: ["@copula"]
+      severity: X
+    - id: direk_mention
+      # Hangi direk ya da ne işlem olduğu belli değil (lokal boya A/B'de R, C/D'de istisna; 'işlemli' belirsiz)
+      # → F2 + soru. Arka/C/D/üst direk ifadeleri kendi kurallarında (rule_options.not_preceded_by).
+      phrases:
+        - "direk|direği|direkler|direkte|direkleri|direklerde|direğinde işlemli|işlem|işlemi|ezik|onarımlı|hasarlı|lokal"
+      suffixes: ["@copula"]
+      severity: F2
+      question: "Hangi direkte (A/B/C/D) ne tür işlem var? Ekspertiz raporunu paylaşabilir misiniz?"
+    - id: arka_direk_mention
+      # C/D ya da üst direkte belirsiz işlem ('işlemli', 'ezik'): lokal boya mı (istisna) düzeltme mi (R)? → F2.
+      phrases:
+        - "c|d|arka|üst direk|direği|direkler|direkte|direkleri|direklerde|direğinde işlemli|işlem|işlemi|ezik|onarımlı|hasarlı"
+        - "üst direk|direği|direkler|direkte|direkleri|direklerde|direğinde lokal"
+      suffixes: ["@copula"]
+      severity: F2
+      question: "Arka/üst direkteki işlem ne? Yalnız küçük lokal boya mı, düzeltme/kaynak var mı? Ekspertiz raporunu paylaşabilir misiniz?"
+    - id: kesme_ekleme
+      # U15 (2026-11-30, "ekleme kesme saç değişimi mi var? GÖSTERME"): kesme, ekleme, sac değişimi R → gizli.
+      phrases:
+        - "kesme ekleme|kaynak|kaynaklı"
+        - "ekleme kesme|kaynak|kaynaklı"
+        - "ekleme yapılmış|yapıldı|var|vardır|mevcut|mevcuttur"
+        - "ek parça|parçası kaynaklı|kaynak|takılmış|kaynatılmış"
+        - "sac|saç değişimi|değişim|değişmiş|değişen|değiştirilmiş|kesme|kesilmiş"
+        - "kesilip eklenmiş|kaynaklanmış|kaynatılmış"
+        - "kesip ekleme|eklemiş"
+      suffixes: ["@copula"]
+      severity: R
+    - id: taban_islemli
+      phrases:
+        - "taban|tabanı|tabanda işlemli|işlem|kaynaklı|kaynak|değişen|değişmiş|düzeltme|düzeltmeli"
+        - "bagaj|stepne havuzu|havuzunda|havuzuna işlemli|işlem|kaynaklı|kaynak|değişen|değişmiş|düzeltme|düzeltmeli|boyalı|ezik"
+        - "göğüs|torpido sacı|sacında işlemli|kaynaklı|değişen|değişmiş|düzeltme"
+        - "ön göğüs|göğüste|göğsü|göğüsü işlemli|işlem|işlemi|kaynaklı|kaynak|değişen|değişmiş|düzeltme|düzeltmeli"
+        - "kesme kaynak|kaynaklı"
+        - "takla atmış|attı"
+      suffixes: ["@copula"]
+      severity: R
+    - id: tavan_rayi_islemli
+      # K6 (2026-11-30 kabul): tavan rayı / tavan traversi işlemi R (spec 0, 6.1; SEDDK Ek-1 tavan sacı ve
+      # traversleri). Boya/hasar sözü belirsizdir (portbagaj rayı da olabilir) → tavan_rayi_mention F2.
+      phrases:
+        - "tavan rayı|rayında|rayları|raylarında işlemli|işlem|işlemi|kaynaklı|kaynak|kaynağı|değişen|değişmiş|değişti|düzeltme|düzeltmeli|düzeltilmiş|kesme|kesilmiş|onarımlı|macunlu|macun"
+        - "tavan traversi|traversinde|traversleri|traverslerinde işlemli|işlem|işlemi|kaynaklı|kaynak|değişen|değişmiş|düzeltme|düzeltmeli"
+      suffixes: ["@copula"]
+      severity: R
+    - id: tavan_rayi_mention
+      phrases: ["tavan rayı|rayında|rayları|raylarında boyalı|boya|lokal|hasarlı|hasar|ezik|göçük"]
+      suffixes: ["@copula"]
+      severity: F2
+      question: "Tavan rayında (tavan yan sacı) boya/işlem var mı, yoksa söz konusu olan portbagaj rayı mı? Ekspertiz raporunu paylaşabilir misiniz?"
+    - id: marspiyel_islemli
+      phrases:
+        - "marşpiyel|marşpiyeli|marşpiyelde|marşpiyele değişen|değişmiş|kaynaklı|kaynak|kesilmiş|kesik|düzeltme|düzeltmeli|işlemli|çekilmiş"
+      suffixes: ["@copula"]
+      severity: R
+    - id: marspiyel_boya
+      phrases: ["marşpiyel|marşpiyeli boyalı|boya|lokal"]
+      severity: F2
+      question: "Marşpiyelde boya neden var? Kesme/kaynak işlemi var mı?"
+    - id: panel_islem
+      phrases: ["ön|arka panel|paneli değişen|değişmiş|düzeltme|düzeltmeli|işlemli|kaynaklı"]
+      suffixes: ["@copula"]
+      severity: F2
+      question: "Ön/arka panel işleminde podye, şasi veya bagaj havuzu etkilendi mi?"
+    - id: takla_mention
+      phrases: ["takla"]
+      suffixes: [li]
+      severity: F2
+      question: "Araç takla attı mı?"
+    # -------------------------------------------------------------- gövde panelleri: güvenlik ağı
+    # Taraflı panel ifadeleri ("sağ arka çamurluk değişen", "sol kapılar boyalı") normalize.damage_text
+    # ile parça olgusuna çevrilir ve hasar tablosuyla değerlendirilir. Bu dört kural yalnız parçası /
+    # tarafı BELİRSİZ işlem ifadelerini yakalar ("arka çamurluk değişen", "kapı değişen",
+    # "2 parça değişen", "6 parça boyalı", "2 parça lokal boya"): olgu üretmez, ✅'yi F2 soruyla
+    # durdurur (review B2, K5). Şema/rapor/metin parçayı adıyla verince rules.decision soruyu düşürür.
+    # Taraflı biçimler extensions.rule_options.*.not_preceded_by ile dışarıda kalır.
+    - id: panel_degisen_belirsiz
+      phrases:
+        - "çamurluk|çamurluğu|çamurluklar|çamurlukları|çamurlukta değişen|değişmiş|değişti|değiştirilmiş|değiştirildi|kaynaklı|kaynak|macunlu|macun|kesme|kesilmiş"
+        - "ön|arka çamurluk|çamurluğu|çamurlukta değişen|değişmiş|değişti|değiştirilmiş|değiştirildi|kaynaklı|kaynak|macunlu|macun|kesme|kesilmiş"
+        - "kapı|kapısı|kapılar|kapıları değişen|değişmiş|değişti|değiştirilmiş|değiştirildi|kaynaklı|macunlu|macun"
+        - "ön|arka kapı|kapısı değişen|değişmiş|değişti|değiştirilmiş|değiştirildi|kaynaklı|macunlu|macun"
+      suffixes: ["@copula"]
+      severity: F2
+      question: "Hangi parça değişen/macunlu (sağ mı sol mu, ön mü arka mı)? Arka çamurluk değiştiyse çevresine (direk, bagaj havuzu, marşpiyel) kaynak/kesme var mı? Ekspertiz raporunu paylaşabilir misiniz?"
+    - id: parca_degisen_belirsiz
+      phrases:
+        - "değişen parça|parçası|parçalar var|vardır|mevcut|mevcuttur|bulunuyor|bulunmaktadır"
+        - "parça|parçası değişen|değişmiş|değişti"
+        - "değişen var|vardır|mevcut|mevcuttur"
+      suffixes: ["@copula"]
+      severity: F2
+      question: "Hangi parçalar değişen? (Arka çamurluk değiştiyse çevresine kaynak/kesme var mı; kapı değiştiyse B direği orijinal mi?)"
+    - id: cok_parca_boyali
+      # U15 (2026-11-30): ≥ 5 boyalı parça yazan ilan gizlenir (gövde büyük ölçüde boyalı), favoriler dahil.
+      phrases: ["5|6|7|8|9|10|11|12|13|beş|altı|yedi|sekiz|dokuz parça|parçası|parçada boyalı|boya|boyanmış|lokal"]
+      suffixes: ["@copula"]
+      severity: R
+    - id: parca_boyali_sayi
+      # K5 (2026-11-30 kabul): parçası yazılmayan boya sayısı ("2 parça lokal boya"). rules.decision bu
+      # kadar boyalı parça şema/metin/raporla biliniyorsa ya da metin kaputu ve tavanı açıkça orijinal
+      # diyorsa soruyu düşürür (golden 097).
+      phrases: ["1|2|3|4|tek|bir|iki|üç|dört parça|parçası|parçada boyalı|boya|boyanmış|boyandı|lokal"]
+      suffixes: ["@copula"]
+      severity: F2
+      question: "Hangi parçalar boyalı? Kaput ve tavan dahil mi? (Kaput/tavan boyası ret sebebidir.)"
+
+  hood:
+    - id: kaput_boyali
+      phrases:
+        - "kaput|kaputu|kaputun boyalı|boyanmış|boyandı"
+        - "kaputta|kaputunda boya"
+      suffixes: ["@copula"]
+      severity: R
+      fact: {field: damage.hood, value: {status: painted}}
+    - id: kaput_lokal
+      phrases:
+        - "kaput|kaputu lokal boyalı|boya|boyanmış"
+        - "kaputta|kaputunda lokal boya"
+        - "kaputta|kaputunda rötuş"
+        - "kaput|kaputu rötuşlu|rötuş"
+      suffixes: ["@copula"]
+      severity: R
+      fact: {field: damage.hood, value: {status: local_painted}}
+    - id: kaput_macun
+      phrases: ["kaput|kaputu macunlu|macun", "kaputta|kaputunda macun"]
+      suffixes: ["@copula"]
+      severity: R
+      fact: {field: damage.hood, value: {status: putty}}
+    - id: kaput_degisen
+      phrases: ["kaput|kaputu|kaputun değişen|değişmiş|değişti|değiştirilmiş|değiştirildi|yenilendi"]
+      suffixes: ["@copula"]
+      severity: R
+      fact: {field: damage.hood, value: {status: replaced}}
+    - id: kaput_tas_izi
+      # Kaputta taş izi rötuşu da lokal boyadır (kaput kuralı); miktarı sorulur.
+      phrases: ["kaput|kaputu|kaputta|kaputunda taş izi rötuşu|rötuş|rötuşlu|boyası"]
+      severity: F2
+      question: "Kaputtaki taş izi rötuşu ne kadar? (Kaputta lokal boya ret sebebidir.)"
+    - id: kaput_sok_tak
+      phrases: ["kaput|kaputu sökülüp takılmış|takıldı", "kaput|kaputu sök tak", "kaput|kaputu söktak"]
+      suffixes: ["@copula"]
+      severity: F2
+      fact: {field: damage.hood, value: {status: removed_refitted}}
+      question: "Kaput neden söküldü? Ön panel / podye işlemi var mı?"
+    - id: kaput_pdr
+      phrases:
+        - "kaput|kaputta|kaputu boyasız göçük düzeltme|onarım|onarımı"
+        - "kaput|kaputta|kaputu boyasız düzeltme"
+        - "kaput|kaputta pdr"
+        - "kaput|kaputta|kaputu|kaputunda boyasız dolu izi|izleri|hasarı|göçük|göçüğü|göçükleri"
+      severity: F1
+      fact: {field: damage.hood, value: {status: pdr}}
+    - id: kaput_dolu
+      # Kaputta dolu izi: boyasız göçük düzeltme (F1) mi boya (R) mı, sorulur.
+      phrases: ["kaput|kaputta|kaputu|kaputunda dolu hasarı|hasarlı|izi|izleri|göçüğü|göçükleri|darbesi"]
+      suffixes: ["@copula"]
+      severity: F2
+      question: "Kaputtaki dolu izi nasıl giderildi: boyasız göçük düzeltme mi, boya mı? (Kaputta boya ret sebebidir.)"
+
+  roof:
+    - id: tavan_boyali
+      phrases: ["tavan|tavanı|tavanın boyalı|boyanmış|boyandı", "tavanda boya"]
+      suffixes: ["@copula"]
+      severity: R
+      fact: {field: damage.roof, value: {status: painted}}
+    - id: tavan_lokal
+      phrases: ["tavan|tavanı lokal boyalı|boya", "tavanda lokal boya", "tavanda rötuş", "tavan|tavanı rötuşlu|rötuş"]
+      suffixes: ["@copula"]
+      severity: R
+      fact: {field: damage.roof, value: {status: local_painted}}
+    - id: tavan_degisen
+      phrases: ["tavan|tavanı değişen|değişmiş|değişti|değiştirilmiş|değiştirildi", "tavan sacı değişen|değişmiş|değişti"]
+      suffixes: ["@copula"]
+      severity: R
+      fact: {field: damage.roof, value: {status: replaced}}
+    - id: tavan_islemli
+      phrases: ["tavan|tavanı|tavan sacı işlemli|kaynaklı|kaynak|düzeltme|düzeltmeli|macunlu"]
+      suffixes: ["@copula"]
+      severity: R
+      fact: {field: damage.roof, value: {status: straightened}}
+    - id: tavan_pdr
+      # Tavanda BOYASIZ göçük düzeltme (çoğunlukla dolu) → tavan PDR olgusu. U15 (2026-11-30): tavan
+      # işlemi sayılmaz, yalnız not (rules.yaml patterns.hail_pdr_roof F1; golden 060, 107, 125).
+      phrases:
+        - "tavan|tavanda|tavanı boyasız göçük düzeltme|düzeltmesi|düzeltildi|onarım|onarımı"
+        - "tavan|tavanda|tavanı boyasız düzeltme|düzeltmesi"
+        - "tavan|tavanda pdr"
+        # Kalibrasyon #10 / ilke 6: açıkça boyasız dolu izi ya da göçük → not (golden 223).
+        - "tavan|tavanda|tavanı boyasız dolu izi|izleri|hasarı|göçüğü|göçükleri"
+        - "tavan|tavanda|tavanı boyasız göçük|göçükler|göçükleri"
+      severity: F1
+      fact: {field: damage.roof, value: {status: pdr}}
+    - id: tavan_dolu_duzeltme
+      # "Tavanda dolu düzeltmesi" boyasız mı belli değil: PDR olgusu ama soru sorulur (F2).
+      phrases: ["tavan|tavanda|tavanı dolu düzeltme|düzeltmesi|düzeltildi"]
+      severity: F2
+      fact: {field: damage.roof, value: {status: pdr}}
+      question: "Tavandaki dolu düzeltmesi boyasız mı yapıldı? Tavanda boya, macun veya değişim var mı?"
+    - id: tavan_mention
+      phrases:
+        - "tavan|tavanda|tavanı göçük|ezik|vuruk|çökük"
+        - "tavan|tavanda|tavanı dolu hasarı|hasarlı|izi|izleri|yemiş|vurmuş"
+        - "tavan|tavanı folyo|folyolu"
+        - "tavan siyah|parlak folyo|folyolu"
+        - "cam tavan değişen|değişmiş|değişti|kırık"
+      suffixes: ["@copula"]
+      severity: F2
+      question: "Tavanda boya/işlem var mı? (dolu, göçük, folyo altı, cam tavan değişimi)"
+    - id: dolu_mention
+      # Parça adı olmadan "dolu hasarı/izi" → tavan sorusu; başka parçaya bağlıysa ("kaputta dolu izi",
+      # "bagajda dolu izi") tavan sorusu sorulmaz (extensions.rule_options.dolu_mention, review minor 3).
+      phrases: ["dolu hasarı|hasarlı|izi|izleri|yemiş|vurmuş"]
+      suffixes: ["@copula"]
+      severity: F2
+      question: "Dolu hasarı hangi parçalarda (tavan, kaput, bagaj)? Boyasız göçük düzeltme mi, boya mı?"
+
+  # ------------------------------------------------------------------ mekanik / hukuki
+  mechanical:
+    - id: motor_revizyon
+      phrases:
+        - "motor revizyon|revizyonlu|revizyonu|rektefiye|rektefiyeli"
+        - "motor|motoru değişti|değişmiş|değiştirildi|değişen|yenilendi|indi"
+        - "rektefiye|rektefiyeli"
+        - "yağ yakıyor|eksiltiyor|basıyor"
+      suffixes: ["@copula"]
+      severity: F2
+      fact: {field: mechanical, value: "Motor revizyonu / değişimi"}
+      question: "Motor revizyonu/değişimi neden ve ne zaman yapıldı? Fatura var mı?"
+    - id: sanziman_islem
+      phrases:
+        - "şanzıman|şanzımanı revizyon|revizyonlu|revizyonu|değişti|değişmiş|değiştirildi|yenilendi|arızalı|arızası|tamirli"
+        - "vites kutusu revizyon|revizyonlu|değişti|değişmiş|arızalı"
+        - "mekatronik|mekatroniği değişti|değişmiş|arızası|arızalı|yenilendi|tamir|tamirli|revizyon"
+      suffixes: ["@copula"]
+      severity: F2
+      fact: {field: mechanical, value: "Şanzıman / mekatronik işlemi"}
+      question: "Şanzıman/mekatronik işlemi ne zaman, nerede yapıldı? Fatura var mı?"
+    - id: yakin_masraf
+      # Spec 0: dizel debriyaj/DPF/EGR masrafları ret sebebi değildir → 'yakın masraf'.
+      phrases:
+        - "dpf|egr iptal|arızası|arızalı|tıkalı|temizlenmeli|değişmeli|değişecek"
+        - "debriyaj|kavrama seti gelecek|değişmeli|değişecek|yorgun"
+        - "triger seti|kayışı gelecek|değişmeli"
+        - "volant gelecek|değişmeli"
+        - "turbo arızası|arızalı|değişmeli"
+      suffixes: ["@copula"]
+      severity: F1
+      fact: {field: mechanical, value: "Yakın masraf (DPF/EGR/debriyaj/triger vb.)"}
+
+  legal:
+    - id: haciz_rehin
+      phrases:
+        - "hacizli"
+        - "haciz|rehin var|mevcut|bulunmaktadır"
+        - "rehinli"
+        - "banka rehinli"
+        - "yediemin|yedieminde|yedieminden"
+        - "kredi borcu var|mevcut"
+        - "haciz"
+        - "rehin"
+      suffixes: ["@copula"]
+      severity: F2
+      fact: {field: legal, value: "Haciz / rehin / yediemin şüphesi"}
+      question: "Araç üzerinde haciz, rehin veya yediemin kaydı var mı?"
+    - id: muayenesiz
+      phrases:
+        - "muayenesiz"
+        - "muayenesi yok|yoktur|bitmiş|bitti|geçmiş|dolmuş"
+        - "muayene yok|yoktur"
+      negatable: false
+      severity: F2
+      question: "Muayenesi ne zamana kadar geçerli?"
+
+  # ------------------------------------------------------------------ dolandırıcılık (spec 6.4)
+  scam_decisive:
+    - id: kapora_iste
+      phrases:
+        - "kapora|kaparo|kaporayı|kaporanızı gönderin|gönderiniz|gönder|yatırın|yatırınız|yatır|atın|atınız|isteniyor|istiyoruz|istenir|alınır|alınmaktadır|alınacaktır|şarttır|zorunlu|zorunludur"
+        - "önce kapora|kaparo"
+        - "kapora|kaparo olmadan gösterilmez|görüşülmez"
+        - "ön ödeme|önödeme yapın|gönderin|isteniyor|alınır|şart|şarttır"
+      fact: {field: scam_signal, value: deposit_request}
+    - id: guvenli_kapora
+      phrases: ["güvenli kapora|kaparo", "güvenli kapora sistemi", "kapora güvence|güvencesi|sistemi"]
+      fact: {field: scam_signal, value: safe_deposit}
+    - id: noter_kapora
+      phrases: ["noter onayı|onay için kapora|kaparo", "noter için kapora", "noter kaporası", "noter sizi arayacak"]
+      fact: {field: scam_signal, value: notary_deposit}
+    - id: odeme_linki
+      phrases:
+        - "ödeme linki|bağlantısı|linkini"
+        - "güvenli ödeme linki|bağlantısı"
+        - "link üzerinden|ile ödeme"
+        - "linkten ödeme"
+        - "param güvende linki"
+      fact: {field: scam_signal, value: external_payment_link}
+    - id: yabanci_numara
+      # scrub_pii yabancı numarayı "[yabancı telefon]" ile değiştirir.
+      phrases: ["yabancı telefon"]
+      negatable: false
+      fact: {field: scam_signal, value: foreign_number}
+
+  scam_soft:
+    - id: kapora_mention
+      phrases: ["kapora", "kaparo"]
+      suffixes: [yi, ya, si, li, lik]
+      fact: {field: scam_signal, value: deposit_mention}
+    - id: sadece_whatsapp
+      phrases:
+        - "sadece|yalnızca|yalnız whatsapp|wp|watsap|whatsap|wapp"
+        - "whatsapptan|whatsappdan|wptan|wpden yazın|ulaşın|ulaşınız"
+      negatable: false
+      fact: {field: scam_signal, value: whatsapp_only}
+    - id: yurt_disi
+      phrases:
+        - "yurt dışındayım|dışında|dışındadır"
+        - "yurtdışındayım|yurtdışında|yurtdışındadır"
+        - "askerdeyim"
+        - "askerde"
+      fact: {field: scam_signal, value: abroad}
+    - id: kargo_teslim
+      phrases:
+        - "çekici|kargo|nakliye|tır ile teslim|gönderilir|gönderilecek|gönderim|getirilir"
+        - "çekiciyle|kargoyla teslim|gönderilir"
+      fact: {field: scam_signal, value: shipping}
+    - id: fiyat_konusmayin
+      phrases: ["fiyat|fiyatı konuşmayın|konuşmayalım"]
+      negatable: false
+      fact: {field: scam_signal, value: dont_discuss_price}
+    - id: iban_paylasim
+      phrases: ["iban", "iban numarası|numaram", "hesabıma|hesaba havale|eft"]
+      negatable: false
+      fact: {field: scam_signal, value: iban_shared}
+
+  # ------------------------------------------------------------------ satıcı motivasyonu / pazarlık
+  motivated:
+    - id: acil
+      phrases: ["acil", "acil satılık", "acilen", "acil nakit|para"]
+      suffixes: [dir, tir]
+      fact: {field: motivated_signal, value: urgent}
+    - id: tayin_tasinma
+      phrases:
+        - "tayin"
+        - "tayinim|tayinimiz çıktı|çıktığı|çıktığından"
+        - "tayin nedeniyle|sebebiyle|dolayı"
+        - "taşınma"
+        - "taşınıyorum|taşınacağım|taşındığım|taşındığımız"
+        - "yurt dışına|yurtdışına gidiyorum|taşınıyorum|çıkıyorum|yerleşiyorum"
+        - "şehir değişikliği"
+      suffixes: [dan, den]
+      fact: {field: motivated_signal, value: relocation}
+    - id: nakit_ihtiyaci
+      phrases:
+        - "nakit|para ihtiyacı|ihtiyacından|ihtiyacım"
+        - "ihtiyaçtan satılık"
+        - "borç|borcum|borçtan|borcumdan|borçlarımdan"
+        - "borç nedeniyle"
+      fact: {field: motivated_signal, value: cash_need}
+    - id: yeni_arac
+      phrases: ["yeni araç aldığım|aldığımız için", "araç değişikliği", "sıfır araç aldığım|aldığımız"]
+      fact: {field: motivated_signal, value: replacing}
+
+  negotiation_firm:
+    - id: son_fiyat
+      phrases: ["son fiyat", "son fiyatımız", "net fiyat", "sabit fiyat", "kesin fiyat"]
+      suffixes: [tir, dir, tur]
+    - id: pazarlik_yok
+      phrases:
+        - "pazarlık|pazarlik yok|yoktur|yapılmaz|olmaz|edilmez"
+        - "pazarlık kabul edilmez"
+        - "pazarlıksız"
+        - "pazarlık payı yok|yoktur"
+        - "indirim yok|yapılmaz|yoktur"
+      negatable: false
+
+  # ------------------------------------------------------------------ satıcı beyanları (bilgi)
+  seller_claim:
+    - id: hatasiz_boyasiz
+      phrases: ["hatasız", "boyasız", "değişensiz", "kazasız", "hasarsız", "tramersiz"]
+      suffixes: [dir, dur]
+    - id: kaput_orijinal
+      phrases:
+        - "kaput|kaputu|kaputun orijinal|orjinal|orijinaldir|boyasız|temiz|değişensiz"
+        - "kaputta boya yok|yoktur"
+      fact: {field: damage.hood, value: {status: original}}
+    - id: tavan_orijinal
+      phrases:
+        - "tavan|tavanı orijinal|orjinal|orijinaldir|boyasız|temiz|değişensiz"
+        - "tavanda boya yok|yoktur"
+      fact: {field: damage.roof, value: {status: original}}
+    - id: kaput_tavan_orijinal
+      # "Kaput ve tavan orijinal" → iki olgu (extensions.rule_options.extra_facts).
+      phrases:
+        - "kaput|kaputu ve tavan|tavanı orijinal|orjinal|orijinaldir|boyasız|temiz"
+        - "tavan|tavanı ve kaput|kaputu orijinal|orjinal|orijinaldir|boyasız|temiz"
+        - "kaput|kaputu tavan|tavanı orijinal|orjinal|orijinaldir|boyasız|temiz"
+        - "tavan|tavanı kaput|kaputu orijinal|orjinal|orijinaldir|boyasız|temiz"
+      fact: {field: damage.hood, value: {status: original}}
+    - id: agir_hasar_yok
+      phrases:
+        - "ağır hasar kaydı|kayıtı|kaydi yok|yoktur|bulunmamaktadır|bulunmuyor|bulunmamakta|temiz"
+        - "ağır hasar kayıtlı değil|değildir|hayır"
+        - "ağır hasarlı değil|değildir|hayır"
+        - "ağır hasarsız"
+      fact: {field: heavy_damage, value: false}
+    - id: lpg_yok
+      phrases:
+        - "lpg yok|yoktur|değil|değildir"
+        - "lpg'siz"
+        - "lpg takılmamıştır|takılmadı|takılmamış"
+      fact: {field: lpg, value: none}
+    - id: airbag_saglam
+      phrases:
+        - "airbag|airbagler|airbagleri|airbagi açmamış|açmamıştır|açılmamış|patlamamış|değişmemiş|sağlam|orijinal|orjinal"
+        - "hava yastığı|yastıkları açmamış|açılmamış|patlamamış|değişmemiş|sağlam|orijinal|orjinal"
+      fact: {field: airbag_deployed, value: false}
+    - id: km_orijinal
+      # Yalnız not/raporda olgu üretir (extensions.rule_options.km_orijinal.fact_sources).
+      phrases:
+        - "km|kilometre|kmsi|kilometresi orijinal|orjinal|gerçek|düşürülmemiş|oynanmamış|değiştirilmemiş|sıfırlanmamış"
+      suffixes: ["@copula"]
+      fact: {field: km_rollback, value: false}
+
+  # ------------------------------------------------------------------ fiyat yemleri (bilgi)
+  price_bait:
+    - id: fiyat_sartli
+      phrases:
+        - "fiyat|fiyatımız peşinat|peşinattır"
+        - "peşinat fiyatı|fiyatıdır"
+        - "peşinatla"
+        - "kredili fiyat|fiyattır|fiyatıdır"
+        - "fiyat|fiyatımız kredili|kredilidir"
+        - "takaslı fiyat|fiyattır"
+        - "fiyat takasla|takas ile geçerli|geçerlidir"
+        - "nakit fiyat|fiyatı farklı|farklıdır"
+
+# ------------------------------------------------------------------ vites belirteçleri (spec 5.3)
+gearbox:
+  accept:
+    - {token: "e-CVT", hint: e_cvt}
+    - {token: "e:HEV", hint: e_cvt}
+    - {token: "HYBRID", hint: e_cvt}     # yalnız tam hibrit marka/modellerde (extensions.gearbox)
+    - {token: "HİBRİT", hint: e_cvt}
+    - {token: "MDS", hint: cvt}
+    - {token: "Multidrive", hint: cvt}
+    - {token: "Multidrive S", hint: cvt}
+    - {token: "CVT", hint: cvt}
+    - {token: "X-Tronic", hint: cvt}
+    - {token: "IVT", hint: cvt}
+    - {token: "Lineartronic", hint: cvt}
+    - {token: "AT", hint: torque_converter}
+    - {token: "A/T", hint: torque_converter}
+    - {token: "AT6", hint: torque_converter}
+    - {token: "6AT", hint: torque_converter}
+    - {token: "AT8", hint: torque_converter}
+    - {token: "8AT", hint: torque_converter}
+    - {token: "AT9", hint: torque_converter}
+    - {token: "9AT", hint: torque_converter}
+    - {token: "6S AT", hint: torque_converter}
+    - {token: "8S AT", hint: torque_converter}
+    - {token: "EAT6", hint: torque_converter}
+    - {token: "EAT8", hint: torque_converter}
+    - {token: "Tiptronic", hint: torque_converter}
+    - {token: "Steptronic", hint: torque_converter}
+    - {token: "Geartronic", hint: torque_converter}
+    - {token: "7G-Tronic", hint: torque_converter}
+    - {token: "9G-Tronic", hint: torque_converter}
+    - {token: "EDC", hint: dct_dry}
+    - {token: "EDC6", hint: dct_dry}
+    - {token: "EDC7", hint: dct_wet}
+    - {token: "DCT", hint: dct_dry}
+    - {token: "6DCT", hint: dct_dry}
+    - {token: "7DCT", hint: dct_dry}
+    - {token: "8DCT", hint: dct_wet}
+    - {token: "DDCT", hint: dct_dry}
+    - {token: "TCT", hint: dct_dry}
+    - {token: "DSG", hint: dct_dry}
+    - {token: "S tronic", hint: dct_dry}
+    - {token: "PowerShift", hint: dct_dry}
+    - {token: "7G-DCT", hint: dct_wet}
+  reject:   # tek kavramalı robotize (AMT) = manuel sayılır (F3)
+    - "M/M"
+    - "MM"
+    - "M-M"
+    - "MMT"
+    - "M-MT"
+    - "MultiMode"
+    - "i-Shift"
+    - "Auto6R"
+    - "2-Tronic"
+    - "BMP"
+    - "BMP6"
+    - "ETG"
+    - "ETG5"
+    - "ETG6"
+    - "EGS"
+    - "EGS6"
+    - "MCP"
+    - "MCP6"
+    - "Sensodrive"
+    - "Easy-R"
+    - "ESASY-R"
+    - "Quickshift"
+    - "Easytronic"
+    - "Dualogic"
+    - "Comfortmatic"
+    - "Selespeed"
+    - "Durashift"
+    - "ASG"
+    - "AGS"
+    - "AMT"
+    - "5AMT"
+    - "6AMT"
+    - "Softouch"
+    - "Softip"
+    - "Allshift"
+    - "MTA"
+    - "SMG"
+    - "robotize"
+    - "robotik"
+  manual:
+    - "manuel"
+    - "manual"
+    - "düz vites"
+    - "düz şanzıman"
+    - "MT"
+    - "5MT"
+    - "6MT"
+    - "iMT"
+    - "6 ileri manuel"
+    - "5 ileri manuel"
+  weak_automatic:   # "Otomatik" bir AMT de olabilir (spec 5.3)
+    - "otomatik"
+    - "otomatik vites"
+    - "tam otomatik"
+    - "automatic"
+
+# ------------------------------------------------------------------ LPG ipuçları (spec 5.4)
+lpg:
+  # "LPG" tek başına zayıf ipucu (soru); diğerleri güçlü (LPG var).
+  tokens:
+    - "LPG'li"
+    - "LPG|LPG'si takılı|var|mevcut"
+    - "LPG ruhsata işli"
+    - "ruhsata işli LPG"
+    - "LPG ruhsatlı"
+    - "LPG sistemi|sistemli|kiti|tüpü|tankı"
+    - "sıralı LPG"
+    - "otogaz|otogazlı"
+    - "ECO-G"
+    - "Bi-Fuel"
+    - "LPGTEC"
+    - "LPG"
+  brands: ["BRC", "Prins", "Landi Renzo", "Atiker", "Tomasetto", "Lovato", "Stag", "KME", "Zavoli", "Romano"]
+  fuel_values: ["Benzin & LPG", "LPG & Benzin", "Benzin-LPG", "LPG-Benzin", "Benzin/LPG", "LPG/Benzin", "LPG"]
+  removed_phrases:
+    - "LPG|LPG'si|LPG'yi söküldü|sökülmüş|sökülerek|sökülüp|iptal|iptaldir|kaldırıldı|kaldırılmış|çıkarıldı|çıkarılmış|çıkartıldı"
+    - "LPG iptal edildi|edilmiş|ettirildi"
+    - "LPG ruhsattan düşürüldü|düşürülmüş|silindi|silinmiş|çıkarıldı"
+    - "LPG sistemi|tüpü|kiti söküldü|sökülmüş|iptal"
+  factory_trims:
+    - {make: Honda, tokens: ["Eco"]}
+
+# ------------------------------------------------------------------ eşleştirme öncesi düzeltmeler
+# Katlanmış (küçük harf, ASCII) metne uygulanır; ofsetler orijinal metne eşlenir.
+fixes:
+  - {pattern: '(?<=\d),(?=\d)', replace: '.'}
+  - {pattern: '\bmultidrives\b', replace: 'multidrive s'}
+  - {pattern: '\bmulti[\s-]drive', replace: 'multidrive'}
+  - {pattern: '\bagirhasar', replace: 'agir hasar'}
+  - {pattern: '\bhasarkayd', replace: 'hasar kayd'}
+  - {pattern: '\bhasarkayitli', replace: 'hasar kayitli'}
+  - {pattern: '\bpertkay', replace: 'pert kay'}
+  - {pattern: '\bcekmebelge', replace: 'cekme belge'}
+  - {pattern: '\btramerkayd', replace: 'tramer kayd'}
+  - {pattern: '(?<=\d)(km|tl)\b', replace: ' \1'}
+  - {pattern: '\b((?:19|20)\d\d)(model)\b', replace: '\1 \2'}
+
+# ------------------------------------------------------------------ owner A eklentileri
+# Şema: kelepir.normalize.kwconfig.KeywordExtensions. Burada olmayan anahtarlar koddaki
+# varsayılanları kullanır (context: bağlaçlar, dolgu kelimeleri, soru ekleri, koşul, takas/sorgu
+# bağlamı; gearbox: büyük harf zorunlu belirteçler, hibritler; lpg: zayıf ipuçları).
+extensions:
+  suffix_sets:
+    copula: [dir, dur, tir, tur, ydi, ydu]   # -dır/-dir/-dur/-dür/-tır/..., geçmiş zaman -ydı/-ydi/-ydu/-ydü
+  rule_options:
+    yangin_mention: {not_followed_by: ["tüp*", "söndür*", "sigorta*", "çıkış*", "alarm*", "dolabı*"]}
+    taksi_mention: {not_followed_by: ["dura*"]}
+    filo_kiralik: {not_followed_by: ["hizmet*", "firmamız*", "ofis*", "şube*"]}
+    kaput_boyali:
+      not_preceded_by: [arka, bagaj]
+      not_followed_by: ["koruma*", "bakım*", "parlat*", "pasta*", "cila*"]
+    kaput_lokal: {not_preceded_by: [arka, bagaj]}
+    kaput_macun: {not_preceded_by: [arka, bagaj]}
+    kaput_degisen: {not_preceded_by: [arka, bagaj]}
+    kaput_sok_tak: {not_preceded_by: [arka, bagaj]}
+    kaput_pdr: {not_preceded_by: [arka, bagaj]}
+    kaput_orijinal: {not_preceded_by: [arka, bagaj]}
+    tavan_boyali:
+      not_preceded_by: [cam, açılır, sunroof, panoramik]
+      not_followed_by: ["koruma*", "bakım*", "parlat*"]
+    tavan_lokal: {not_preceded_by: [cam, açılır, sunroof, panoramik]}
+    tavan_degisen: {not_preceded_by: [cam, açılır, sunroof, panoramik]}
+    tavan_islemli: {not_preceded_by: [cam, açılır, sunroof, panoramik]}
+    tavan_orijinal: {not_preceded_by: [cam, açılır, sunroof, panoramik]}
+    tavan_pdr: {not_preceded_by: [cam, açılır, sunroof, panoramik]}
+    tavan_dolu_duzeltme: {not_preceded_by: [cam, açılır, sunroof, panoramik]}
+    komple_boyali: {not_followed_by: ["koruma*", "bakım*", "parlat*", "pasta*", "cila*", "kalınlığı*"]}
+    acil: {not_followed_by: ["fren*", "durum*", "çağrı*", "yardım*", "stop*", "servis*", "çıkış*", "uyarı*"]}
+    lpg_var:
+      neutral_words: ["uygun*", "takılabil*", "taktırılabil*", "dönüştürül*", "düşünen*", "isteyen*", "takmaya", "taktırmaya"]
+    lpg_mention:
+      neutral_words: ["uygun*", "takılabil*", "taktırılabil*", "dönüştürül*", "düşünen*", "isteyen*", "takmaya", "taktırmaya"]
+    otv_muaf: {neutral_words: ["dold*", "dolmuş*", "geçti", "geçmiş*", "aşmış*", "uygun*"]}
+    engelli_mention: {neutral_words: ["dold*", "dolmuş*", "geçti", "geçmiş*", "aşmış*", "uygun*"]}
+    # "LPG yok" ilan metninde LPG durumunu tek başına 'yok' yapmaz (yakıt alanı 'Benzin' gerekir,
+    # spec 5.4); kullanıcı/satıcı notu veya raporda olgu üretir.
+    lpg_yok: {fact_sources: [user, seller_phone, report]}
+    # İlan metnindeki km iddiası belge değildir (F2 soru); not/rapor belgeli sayılır.
+    km_dusurulmus: {fact_sources: [user, seller_phone, report]}
+    km_orijinal: {fact_sources: [user, seller_phone, report]}
+    kiralik_not: {fields: [note], not_followed_by: ["hizmet*", "firma*", "şirket*", "ofis*", "şube*"]}
+    dolu_mention: {not_preceded_by: ["kaput*", "bagaj*", "kapı*", "çamurluk*", "tampon*", "cam", "ön", "arka", "boyasız"]}
+    direk_mention: {not_preceded_by: [c, d, arka, üst]}
+    arka_direk_mention: {not_preceded_by: [sol, sağ]}
+    panel_degisen_belirsiz: {not_preceded_by: [sol, sağ, ön, arka, bagaj, motor, "kaput*", "tavan*"]}
+    parca_degisen_belirsiz: {not_preceded_by: ["kaput*", "tavan*", "bagaj*", "tampon*", "far*"]}
+    kaput_tavan_orijinal:
+      not_preceded_by: [arka, bagaj, cam, açılır, sunroof]
+      extra_facts: [{field: damage.roof, value: {status: original}}]

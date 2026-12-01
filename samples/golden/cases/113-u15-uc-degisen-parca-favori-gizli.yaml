@@ -1,0 +1,53 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: '113'
+title: 'U15 (ek kural): Corolla 1.8 Hybrid 2020 (favori), üç kapı değişen → gizli'
+why: ≥ 3 değişen gövde parçası (kapılar dahil) her modelde gizlenir (direkler orijinal olsa da).
+input:
+  channel: user_text
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.8-hybrid-dream-1300000113/detay
+  listing_title: COROLLA 1.8 HYBRID DREAM 2020 140 BİN KM
+  make: Toyota
+  model: Corolla
+  version: 1.8 Hybrid Dream
+  model_year: 2020
+  km: 140000
+  price_tl: 1050000
+  fuel: Hibrit
+  body: Sedan
+  color: Beyaz
+  description: Sol ön, sol arka ve sağ ön kapı değişen. Direkler ve podye orijinal. Tramer 90.000 TL.
+  damage:
+    default: orijinal
+    parts:
+    - {part: front_left_door, status: degisen}
+    - {part: rear_left_door, status: degisen}
+    - {part: front_right_door, status: degisen}
+    - {part: a_pillar_left, status: orijinal}
+    - {part: b_pillar_left, status: orijinal}
+    - {part: c_pillar_left, status: orijinal}
+    - {part: a_pillar_right, status: orijinal}
+    - {part: b_pillar_right, status: orijinal}
+    tramer_text: 90.000 TL
+    heavy_damage_text: Hayır
+market: {p50_tl: 1180000, p25_tl: 1121000, p75_tl: 1239000, p50_clean_tl: 1250000, n: 12, confidence: medium, k_tl: 1499955,
+  source: TSB 202611R3 COROLLA 1.8 HYBRID DREAM E-CVT 2020 = 1.499.955, calc: temiz ~1.250.000; üç değişen kapı −%...
+    (fiyat sonucu etkilemez)}
+expect:
+  stops_at: null
+  category: ALINMAZ
+  rule_row: 1
+  hidden: true
+  hidden_reason_any: [değişen]
+  auto_card: none
+  must_include_reasons:
+  - {severity: R}
+  normalized: {price_status: nakit, tier: P1}
+  notes: '3 değişen kapı → R (gizli). Yama olmadan: ''replaced_many'' F2 → 📞 satır 7.'
+  reject_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false

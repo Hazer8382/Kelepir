@@ -1,0 +1,36 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "083"
+title: "Corolla 1.8 Hybrid Dream 2021: 'Araç MA plakalıdır' (yabancı plaka)"
+why: "Spec 0 F4: MA plaka → hiç gösterilmez. Açık olumlu ifade (keywords.yaml ma_plaka, R)."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.8-hybrid-dream-ma-plakali-1300000083/detay"
+  listing_title: "COROLLA 1.8 HYBRID DREAM 2021 MA PLAKALI"
+  make: Toyota
+  model: Corolla
+  version: "1.8 Hybrid Dream"
+  model_year: 2021
+  km: 74000
+  price_tl: 1150000
+  fuel: Hibrit
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Gri
+  seller_type: private
+  city: Konya
+  district: Meram
+  description: |
+    Araç MA plakalıdır, gurbetçi aracı olarak 2024'te getirildi. Hatasız, boyasız. Bakımları düzenli.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+expect:
+  stops_at: F4
+  reject_reasons:
+    - {step: F4, code_any: ["f4_ma*"], text_any: ["MA", "yabancı"]}
+  category: null
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  notes: "Spec 0: F4 = ağır hasar, LPG, taksi/ticari, MA plaka, ÖTV muaf < 5 yıl, vekaletle satış. 'MA plakalıdır' → F4."

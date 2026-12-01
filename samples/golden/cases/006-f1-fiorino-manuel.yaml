@@ -1,0 +1,38 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "006"
+title: "Fiat Fiorino Combi 1.3 Multijet, manuel"
+why: "Hafif ticari + manuel: durma adımı F3 değil F1 olmalı (sıra testi)."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-minivan-panelvan-fiat-fiorino-combi-1.3-multijet-premio-1300000006/detay"
+  listing_title: "FİAT FİORİNO COMBİ 1.3 MULTİJET PREMIO 2023 HATASIZ"
+  make: Fiat
+  model: Fiorino
+  version: "Combi 1.3 Multijet Premio"
+  model_year: 2023
+  km: 47000
+  price_tl: 960000
+  fuel: Dizel
+  gearbox_text: Manuel
+  body: "Minivan & Panelvan (Combi)"
+  color: Beyaz
+  seller_type: private
+  city: Konya
+  district: Selçuklu
+  description: |
+    Hatasız boyasız Fiorino Combi Premio. Klima, cam tavan yok. Lastikler yeni.
+    Yakıt cimrisi, şehir içi 5 lt civarı. Fiyat son değil, gelen görsün.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+expect:
+  stops_at: F1
+  reject_reasons:
+    - {step: F1, code_any: ["x_*"], text_any: ["ticari", "fiorino"]}
+  category: null
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  normalized: {tier: X, gearbox_class: manual}
+  notes: "F1 → F2 → F3 sırası: manuel vites F3'te yakalanırdı ama hafif ticari olduğu için F1 önce gelir."

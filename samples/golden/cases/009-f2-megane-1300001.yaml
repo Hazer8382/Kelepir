@@ -1,0 +1,40 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "009"
+title: "Megane 4 1.3 TCe EDC Icon 2021, 1.300.001 TL"
+why: "Bant üst sınırının 1 TL üstü: 1.300.001 dışarıda kalmalı (F2)."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-renault-megane-1.3-tce-icon-edc-1300000009/detay"
+  listing_title: "MEGANE 1.3 TCE ICON EDC 2021 SERVİS BAKIMLI"
+  make: Renault
+  model: Megane
+  version: "1.3 TCe Icon"
+  model_year: 2021
+  km: 71000
+  price_tl: 1300001
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Lacivert
+  seller_type: private
+  city: Konya
+  district: Meram
+  description: |
+    Megane 4 sedan Icon 1.3 TCe 140 hp EDC. Servis bakımlı, iç dış temiz.
+    Sol ön çamurluk boyalı, başka boya yok.
+  damage:
+    default: orijinal
+    parts:
+      - {part: front_left_fender, status: boyali}
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+expect:
+  stops_at: F2
+  reject_reasons:
+    - {step: F2, code_any: ["f2_bant_ustu"], text_any: ["bant"]}
+  category: null
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  normalized: {price_status: nakit, price_cash: 1300001}
+  notes: "Üst sınır dahil 1.300.000; 1.300.001 → F2."

@@ -1,0 +1,43 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "014"
+title: "Renault Symbol 1.5 dCi Touch Easy R 2018, 'Yarı Otomatik'"
+why: "Easy-R (boşluklu yazım 'EASY R') + 'Yarı Otomatik': robotize → elenir. Fiyat F2 bandında kalsın diye şişirildi (TSB 2018 SYMBOL TOUCH 1.5 DCI 90 EASY-R = 805.699; fiyat K'nın 1,19 katı): sıra testi."
+input:
+  channel: user_text
+  url: "https://www.arabam.com/ilan/galeriden-satilik-renault-symbol-1-5-dci-touch/easy-r-yari-otomatik/31000014"
+  listing_title: "RENAULT SYMBOL 1.5 DCI TOUCH EASY R YARI OTOMATİK 2018"
+  make: Renault
+  model: Symbol
+  version: "1.5 dCi Touch"
+  model_year: 2018
+  km: 98000
+  price_tl: 955000
+  fuel: Dizel
+  gearbox_text: "Yarı Otomatik"
+  body: Sedan
+  color: Gri
+  seller_type: gallery
+  city: Konya
+  district: Karatay
+  description: |
+    Galerimizden Symbol Touch, Easy-R yarı otomatik şanzıman. Yakıt cimrisi 4,5 lt 💯
+    Bakımları yapıldı, 4 lastik yeni. Kredi imkanı mevcuttur, takas olur.
+  damage:
+    default: orijinal
+    parts:
+      - {part: front_bumper, status: boyali}
+    tramer_text: "4.200 TL"
+    heavy_damage_text: "Hayır"
+expect:
+  stops_at: F3
+  stops_at_also_ok: [F1]
+  reject_reasons:
+    - {step: [F3, F1], code_any: ["f3_*", "x_*"], text_any: ["manuel", "robotize", "easy"]}
+  category: null
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  normalized: {gearbox_class: amt}
+  notes: >-
+    Red token'ları: Easy-R / Easy R / ESASY-R. 'Yarı Otomatik' tek başına AMT işareti değildir; burada token
+    karar verir. TSB'de Easy-R satırı yalnız 2016–2018 (2019–2020 Symbol dizelleri '1.5 BLUEDCI 95', Easy-R yok).

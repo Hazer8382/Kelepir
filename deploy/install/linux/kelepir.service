@@ -1,0 +1,57 @@
+# Kelepir Radar as a systemd service (release 1.1, server mode) - alternative to Docker Compose.
+#
+# Assumes (change the paths/user below if yours differ):
+#   app folder   /opt/kelepir-radar        (git clone or unpacked zip, owned by user "kelepir")
+#   venv         /opt/kelepir-radar/.venv  (python3.12 -m venv .venv; .venv/bin/pip install -r requirements.txt -e .)
+#   data folder  /opt/kelepir-veri         (chmod 700; secrets.yaml with panel_password, chmod 600)
+#
+# Install:
+#   sudo cp deploy/install/linux/kelepir.service /etc/systemd/system/kelepir-radar.service
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now kelepir-radar
+#   journalctl -u kelepir-radar -f
+#
+# KELEPIR_MODE=server binds all interfaces and REFUSES to start without a panel_password of at
+# least 16 characters in /opt/kelepir-veri/secrets.yaml. Step by step: docs/kurulum/README-kurulum.md.
+
+[Unit]
+Description=Kelepir Radar (sunucu modu: panel + zamanlayici)
+Documentation=file:///opt/kelepir-radar/docs/kurulum/README-kurulum.md
+Wants=network-online.target
+After=network-online.target time-sync.target
+
+[Service]
+Type=simple
+User=kelepir
+Group=kelepir
+WorkingDirectory=/opt/kelepir-radar
+
+Environment=KELEPIR_MODE=server
+Environment=KELEPIR_DATA_DIR=/opt/kelepir-veri
+Environment=PYTHONPATH=/opt/kelepir-radar/src
+Environment=LANG=C.UTF-8
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=TZ=Europe/Istanbul
+
+ExecStart=/opt/kelepir-radar/.venv/bin/python -m kelepir panel --no-browser
+
+Restart=on-failure
+RestartSec=30
+# The app stops in two steps of up to 15 s each.
+TimeoutStopSec=45
+MemoryMax=3G
+
+# Hardening (the app writes only to the data folder and ~/Downloads/Kelepir).
+NoNewPrivileges=yes
+UMask=0077
+PrivateTmp=yes
+ProtectSystem=full
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

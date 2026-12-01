@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KelepirModelResearch",
+  "description": "MODEL_RESEARCH: marka+model+nesil+motor+sanziman icin web arastirmasi. sahibinden.com ve arabam.com'a erisim yok. Her iddia kaynakli.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ozet",
+    "kronik_sorunlar",
+    "geri_cagirmalar",
+    "fiyat_gozlemleri",
+    "kaynaklar",
+    "kontrol_listesi"
+  ],
+  "properties": {
+    "ozet": {
+      "type": "string",
+      "description": "Kisa ozet"
+    },
+    "kronik_sorunlar": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Bu motor+sanzimana ozgu kronik sorunlar; sonuna [n] kaynak no"
+    },
+    "geri_cagirmalar": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Geri cagirma / servis kampanyalari [n]"
+    },
+    "fiyat_gozlemleri": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Guncel fiyat gozlemleri: site, yil, km, fiyat, tarih [n]"
+    },
+    "kaynaklar": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "baslik",
+          "url"
+        ],
+        "properties": {
+          "baslik": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Numarali kaynak listesi (1'den baslar)"
+    },
+    "kontrol_listesi": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Alirken kontrol edilecekler"
+    }
+  }
+}

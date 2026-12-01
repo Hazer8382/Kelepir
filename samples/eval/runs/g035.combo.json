@@ -1,0 +1,496 @@
+{
+ "item": "g035.combo",
+ "group": "golden",
+ "gt": "g035",
+ "variant": "combo",
+ "tag": null,
+ "note": "listing PNG + two-column report (520/820 µm)",
+ "started_at": "2026-11-30T00:05:49+03:00",
+ "wall_s": 42.5,
+ "request": {
+  "files": [
+   "ilan.png",
+   "ekspertiz_s01.png"
+  ],
+  "file_classes": {
+   "ilan.png": "ilan",
+   "ekspertiz_s01.png": "ekspertiz"
+  },
+  "text_chars": 0,
+  "prompt_chars": 586,
+  "prompt_sha": "c3b97ed9d4d70f23",
+  "system_prompt": "src/kelepir/ai/prompts/extract.md",
+  "schema_sha": "3ab8c6d1aad44ff1",
+  "model": "opus",
+  "max_turns": 8,
+  "timeout_s": 180
+ },
+ "result": {
+  "subtype": "success",
+  "is_error": false,
+  "num_turns": 4,
+  "duration_ms": 42123,
+  "usage": {
+   "input": 4,
+   "output": 5661,
+   "cache_read": 27149,
+   "cache_creation": 6025,
+   "web_search": 0
+  },
+  "cost_usd_client_estimate": 0.16686579999999998,
+  "permission_denials": 0,
+  "denied_tools": [],
+  "schema_errors": []
+ },
+ "error": null,
+ "pii_leaks": [],
+ "output": {
+  "gorseller": [
+   {
+    "dosya": "ilan.png",
+    "sinif": "ilan_bilgi",
+    "guven": 0.95
+   },
+   {
+    "dosya": "ekspertiz_s01.png",
+    "sinif": "ekspertiz",
+    "guven": 0.97
+   }
+  ],
+  "platform": {
+   "deger": "diger",
+   "guven": 0.8
+  },
+  "ilan_no": {
+   "deger": "1300000035",
+   "guven": 0.97
+  },
+  "baslik": {
+   "deger": "GALERİDEN EGEA 1.6 MULTİJET URBAN DCT 2022 YARI OTOMATİK",
+   "guven": 0.97
+  },
+  "fiyat_metni": {
+   "deger": "955.000 TL",
+   "guven": 0.97
+  },
+  "aciklama": {
+   "deger": "Galerimizden Egea Urban 1.6 Multijet 130 hp DCT, yarı otomatik çift kavrama 🚘\nSol arka çamurluk ve sağ arka kapı boyalı, değişen yok. 2022'de 52.000 TL tramer.\nNoterde satış, kredi imkanı, takas olur. Ekspertiz raporu galerimizde.",
+   "guven": 0.95
+  },
+  "alanlar": {
+   "marka": {
+    "deger": "Fiat",
+    "guven": 0.97
+   },
+   "seri": {
+    "deger": "Egea",
+    "guven": 0.97
+   },
+   "model": {
+    "deger": "1.6 Multijet Urban DCT",
+    "guven": 0.97
+   },
+   "motor": {
+    "deger": "1.6 Multijet",
+    "guven": 0.9
+   },
+   "paket": {
+    "deger": "Urban",
+    "guven": 0.9
+   },
+   "yil": {
+    "deger": "2022",
+    "guven": 0.97
+   },
+   "ilk_tescil_yili": {
+    "deger": null,
+    "guven": 0
+   },
+   "km": {
+    "deger": "70.000",
+    "guven": 0.97
+   },
+   "vites": {
+    "deger": "Yarı Otomatik",
+    "guven": 0.97
+   },
+   "yakit": {
+    "deger": "Dizel",
+    "guven": 0.97
+   },
+   "kasa_tipi": {
+    "deger": "Sedan",
+    "guven": 0.97
+   },
+   "renk": {
+    "deger": "Gri",
+    "guven": 0.97
+   },
+   "kimden": {
+    "deger": "Galeriden",
+    "guven": 0.97
+   },
+   "sehir": {
+    "deger": "Konya",
+    "guven": 0.95
+   },
+   "ilce": {
+    "deger": "Karatay",
+    "guven": 0.95
+   },
+   "agir_hasar_kayitli": {
+    "deger": "Hayır",
+    "guven": 0.97
+   },
+   "tramer_metni": {
+    "deger": "52.000 TL (2022)",
+    "guven": 0.97
+   },
+   "ilan_tarihi": {
+    "deger": "23 Kasım 2026",
+    "guven": 0.97
+   },
+   "plaka_uyruk": {
+    "deger": null,
+    "guven": 0
+   },
+   "motor_gucu": {
+    "deger": "130 hp",
+    "guven": 0.97
+   },
+   "motor_hacmi": {
+    "deger": null,
+    "guven": 0
+   },
+   "cekis": {
+    "deger": null,
+    "guven": 0
+   },
+   "garanti": {
+    "deger": "Yok",
+    "guven": 0.97
+   },
+   "takas": {
+    "deger": null,
+    "guven": 0
+   },
+   "arac_durumu": {
+    "deger": null,
+    "guven": 0
+   }
+  },
+  "hasar": [
+   {
+    "parca": "front_bumper",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1 Parça Durumu: Ön tampon Orijinal; ilan şeması Orijinal"
+   },
+   {
+    "parca": "hood",
+    "durum": "original",
+    "mikron": 121,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Motor kaputu Orijinal, 121 µm"
+   },
+   {
+    "parca": "roof",
+    "durum": "original",
+    "mikron": 118,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Tavan Orijinal, 118 µm"
+   },
+   {
+    "parca": "trunk_lid",
+    "durum": "original",
+    "mikron": 125,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Bagaj kapağı Orijinal, 125 µm"
+   },
+   {
+    "parca": "rear_bumper",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Arka tampon Orijinal"
+   },
+   {
+    "parca": "front_left_fender",
+    "durum": "original",
+    "mikron": 116,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Sol ön çamurluk Orijinal, 116 µm"
+   },
+   {
+    "parca": "front_left_door",
+    "durum": "original",
+    "mikron": 119,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Sol ön kapı Orijinal, 119 µm"
+   },
+   {
+    "parca": "rear_left_door",
+    "durum": "original",
+    "mikron": 127,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Sol arka kapı Orijinal, 127 µm"
+   },
+   {
+    "parca": "rear_left_fender",
+    "durum": "painted",
+    "mikron": 520,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Sol arka çamurluk Boyalı, 520 µm; eksper: kalın boya macun şüphesi; ilan şeması Boyalı"
+   },
+   {
+    "parca": "front_right_fender",
+    "durum": "original",
+    "mikron": 122,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Sağ ön çamurluk Orijinal, 122 µm"
+   },
+   {
+    "parca": "front_right_door",
+    "durum": "original",
+    "mikron": 124,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Sağ ön kapı Orijinal, 124 µm"
+   },
+   {
+    "parca": "rear_right_door",
+    "durum": "painted",
+    "mikron": 820,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Sağ arka kapı Boyalı, 820 µm; eksper: kalın boya macun şüphesi; ilan şeması Boyalı"
+   },
+   {
+    "parca": "rear_right_fender",
+    "durum": "original",
+    "mikron": 123,
+    "kaynak": "ekspertiz",
+    "guven": 0.95,
+    "kanit": "Rapor s.1: Sağ arka çamurluk Orijinal, 123 µm"
+   },
+   {
+    "parca": "chassis_front_left",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1 Yapısal Kontroller: Şasi Orijinal (genel)"
+   },
+   {
+    "parca": "chassis_front_right",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1 Yapısal Kontroller: Şasi Orijinal (genel)"
+   },
+   {
+    "parca": "chassis_rear_left",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1 Yapısal Kontroller: Şasi Orijinal (genel)"
+   },
+   {
+    "parca": "chassis_rear_right",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1 Yapısal Kontroller: Şasi Orijinal (genel)"
+   },
+   {
+    "parca": "podye_left",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1 Yapısal Kontroller: Podye Orijinal"
+   },
+   {
+    "parca": "podye_right",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1 Yapısal Kontroller: Podye Orijinal"
+   },
+   {
+    "parca": "a_pillar_left",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1 Yapısal Kontroller: Direkler Orijinal"
+   },
+   {
+    "parca": "a_pillar_right",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1 Yapısal Kontroller: Direkler Orijinal"
+   },
+   {
+    "parca": "b_pillar_left",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1 Yapısal Kontroller: Direkler Orijinal"
+   },
+   {
+    "parca": "b_pillar_right",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1 Yapısal Kontroller: Direkler Orijinal"
+   },
+   {
+    "parca": "c_pillar_left",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1 Yapısal Kontroller: Direkler Orijinal"
+   },
+   {
+    "parca": "c_pillar_right",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1 Yapısal Kontroller: Direkler Orijinal"
+   },
+   {
+    "parca": "sill_left",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1 Yapısal Kontroller: Marşpiyel Orijinal"
+   },
+   {
+    "parca": "sill_right",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1 Yapısal Kontroller: Marşpiyel Orijinal"
+   },
+   {
+    "parca": "trunk_floor",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1 Yapısal Kontroller: Bagaj havuzu / taban Orijinal"
+   },
+   {
+    "parca": "floor",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1 Yapısal Kontroller: Bagaj havuzu / taban Orijinal"
+   },
+   {
+    "parca": "front_bulkhead",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1 Yapısal Kontroller: Ön göğüs / tavan rayları Orijinal"
+   },
+   {
+    "parca": "roof_rail_left",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1 Yapısal Kontroller: Ön göğüs / tavan rayları Orijinal"
+   },
+   {
+    "parca": "roof_rail_right",
+    "durum": "original",
+    "mikron": null,
+    "kaynak": "ekspertiz",
+    "guven": 0.8,
+    "kanit": "Rapor s.1 Yapısal Kontroller: Ön göğüs / tavan rayları Orijinal"
+   }
+  ],
+  "hasar_ozeti": {
+   "deger": "2 boyalı (sol arka çamurluk, sağ arka kapı), değişen yok",
+   "guven": 0.9
+  },
+  "tramer": {
+   "durum": "var",
+   "toplam_tl": 52000,
+   "kayitlar": [
+    {
+     "tutar_tl": 52000,
+     "yil": 2022,
+     "ay": null
+    }
+   ],
+   "parca_bazli": "gorunmuyor",
+   "kaynak": "ilan",
+   "guven": 0.95,
+   "kanit": "İlan tablosu: Tramer 52.000 TL (2022); rapor Hasar Kaydı: 2022 — 52.000 TL"
+  },
+  "agir_hasar": {
+   "durum": "hayir",
+   "kaynak": "ilan",
+   "guven": 0.95,
+   "kanit": "İlan tablosu: Ağır Hasar Kayıtlı Hayır"
+  },
+  "lpg": {
+   "durum": "gorunmuyor",
+   "ipuclari": [],
+   "kaynak": "ilan",
+   "guven": 0.5,
+   "kanit": null
+  },
+  "ekspertiz": {
+   "var_mi": "evet",
+   "firma": "Örnek Galeri Ekspertizi (sentetik)",
+   "rapor_no": "SNT-2611-035",
+   "tarih": "2026-11-17",
+   "km": 70000,
+   "kontrol_edilemeyen": null,
+   "notlar": [
+    "OBD: Kayıtlı hata kodu yok",
+    "Lastikler: Sol ön 5,1 mm, Sağ ön 5,2 mm, Sol arka 6,0 mm, Sağ arka 6,1 mm",
+    "Eksper görüşü: Sol arka çamurluk ve sağ arka kapı boyalı. Kalın boya ölçümleri (520 / 820 µm) macun şüphesi taşır."
+   ],
+   "guven": 0.95
+  },
+  "ek_bulgular": [],
+  "sonuc_satirlari": [],
+  "uyarilar": [
+   "Rapor galeri ekspertizi (satıcı tarafı) olarak görünüyor: 'Örnek Galeri Ekspertizi'.",
+   "Yapısal kontroller raporda grup halinde (Şasi, Podye, Direkler vb.) 'Orijinal' yazıyor; parça bazlı kayıtlar bu genel ifadeden türetildi.",
+   "Sol arka çamurluk 520 µm ve sağ arka kapı 820 µm ölçülmüş; eksper macun şüphesi belirtmiş ama durum 'Boyalı' olarak yazılmış.",
+   "Ön/arka tampon için boya kalınlığı ölçümü yok.",
+   "Plaka ve şasi no raporda maskeli; yazılmadı."
+  ]
+ }
+}

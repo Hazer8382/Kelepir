@@ -1,0 +1,55 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: '115'
+title: 'Kalibrasyon #1: Corolla 1.8 Hybrid Dream 2020, 130 bin km, tampon boyalı, tramer 12 bin, raporsuz, 1.250.000
+  TL → 📞 Ara + teklif'
+why: 'Kullanıcı: ''Ara + teklif''. Favori tavanı 1.200.000''in üstünde; piyasa (kullanıcı ≥ 1,25 M) düzeyinde.'
+input:
+  channel: user_text
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.8-hybrid-dream-1300000115/detay
+  listing_title: SAHİBİNDEN COROLLA 1.8 HYBRID DREAM 2020 130 BİN KM
+  make: Toyota
+  model: Corolla
+  version: 1.8 Hybrid Dream
+  model_year: 2020
+  km: 130000
+  price_tl: 1250000
+  fuel: Hibrit
+  body: Sedan
+  color: Beyaz
+  description: Ön tampon boyalı (plastik), başka boya değişen yok. Tramer 12.000 TL. Ağır hasar kaydı yoktur.
+  damage:
+    default: orijinal
+    parts:
+    - {part: front_bumper, status: boyali}
+    tramer_text: 12.000 TL
+    heavy_damage_text: Hayır
+market: {p50_tl: 1250000, p25_tl: 1188000, p75_tl: 1312000, n: 12, confidence: medium, k_tl: 1499955, app_prior_tl: 1331000,
+  source: 'docs/kullanici-kalibrasyon.md #1 ve azami fiyat (''Corolla Hybrid Dream 2020 120 bin km ederi minimum 1.250.000'');
+    TSB 202611R3 COROLLA 1.8 HYBRID DREAM E-CVT 2020 = 1.499.955', calc: 'kullanıcı değeri 1.250.000 (130 bin km, tampon
+    plastik)', calibration: 'uygulamanın önseli 1.331.000 TL (r −%6,1 → ✅ verirdi); kullanıcı değeri -6,1 %'}
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ARA
+  ai_pending: true
+  rule_row: 8
+  hidden: false
+  price_band: ara
+  favourite: true
+  olur: yuksek
+  offer_tl: [1205000, 1215000]
+  budget_tl: 1200000
+  auto_card: none
+  must_not_trigger:
+  - {severity: R}
+  - {category: ALINIR}
+  normalized: {price_status: nakit, gearbox_class: e_cvt, tier: P1}
+  notes: 'r = 1.250.000/1.250.000 − 1 = %0 → 📞 (satır 8). Teklif 1.250.000 − 37.500 = 1.212.500 → 1.210.000; pazarlıkla 1,2 M tavanına inmesi olası. Tampon gövde parçası sayılmaz. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ARA (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'
+  reject_reasons: []
+  must_include_reasons: []
+  call_questions_expected: false

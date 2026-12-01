@@ -1,0 +1,51 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "041"
+title: "Temiz Clio 5 1.0 TCe X-Tronic Touch 2022, piyasa fiyatında"
+why: "Temiz, öncelikli, adil fiyatlı araç kelepir değildir: r eşiğe ulaşmaz → ❌ ALINMAZ ('piyasa fiyatında')."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-renault-clio-1.0-tce-touch-x-tronic-2022-1300000041/detay"
+  listing_title: "CLIO 1.0 TCE TOUCH X-TRONIC 2022 89 BİN KM"
+  make: Renault
+  model: Clio
+  version: "1.0 TCe Touch X-Tronic"
+  model_year: 2022
+  km: 89000
+  price_tl: 1105000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: "Hatchback/5"
+  color: Gri
+  seller_type: private
+  city: Konya
+  district: Selçuklu
+  description: |
+    Touch paket X-Tronic, servis bakımlı. Boyasız değişensiz, tramer yok. Kış lastikleri hediye ❄️
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1131000
+  p25_tl: 1074000
+  p75_tl: 1189000
+  dealer_p50_tl: 1130000
+  n: 15
+  confidence: medium
+  k_tl: 1162518
+  app_prior_tl: 1175000
+  calibration: "U23 (30.11.2026): 1.0 motorlu araç F1'de elenir (kalibrasyon #3 ve X-Tronic azami fiyatı geçersiz); piyasa yeniden tipik istek fiyatı (U17)"
+  source: "priority_models.json: Clio X-Tronic 2022 Touch 62–133k km 1,055–1,17 M (bayi); TSB 202611R3 CLIO TOUCH 1.0 TCE X-TRONIC 90 2022 = 1.162.518"
+  calc: "bayi 1.130.000 (89 bin km) × 0,95 (sahibinden) = 1.073.500 → 1.074.000; hasar yok · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: F1
+  category: null
+  hidden: true
+  reject_reasons:
+  - step: F1
+    code_any: ['x_engine_10_litre', 'x_clio_xtronic_10']
+    text_any: ['1.0']
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  notes: 'U23 (30.11.2026, kullanıcı): 1.0 litre motorlu araç alınmaz → F1''de elenir (gizli, Elenenler; AI ve kart yok). Vaka silinmedi; U23 öncesi beklenti: ALINMAZ satır 10. Eski not: r = 1.105.000/1.074.000 − 1 = +%2,9 > −%8 (bayi okumasıyla da −%2,2) → satır 6 yok; kapı temiz (satır 7 yok); P = 1 (satır 8 yok) → satır 10 ❌ ALINMAZ. 2026-11-30: U17 bantlarında bayi okuması (−%2,2) 📞 ''teklif ver'' olurdu; ama kullanıcı kalibrasyonu (#3: 2022 60 bin km temiz Clio X-Tronic 1,12 M ''çok pahalı'', azami 900.000) bu aileyi önselin × 0,78''i değerliyor → piyasa 917.000, r = +%20,5 > +%10 → ❌ ''pahalı'' (görünür).'

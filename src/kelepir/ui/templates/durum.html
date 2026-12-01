@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}Durum{% endblock %}
+{% block content %}
+<h1>Durum</h1>
+<div class="flash {{ 'flash-ok' if report.ok else 'flash-error' }}">{{ report.one_line() }}</div>
+
+<div class="table-wrap">
+<table class="list cards nothumb">
+  <thead><tr><th>Bileşen</th><th>Durum</th><th>Ayrıntı</th><th>Ne yapmalı</th></tr></thead>
+  <tbody>
+  {% for item in report.items %}
+  <tr>
+    <td class="nolabel"><b>{{ item.name }}</b>{% if item.critical %} <span class="muted small" title="Sağlık pingi için zorunlu">●</span>{% endif %}</td>
+    <td class="nolabel"><span class="status status-{{ item.status }}">{{ HEALTH_LABELS.get(item.status, item.status) }}</span></td>
+    <td class="small" data-label="Ayrıntı">{{ item.detail }}</td>
+    <td class="small" data-label="Ne yapmalı">{{ item.action or '' }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2>Gözcü</h2>
+<p class="muted small">Windows VM'deki Chrome'un izlediği siteler (sahibinden ve arabam, 20 dakikada bir; sekme başına değiştirilebilir). Gözcü model listene uyan yeni ilanların sayfasını kendisi açıp okur (yenileme başına en çok 3 ilan, saatte en çok 8). Sunucu bu sitelere hiç istek göndermez; bir site doğrulama isterse Gözcü o sekmede durur ve Telegram'dan haber verir.</p>
+{% if gozcu and not gozcu.view.enabled %}
+<p class="empty" id="gozcu-kapali">Gözcü uyarıları ayarlarda kapalı (gozcu.enabled); gelen yakalamalar yine değerlendirilir.</p>
+{% endif %}
+{% if gozcu and gozcu.has_data %}
+<p class="small" id="gozcu-ozet">Son sinyal: {% if gozcu.heartbeat_at %}{{ gozcu.heartbeat_at|dt }} <span class="muted">({{ gozcu.heartbeat_at|ago }})</span>{% else %}henüz durum bilgisi yok{% endif %}{% if gozcu.view.last_capture_at %} · son yakalama {{ gozcu.view.last_capture_at|dt }}{% if gozcu.view.last_capture_site %} ({{ gozcu.view.last_capture_site|source_label }}){% endif %}{% endif %} · bugün {{ gozcu.incidents_today }} uyarı · son 24 saatte {{ gozcu.new_24h }} yeni ilan{% if gozcu.view.silence_alerted_at %} · <span class="status status-error">sessiz</span> ({{ gozcu.view.silence_alert_min }} dk'dan uzun süredir veri yok){% endif %}{% if not gozcu.view.active %} · <span class="muted">şu an etkin saatlerin dışında</span>{% endif %}</p>
+<div class="table-wrap">
+<table class="list cards nothumb">
+  <thead><tr><th>Site</th><th>Durum</th><th>Son veri</th><th>Son 24 saatte yeni ilan</th><th>Bugün okunan ilan sayfası</th></tr></thead>
+  <tbody>
+  {% for s in gozcu.sites %}
+  <tr>
+    <td class="nolabel"><b>{{ s.label }}</b>{% if s.view.tabs > 1 %} <span class="muted small">({{ s.view.tabs }} sekme)</span>{% endif %}</td>
+    <td data-label="Durum"><span class="status status-{{ s.status }}">{{ s.state_tr }}</span>{% if s.view.since and s.status != 'ok' %} <span class="muted small">({{ s.view.since|dt }} itibarıyla)</span>{% endif %}{% if s.detail %} <span class="small">· {{ s.detail }}</span>{% endif %}</td>
+    <td class="small" data-label="Son veri">{% if s.last_seen_at %}{{ s.last_seen_at|dt }} <span class="muted">({{ s.last_seen_at|ago }})</span>{% else %}—{% endif %}</td>
+    <td data-label="Son 24 saatte yeni ilan">{{ s.new_24h }}</td>
+    <td data-label="Bugün okunan ilan sayfası">{{ s.view.details_today }}{% if s.view.last_detail_at %} <span class="muted small">(son {{ s.view.last_detail_at|dt }})</span>{% endif %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% elif not gozcu or gozcu.view.enabled %}
+<p class="empty" id="gozcu-ozet">Gözcü: henüz veri yok. Windows VM'de Chrome açık ve eklentide Gözcü modu açıksa ilk veri birkaç dakika içinde görünür.</p>
+{% endif %}
+
+{% if snap %}
+{% if snap.inputs %}
+<h2>Girdiler</h2>
+<p class="muted small">Her girdiden en son ne zaman bir şey geldiği. Açık bir girdide uzun süre hiçbir şey yoksa kurulumunu kontrol edin.</p>
+<div class="table-wrap">
+<table class="list cards nothumb">
+  <thead><tr><th>Girdi</th><th>Açık</th><th>Son alınan</th><th>Ayrıntı</th></tr></thead>
+  <tbody>
+  {% for i in snap.inputs %}
+  <tr>
+    <td class="nolabel"><b>{{ i.name }}</b></td>
+    <td data-label="Açık">{{ 'evet' if i.enabled else 'hayır' }}</td>
+    <td class="small" data-label="Son alınan">{% if i.last_at %}{{ i.last_at|dt }} <span class="muted">({{ i.last_at|ago }})</span>{% else %}—{% endif %}</td>
+    <td class="small" data-label="Ayrıntı">{{ i.detail }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+
+<div class="grid">
+  <section class="box">
+    <h3>Claude</h3>
+    <ul class="plain small">
+      <li>Program: {% if snap.claude.binary_found is none %}kontrol edilmedi{% elif snap.claude.binary_found %}bulundu ({{ snap.claude.binary_name }}){% else %}<b>bulunamadı</b> — VS Code'da Claude Code eklentisini kurun ya da claude.binary yolunu girin{% endif %}</li>
+      {% if snap.claude.cli_version %}<li>Sürüm: {{ snap.claude.cli_version }}{% if snap.claude.cli_tested is sameas false %} <span class="muted">(bu sürüm henüz denenmedi)</span>{% endif %}</li>{% endif %}
+      <li>Bugün: {{ snap.claude.runs_today }} çağrı · otomatik iş {{ snap.claude.auto_jobs_today }}/{{ snap.claude.auto_cap }}</li>
+      <li>Kullanım (yaklaşık): {{ '{:,}'.format(snap.claude.tokens_today)|replace(',', '.') }} token{% if snap.claude.cost_today_usd %} · istemci tahmini ${{ '%.2f'|format(snap.claude.cost_today_usd) }}{% endif %}</li>
+      <li>Son çağrı: {{ snap.claude.last_run_at|dt }}{% if snap.claude.last_run_ok is sameas false and snap.claude.last_message %} · <span class="status status-warn">hata</span> {{ snap.claude.last_message }}{% elif snap.claude.last_error_class %} · hata: {{ snap.claude.last_error_class }}{% endif %}</li>
+      {% if snap.claude.last_denials %}<li>Son çağrıda reddedilen erişim: {{ snap.claude.last_denials }} (izin verilmeyen site/dosya; ayrıntı log dosyasında)</li>{% endif %}
+      <li>Oturum bitişi: {{ snap.claude.credential_expires_at|dt }}</li>
+      {% if snap.claude.parked_jobs %}<li>Bekletilen (park) iş: {{ snap.claude.parked_jobs }}</li>{% endif %}
+    </ul>
+  </section>
+  <section class="box">
+    <h3>Kuyruk</h3>
+    {% if snap.queue %}
+    <ul class="plain small">
+      {% for lane, states in snap.queue.items() %}
+      <li>{{ 'Kullanıcı (U)' if lane == 'U' else 'Otomatik (A)' }}: {% for state, n in states.items() %}{{ state }} {{ n }}{% if not loop.last %} · {% endif %}{% endfor %}</li>
+      {% endfor %}
+    </ul>
+    {% else %}<p class="muted small">Kuyruk boş.</p>{% endif %}
+    <p class="small">Son 24 saatte başarısız: {{ snap.failed_jobs_24h }} · bekleyen bildirim: {{ snap.outbox_pending }}</p>
+  </section>
+  <section class="box">
+    <h3>TSB ve yedek</h3>
+    <ul class="plain small">
+      <li>TSB listesi: {{ snap.tsb_month or snap.tsb_rev or 'yüklenmedi' }}{% if snap.tsb_downloaded_at %} ({{ snap.tsb_downloaded_at|dt }}){% endif %}</li>
+      <li>Son yedek: {{ snap.last_backup or 'yok' }}{% if snap.last_backup_at %} ({{ snap.last_backup_at|dt }}){% endif %}</li>
+    </ul>
+  </section>
+</div>
+
+<h2>Kaynaklar</h2>
+<div class="table-wrap">
+<table class="list cards nothumb">
+  <thead><tr><th>Kaynak</th><th>Açık</th><th>Durum</th><th>Son başarılı</th><th>Son hata</th></tr></thead>
+  <tbody>
+  {% for s in snap.sources %}
+  <tr>
+    <td class="nolabel"><b>{{ s.name|source_label }}</b></td>
+    <td data-label="Açık">{{ 'evet' if s.enabled else 'hayır' }}</td>
+    <td data-label="Durum">{% if s.state == 'blocked' %}<span class="status status-warn">{{ s.state_tr }}</span>{% else %}{{ s.state_tr }}{% endif %}{% if s.baseline_done %} · temel tarama tamam{% endif %}</td>
+    <td class="small" data-label="Son başarılı">{{ s.last_ok_at|dt }}</td>
+    <td class="small" data-label="Son hata">{% if s.last_error %}{{ s.last_error_at|dt }} · {{ s.last_error }}{% else %}—{% endif %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2>Son hatalar</h2>
+{% if snap.last_errors %}
+<div class="table-wrap">
+<table class="list cards nothumb">
+  <thead><tr><th>Zaman</th><th>Yer</th><th>Hata</th></tr></thead>
+  <tbody>
+  {% for e in snap.last_errors %}<tr><td class="small nolabel">{{ e.at|dt }}</td><td data-label="Yer">{{ e.where }}</td><td class="small" data-label="Hata">{{ e.message|clean_error }}</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="empty">Kayıtlı hata yok.</p>
+{% endif %}
+{% endif %}
+{% endblock %}

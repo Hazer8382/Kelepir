@@ -1,0 +1,145 @@
+﻿{
+    "verdicts":  [
+                     {
+                         "claim":  "1. In Turkey the Clio 5\u0027s 1.3 TCe was sold only as the MY2020 1.3 TCe 130 EDC. Its TSB values are 1.114M / 1.217M / 1.269M TL for Touch / Icon / RS Line. MY2021-2026 automatic Clio 5s are the 1.0 TCe X-Tronic (100 hp in MY2020, 90 hp from MY2021) plus the 2023-2024 E-Tech 145 hybrid.",
+                         "verdict":  "partially_correct",
+                         "evidence":  "CONFIRMED PART (high): the sorgu.com.tr TSB mirror (page says \u0027Son veri dönemi: Aralık 2026\u0027) lists MY2020 RENAULT (OYAK) rows CLIO TOUCH / ICON / RS LINE 1.3 TCE EDC 130 at 1.114.173 / 1.216.649 / 1.268.963 TL (TSB codes 122-1232 / 122-1229 / 122-1255). No Clio 1.3 TCe row appears in MY2021-2026 under RENAULT (OYAK), and no Clio rows at all appear under RENAULT. arabalar.com.tr lists \u00272020 Clio 1.3 Icon EDC / 1.3 Touch EDC\u0027, and its 2021 page lists only 1.0 versions. The MY2020 X-Tronic rows are all \u0027X-TRONIC 100\u0027, and MY2021+ Joy/Touch/Icon rows are \u0027X-TRONIC 90\u0027. ERRORS (high): (a) MY2021 also has \u0027CLIO RS LINE 1.0 TCE X-TRONIC 100\u0027 at 1.272.144 TL. (b) \u0027CLIO TECHNO ESPRIT ALPINE E-TECH F.HYBRID 145\u0027 exists for MY2023 (1.481.768), MY2024 (1.529.710) and also MY2025 (1.610.222), and arabalar lists a \u00272025 Renault Clio 1.6 Techno\u0027. (c) The MY2025 and MY2026 \u0027CLIO\u0027 rows also include \u0027CLIO EVOLUTION PLUS 1.2 TCE EDC 115\u0027 (2025: 1.488.749; 2026: 1.830.000) and \u0027CLIO ESPRIT ALPINE 1.2 TCE EDC 115\u0027 (2025: 1.751.470; 2026: 2.035.000). arabalar\u0027s spec page for the 2026 1.2 Evolution Plus gives 1199 cc, 115 hp, 190 Nm, mild hybrid (MHEV), automatic and 4116 mm length. That is the new-generation Clio 6, not a Clio 5. (d) MY2019 has \u0027CLIO HB ICON 1.3 TCE EDC 130\u0027 (code 122-1218). Its \u0027HB\u0027 naming and a code different from the Clio 5 1.3 rows mark it as a Clio 4 (medium confidence).",
+                         "correction":  "The Clio 5 1.3 TCe 130 EDC exists only as MY2020, and the TSB values are confirmed. After MY2020, Clio 5 automatics are: the 1.0 TCe X-Tronic 90 for MY2021-2026 (there is also one MY2021 RS Line X-Tronic 100 row), and the E-Tech 145 full hybrid for MY2023-2025, not only 2023-2024. From MY2025 the TSB \u0027CLIO\u0027 rows also contain the new-generation Clio 6 1.2 TCe EDC 115 mild hybrid (Evolution Plus / Esprit Alpine), which must be kept apart from Clio 5. A MY2019 \u0027Clio 1.3 TCe EDC 130\u0027 is a Clio 4 (TSB 122-1218).",
+                         "sources":  [
+                                         "https://sorgu.com.tr/kasko/arac/2020/RENAULT%20%28OYAK%29",
+                                         "https://sorgu.com.tr/kasko/arac/2021/RENAULT%20%28OYAK%29",
+                                         "https://sorgu.com.tr/kasko/arac/2019/RENAULT%20%28OYAK%29",
+                                         "https://sorgu.com.tr/kasko/arac/2023/RENAULT%20%28OYAK%29",
+                                         "https://sorgu.com.tr/kasko/arac/2024/RENAULT%20%28OYAK%29",
+                                         "https://sorgu.com.tr/kasko/arac/2025/RENAULT%20%28OYAK%29",
+                                         "https://sorgu.com.tr/kasko/arac/2026/RENAULT%20%28OYAK%29",
+                                         "https://www.arabalar.com.tr/renault/clio/2020",
+                                         "https://www.arabalar.com.tr/renault/clio/2021",
+                                         "https://www.arabalar.com.tr/renault/clio/2025",
+                                         "https://www.arabalar.com.tr/renault/clio/2026/1-2-evolution-plus"
+                                     ]
+                     },
+                     {
+                         "claim":  "2. Egea automatics were only: the 1.6 E-torQ 110 AT6 (MY2016-2019), the 1.6 Multijet DCT (120 hp MY2016-2020, 130 hp MY2021-2026) and the 1.5 T4 Hibrit 130 AT with 7-speed DCT and 48V (MY2022-2024, no 2025 rows). The 1.3 Multijet, 1.4 Fire, 1.4 T-Jet and 1.0 FireFly were manual-only.",
+                         "verdict":  "partially_correct",
+                         "evidence":  "sorgu.com.tr TSB lists for TOFAS-FIAT, checked year by year (high). MY2015 already has \u0027EGEA SEDAN LOUNGE 1.6 E-TORQ 110 AT6\u0027 at 856.533 TL, so the E-torQ AT starts in MY2015, not 2016. MY2016-2019 have both E-TORQ AT/AT6 and M.JET 120 DCT rows. MY2020 has only M.JET 120 DCT rows (no E-torQ), which is correct. The MY2021 list (40 Egea rows) has NO DCT or AT rows at all: every 1.6 row is \u00271.6 M.JET 130 E6D\u0027. arabalar.com.tr shows the 2021 1.6 Multijet Easy and Lounge as 130 HP \u0027Manuel\u0027. Habertürk (21 Feb 2022) describes the hybrid as a 1.5 4-cylinder turbo with 130 hp / 240 Nm, a 48V battery, a 15 kW motor and a 7-speed dual-clutch. It also says the Egea family\u0027s \u0027dizel motor ve otomatik şanzımanlı versiyonları\u0027 would go on sale in the second half of March 2022. MY2022 rows are \u00271.6 M.JET 130 DCT\u0027 plus hybrids named three ways: \u00271.5 T4 HIBRIT 130 AT\u0027, \u00271.5 T4 130 AT\u0027 and \u00271.5 T4 MHEV 130\u0027. MY2023-2024 have DCT and HIBRIT rows. MY2025-2026 have only \u00271.6 M.JET 130 DCT GSR\u0027 and no hybrid, which is correct. No year has an automatic row for the 1.3 M.Jet, 1.4 Fire, 1.4 T-Jet (2016 rows) or 1.0 FireFly, which is correct. I did not independently verify that the E-torQ AT6 is a torque-converter gearbox.",
+                         "correction":  "Egea automatics: 1.6 E-torQ 110 AT6 (MY2015-2019); 1.6 Multijet 120 DCT (MY2016-2020); NO automatic of any kind in MY2021; 1.6 Multijet 130 DCT (MY2022-2026); 1.5 T4 hybrid 130 with 7-speed DCT and 48V (MY2022-2024). The manual-only engines are as stated.",
+                         "sources":  [
+                                         "https://sorgu.com.tr/kasko/arac/2015/TOFAS-FIAT",
+                                         "https://sorgu.com.tr/kasko/arac/2016/TOFAS-FIAT",
+                                         "https://sorgu.com.tr/kasko/arac/2019/TOFAS-FIAT",
+                                         "https://sorgu.com.tr/kasko/arac/2020/TOFAS-FIAT",
+                                         "https://sorgu.com.tr/kasko/arac/2021/TOFAS-FIAT",
+                                         "https://sorgu.com.tr/kasko/arac/2022/TOFAS-FIAT",
+                                         "https://sorgu.com.tr/kasko/arac/2024/TOFAS-FIAT",
+                                         "https://sorgu.com.tr/kasko/arac/2025/TOFAS-FIAT",
+                                         "https://sorgu.com.tr/kasko/arac/2026/TOFAS-FIAT",
+                                         "https://www.arabalar.com.tr/fiat/egea/2021/1-6-multijet-lounge",
+                                         "https://www.arabalar.com.tr/fiat/egea/2022",
+                                         "https://www.haberturk.com/fiat-egea-hibrit-motora-gecti-3351538-ekonomi"
+                                     ]
+                     },
+                     {
+                         "claim":  "3. The Turkish Corolla E210 sedan used the 1.6 Valvematic 132 hp Multidrive S in MY2019-2020. It was replaced by the 3-cylinder 1.5 Dynamic Force (123-125 hp), announced 18 Nov 2020. The 122 hp 1.8 Hybrid e-CVT ran MY2019-2022, and the facelift on sale from 24 Feb 2023 brought the 140 hp 5th-gen hybrid.",
+                         "verdict":  "confirmed",
+                         "evidence":  "motor1 (18 Nov 2020, 17:43) describes a 3-cylinder 1.5 with 123 hp / 153 Nm, offered with a CVT (10 steps in manual mode) or a 6-speed manual, replacing the 1.6 with 132 hp / 159 Nm. motor1 (24 Feb 2023) says the facelift is in showrooms from 706.900 TL, with the 1.5 at 125 hp / 153 Nm and the 1.8 hybrid at 140 hp / 185 Nm using the \u00275. nesil\u0027 full-hybrid system. The TSB data agree (high). MY2019 and MY2020 have only 1.6 rows (manual and \u0027MULTIDRIVE S\u0027, codes 144-1269..1280) and \u00271.8 HYBRID ... E-CVT\u0027 rows (144-1281..1286). MY2021 and MY2022 have only 1.5 rows (144-1328..1335) plus the same pre-facelift hybrid codes 144-1282..1286. MY2023 rows carry an \u0027FL\u0027 suffix with new codes (for example COROLLA HYBRID 1.8 DREAM E-CVT FL, 144-1373). The 1.5 first appears in MY2021, and there are no MY2020 1.5 rows. The 122 hp output is not stated in the fetched pages but is consistent with the generation.",
+                         "sources":  [
+                                         "https://tr.motor1.com/news/455145/toyota-corolla-sedan-15-motora-kavustu/",
+                                         "https://tr.motor1.com/news/654286/yeni-toyota-corolla-satisa-sunuldu/",
+                                         "https://sorgu.com.tr/kasko/arac/2019/TOYOTA",
+                                         "https://sorgu.com.tr/kasko/arac/2020/TOYOTA",
+                                         "https://sorgu.com.tr/kasko/arac/2021/TOYOTA",
+                                         "https://sorgu.com.tr/kasko/arac/2022/TOYOTA",
+                                         "https://sorgu.com.tr/kasko/arac/2023/TOYOTA"
+                                     ]
+                     },
+                     {
+                         "claim":  "4. The Megane 4 1.5 dCi 110 EDC (MY2016-2019) uses the 6-speed dry DC4 / Getrag 6DCT250. The 1.3 TCe 140 EDC and 1.5 Blue dCi 115 EDC use a 7-speed EDC. No Megane 4 1.6 SCe X-Tronic appears in Turkish TSB or arabalar.com.tr lists for 2016-2025.",
+                         "verdict":  "confirmed",
+                         "evidence":  "Renault\u0027s press release of 27 Oct 2020 (media.renault.com/?p=51532) says the 1.3 TCe 140 comes with a 6-speed manual or a \u00277-speed EDC\u0027, the 1.5 Blue dCi 115 with a 6-speed manual or a \u00277-speed EDC\u0027, and the 1.0 TCe 115 with a manual. It does not mention an SCe or X-Tronic (high for the facelift cars). fr.wikipedia lists the dCi 110 as \u0027auto 6\u0027 and the TCe 130/140 as \u0027auto 7\u0027, but gives the Blue dCi 115 as \u0027auto 6\u0027, which conflicts with Renault. So the gear count for pre-facelift MY2019-2020 Blue dCi EDC cars is only medium confidence. I did not separately source the DC4 / 6DCT250 name (medium-high). TSB data (high): the RENAULT (OYAK) and RENAULT lists for 2016-2019 and the RENAULT (OYAK) lists for 2020-2025 contain no Megane 4 X-Tronic or CVT row, and arabalar\u0027s 2017 and 2020 Megane pages show only EDC automatics. CAVEATS: the MY2016 RENAULT (OYAK) list contains \u0027MEGANE HB GT LINE 1.6 16V 115 CVT\u0027 and \u0027MEGANE HB TOUCH PLUS 1.6 16V 115 CVT\u0027. These are the Bursa-built Megane 3 hatchback (E5 engines, Touch Plus trim), not Megane 4. The claim also leaves out other Megane 4 automatics: the 1.2 TCe 130 EDC (7-speed per fr.wikipedia; Sedan and HB rows MY2016-2019) and the MY2016 HB GT 1.6 TCe 205 EDC, listed by TSB as \u0027MEGANE HB GT 1.7 TCE EDC (205)\u0027.",
+                         "sources":  [
+                                         "https://media.renault.com/?p=51532",
+                                         "https://fr.wikipedia.org/wiki/Renault_M%C3%A9gane_IV",
+                                         "https://sorgu.com.tr/kasko/arac/2016/RENAULT%20%28OYAK%29",
+                                         "https://sorgu.com.tr/kasko/arac/2016/RENAULT",
+                                         "https://sorgu.com.tr/kasko/arac/2017/RENAULT%20%28OYAK%29",
+                                         "https://sorgu.com.tr/kasko/arac/2018/RENAULT%20%28OYAK%29",
+                                         "https://sorgu.com.tr/kasko/arac/2019/RENAULT%20%28OYAK%29",
+                                         "https://www.arabalar.com.tr/renault/megane/2017",
+                                         "https://www.arabalar.com.tr/renault/megane/2020"
+                                     ]
+                     },
+                     {
+                         "claim":  "5. On 18-29 Nov 2026, 2019-2021 Corolla 1.8 Hybrids with 120-200k km were asking about 1.2-1.45M TL on otonomi.com, and ex-Avis/Budget 2022 Hybrid Dreams with 80-156k km were asking 1.39-1.49M TL on otokocikinciel.com. So a Corolla Hybrid at 1.15M or less needs high km and/or negotiation, and the buyer\u0027s observed 1.2M sale was at the bottom of the market.",
+                         "verdict":  "partially_correct",
+                         "evidence":  "Fetched 29 Nov 2026. otonomi.com has 143 Corolla listings over 7 pages, and the three cited cars all exist: 2020 1.8 Hybrid Dream, 193.000 km, 1.195.000 TL; 2021 Dream, 128.000 km, 1.299.000; 2020 Flame, 132.285 km, 1.368.500. Other 2019-2021 hybrids: 2021 Dream 148k km 1.425M; 2021 Dream 132k 1.445M; 2019 Flame X-Pack 130k 1.475M; 2020 Dream 99k 1.399M; 2020 Dream 97k 1.53M; 2021 Dream 85k 1.48M. The lowest 2019-2022 hybrid ask on otonomi is 1.195M. otokocikinciel.com shows 2022 \u00271.8 Hybrid Dream E-CVT\u0027 cars with 82.228-156.220 km at 1.390.000-1.489.000 TL, which confirms the range. BUT those listings are labelled \u0027Otokoç 2. El\u0027 and never mention Avis, Budget or kiralık. The site is run by Otokoç Otomotiv, and avis.com.tr\u0027s footer links to otokocotomotiv.com.tr, so rental origin is likely but not stated. The site also carries \u0027Bireysel Satıcı\u0027 (private seller) listings. otonomi also has a 2022 Hybrid Dream with 116k km at 1.325M (Bursa), below the Otokoç range. The otonomi sample is small and dealer-only, mostly one Ankara/Akyurt dealer, and sahibinden/arabam returned 403. So \u0027bottom of the market\u0027 is an inference, not a measurement.",
+                         "correction":  "The asking prices are accurate for otonomi and Otokoç on 29 Nov 2026. The Otokoç cars are not explicitly labelled ex-Avis/Budget. The sample leaves out sahibinden and arabam, the two biggest marketplaces, and a 2022 Hybrid Dream was seen at 1.325M. Describe a 1.2M Corolla Hybrid as \u0027at or near the low end of dealer asks for 2019-2021 cars\u0027, not as the market bottom.",
+                         "sources":  [
+                                         "https://www.otonomi.com/ikinci-el/otomobil/toyota/corolla",
+                                         "https://www.otonomi.com/ikinci-el/otomobil/toyota/corolla?page=3",
+                                         "https://www.otonomi.com/ikinci-el/otomobil/toyota/corolla?page=4",
+                                         "https://www.otonomi.com/ikinci-el/otomobil/toyota/corolla?page=5",
+                                         "https://www.otokocikinciel.com/ikinci-el/toyota/corolla",
+                                         "https://www.otokocikinciel.com/ikinci-el/toyota/corolla?page=2",
+                                         "https://www.avis.com.tr/"
+                                     ]
+                     },
+                     {
+                         "claim":  "6. On Nov-2026 asks, the squarely in-budget automatics are: Egea 1.6 Multijet DCT 2019-2024 (ex-fleet 2022 Easy 0.98-1.0M, 2024 Easy 1.16-1.19M), Egea 1.6 E-torQ AT 2016-2019 (TSB 0.76-1.09M), Clio 5 1.0 TCe X-Tronic 2020-2023 (0.99-1.28M), Clio 5 1.3 TCe EDC 2020 (ex-fleet 176k km at 925k), Megane 4 1.5 dCi EDC 2016-2019 (about 1.0-1.24M) and Megane 4 1.3 TCe EDC 2019-2021 (1.075-1.38M).",
+                         "verdict":  "partially_correct",
+                         "evidence":  "Asks confirmed on 29 Nov 2026 (high). otokocikinciel: 2022 Egea Easy 1.6 MJET 130 HP DCT, 96.794-139.275 km, 980.000-1.000.000 TL; 2024 Easy DCT, 76.265 km, 1.185.000; 2020 Clio Touch 1.3 TCe EDC 130, 176.419 km, 925.000 (Antalya, \u0027Otokoç 2. El\u0027); 2022 Clio Touch X-Tronic 90, 1.055.000-1.170.000. otonomi: Clio 1.0 TCe automatic 2021 1.075M, 2022 1.06M, 2023 Techno Esprit Alpine 1.275M; Megane 2018 1.5 dCi automatic 1.015-1.21M, 2019 Blue dCi automatic 1.225M; Megane 1.3 TCe automatic 2019 1.075M and 2021 1.125-1.379M. The TSB E-torQ AT range runs from 760.360 (2017 HB Easy Plus AT) to 1.090.287 (2019 SW Lounge Plus AT6). These are TSB values, not asks, and the E-torQ AT also exists as MY2015. ERROR: no MY2021 automatic Egea exists, because the TSB 2021 list has no DCT rows. Also, older 2016-2018 Egea DCTs are well under budget: otonomi shows 2017 1.6 Multijet Comfort automatics at 725.750-835.000 TL with 236-249k km.",
+                         "correction":  "In-budget Egea 1.6 Multijet DCTs come from MY2016-2020 and MY2022-2024; no MY2021 automatic Egea exists. The other price ranges match the 29-Nov-2026 asks on otonomi and otokocikinciel. \u0027Ex-fleet\u0027 is inferred from the Otokoç 2. El seller label.",
+                         "sources":  [
+                                         "https://www.otokocikinciel.com/ikinci-el/fiat/egea",
+                                         "https://www.otokocikinciel.com/ikinci-el/renault/clio",
+                                         "https://www.otonomi.com/ikinci-el/otomobil/renault/clio",
+                                         "https://www.otonomi.com/ikinci-el/otomobil/renault/megane",
+                                         "https://www.otonomi.com/ikinci-el/otomobil/fiat/egea",
+                                         "https://sorgu.com.tr/kasko/arac/2017/TOFAS-FIAT",
+                                         "https://sorgu.com.tr/kasko/arac/2021/TOFAS-FIAT"
+                                     ]
+                     },
+                     {
+                         "claim":  "7. TSB kasko values for Dec-2026 are mirrored at https://sorgu.com.tr/kasko/arac/{YEAR}/{BRAND} (brands TOYOTA, RENAULT, \u0027RENAULT (OYAK)\u0027, TOFAS-FIAT) and run roughly 0-20% above current asks: 2022 Corolla 1.8 Hybrid Dream 1.721M vs 1.39-1.49M; 2022 Clio Touch X-Tronic 1.163M vs 1.055-1.17M; 2022 Egea Easy DCT 1.130M vs 0.98-1.0M. So kasko is a usable monthly price anchor.",
+                         "verdict":  "partially_correct",
+                         "evidence":  "The URL pattern and brand slugs work (high), with RENAULT (OYAK) encoded as RENAULT%20%28OYAK%29. List pages show \u0027Son veri dönemi: Aralık 2026\u0027, but /kasko/llms.txt says the latest period is \u0027Kasım 2026\u0027. Detail pages follow /kasko/arac/{YIL}/{MARKA}/{MODEL}/{markaKodu}-{tipKodu}, include value history, and return markdown with \u0027Accept: text/markdown\u0027. The three cited values are confirmed: 1.721.407, 1.162.518 and 1.130.428. Kasko above ask, computed from 29-Nov asks: Corolla 2022 Dream vs 1.39-1.489M = +16% to +24%, and vs the otonomi 1.325M car = +30%; Corolla 2020 Dream (1.499.955) vs 1.195M at 193k km = +26%; Clio 2022 X-Tronic = -1% to +10%; Egea 2022 Easy DCT = +13% to +15%; Clio 2020 Touch 1.3 EDC (1.114.173) vs 925k = +20%; Megane Sedan 2021 Joy 1.3 TCe EDC (1.250.812) vs 1.379M at 35k km = -9%; Clio 2026 Evolution X-Tronic (1.750.000) vs 1.34-1.425M = +23% to +31%. For the current model year, kasko is roughly the new list price: the 2026 Clio 1.2 Evolution Plus kasko of 1.830.000 equals the arabalar list price.",
+                         "correction":  "Kasko works as a monthly anchor, but the gap to asking prices runs from about -10% to +30% depending on model, km and model year. Typical gaps: Corolla Hybrid +15% to +30%, Clio X-Tronic about 0% to +10%, Egea DCT about +13% to +15%, and current-model-year cars more than 20% under kasko. Calibrate a ratio per family and model year instead of assuming one 0-20% band.",
+                         "sources":  [
+                                         "https://sorgu.com.tr/kasko/arac/2022/TOYOTA",
+                                         "https://sorgu.com.tr/kasko/arac/2022/RENAULT%20%28OYAK%29",
+                                         "https://sorgu.com.tr/kasko/arac/2022/TOFAS-FIAT",
+                                         "https://sorgu.com.tr/kasko/llms.txt",
+                                         "https://www.otokocikinciel.com/ikinci-el/toyota/corolla",
+                                         "https://www.otonomi.com/ikinci-el/otomobil/toyota/corolla?page=3",
+                                         "https://www.arabalar.com.tr/renault/clio/2026"
+                                     ]
+                     },
+                     {
+                         "claim":  "8. On 29 Nov 2026, arabam.com and sahibinden.com returned HTTP 403 to automated fetching, while otonomi.com (\u0027?page=N\u0027 paging), otokocikinciel.com (\u0027?page=N\u0027), arabalar.com.tr and sorgu.com.tr were fetchable.",
+                         "verdict":  "confirmed",
+                         "evidence":  "Re-tested on 29 Nov 2026 (high). https://www.arabam.com/ikinci-el/otomobil/toyota-corolla returned HTTP 403, and so did https://www.sahibinden.com/toyota-corolla. These pages loaded: https://www.otonomi.com/ikinci-el/otomobil/toyota/corolla (143 listings, \u0027Sayfa 1 / 7\u0027, next link ?page=2); https://www.otokocikinciel.com/ikinci-el/toyota/corolla (37 listings, ?page=2 and ?page=3); arabalar.com.tr/{marka}/{model}/{yıl} pages and their /{yıl}/{version-slug} detail pages; sorgu.com.tr/kasko/arac/{YIL}/{MARKA}. Nuances: otokocikinciel is the \u0027Otokoç 2. El\u0027 marketplace of Otokoç Otomotiv and mixes in \u0027Bireysel Satıcı\u0027 listings, so it is not purely ex-Avis/Budget. Its homepage cards load by JavaScript (\u0027Yükleniyor...\u0027), but the brand and model pages render server-side.",
+                         "sources":  [
+                                         "https://www.arabam.com/ikinci-el/otomobil/toyota-corolla",
+                                         "https://www.sahibinden.com/toyota-corolla",
+                                         "https://www.otonomi.com/ikinci-el/otomobil/toyota/corolla",
+                                         "https://www.otokocikinciel.com/ikinci-el/toyota/corolla",
+                                         "https://www.otokocikinciel.com/",
+                                         "https://sorgu.com.tr/kasko/arac/2020/TOYOTA"
+                                     ]
+                     }
+                 ],
+    "additional_warnings":  [
+                                "KEY: TSB codes stay the same across model years and change only at facelifts. Examples: 144-1282 = COROLLA 1.8 HYBRID DREAM E-CVT in MY2019-2022, while the facelifted hybrid Dream is 144-1373 from MY2023; 122-1227 = CLIO ICON 1.0 TCE 100 in both MY2019 and MY2020. Key the catalogue on {markaKodu}-{tipKodu} (detail URL https://sorgu.com.tr/kasko/arac/{YIL}/{MARKA}/{MODEL}/{markaKodu}-{tipKodu}), not on model-name strings (high).",
+                                "KEY: Renault TSB rows are split across two brands. \u0027RENAULT (OYAK)\u0027 (code 122) covers Bursa-built cars: Clio 4/5/6, Megane Sedan, and the 2016 Megane 3 HB. \u0027RENAULT\u0027 (code 123) covers imports: Megane 4 HB MY2016-2020 (e.g. MEGANE HB TOUCH 1.3 TCE 140 EDC, 123-2186) and the electric MEGANE E-TECH EV40/EV60 MY2023-2024, which must be excluded. Megane 4 needs both brands, and from MY2021 only Megane SEDAN \u0027FAZ2\u0027 rows exist (high).",
+                                "KEY: No automatic Egea was sold in MY2021. The TSB 2021 TOFAS-FIAT list has no DCT or AT rows, and arabalar shows the 2021 1.6 Multijet as manual. Flag any \u00272021 Egea otomatik/DCT\u0027 listing as a model-year or description error, or check its registration year (high).",
+                                "KEY: The new-generation Clio 6 (1.2 TCe EDC 115 mild hybrid, 1199 cc, 4116 mm, Evolution Plus / Esprit Alpine) shows up as plain \u0027CLIO\u0027 in the MY2025-2026 TSB lists and in listings (otonomi has a 2026 \u00271.2 TCe Evolution Plus\u0027, 10k km, 1.55M). Meanwhile the Clio 5 1.0 TCe X-Tronic 90 \u0027Evolution\u0027 continued as MY2026 (TSB 1.750.000; otonomi and Otokoç asks 1.34-1.425M). Classify by engine (1.2 = Clio 6) (high).",
+                                "Generation traps: the MY2016 rows \u0027MEGANE HB ... 1.6 16V 115 CVT\u0027 and \u0027MEGANE HB GT-LINE 1.5 DCI 110 (EDC) E5\u0027 under RENAULT (OYAK) are Megane 3. The MY2019 row \u0027CLIO HB ICON 1.3 TCE EDC 130\u0027 (122-1218) is a Clio 4. Neither can be told apart from year plus engine alone; use the TSB code or trim names (Touch Plus, HB prefix) (medium-high).",
+                                "TSB names are inconsistent, so automatic detection needs token normalization, not substring matching. Variants: the Egea hybrid appears as \u00271.5 T4 HIBRIT 130 AT\u0027, \u00271.5 T4 130 AT\u0027 and \u00271.5 T4 MHEV 130\u0027; E-torQ appears as \u0027AT\u0027 and \u0027AT6\u0027; typos include \u0027HATCBACK\u0027, \u00271.6 .JET 120 DCT\u0027, \u0027130DCTGSR TRAC+\u0027, \u0027XTRONIC\u0027 vs \u0027X-TRONIC\u0027, \u0027MULTIDRIVES\u0027, \u00271.2TURBO\u0027 and \u0027PASSIONX-PACK\u0027. Note that \u0027STATION\u0027 contains \u0027AT\u0027, so a naive substring test misfires (high).",
+                                "The Corolla family in TSB also includes the imported COROLLA HB (1.2 TURBO MULTIDRIVE S and 1.8 HYBRID E-CVT, MY2020-2023) and the COROLLA TOURING SPORTS 1.8 HYBRID (MY2019), plus the separate COROLLA CROSS. Their kasko values differ from the sedan\u0027s, so determine body type before matching (high).",
+                                "In pre-2020 Egea listings, \u0027Otomatik\u0027 can mean the petrol 1.6 E-torQ AT6 or the diesel 1.6 Multijet DCT; use the fuel field to tell them apart. otonomi also shows 2017 Egea DCTs at 0.73-0.84M (medium-high).",
+                                "Listing-source quirks. otokocikinciel shows hybrid fuel as \u0027Benzin\u0027, and its cards carry \u0027Kampanya\u0027 / \u0027Rezerve Edildi\u0027 tags and a seller label (\u0027Otokoç 2. El\u0027 vs \u0027Bireysel Satıcı\u0027). otonomi\u0027s Corolla stock is dominated by one Ankara/Akyurt dealer, featured cards repeat, some hybrid titles omit \u0027Hybrid\u0027 while the fuel field says Hibrit, and the year field can disagree with the title (\u00272016 ÇIKIŞLI\u0027 listed as 2015). Neither site shows tramer or damage data on result cards (high).",
+                                "sorgu.com.tr is a third-party mirror of the TSB list with no stated API, licence or rate limits. Its llms.txt says the latest period is \u0027Kasım 2026\u0027 while list pages say \u0027Aralık 2026\u0027, so store the period per scrape. The official list is at tsb.org.tr. Kasko for the current model year is roughly the new list price (2026 Clio 1.2 Evolution Plus kasko 1.830.000 = arabalar list price 1.830.000), so used current-year cars ask about 20-30% under kasko (high).",
+                                "KEY: The Corolla Hybrid kasko-to-ask premium is larger than for the other families. 2022 Hybrid Dream kasko 1.721.407 vs asks 1.325-1.489M (+16% to +30%); 2020 Hybrid Dream kasko 1.499.955 vs a 1.195M ask (+26%). A single kasko-discount threshold across families would over-flag or under-flag deals (high).",
+                                "Method limit: the shared web-search budget ran out after one query, so this check relied on direct fetches of sorgu.com.tr, arabalar.com.tr, otonomi.com, otokocikinciel.com, tr.motor1.com, haberturk.com, media.renault.com, Wikipedia and avis.com.tr. Not independently verified: the DonanımHaber 28-Oct-2019 article, whether the Egea E-torQ AT6 is a torque-converter gearbox, and the gear count for pre-facelift (MY2019-2020) Megane Blue dCi 115 EDC cars (Renault says 7-speed for the 2020 facelift; fr.wikipedia says 6)."
+                            ]
+}

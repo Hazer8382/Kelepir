@@ -1,0 +1,3938 @@
+{
+  "group": "toyota-diger",
+  "market_key_format": "tsb_kasko_dec2026_tl / typical_ask_tl: 'YYYY' model yılı -> [min, max] TL (bazı varyantlarda paket -> TL). asks_nov2026: gözlenen ilanlar (src = sources anahtarı). in_budget: düşük/orta/yüksek (950 bin-1,3 M ilan ve <=1,15 M pazarlık sonrası fiyat ihtimali).",
+  "title": "Toyota hibrit dışı otomatikler + Yaris hibrit + robotize (AMT) tuzakları",
+  "generated": "2026-11-29",
+  "scope": "Corolla E210 1.6 MDS (2019-20), E170 1.6 MDS (2013-18), E210 1.5 MDS (2021-22), Auris E180 1.6 MDS, Yaris XP130 1.33/1.5 MDS ve Hybrid, Yaris XP210; tuzaklar: 1.4 D-4D M/M, 1.33 M/M, E150 1.6 MMT.",
+  "price_policy": "İlan fiyatları yalnız kurumsal stok (Toyota Xchange, Otokoç), fiyat rehberi (otokarar, TSB) ve repo'daki önceki araştırmadan; sahibinden/arabam sayfaları kullanılmadı.",
+  "cost_method": [
+    "Kaba aralık (±%30), Kasım 2026 TL. Kaynaklı 2026 TL rakamı varsa doğrudan kullanıldı (araclo 2026 maliyet yazıları, şikayetvar 2025-26 teklif/faturaları; kardeş dosya toyota-hibrit.json'daki 2026 faturaları).",
+    "Eski TL rakamları spec §6.3 TÜFE çarpanıyla (yıl sonu -> Kasım 2026: 2021 x6,5, 2022 x3,9, 2023 x2,4) ve ay farkı için aylık TÜFE ile güncellendi; TCMB 27.11.2026 kuruyla (1 EUR = 55,61 TL, 1 USD = 50,70 TL) karşılaştırılıp aralık genişletildi.",
+    "Kaynak yoksa: parça (yurt dışı fiyat x TCMB kuru) + işçilik (yetkili ~3.100-3.600 TL+KDV/saat, Hyundai TR 2026 tabloları vekil) ile kaba tahmin; 'tahmin' diye işaretli, güven düşük.",
+    "cost_tl_min = özel servis alt sınırı, cost_tl_max = yetkili servis üst sınırı; ayrıntı cost_note alanında."
+  ],
+  "common": {
+    "recall_check": [
+      {
+        "name": "Toyota Geri Çağırma Sorgulama",
+        "url": "https://turkiye.toyota.com.tr/Servis/CampaignCheck.aspx",
+        "needs": "17 haneli şasi numarası (ruhsatta / ön cam köşesinde)"
+      },
+      {
+        "name": "e-Devlet Otomotiv Gönüllü Geri Çağırma",
+        "url": "https://www.turkiye.gov.tr/sanayi-otomotiv-gonullu-geri-cagirma-4581",
+        "needs": "e-Devlet girişi"
+      },
+      {
+        "name": "Toyota Plaza",
+        "url": null,
+        "needs": "şasi no ile kampanya + servis geçmişi dökümü iste"
+      }
+    ],
+    "recall_cost": "Geri çağırma işlemi ücretsizdir ve araca bağlıdır (araclo 2026).",
+    "garanti_on": {
+      "eligibility": "Fabrika garantisi başlangıcından itibaren <10 yıl VE <160.000 km; 2. sahip dahil; galeri/ikinci el ticaretindeki araçlar hariç",
+      "coverage_per_service": {
+        "benzinli": "1 yıl / 10.000 km",
+        "hibrit": "1 yıl / 15.000 km"
+      },
+      "covers": "Motor iç mekanik/elektronik, manuel/otomatik/CVT/MMT şanzıman, EGR soğutucusu, su pompası, termostat, marş motoru, alternatör, ateşleme bobinleri, ABS üniteleri (normal aşınma ve ihmal hariç)",
+      "cap": "Onarım bedeli arıza tarihindeki kasko bedeliyle sınırlı",
+      "condition": "Toyota yetkili serviste periyodik bakım; bakımda tespit edilen arıza önce müşteri tarafından giderilir; ücretsiz; makine kırılması sigortasına bağlı ürün",
+      "budget_note": "Bütçeye giren yüksek km'li (160.000 km+) veya 2016 ve öncesi araçlar genelde kapsam dışı kalır.",
+      "sources": [
+        "garanti_on",
+        "garanti_on_kapsam"
+      ]
+    },
+    "service_interval": {
+      "benzinli": "10.000 km / 1 yıl",
+      "hibrit": "15.000 km / 1 yıl",
+      "source": "garanti_on (Garanti ON süresi bakım periyoduna eşit)"
+    },
+    "ask_vs_kasko": "Hibrit dışı Toyota'larda ilan fiyatı TSB kaskosunun genelde %10-50 ÜSTÜNDE (Xchange: E210 1.6 2019 Vision 1,47 M / kasko 1,147 M = 1,28; 2015 Auris Touch 1,30 M / 0,885 M = 1,47; 2018 Yaris 1.5 1,325 M / 0,871 M = 1,52; yüksek km'li 2022 Corolla 1.5 ~0,9). Corolla Hybrid'in tersi (orada ilan kaskonun %15-30 altı).",
+    "lpg_rule": "1ZR/1NR/2NR port enjeksiyonlu; LPG dönüşümü çok yaygın. Kullanıcı kuralı: LPG'li veya LPG'si sökülmüş araç elenir.",
+    "cost_table": [
+      {
+        "item": "Periyodik bakım (yağ+filtre), benzinli",
+        "yetkili": [
+          10000,
+          18000
+        ],
+        "ozel": [
+          4000,
+          8000
+        ],
+        "basis": "araclo 31.07.2026 (yetkili 8-12 bin, özel 4-7 bin); şikayetvar 2025-26 teklifleri 10-15 bin; Temmuz-Ağustos 2026 Toyota faturaları ~15-17,9 bin (toyota-hibrit.json)",
+        "sources": [
+          "arc_14d4d",
+          "skv_bakim",
+          "sibling_hibrit"
+        ]
+      },
+      {
+        "item": "Ağır bakım ~80-100 bin km (buji, tüm filtreler, fren hidroliği)",
+        "yetkili": [
+          20000,
+          35000
+        ],
+        "ozel": [
+          10000,
+          18000
+        ],
+        "basis": "şikayetvar Ankara 80 bin km 'en az 23 bin'; araclo 2026 (benzinli 15-30 bin, yetkili kapsamlı 25-60 bin)",
+        "sources": [
+          "skv_bakim",
+          "arc_heavy",
+          "arc_14d4d"
+        ]
+      },
+      {
+        "item": "CVT yağı değişimi (Multidrive S)",
+        "yetkili": [
+          8000,
+          15000
+        ],
+        "ozel": [
+          4000,
+          9000
+        ],
+        "basis": "özel: araclo 16.06.2026; yetkili: özel x1,5-2 (tahmin)",
+        "sources": [
+          "arc_cvt_oil"
+        ]
+      },
+      {
+        "item": "Buji takımı (iridyum, 3-4 adet)",
+        "yetkili": [
+          4000,
+          8000
+        ],
+        "ozel": [
+          1800,
+          4000
+        ],
+        "basis": "özel: araclo 27.06.2026; yetkili: tahmin",
+        "sources": [
+          "arc_heavy"
+        ]
+      },
+      {
+        "item": "Su pompası (ZR/NR motor)",
+        "yetkili": [
+          12000,
+          20000
+        ],
+        "ozel": [
+          5000,
+          10000
+        ],
+        "basis": "tahmin: orijinal pompa yurt dışı ~93 USD (~4,7 bin TL, TCMB 27.11.2026) + TR marjı + 1-2 saat işçilik (yetkili ~3.100-3.600 TL+KDV/saat)",
+        "sources": [
+          "partsouq_pump",
+          "hyundai_labor"
+        ]
+      },
+      {
+        "item": "Zincir seti (zincir+gerdirici+kızak)",
+        "yetkili": [
+          30000,
+          50000
+        ],
+        "ozel": [
+          12000,
+          32000
+        ],
+        "basis": "özel: araclo 27.06.2026; yetkili: x1,5 tahmin",
+        "sources": [
+          "arc_heavy"
+        ]
+      },
+      {
+        "item": "12V akü",
+        "yetkili": [
+          6000,
+          10000
+        ],
+        "ozel": [
+          3500,
+          6000
+        ],
+        "basis": "DH 05/2022 serviste 42 Ah akü 2.000 TL x TÜFE ~4,7 = ~9.400; Toyota'da ~6 bin TL kullanıcı beyanı (toyota-hibrit.json); özel: piyasa akü (tahmin)",
+        "sources": [
+          "dh_yaris_108",
+          "sibling_hibrit"
+        ]
+      },
+      {
+        "item": "CVT ünitesi (çıkma/revizyon)",
+        "yetkili": null,
+        "ozel": [
+          60000,
+          150000
+        ],
+        "basis": "TR kaynağı yok; tahmin (DQ200 2026 TR servis fiyatları ölçek referansı, repo c_d_segment); yetkili yeni ünite fiyatı bulunamadı",
+        "sources": [
+          "repo"
+        ]
+      },
+      {
+        "item": "Yaris XP130 hibrit batarya",
+        "yetkili": [
+          100000,
+          160000
+        ],
+        "ozel": [
+          25000,
+          60000
+        ],
+        "basis": "yetkili: DH 02/2021 19 bin (indirimli) ve 07/2022 26,8 bin (indirimli) x TÜFE/kur (x4-6); 2015-16 TR paket fiyatı ~1.900 EUR x 55,61 = ~106 bin + işçilik (toyota-hibrit.json); özel yenilenmiş: tahmin, TR kaynağı yok",
+        "sources": [
+          "dh_yaris_106",
+          "dh_yaris_108",
+          "sibling_hibrit"
+        ]
+      },
+      {
+        "item": "Hibrit Sistem Kontrolü + batarya güvencesi (4 yıl/85 bin km sonrası, yıllık)",
+        "yetkili": [
+          3000,
+          5000
+        ],
+        "ozel": null,
+        "basis": "DH 04/2023 güvence uzatma 1.040 TL x TÜFE ~3,4 = ~3,5 bin; Şikayetvar 2026 kullanıcı beyanı ~4-5 bin (toyota-hibrit.json)",
+        "sources": [
+          "dh_yaris_108",
+          "hibrit_kontrol",
+          "sibling_hibrit"
+        ]
+      }
+    ]
+  },
+  "variants": [
+    {
+      "key": "toyota/corolla/e210/1.6-mds/2019-2020",
+      "make": "Toyota",
+      "model": "Corolla (sedan)",
+      "generation": "E210 makyaj öncesi (Sakarya)",
+      "engine": "1.6 Valvematic 1ZR-FAE, 132 PS, 4 silindir, port enjeksiyon, zincir",
+      "gearbox": "Multidrive S CVT (K313 ailesi olması muhtemel, teyitsiz)",
+      "gearbox_type": "cvt",
+      "years": "2019-2020",
+      "model_years": [
+        2019,
+        2020
+      ],
+      "trims": [
+        "Vision",
+        "Dream",
+        "Flame",
+        "Flame X-Pack",
+        "Passion",
+        "Passion X-Pack"
+      ],
+      "detection": {
+        "tsb_codes": [
+          "144-1270",
+          "144-1272",
+          "144-1274",
+          "144-1276",
+          "144-1278",
+          "144-1280"
+        ],
+        "katashiki_prefix": [
+          "ZRE210"
+        ],
+        "notes": [
+          "TSB 2019-2020 sedan satırları yalnız 1.6; 1.5 ilk kez MY2021.",
+          "Aralık 2020 tescilli araç 1.6 veya 1.5 olabilir: 1598 cc/4 sil./132 PS (ZRE210) ile 1490 cc/3 sil./123-125 PS (MZEA11) ayır. Xchange'de '1.5 Vision 125HP' yazan ilanın motoru 1.6 Valvematic çıktı.",
+          "2019 + Touch/Active/Advance/Premium adı = E170 (TSB'de 2019 E170 yok) -> model yılı teyit."
+        ]
+      },
+      "issues": [
+        {
+          "title": "Yağ eksiltme (1ZR-FAE, yüksek km)",
+          "years": "tüm yıllar; yüksek km",
+          "severity": "orta",
+          "check": "Yağ çubuğu MIN-MAX arası mı; iki bakım arası yağ ekleniyor mu; egzozda mavi duman yok mu. 200-300 ml/1000 km bildirilen tipik değer.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_note": "izleme; ileri aşamada motor revizyonu (fiyat bulunamadı). <10 yıl ve <160 bin km ise Garanti ON motor grubunu kapsar.",
+          "sources": [
+            "arc_e170",
+            "arc_e210_16",
+            "mml_1zr",
+            "webtekno"
+          ]
+        },
+        {
+          "title": "Su pompası sızıntısı / uğultu",
+          "years": "~50.000 km sonrası",
+          "severity": "orta",
+          "check": "Pompa çevresinde pembe/beyaz antifriz kurumu, antifriz seviyesi, rölantide motor önünden uğultu.",
+          "cost_tl_min": 5000,
+          "cost_tl_max": 20000,
+          "cost_note": "özel 5-10 bin / yetkili 12-20 bin (tahmin; parça+1-2 saat işçilik)",
+          "sources": [
+            "arc_e170",
+            "arc_e210_16",
+            "mml_1zr",
+            "partsouq_pump"
+          ]
+        },
+        {
+          "title": "Valvematic kontrolcü/aktüatör arızası",
+          "years": "belirtilmemiş",
+          "severity": "orta",
+          "check": "Arıza lambası, düzensiz rölanti veya stop etme; OBD arıza hafızası.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_note": "fiyat bulunamadı; Garanti ON kapsamında (motor elektroniği) - teklif al.",
+          "sources": [
+            "arc_e170",
+            "arc_e210_16",
+            "mml_1zr"
+          ]
+        },
+        {
+          "title": "Zincir uzaması",
+          "years": "120.000-150.000 km+",
+          "severity": "orta",
+          "check": "Soğuk motorda ilk 2-3 saniyeden uzun şakırtı; P0016 (krank/eksantrik uyumsuzluğu) kodu.",
+          "cost_tl_min": 12000,
+          "cost_tl_max": 50000,
+          "cost_note": "özel 12-32 bin (araclo 2026) / yetkili 30-50 bin (tahmin)",
+          "sources": [
+            "arc_e170",
+            "arc_e210_16",
+            "mml_1zr",
+            "arc_heavy"
+          ]
+        },
+        {
+          "title": "VVT-i dişlisi soğuk çalıştırma tıkırtısı / emme karbonu (dalgalı rölanti)",
+          "years": "yüksek km",
+          "severity": "düşük",
+          "check": "Soğukta 1-2 sn tıkırtı normal; sürekli ses veya dalgalı rölanti değil.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_note": "fiyat bulunamadı",
+          "sources": [
+            "mml_1zr"
+          ]
+        },
+        {
+          "title": "CVT ısınınca ıslık/vınlama (valf gövdesi)",
+          "years": "ABD 2014-2018 Corolla (K313); TR 1.6 için teyitsiz",
+          "severity": "orta",
+          "check": "Isınmış araçta 40-80 km/s hafif gazda yüksek frekanslı ıslık olmamalı.",
+          "cost_tl_min": 60000,
+          "cost_tl_max": 150000,
+          "cost_note": "valf gövdesi/ünite; TR fiyatı yok, çıkma/revizyon tahmini 60-150 bin",
+          "sources": [
+            "tsb_us_k313"
+          ]
+        },
+        {
+          "title": "CVT yağı hiç değişmemiş (yüksek km)",
+          "years": "100.000 km+",
+          "severity": "orta",
+          "check": "Değişim faturası; 20-60 km/s titreme, devir artıp hız gelmemesi (kayma).",
+          "cost_tl_min": 4000,
+          "cost_tl_max": 15000,
+          "cost_note": "özel 4-9 bin (araclo 2026) / yetkili 8-15 bin (tahmin)",
+          "sources": [
+            "arc_cvt_oil"
+          ]
+        },
+        {
+          "title": "12V akü sık bitmesi",
+          "years": "2019-2020 (1.6)",
+          "severity": "düşük",
+          "check": "Akü testi ve üretim tarihi; birkaç gün bekleyince marş sorunu; kayıtlarda tekrar tekrar akü değişimi.",
+          "cost_tl_min": 3500,
+          "cost_tl_max": 10000,
+          "cost_note": "özel 3,5-6 bin / yetkili 8-10 bin (türetilmiş)",
+          "sources": [
+            "arc_e210_16",
+            "dh_yaris_108"
+          ]
+        },
+        {
+          "title": "Multimedya ekranı donma / kendiliğinden yeniden başlama",
+          "years": "2019-2023",
+          "severity": "orta",
+          "check": "Ekranı 15+ dk açık tut, birkaç kez geri vitese tak (kamera), CarPlay/Android Auto bağla; garanti kapsamında ekran değişimi kaydı.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_note": "araclo: onarım maliyeti yüksek; TL fiyat bulunamadı",
+          "sources": [
+            "arc_e210_16",
+            "arc_e210_15"
+          ]
+        },
+        {
+          "title": "Ön cam/kapı ve torpido tıkırtıları; direksiyon kaplaması erken aşınma",
+          "years": "2019-2023 (kaplama ~30.000 km sonrası)",
+          "severity": "düşük",
+          "check": "Bozuk yolda camlar yarı açık dinle; direksiyon 3-9 yönü aşınması km ile uyumlu mu (km düşürme ipucu).",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_note": "konfor/kozmetik",
+          "sources": [
+            "arc_e210_16",
+            "arc_e210_15"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Fren pedalı braketi cıvatası tork eksik (kazada pedal sürücüye doğru gelebilir)",
+          "scope": "Corolla ve C-HR, Haziran 2019 - Mart 2020 üretim (Toyota Ireland 26.11.2020). RDW (NL) kaydında yok -> sağdan direksiyonlu pazarlara özgü olabilir; araclo TR için listeliyor; TR kapsamı teyitsiz",
+          "severity": "yüksek",
+          "check": "Şasi no ile Toyota sorgu veya Toyota Plaza; yapılmadıysa ücretsiz",
+          "sources": [
+            "ccpc_brake",
+            "carrecalls_chr",
+            "arc_e210_16",
+            "rdw"
+          ]
+        },
+        {
+          "title": "eCall etkinleştirilmemiş (RDW MGP190214 / UGG14, 12.04.2019, AB 50.896 araç)",
+          "scope": "Corolla E210 erken üretim",
+          "severity": "orta",
+          "check": "Şasi no ile sorgu",
+          "sources": [
+            "rdw",
+            "arc_e210_16"
+          ]
+        },
+        {
+          "title": "Acil çağrı modülü (DCM) yazılımı istemsiz reset / modül hasarı (RDW MGP210445 / WGG58, 07.09.2021, 248.122)",
+          "scope": "Corolla, Yaris",
+          "severity": "orta",
+          "check": "Şasi no ile sorgu; eCall göstergesinde uyarı olmamalı",
+          "sources": [
+            "rdw",
+            "arc_e210_15"
+          ]
+        },
+        {
+          "title": "DCM kontak kapanınca tam kapanmıyor, eCall çalışmıyor (RDW MGP230387 / YGG63, 28.09.2023, 247.951)",
+          "scope": "Corolla, Corolla Cross, Yaris, Yaris Cross",
+          "severity": "düşük",
+          "check": "Şasi no ile sorgu",
+          "sources": [
+            "rdw"
+          ]
+        },
+        {
+          "title": "Denso alçak basınç yakıt pompası",
+          "scope": "Toyota TR (29.10.2020) TR/AB'de yok dedi; otokarar 2019 1.6 için listeliyor (çelişki)",
+          "severity": "orta",
+          "check": "Şasi no ile teyit",
+          "sources": [
+            "motor1_2020",
+            "okr_corolla_2019"
+          ]
+        },
+        {
+          "title": "Genel kontrol",
+          "scope": "her araç",
+          "severity": "orta",
+          "check": "Toyota Geri Çağırma Sorgulama (şasi no) + e-Devlet Otomotiv Gönüllü Geri Çağırma; Toyota Plaza'dan kampanya dökümü",
+          "sources": [
+            "toyota_recall_check",
+            "edevlet_recall",
+            "arc_recall_blog"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "item": "D/R'ye geçiş",
+          "normal": "0,5-1 sn içinde yumuşak tutuş",
+          "red_flag": "gecikme, vuruntu, R'de silkeleme"
+        },
+        {
+          "item": "20-40 km/s hafif gaz ve 40-60 km/s sabit hız",
+          "normal": "pürüzsüz",
+          "red_flag": "titreme/sarsıntı (judder)"
+        },
+        {
+          "item": "Isınmış araçta 40-80 km/s",
+          "normal": "sessiz",
+          "red_flag": "yüksek frekanslı ıslık/vınlama"
+        },
+        {
+          "item": "Tam gaz",
+          "normal": "devir ~5.500-6.000'e çıkar, hız devirle birlikte artar",
+          "red_flag": "devir fırlıyor hız gelmiyor (kayma)"
+        },
+        {
+          "item": "Manuel mod",
+          "normal": "kademeler hızlı geçer",
+          "red_flag": "gecikmeli/sert geçiş"
+        },
+        {
+          "item": "Soğuk ilk çalıştırma",
+          "normal": "1-2 sn VVT tıkırtısı olabilir",
+          "red_flag": "2-3 sn'den uzun şakırtı (zincir/gerdirici)"
+        },
+        {
+          "item": "Sıcak rölanti (1.6)",
+          "normal": "~650-750 dev/dk, düzgün",
+          "red_flag": "dalgalanma, tekleme, arıza lambası (Valvematic)"
+        },
+        {
+          "item": "OBD / Toyota Techstream taraması",
+          "normal": "motor ve şanzıman hafızası temiz",
+          "red_flag": "P0016, VVT/Valvematic veya CVT kodları"
+        },
+        {
+          "item": "Yağ çubuğu ve bakım etiketi",
+          "normal": "seviye MIN-MAX arası, temiz",
+          "red_flag": "eksik seviye, bakım arası yağ ekleme"
+        },
+        {
+          "item": "Su pompası çevresi, antifriz deposu",
+          "normal": "kuru, seviye tam",
+          "red_flag": "pembe kurum, seviye düşük, uğultu"
+        },
+        {
+          "item": "LPG izleri",
+          "normal": "yok",
+          "red_flag": "stepne yuvasında tank, yakıt kapağı yanında/tampon altında dolum ağzı, konsolda LPG anahtarı, ruhsatta LPG -> ELENİR"
+        },
+        {
+          "item": "Taksi/filo izleri",
+          "normal": "yok",
+          "red_flag": "tavanda lamba/anten delikleri, torpidoda taksimetre kablo izi, ruhsat/tramerde ticari kayıt, yılda 30-40 bin km+"
+        },
+        {
+          "item": "12V akü testi",
+          "normal": "sağlık %70+, üretim tarihi makul",
+          "red_flag": "zayıf akü, tekrar tekrar değişim"
+        },
+        {
+          "item": "Multimedya 15+ dk",
+          "normal": "donma/yeniden başlama yok, geri kamera geliyor",
+          "red_flag": "donma, kamera gelmiyor"
+        }
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (yağ+filtre)",
+          "interval": "10.000 km / 1 yıl (Toyota TR benzinli)",
+          "cost_tl_min": 4000,
+          "cost_tl_max": 18000,
+          "note": "özel 4-8 bin / yetkili 10-18 bin",
+          "sources": [
+            "garanti_on",
+            "arc_14d4d",
+            "skv_bakim",
+            "sibling_hibrit"
+          ]
+        },
+        {
+          "item": "Ağır bakım (iridyum buji, tüm filtreler, fren hidroliği)",
+          "interval": "~80.000-100.000 km",
+          "cost_tl_min": 10000,
+          "cost_tl_max": 35000,
+          "note": "özel 10-18 bin / yetkili 20-35 bin",
+          "sources": [
+            "skv_bakim",
+            "arc_heavy"
+          ]
+        },
+        {
+          "item": "CVT yağı (Toyota CVT sıvısı)",
+          "interval": "Toyota 'ömürlük' der; uzman önerisi 40-60 bin km. Faturası yoksa yakın masraf yaz.",
+          "cost_tl_min": 4000,
+          "cost_tl_max": 15000,
+          "note": "özel 4-9 bin / yetkili 8-15 bin (tahmin)",
+          "sources": [
+            "arc_cvt_oil",
+            "tsb_us_k313"
+          ]
+        },
+        {
+          "item": "Zincir",
+          "interval": "periyodik değişim yok; ses/P0016 varsa",
+          "cost_tl_min": 12000,
+          "cost_tl_max": 50000,
+          "note": "özel 12-32 bin / yetkili 30-50 bin",
+          "sources": [
+            "arc_heavy"
+          ]
+        },
+        {
+          "item": "12V akü",
+          "interval": "4-6 yıl",
+          "cost_tl_min": 3500,
+          "cost_tl_max": 10000,
+          "note": "türetilmiş",
+          "sources": [
+            "dh_yaris_108",
+            "sibling_hibrit"
+          ]
+        },
+        {
+          "item": "Garanti ON",
+          "interval": "Toyota'da her bakımda 1 yıl/10.000 km uzar (<10 yıl, <160 bin km)",
+          "cost_tl_min": 0,
+          "cost_tl_max": 0,
+          "note": "ücretsiz; motor+CVT dahil",
+          "sources": [
+            "garanti_on",
+            "garanti_on_kapsam"
+          ]
+        }
+      ],
+      "seller_questions": [
+        "Araçta hiç LPG oldu mu (takıldı/söküldü)? Ruhsatta LPG kaydı var mı?",
+        "Taksi, kiralık ya da şirket/filo geçmişi var mı? Kaçıncı sahibisiniz?",
+        "Bakımlar Toyota'da mı? Son CVT yağı değişimi ne zaman, faturası var mı?",
+        "Kaput, tavan ve direkler orijinal mi? Ekspertiz raporu gönderir misiniz?",
+        "Tramer kaydı kaç TL ve hangi yıl?",
+        "İki bakım arası yağ ekliyor musunuz? Su pompası veya zincir değişti mi?",
+        "Fren pedalı geri çağırması yapıldı mı? Şasi numarasını paylaşır mısınız?",
+        "Akü/marş sorunu ya da multimedya ekranı değişimi oldu mu?"
+      ],
+      "market": {
+        "tsb_kasko_dec2026_tl": {
+          "2019": {
+            "Vision": 1147163,
+            "Flame": 1228245,
+            "Dream": 1264663,
+            "Flame X-Pack": 1308517,
+            "Passion": 1386200,
+            "Passion X-Pack": 1433849
+          },
+          "2020": {
+            "Vision": 1205230,
+            "Flame": 1250604,
+            "Dream": 1303558,
+            "Flame X-Pack": 1343492,
+            "Passion": 1419758,
+            "Passion X-Pack": 1497850
+          }
+        },
+        "asks_nov2026": [
+          {
+            "src": "xchange",
+            "year": 2019,
+            "trim": "Vision",
+            "km": 107840,
+            "price": 1470000
+          },
+          {
+            "src": "xchange",
+            "year": 2019,
+            "trim": "Flame",
+            "km": 98242,
+            "price": 1625000
+          },
+          {
+            "src": "xchange",
+            "year": 2020,
+            "trim": "Vision",
+            "km": 79107,
+            "price": 1419000
+          },
+          {
+            "src": "xchange",
+            "year": 2020,
+            "trim": "Vision (ilanda '1.5', motor 1.6)",
+            "km": 66333,
+            "price": 1539000
+          },
+          {
+            "src": "xchange",
+            "year": 2020,
+            "trim": "Flame X-Pack",
+            "km": 130000,
+            "price": 1699000
+          },
+          {
+            "src": "xchange",
+            "year": 2020,
+            "trim": "Dream",
+            "km": 26000,
+            "price": 1690000
+          },
+          {
+            "src": "okr_corolla_2019",
+            "year": 2019,
+            "trim": "1.6 otomatik LPG'siz versiyon ortancaları",
+            "km": null,
+            "price_range": [
+              1477000,
+              1781000
+            ]
+          },
+          {
+            "src": "okr_corolla_2019",
+            "year": 2019,
+            "trim": "1.6 otomatik LPG'li",
+            "km": null,
+            "price_range": [
+              1410000,
+              1458000
+            ]
+          },
+          {
+            "src": "repo",
+            "year": 2020,
+            "trim": "Vision (otosor, bayi)",
+            "km": 170000,
+            "price": 1285000
+          }
+        ],
+        "typical_ask_tl": {
+          "2019": [
+            1400000,
+            1750000
+          ],
+          "2020": [
+            1420000,
+            1750000
+          ]
+        },
+        "in_budget": "düşük",
+        "budget_note": "1,30 M altı ilan çoğunlukla ~170 bin km+, LPG'li (elenir) veya hasarlı; bu km'de Garanti ON yok.",
+        "packages_value": "Dream ve Flame (X-Pack) aranır; Vision en ucuz; Passion üst paket.",
+        "price_traps": [
+          "LPG'li 1.6 otomatikler çok (eleme)",
+          "Ara 2020 tescilde 1.6/1.5 karışıklığı",
+          "2019 tescilli E170",
+          "Xchange garantili fiyatları piyasa tavanıdır",
+          "İlan kaskonun %10-30 üstünde"
+        ],
+        "liquidity": "çok yüksek",
+        "typical_ask_basis": "Kurumsal stok (Toyota Xchange, Otokoç; 29.11.2026) + otokarar ilan gözlemi (Kasım 2026) + TSB x gözlenen ilan/kasko oranı. sahibinden/arabam kullanılmadı; önceki araştırmadaki bayi ilanları (otonomi/otosor) yalnız teyit için.",
+        "ask_to_kasko": "≈1,18-1,30 (Xchange ve otokarar ilanı ÷ aynı paketin TSB değeri)"
+      },
+      "liquidity": "çok yüksek",
+      "plan_group": "P1",
+      "verdict": "P1'e katılıyorum: grubun mekanik olarak en sorunsuzu. Ancak Kasım 2026'da tipik ilan 1,40-1,75 M; bütçeye nadiren girer.",
+      "disagreement": "Kalite açısından yok. Bütçe uyumu düşük; aynı paraya yüksek km'li 1.8 Hybrid de değerlendirilmeli (önceki araştırma).",
+      "confidence": "orta",
+      "liquidity_code": "very_high"
+    },
+    {
+      "key": "toyota/corolla/e170/1.6-mds/2013-2018",
+      "make": "Toyota",
+      "model": "Corolla (sedan)",
+      "generation": "E170 (2016 makyajlı, Sakarya)",
+      "engine": "1.6 Valvematic 1ZR-FAE, 132 PS, zincir",
+      "gearbox": "Multidrive S CVT (ABD E170 ile aynı K313 ailesi olması muhtemel)",
+      "gearbox_type": "cvt",
+      "years": "2013-2018",
+      "model_years": [
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018
+      ],
+      "trims": [
+        "Touch",
+        "Active",
+        "Advance",
+        "Premium",
+        "Premium 50. Yıl (2017-2018)"
+      ],
+      "detection": {
+        "tsb_codes": [
+          "144-1066",
+          "144-1068",
+          "144-1070",
+          "144-1079",
+          "144-1225",
+          "144-1227"
+        ],
+        "katashiki_prefix": [
+          "ZRE181"
+        ],
+        "notes": [
+          "Life paketi ve 1.33 yalnız manuel; '1.4 D-4D ... M/M' robotize (elenir).",
+          "TSB yazım hatası: 'COROLLA 1.6 PREMIUM 50. YIL MULDIDRIVE S' = Multidrive S.",
+          "TSB'de 'COROLLA SEDAN ...' ile başlayanlar E150'dir (1.6 'OV' = MMT, elenir)."
+        ]
+      },
+      "issues": [
+        {
+          "title": "Yağ eksiltme (1ZR-FAE, yüksek km)",
+          "years": "tüm yıllar; yüksek km",
+          "severity": "orta",
+          "check": "Yağ çubuğu MIN-MAX arası mı; iki bakım arası yağ ekleniyor mu; egzozda mavi duman yok mu. 200-300 ml/1000 km bildirilen tipik değer.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_note": "izleme; ileri aşamada motor revizyonu (fiyat bulunamadı). <10 yıl ve <160 bin km ise Garanti ON motor grubunu kapsar.",
+          "sources": [
+            "arc_e170",
+            "arc_e210_16",
+            "mml_1zr",
+            "webtekno"
+          ]
+        },
+        {
+          "title": "Su pompası sızıntısı / uğultu",
+          "years": "~50.000 km sonrası",
+          "severity": "orta",
+          "check": "Pompa çevresinde pembe/beyaz antifriz kurumu, antifriz seviyesi, rölantide motor önünden uğultu.",
+          "cost_tl_min": 5000,
+          "cost_tl_max": 20000,
+          "cost_note": "özel 5-10 bin / yetkili 12-20 bin (tahmin; parça+1-2 saat işçilik)",
+          "sources": [
+            "arc_e170",
+            "arc_e210_16",
+            "mml_1zr",
+            "partsouq_pump"
+          ]
+        },
+        {
+          "title": "Valvematic kontrolcü/aktüatör arızası",
+          "years": "belirtilmemiş",
+          "severity": "orta",
+          "check": "Arıza lambası, düzensiz rölanti veya stop etme; OBD arıza hafızası.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_note": "fiyat bulunamadı; Garanti ON kapsamında (motor elektroniği) - teklif al.",
+          "sources": [
+            "arc_e170",
+            "arc_e210_16",
+            "mml_1zr"
+          ]
+        },
+        {
+          "title": "Zincir uzaması",
+          "years": "120.000-150.000 km+",
+          "severity": "orta",
+          "check": "Soğuk motorda ilk 2-3 saniyeden uzun şakırtı; P0016 (krank/eksantrik uyumsuzluğu) kodu.",
+          "cost_tl_min": 12000,
+          "cost_tl_max": 50000,
+          "cost_note": "özel 12-32 bin (araclo 2026) / yetkili 30-50 bin (tahmin)",
+          "sources": [
+            "arc_e170",
+            "arc_e210_16",
+            "mml_1zr",
+            "arc_heavy"
+          ]
+        },
+        {
+          "title": "VVT-i dişlisi soğuk çalıştırma tıkırtısı / emme karbonu (dalgalı rölanti)",
+          "years": "yüksek km",
+          "severity": "düşük",
+          "check": "Soğukta 1-2 sn tıkırtı normal; sürekli ses veya dalgalı rölanti değil.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_note": "fiyat bulunamadı",
+          "sources": [
+            "mml_1zr"
+          ]
+        },
+        {
+          "title": "CVT ısınınca ıslık/vınlama (valf gövdesi)",
+          "years": "ABD 2014-2018 Corolla (K313); TR 1.6 için teyitsiz",
+          "severity": "orta",
+          "check": "Isınmış araçta 40-80 km/s hafif gazda yüksek frekanslı ıslık olmamalı.",
+          "cost_tl_min": 60000,
+          "cost_tl_max": 150000,
+          "cost_note": "valf gövdesi/ünite; TR fiyatı yok, çıkma/revizyon tahmini 60-150 bin",
+          "sources": [
+            "tsb_us_k313"
+          ]
+        },
+        {
+          "title": "CVT yağı hiç değişmemiş (yüksek km)",
+          "years": "100.000 km+",
+          "severity": "orta",
+          "check": "Değişim faturası; 20-60 km/s titreme, devir artıp hız gelmemesi (kayma).",
+          "cost_tl_min": 4000,
+          "cost_tl_max": 15000,
+          "cost_note": "özel 4-9 bin (araclo 2026) / yetkili 8-15 bin (tahmin)",
+          "sources": [
+            "arc_cvt_oil"
+          ]
+        },
+        {
+          "title": "Yaş kaynaklı: süspansiyon burçları, klima, kauçuklar",
+          "years": "2013-2018 (8-13 yaş)",
+          "severity": "düşük",
+          "check": "Ön düzen/burç sesi, klima performansı.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_note": "değişken",
+          "sources": [
+            "repo"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Aktif karbon filtresi (yakıt buharı kanisteri) gövdesi çatlayabilir (RDW MGP160256 / CGG32, 29.06.2016, 712.607; MGP180579 / LGG84, 29.11.2018, 569.000)",
+          "scope": "Auris ve Corolla (üretim aralığı RDW'de yok; 2016 ve öncesi üretimi kapsaması muhtemel)",
+          "severity": "orta",
+          "check": "Şasi no ile sorgu; benzin kokusu",
+          "sources": [
+            "rdw"
+          ]
+        },
+        {
+          "title": "Sürücü hava yastığı şişiricisi (RDW MGP160408 / CGG66 12.10.2016; MGP170138 / GGG30 28.02.2017, 458.888) ve önceki kampanyada yanlış montaj (MGP180256 / LGG22, 31.05.2018)",
+          "scope": "Corolla / Auris (hangi kasa olduğu belirsiz; otokarar Auris/Corolla 1.6 otomatik için 'Takata sürücü airbag' notu düşüyor)",
+          "severity": "yüksek",
+          "check": "Şasi no ile sorgu; yapılmadıysa ücretsiz",
+          "sources": [
+            "rdw",
+            "okr_auris"
+          ]
+        },
+        {
+          "title": "Genel kontrol",
+          "scope": "her araç",
+          "severity": "orta",
+          "check": "Toyota Geri Çağırma Sorgulama (şasi no) + e-Devlet Otomotiv Gönüllü Geri Çağırma; Toyota Plaza'dan kampanya dökümü",
+          "sources": [
+            "toyota_recall_check",
+            "edevlet_recall",
+            "arc_recall_blog"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "item": "D/R'ye geçiş",
+          "normal": "0,5-1 sn içinde yumuşak tutuş",
+          "red_flag": "gecikme, vuruntu, R'de silkeleme"
+        },
+        {
+          "item": "20-40 km/s hafif gaz ve 40-60 km/s sabit hız",
+          "normal": "pürüzsüz",
+          "red_flag": "titreme/sarsıntı (judder)"
+        },
+        {
+          "item": "Isınmış araçta 40-80 km/s",
+          "normal": "sessiz",
+          "red_flag": "yüksek frekanslı ıslık/vınlama"
+        },
+        {
+          "item": "Tam gaz",
+          "normal": "devir ~5.500-6.000'e çıkar, hız devirle birlikte artar",
+          "red_flag": "devir fırlıyor hız gelmiyor (kayma)"
+        },
+        {
+          "item": "Manuel mod",
+          "normal": "kademeler hızlı geçer",
+          "red_flag": "gecikmeli/sert geçiş"
+        },
+        {
+          "item": "Soğuk ilk çalıştırma",
+          "normal": "1-2 sn VVT tıkırtısı olabilir",
+          "red_flag": "2-3 sn'den uzun şakırtı (zincir/gerdirici)"
+        },
+        {
+          "item": "Sıcak rölanti (1.6)",
+          "normal": "~650-750 dev/dk, düzgün",
+          "red_flag": "dalgalanma, tekleme, arıza lambası (Valvematic)"
+        },
+        {
+          "item": "OBD / Toyota Techstream taraması",
+          "normal": "motor ve şanzıman hafızası temiz",
+          "red_flag": "P0016, VVT/Valvematic veya CVT kodları"
+        },
+        {
+          "item": "Yağ çubuğu ve bakım etiketi",
+          "normal": "seviye MIN-MAX arası, temiz",
+          "red_flag": "eksik seviye, bakım arası yağ ekleme"
+        },
+        {
+          "item": "Su pompası çevresi, antifriz deposu",
+          "normal": "kuru, seviye tam",
+          "red_flag": "pembe kurum, seviye düşük, uğultu"
+        },
+        {
+          "item": "LPG izleri",
+          "normal": "yok",
+          "red_flag": "stepne yuvasında tank, yakıt kapağı yanında/tampon altında dolum ağzı, konsolda LPG anahtarı, ruhsatta LPG -> ELENİR"
+        },
+        {
+          "item": "Taksi/filo izleri",
+          "normal": "yok",
+          "red_flag": "tavanda lamba/anten delikleri, torpidoda taksimetre kablo izi, ruhsat/tramerde ticari kayıt, yılda 30-40 bin km+"
+        },
+        {
+          "item": "Vites tipi",
+          "normal": "'Multidrive S' / benzin",
+          "red_flag": "dizel + otomatik = M/M robotize (elenir)"
+        }
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (yağ+filtre)",
+          "interval": "10.000 km / 1 yıl (Toyota TR benzinli)",
+          "cost_tl_min": 4000,
+          "cost_tl_max": 18000,
+          "note": "özel 4-8 bin / yetkili 10-18 bin",
+          "sources": [
+            "garanti_on",
+            "arc_14d4d",
+            "skv_bakim",
+            "sibling_hibrit"
+          ]
+        },
+        {
+          "item": "Ağır bakım (iridyum buji, tüm filtreler, fren hidroliği)",
+          "interval": "~80.000-100.000 km",
+          "cost_tl_min": 10000,
+          "cost_tl_max": 35000,
+          "note": "özel 10-18 bin / yetkili 20-35 bin",
+          "sources": [
+            "skv_bakim",
+            "arc_heavy"
+          ]
+        },
+        {
+          "item": "CVT yağı (Toyota CVT sıvısı)",
+          "interval": "Toyota 'ömürlük' der; uzman önerisi 40-60 bin km. Faturası yoksa yakın masraf yaz.",
+          "cost_tl_min": 4000,
+          "cost_tl_max": 15000,
+          "note": "özel 4-9 bin / yetkili 8-15 bin (tahmin)",
+          "sources": [
+            "arc_cvt_oil",
+            "tsb_us_k313"
+          ]
+        },
+        {
+          "item": "Zincir",
+          "interval": "periyodik değişim yok; ses/P0016 varsa",
+          "cost_tl_min": 12000,
+          "cost_tl_max": 50000,
+          "note": "özel 12-32 bin / yetkili 30-50 bin",
+          "sources": [
+            "arc_heavy"
+          ]
+        },
+        {
+          "item": "12V akü",
+          "interval": "4-6 yıl",
+          "cost_tl_min": 3500,
+          "cost_tl_max": 10000,
+          "note": "türetilmiş",
+          "sources": [
+            "dh_yaris_108",
+            "sibling_hibrit"
+          ]
+        },
+        {
+          "item": "Garanti ON",
+          "interval": "Toyota'da her bakımda 1 yıl/10.000 km uzar (<10 yıl, <160 bin km)",
+          "cost_tl_min": 0,
+          "cost_tl_max": 0,
+          "note": "ücretsiz; motor+CVT dahil",
+          "sources": [
+            "garanti_on",
+            "garanti_on_kapsam"
+          ]
+        }
+      ],
+      "seller_questions": [
+        "Araçta hiç LPG oldu mu (takıldı/söküldü)? Ruhsatta LPG kaydı var mı?",
+        "Taksi, kiralık ya da şirket/filo geçmişi var mı? Kaçıncı sahibisiniz?",
+        "Bakımlar Toyota'da mı? Son CVT yağı değişimi ne zaman, faturası var mı?",
+        "Kaput, tavan ve direkler orijinal mi? Ekspertiz raporu gönderir misiniz?",
+        "Tramer kaydı kaç TL ve hangi yıl?",
+        "İki bakım arası yağ ekliyor musunuz? Su pompası veya zincir değişti mi?",
+        "Vites Multidrive S mi (dizel M/M değil)? Paket adı nedir?"
+      ],
+      "market": {
+        "tsb_kasko_dec2026_tl": {
+          "2013": [
+            765211,
+            842832
+          ],
+          "2014": [
+            824512,
+            889448
+          ],
+          "2015": [
+            905043,
+            964849
+          ],
+          "2016": [
+            981122,
+            1069178
+          ],
+          "2017": [
+            1041504,
+            1198140
+          ],
+          "2018": [
+            1116126,
+            1272699
+          ]
+        },
+        "asks_nov2026": [
+          {
+            "src": "xchange",
+            "year": 2015,
+            "trim": "Advance",
+            "km": 108000,
+            "price": 1279900
+          },
+          {
+            "src": "xchange",
+            "year": 2015,
+            "trim": "Premium",
+            "km": 125486,
+            "price": 1175000
+          },
+          {
+            "src": "okr_corolla",
+            "year": 2016,
+            "trim": "tüm versiyonlar ortanca (160 bin km)",
+            "km": 160000,
+            "price": 1215000
+          },
+          {
+            "src": "okr_corolla",
+            "year": 2017,
+            "trim": "tüm versiyonlar ortanca (146 bin km)",
+            "km": 146000,
+            "price": 1220000
+          },
+          {
+            "src": "okr_corolla",
+            "year": 2018,
+            "trim": "tüm versiyonlar ortanca (146 bin km)",
+            "km": 146000,
+            "price": 1310000
+          },
+          {
+            "src": "repo",
+            "year": 2016,
+            "trim": "MDS (otosor/otonomi bayi)",
+            "km": null,
+            "price_range": [
+              1148000,
+              1447000
+            ]
+          },
+          {
+            "src": "repo",
+            "year": 2018,
+            "trim": "MDS (otonomi bayi, 132 bin km)",
+            "km": 132000,
+            "price": 1419000
+          }
+        ],
+        "typical_ask_tl": {
+          "2016": [
+            1150000,
+            1450000
+          ],
+          "2017": [
+            1200000,
+            1450000
+          ],
+          "2018": [
+            1300000,
+            1550000
+          ]
+        },
+        "in_budget": "orta",
+        "budget_note": "2016-2017, 150 bin km+ ilanlarda 1,15-1,30 M sık; pazarlıkla 1,15 M mümkün.",
+        "packages_value": "Advance ve Premium aranır; Touch/Active daha ucuz.",
+        "price_traps": [
+          "LPG çok yaygın (eleme)",
+          "Dizel 'otomatik' ilan = M/M",
+          "Taksi/filo çıkışı",
+          "2016 tescillilerde Garanti ON (10 yıl) bitiyor"
+        ],
+        "liquidity": "çok yüksek",
+        "typical_ask_basis": "Kurumsal stok (Toyota Xchange, Otokoç; 29.11.2026) + otokarar ilan gözlemi (Kasım 2026) + TSB x gözlenen ilan/kasko oranı. sahibinden/arabam kullanılmadı; önceki araştırmadaki bayi ilanları (otonomi/otosor) yalnız teyit için.",
+        "ask_to_kasko": "≈1,2-1,4 (Xchange 2015 Advance/Premium)"
+      },
+      "liquidity": "çok yüksek",
+      "plan_group": "P2",
+      "verdict": "P2'ye katılıyorum: bütçeye en çok giren Corolla. 2016-2018'i seç; 2013-2015 artık 11-13 yaşında ve Garanti ON dışı.",
+      "disagreement": null,
+      "confidence": "orta",
+      "liquidity_code": "very_high"
+    },
+    {
+      "key": "toyota/corolla/e210/1.5-mds/2021-2022",
+      "make": "Toyota",
+      "model": "Corolla (sedan)",
+      "generation": "E210 makyaj öncesi (Sakarya)",
+      "engine": "1.5 Dynamic Force M15A-FKS, 3 silindir, 123 PS (makyajlıda 125), direkt enjeksiyon, zincir",
+      "gearbox": "Multidrive S CVT, kalkış dişlili (ilk kalkış dişliyle, sonra kayış), 10 kademe manuel mod",
+      "gearbox_type": "cvt",
+      "years": "2021-2022",
+      "model_years": [
+        2021,
+        2022
+      ],
+      "trims": [
+        "Vision",
+        "Dream",
+        "Flame",
+        "Flame X-Pack",
+        "Passion X-Pack"
+      ],
+      "detection": {
+        "tsb_codes": [
+          "144-1329",
+          "144-1331",
+          "144-1333",
+          "144-1334",
+          "144-1335"
+        ],
+        "katashiki_prefix": [
+          "MZEA11"
+        ],
+        "notes": [
+          "Duyuru 18.11.2020; MY2021'den itibaren. MY2023+ makyajlı ('FL', yeni kodlar) bütçe dışı.",
+          "Ara 2020 tescilde 1.6 ile karışabilir: cc/silindir/PS ile ayır."
+        ]
+      },
+      "issues": [
+        {
+          "title": "Krank/biyel yatağı sarması (kullanıcı raporu; resmi bülten/geri çağırma bulunamadı)",
+          "years": "2021-2022",
+          "severity": "yüksek",
+          "check": "Sıcak motorda (90°C) rölanti ve 2.000-3.000 dev/dk'da metalik vuruntu olmamalı; yağ basıncı lambası; Toyota servis kaydı ve kullanılan yağ şartnamesi; motor işlemi geçmişi.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_note": "motor değişimi/revizyonu; TL fiyat bulunamadı. <10 yıl ve <160 bin km ise Garanti ON motor grubunu kapsar.",
+          "sources": [
+            "arc_e210_15"
+          ]
+        },
+        {
+          "title": "EGR soğutucu delinmesi / sızıntı",
+          "years": "belirtilmemiş",
+          "severity": "yüksek",
+          "check": "Soğutma suyu eksilmesi, ilk çalıştırmada tatlı kokulu beyaz duman, tekleme; servis bülteni işleminin şasiden sorgulanması.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_note": "TL fiyat bulunamadı; Garanti ON kapsam listesinde 'EGR soğutucusu' var.",
+          "sources": [
+            "arc_e210_15",
+            "mml_m15a",
+            "garanti_on_kapsam"
+          ]
+        },
+        {
+          "title": "EGR valfi kurumlanması",
+          "years": "~100.000 km",
+          "severity": "orta",
+          "check": "Rölanti dalgalanması, arıza lambası.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_note": "fiyat bulunamadı",
+          "sources": [
+            "mml_m15a"
+          ]
+        },
+        {
+          "title": "Rölanti dalgalanması / titreşim şikayetleri",
+          "years": "2021+",
+          "severity": "düşük",
+          "check": "3 silindirde hafif titreşim normal; direksiyon/koltukta belirgin sarsıntı veya devir dalgalanması değil (motor kulakları).",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_note": "fiyat bulunamadı",
+          "sources": [
+            "skv_idle",
+            "motor1_15"
+          ]
+        },
+        {
+          "title": "Direkt enjeksiyon: yakıt kalitesine hassas; LPG'ye uygun değil",
+          "years": "tümü",
+          "severity": "düşük",
+          "check": "Tekleme, enjektör uyarısı.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_note": "-",
+          "sources": [
+            "mml_m15a"
+          ]
+        },
+        {
+          "title": "Multimedya ekranı donma / kendiliğinden yeniden başlama",
+          "years": "2019-2023",
+          "severity": "orta",
+          "check": "Ekranı 15+ dk açık tut, birkaç kez geri vitese tak (kamera), CarPlay/Android Auto bağla; garanti kapsamında ekran değişimi kaydı.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_note": "araclo: onarım maliyeti yüksek; TL fiyat bulunamadı",
+          "sources": [
+            "arc_e210_16",
+            "arc_e210_15"
+          ]
+        },
+        {
+          "title": "Ön cam/kapı ve torpido tıkırtıları; direksiyon kaplaması erken aşınma",
+          "years": "2019-2023 (kaplama ~30.000 km sonrası)",
+          "severity": "düşük",
+          "check": "Bozuk yolda camlar yarı açık dinle; direksiyon 3-9 yönü aşınması km ile uyumlu mu (km düşürme ipucu).",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_note": "konfor/kozmetik",
+          "sources": [
+            "arc_e210_16",
+            "arc_e210_15"
+          ]
+        },
+        {
+          "title": "CVT yağı hiç değişmemiş (yüksek km)",
+          "years": "100.000 km+",
+          "severity": "orta",
+          "check": "Değişim faturası; 20-60 km/s titreme, devir artıp hız gelmemesi (kayma).",
+          "cost_tl_min": 4000,
+          "cost_tl_max": 15000,
+          "cost_note": "özel 4-9 bin (araclo 2026) / yetkili 8-15 bin (tahmin)",
+          "sources": [
+            "arc_cvt_oil"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Acil çağrı modülü (DCM) yazılımı istemsiz reset / modül hasarı (RDW MGP210445 / WGG58, 07.09.2021, 248.122)",
+          "scope": "Corolla, Yaris",
+          "severity": "orta",
+          "check": "Şasi no ile sorgu; eCall göstergesinde uyarı olmamalı",
+          "sources": [
+            "rdw",
+            "arc_e210_15"
+          ]
+        },
+        {
+          "title": "DCM kontak kapanınca tam kapanmıyor, eCall çalışmıyor (RDW MGP230387 / YGG63, 28.09.2023, 247.951)",
+          "scope": "Corolla, Corolla Cross, Yaris, Yaris Cross",
+          "severity": "düşük",
+          "check": "Şasi no ile sorgu",
+          "sources": [
+            "rdw"
+          ]
+        },
+        {
+          "title": "Fren kontrol ünitesi programlaması, virajda fren basıncı düşebilir (KBA 14590R / 24SD-146, 30.01.2025; RDW MGP240403 / ZGG91, 22.11.2024)",
+          "scope": "Corolla 2022-2024 üretim (dünya 1.004.950 araç; kapsam hibritle sınırlı olabilir)",
+          "severity": "orta",
+          "check": "Şasi no ile sorgu",
+          "sources": [
+            "kba_14590r",
+            "rdw"
+          ]
+        },
+        {
+          "title": "Yüksek basınç yakıt pompası (RDW MGP210257 / WGG27 26.05.2021; MGP230415 / YGG72 18.10.2023; MGP240427 / ZGGB1 27.11.2024 'önceki kampanyada değişmemiş')",
+          "scope": "Auris/Corolla direkt enjeksiyonlu motorlar (en az 1.2T; TR Corolla 1.5 M15A için teyitsiz)",
+          "severity": "orta",
+          "check": "Şasi no ile sorgu",
+          "sources": [
+            "rdw",
+            "sibling_hibrit"
+          ]
+        },
+        {
+          "title": "Genel kontrol",
+          "scope": "her araç",
+          "severity": "orta",
+          "check": "Toyota Geri Çağırma Sorgulama (şasi no) + e-Devlet Otomotiv Gönüllü Geri Çağırma; Toyota Plaza'dan kampanya dökümü",
+          "sources": [
+            "toyota_recall_check",
+            "edevlet_recall",
+            "arc_recall_blog"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "item": "D/R'ye geçiş",
+          "normal": "0,5-1 sn içinde yumuşak tutuş",
+          "red_flag": "gecikme, vuruntu, R'de silkeleme"
+        },
+        {
+          "item": "20-40 km/s hafif gaz ve 40-60 km/s sabit hız",
+          "normal": "pürüzsüz",
+          "red_flag": "titreme/sarsıntı (judder)"
+        },
+        {
+          "item": "Isınmış araçta 40-80 km/s",
+          "normal": "sessiz",
+          "red_flag": "yüksek frekanslı ıslık/vınlama"
+        },
+        {
+          "item": "Tam gaz",
+          "normal": "devir ~5.500-6.000'e çıkar, hız devirle birlikte artar",
+          "red_flag": "devir fırlıyor hız gelmiyor (kayma)"
+        },
+        {
+          "item": "Manuel mod",
+          "normal": "kademeler hızlı geçer",
+          "red_flag": "gecikmeli/sert geçiş"
+        },
+        {
+          "item": "Sıcak motor vuruntu testi",
+          "normal": "metalik ses yok",
+          "red_flag": "tıkırtı/vuruntu (yatak) -> uzak dur"
+        },
+        {
+          "item": "Soğutma suyu ve egzoz",
+          "normal": "depo MAX, beyaz duman yok, yağda süt rengi yok",
+          "red_flag": "eksilme, tatlı koku, beyaz duman (EGR soğutucu)"
+        },
+        {
+          "item": "Kalkış dişlisinden kayışa geçiş (~20-40 km/s)",
+          "normal": "fark edilmez",
+          "red_flag": "belirgin vuruntu/sarsıntı"
+        },
+        {
+          "item": "Rölanti",
+          "normal": "3 silindir hafif titreşim",
+          "red_flag": "belirgin sarsıntı/dalgalanma"
+        },
+        {
+          "item": "EPB / arıza lambaları",
+          "normal": "yok",
+          "red_flag": "EPB veya motor uyarısı"
+        },
+        {
+          "item": "Multimedya 15+ dk",
+          "normal": "donma/yeniden başlama yok, geri kamera geliyor",
+          "red_flag": "donma, kamera gelmiyor"
+        },
+        {
+          "item": "LPG izleri",
+          "normal": "yok",
+          "red_flag": "stepne yuvasında tank, yakıt kapağı yanında/tampon altında dolum ağzı, konsolda LPG anahtarı, ruhsatta LPG -> ELENİR"
+        },
+        {
+          "item": "Taksi/filo izleri",
+          "normal": "yok",
+          "red_flag": "tavanda lamba/anten delikleri, torpidoda taksimetre kablo izi, ruhsat/tramerde ticari kayıt, yılda 30-40 bin km+"
+        }
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (düşük viskoziteli 0W-20 sınıfı yağ, 3,6 L)",
+          "interval": "10.000 km / 1 yıl",
+          "cost_tl_min": 4000,
+          "cost_tl_max": 18000,
+          "note": "özel 4-8 bin / yetkili 10-18 bin",
+          "sources": [
+            "mml_m15a",
+            "garanti_on",
+            "skv_bakim",
+            "sibling_hibrit"
+          ]
+        },
+        {
+          "item": "Ağır bakım (iridyum buji, tüm filtreler, fren hidroliği)",
+          "interval": "~80.000-100.000 km",
+          "cost_tl_min": 10000,
+          "cost_tl_max": 35000,
+          "note": "özel 10-18 bin / yetkili 20-35 bin",
+          "sources": [
+            "skv_bakim",
+            "arc_heavy"
+          ]
+        },
+        {
+          "item": "CVT yağı (Toyota CVT sıvısı)",
+          "interval": "Toyota 'ömürlük' der; uzman önerisi 40-60 bin km. Faturası yoksa yakın masraf yaz.",
+          "cost_tl_min": 4000,
+          "cost_tl_max": 15000,
+          "note": "özel 4-9 bin / yetkili 8-15 bin (tahmin)",
+          "sources": [
+            "arc_cvt_oil",
+            "tsb_us_k313"
+          ]
+        },
+        {
+          "item": "Garanti ON",
+          "interval": "Toyota'da her bakımda 1 yıl/10.000 km uzar (<10 yıl, <160 bin km)",
+          "cost_tl_min": 0,
+          "cost_tl_max": 0,
+          "note": "ücretsiz; motor+CVT dahil",
+          "sources": [
+            "garanti_on",
+            "garanti_on_kapsam"
+          ]
+        }
+      ],
+      "seller_questions": [
+        "Motordan hiç vuruntu geldi mi, motor işlemi/değişimi oldu mu?",
+        "Bakımlar Toyota'da mı, hangi yağ kullanıldı? Kayıt dökümü var mı?",
+        "Soğutma suyu ekliyor musunuz, egzozdan beyaz duman çıktı mı?",
+        "Garanti ON devam ediyor mu (km 160 binin altında mı)?",
+        "Kiralık/filo çıkışı mı? Kaçıncı sahibisiniz?",
+        "Kaput/tavan/direkler orijinal mi, tramer kaydı ne kadar?"
+      ],
+      "market": {
+        "tsb_kasko_dec2026_tl": {
+          "2021": {
+            "Vision": 1261425,
+            "Dream": 1322468,
+            "Flame": 1378794,
+            "Flame X-Pack": 1475724,
+            "Passion X-Pack": 1644039
+          },
+          "2022": {
+            "Vision": 1379627,
+            "Dream": 1446391,
+            "Flame": 1507985,
+            "Flame X-Pack": 1614008,
+            "Passion X-Pack": 1798082
+          }
+        },
+        "asks_nov2026": [
+          {
+            "src": "xchange",
+            "year": 2021,
+            "trim": "Dream",
+            "km": 47600,
+            "price": 1578000
+          },
+          {
+            "src": "xchange",
+            "year": 2021,
+            "trim": "Dream",
+            "km": 54600,
+            "price": 1568000
+          },
+          {
+            "src": "xchange",
+            "year": 2021,
+            "trim": "Dream",
+            "km": 96515,
+            "price": 1439000
+          },
+          {
+            "src": "xchange",
+            "year": 2021,
+            "trim": "Dream",
+            "km": 104149,
+            "price": 1399000
+          },
+          {
+            "src": "xchange",
+            "year": 2022,
+            "trim": "Dream (Ocak tescil)",
+            "km": 192400,
+            "price": 1325000
+          },
+          {
+            "src": "xchange",
+            "year": 2022,
+            "trim": "Dream (Şubat tescil)",
+            "km": 170000,
+            "price": 1299900
+          },
+          {
+            "src": "otokoc",
+            "year": 2022,
+            "trim": "Dream",
+            "km": 87397,
+            "price": 1380000
+          },
+          {
+            "src": "repo",
+            "year": 2022,
+            "trim": "Dream (otonomi bayi)",
+            "km": 227000,
+            "price": 1120000
+          }
+        ],
+        "typical_ask_tl": {
+          "2021": [
+            1350000,
+            1580000
+          ],
+          "2022": [
+            1300000,
+            1550000
+          ]
+        },
+        "in_budget": "düşük",
+        "budget_note": "1,30 M altı ancak ~170 bin km+; bu km'de Garanti ON (160 bin km) yok.",
+        "packages_value": "Dream en yaygın (filo); Flame X-Pack daha değerli.",
+        "price_traps": [
+          "Filo çıkışı yüksek km",
+          "1.6 ile karışan ilan adları",
+          "Kasko ile ilan yakın (yüksek km'de kaskonun ~%10 altı)"
+        ],
+        "liquidity": "çok yüksek",
+        "typical_ask_basis": "Kurumsal stok (Toyota Xchange, Otokoç; 29.11.2026) + otokarar ilan gözlemi (Kasım 2026) + TSB x gözlenen ilan/kasko oranı. sahibinden/arabam kullanılmadı; önceki araştırmadaki bayi ilanları (otonomi/otosor) yalnız teyit için.",
+        "ask_to_kasko": "≈1,06-1,19 (2021, 48-104 bin km); ≈0,90-0,95 (2022, 87-192 bin km)"
+      },
+      "liquidity": "çok yüksek",
+      "plan_group": "P2",
+      "verdict": "P2'ye kısmen katılıyorum: bütçeye 170 bin km+ ile giriyor (Garanti ON dışı) ve M15A'da yatak sarması / EGR soğutucu şikayetleri var (resmi kayıt yok).",
+      "disagreement": "Hafif: servis kaydı yoksa veya sıcak motor testi yapılamıyorsa 'Dikkat' gibi değerlendir (uyarı ekle).",
+      "confidence": "orta-düşük",
+      "liquidity_code": "very_high"
+    },
+    {
+      "key": "toyota/auris/e180/1.6-mds/2013-2018",
+      "make": "Toyota",
+      "model": "Auris (HB / Touring Sports)",
+      "generation": "E180 (2015 makyajlı; ithal)",
+      "engine": "1.6 Valvematic 1ZR-FAE, 132 PS, zincir",
+      "gearbox": "Multidrive S CVT (Corolla E170 ile aynı aile)",
+      "gearbox_type": "cvt",
+      "years": "2013-2018",
+      "model_years": [
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018
+      ],
+      "trims": [
+        "Touch",
+        "Touch Skypack",
+        "Active",
+        "Active Skypack",
+        "Advance",
+        "Advance Skypack",
+        "Premium",
+        "Premium Navi",
+        "TS Advance/Advance Skypack/Premium"
+      ],
+      "detection": {
+        "tsb_codes": [
+          "144-1041",
+          "144-1042",
+          "144-1044",
+          "144-1045",
+          "144-1046",
+          "144-1103",
+          "144-1104",
+          "144-1148",
+          "144-1093",
+          "144-1094",
+          "144-1095",
+          "144-1150"
+        ],
+        "katashiki_prefix": [
+          "ZRE185"
+        ],
+        "notes": [
+          "Auris 1.4 D-4D otomatik = M/M (TSB'de 2013-2015), 1.33 yalnız manuel.",
+          "E150 Auris (2012-2013) '1.6 Comfort Extra/Elegant OV' = MMT (elenir)."
+        ]
+      },
+      "issues": [
+        {
+          "title": "Yağ eksiltme (1ZR-FAE, yüksek km)",
+          "years": "tüm yıllar; yüksek km",
+          "severity": "orta",
+          "check": "Yağ çubuğu MIN-MAX arası mı; iki bakım arası yağ ekleniyor mu; egzozda mavi duman yok mu. 200-300 ml/1000 km bildirilen tipik değer.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_note": "izleme; ileri aşamada motor revizyonu (fiyat bulunamadı). <10 yıl ve <160 bin km ise Garanti ON motor grubunu kapsar.",
+          "sources": [
+            "arc_e170",
+            "arc_e210_16",
+            "mml_1zr",
+            "webtekno"
+          ]
+        },
+        {
+          "title": "Su pompası sızıntısı / uğultu",
+          "years": "~50.000 km sonrası",
+          "severity": "orta",
+          "check": "Pompa çevresinde pembe/beyaz antifriz kurumu, antifriz seviyesi, rölantide motor önünden uğultu.",
+          "cost_tl_min": 5000,
+          "cost_tl_max": 20000,
+          "cost_note": "özel 5-10 bin / yetkili 12-20 bin (tahmin; parça+1-2 saat işçilik)",
+          "sources": [
+            "arc_e170",
+            "arc_e210_16",
+            "mml_1zr",
+            "partsouq_pump"
+          ]
+        },
+        {
+          "title": "Valvematic kontrolcü/aktüatör arızası",
+          "years": "belirtilmemiş",
+          "severity": "orta",
+          "check": "Arıza lambası, düzensiz rölanti veya stop etme; OBD arıza hafızası.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_note": "fiyat bulunamadı; Garanti ON kapsamında (motor elektroniği) - teklif al.",
+          "sources": [
+            "arc_e170",
+            "arc_e210_16",
+            "mml_1zr"
+          ]
+        },
+        {
+          "title": "Zincir uzaması",
+          "years": "120.000-150.000 km+",
+          "severity": "orta",
+          "check": "Soğuk motorda ilk 2-3 saniyeden uzun şakırtı; P0016 (krank/eksantrik uyumsuzluğu) kodu.",
+          "cost_tl_min": 12000,
+          "cost_tl_max": 50000,
+          "cost_note": "özel 12-32 bin (araclo 2026) / yetkili 30-50 bin (tahmin)",
+          "sources": [
+            "arc_e170",
+            "arc_e210_16",
+            "mml_1zr",
+            "arc_heavy"
+          ]
+        },
+        {
+          "title": "VVT-i dişlisi soğuk çalıştırma tıkırtısı / emme karbonu (dalgalı rölanti)",
+          "years": "yüksek km",
+          "severity": "düşük",
+          "check": "Soğukta 1-2 sn tıkırtı normal; sürekli ses veya dalgalı rölanti değil.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_note": "fiyat bulunamadı",
+          "sources": [
+            "mml_1zr"
+          ]
+        },
+        {
+          "title": "CVT ısınınca ıslık/vınlama (valf gövdesi)",
+          "years": "ABD 2014-2018 Corolla (K313); TR 1.6 için teyitsiz",
+          "severity": "orta",
+          "check": "Isınmış araçta 40-80 km/s hafif gazda yüksek frekanslı ıslık olmamalı.",
+          "cost_tl_min": 60000,
+          "cost_tl_max": 150000,
+          "cost_note": "valf gövdesi/ünite; TR fiyatı yok, çıkma/revizyon tahmini 60-150 bin",
+          "sources": [
+            "tsb_us_k313"
+          ]
+        },
+        {
+          "title": "CVT yağı hiç değişmemiş (yüksek km)",
+          "years": "100.000 km+",
+          "severity": "orta",
+          "check": "Değişim faturası; 20-60 km/s titreme, devir artıp hız gelmemesi (kayma).",
+          "cost_tl_min": 4000,
+          "cost_tl_max": 15000,
+          "cost_note": "özel 4-9 bin (araclo 2026) / yetkili 8-15 bin (tahmin)",
+          "sources": [
+            "arc_cvt_oil"
+          ]
+        },
+        {
+          "title": "Akü boşaltma (dörtlü flaşör düğmesi yarım basılı kalınca)",
+          "years": "2012-2014 üretim",
+          "severity": "düşük",
+          "check": "Akü sağlığı; yazılım güncellemesi yapılmış mı.",
+          "cost_tl_min": 0,
+          "cost_tl_max": 3000,
+          "cost_note": "yazılım güncellemesi (yetkili, düşük maliyet, tahmin)",
+          "sources": [
+            "whatcar_auris"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Aktif karbon filtresi (yakıt buharı kanisteri) gövdesi çatlayabilir (RDW MGP160256 / CGG32, 29.06.2016, 712.607; MGP180579 / LGG84, 29.11.2018, 569.000)",
+          "scope": "Auris ve Corolla (üretim aralığı RDW'de yok; 2016 ve öncesi üretimi kapsaması muhtemel)",
+          "severity": "orta",
+          "check": "Şasi no ile sorgu; benzin kokusu",
+          "sources": [
+            "rdw"
+          ]
+        },
+        {
+          "title": "Sürücü hava yastığı şişiricisi (RDW MGP160408 / CGG66 12.10.2016; MGP170138 / GGG30 28.02.2017, 458.888) ve önceki kampanyada yanlış montaj (MGP180256 / LGG22, 31.05.2018)",
+          "scope": "Corolla / Auris (hangi kasa olduğu belirsiz; otokarar Auris/Corolla 1.6 otomatik için 'Takata sürücü airbag' notu düşüyor)",
+          "severity": "yüksek",
+          "check": "Şasi no ile sorgu; yapılmadıysa ücretsiz",
+          "sources": [
+            "rdw",
+            "okr_auris"
+          ]
+        },
+        {
+          "title": "Genel kontrol",
+          "scope": "her araç",
+          "severity": "orta",
+          "check": "Toyota Geri Çağırma Sorgulama (şasi no) + e-Devlet Otomotiv Gönüllü Geri Çağırma; Toyota Plaza'dan kampanya dökümü",
+          "sources": [
+            "toyota_recall_check",
+            "edevlet_recall",
+            "arc_recall_blog"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "item": "D/R'ye geçiş",
+          "normal": "0,5-1 sn içinde yumuşak tutuş",
+          "red_flag": "gecikme, vuruntu, R'de silkeleme"
+        },
+        {
+          "item": "20-40 km/s hafif gaz ve 40-60 km/s sabit hız",
+          "normal": "pürüzsüz",
+          "red_flag": "titreme/sarsıntı (judder)"
+        },
+        {
+          "item": "Isınmış araçta 40-80 km/s",
+          "normal": "sessiz",
+          "red_flag": "yüksek frekanslı ıslık/vınlama"
+        },
+        {
+          "item": "Tam gaz",
+          "normal": "devir ~5.500-6.000'e çıkar, hız devirle birlikte artar",
+          "red_flag": "devir fırlıyor hız gelmiyor (kayma)"
+        },
+        {
+          "item": "Manuel mod",
+          "normal": "kademeler hızlı geçer",
+          "red_flag": "gecikmeli/sert geçiş"
+        },
+        {
+          "item": "Soğuk ilk çalıştırma",
+          "normal": "1-2 sn VVT tıkırtısı olabilir",
+          "red_flag": "2-3 sn'den uzun şakırtı (zincir/gerdirici)"
+        },
+        {
+          "item": "Sıcak rölanti (1.6)",
+          "normal": "~650-750 dev/dk, düzgün",
+          "red_flag": "dalgalanma, tekleme, arıza lambası (Valvematic)"
+        },
+        {
+          "item": "OBD / Toyota Techstream taraması",
+          "normal": "motor ve şanzıman hafızası temiz",
+          "red_flag": "P0016, VVT/Valvematic veya CVT kodları"
+        },
+        {
+          "item": "Yağ çubuğu ve bakım etiketi",
+          "normal": "seviye MIN-MAX arası, temiz",
+          "red_flag": "eksik seviye, bakım arası yağ ekleme"
+        },
+        {
+          "item": "Su pompası çevresi, antifriz deposu",
+          "normal": "kuru, seviye tam",
+          "red_flag": "pembe kurum, seviye düşük, uğultu"
+        },
+        {
+          "item": "LPG izleri",
+          "normal": "yok",
+          "red_flag": "stepne yuvasında tank, yakıt kapağı yanında/tampon altında dolum ağzı, konsolda LPG anahtarı, ruhsatta LPG -> ELENİR"
+        },
+        {
+          "item": "Taksi/filo izleri",
+          "normal": "yok",
+          "red_flag": "tavanda lamba/anten delikleri, torpidoda taksimetre kablo izi, ruhsat/tramerde ticari kayıt, yılda 30-40 bin km+"
+        },
+        {
+          "item": "Vites tipi",
+          "normal": "Multidrive S / benzin",
+          "red_flag": "dizel otomatik = M/M"
+        }
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (yağ+filtre)",
+          "interval": "10.000 km / 1 yıl (Toyota TR benzinli)",
+          "cost_tl_min": 4000,
+          "cost_tl_max": 18000,
+          "note": "özel 4-8 bin / yetkili 10-18 bin",
+          "sources": [
+            "garanti_on",
+            "arc_14d4d",
+            "skv_bakim",
+            "sibling_hibrit"
+          ]
+        },
+        {
+          "item": "Ağır bakım (iridyum buji, tüm filtreler, fren hidroliği)",
+          "interval": "~80.000-100.000 km",
+          "cost_tl_min": 10000,
+          "cost_tl_max": 35000,
+          "note": "özel 10-18 bin / yetkili 20-35 bin",
+          "sources": [
+            "skv_bakim",
+            "arc_heavy"
+          ]
+        },
+        {
+          "item": "CVT yağı (Toyota CVT sıvısı)",
+          "interval": "Toyota 'ömürlük' der; uzman önerisi 40-60 bin km. Faturası yoksa yakın masraf yaz.",
+          "cost_tl_min": 4000,
+          "cost_tl_max": 15000,
+          "note": "özel 4-9 bin / yetkili 8-15 bin (tahmin)",
+          "sources": [
+            "arc_cvt_oil",
+            "tsb_us_k313"
+          ]
+        },
+        {
+          "item": "Zincir",
+          "interval": "periyodik değişim yok; ses/P0016 varsa",
+          "cost_tl_min": 12000,
+          "cost_tl_max": 50000,
+          "note": "özel 12-32 bin / yetkili 30-50 bin",
+          "sources": [
+            "arc_heavy"
+          ]
+        },
+        {
+          "item": "12V akü",
+          "interval": "4-6 yıl",
+          "cost_tl_min": 3500,
+          "cost_tl_max": 10000,
+          "note": "türetilmiş",
+          "sources": [
+            "dh_yaris_108",
+            "sibling_hibrit"
+          ]
+        },
+        {
+          "item": "Garanti ON",
+          "interval": "Toyota'da her bakımda 1 yıl/10.000 km uzar (<10 yıl, <160 bin km)",
+          "cost_tl_min": 0,
+          "cost_tl_max": 0,
+          "note": "ücretsiz; motor+CVT dahil",
+          "sources": [
+            "garanti_on",
+            "garanti_on_kapsam"
+          ]
+        }
+      ],
+      "seller_questions": [
+        "Araçta hiç LPG oldu mu (takıldı/söküldü)? Ruhsatta LPG kaydı var mı?",
+        "Taksi, kiralık ya da şirket/filo geçmişi var mı? Kaçıncı sahibisiniz?",
+        "Bakımlar Toyota'da mı? Son CVT yağı değişimi ne zaman, faturası var mı?",
+        "Kaput, tavan ve direkler orijinal mi? Ekspertiz raporu gönderir misiniz?",
+        "Tramer kaydı kaç TL ve hangi yıl?",
+        "Vites Multidrive S mi (dizel M/M değil)?",
+        "Akü boşaltma sorunu oldu mu, yazılım güncellendi mi?"
+      ],
+      "market": {
+        "tsb_kasko_dec2026_tl": {
+          "2013": [
+            766444,
+            923476
+          ],
+          "2014": [
+            824512,
+            971043
+          ],
+          "2015": [
+            884893,
+            1034368
+          ],
+          "2016": [
+            1004246,
+            1139800
+          ],
+          "2017": [
+            1034066,
+            1156757
+          ],
+          "2018": [
+            1063912,
+            1173869
+          ]
+        },
+        "asks_nov2026": [
+          {
+            "src": "xchange",
+            "year": 2015,
+            "trim": "Touch",
+            "km": 110000,
+            "price": 1299800
+          },
+          {
+            "src": "xchange",
+            "year": 2014,
+            "trim": "Active",
+            "km": 214700,
+            "price": 985900
+          },
+          {
+            "src": "okr_auris",
+            "year": 2016,
+            "trim": "tüm versiyonlar ortanca (132 bin km, 57 ilan)",
+            "km": 132000,
+            "price": 1331000
+          },
+          {
+            "src": "okr_auris",
+            "year": 2017,
+            "trim": "tüm versiyonlar ortanca (111 bin km, 30 ilan)",
+            "km": 111000,
+            "price": 1250000
+          },
+          {
+            "src": "okr_auris",
+            "year": 2018,
+            "trim": "tüm versiyonlar ortanca (74 bin km, 10 ilan)",
+            "km": 74000,
+            "price": 1450000
+          },
+          {
+            "src": "repo",
+            "year": 2016,
+            "trim": "otonomi bayi",
+            "km": null,
+            "price_range": [
+              1125000,
+              1430000
+            ]
+          }
+        ],
+        "typical_ask_tl": {
+          "2014": [
+            980000,
+            1200000
+          ],
+          "2015": [
+            1100000,
+            1350000
+          ],
+          "2016": [
+            1120000,
+            1450000
+          ],
+          "2017": [
+            1200000,
+            1450000
+          ],
+          "2018": [
+            1300000,
+            1500000
+          ]
+        },
+        "in_budget": "orta",
+        "budget_note": "Az ilan; 2014-2017 150 bin km+ araçlarda bütçeye girer.",
+        "packages_value": "Advance (Skypack) ve Premium; TS (station) daha nadir.",
+        "price_traps": [
+          "Dizel 'otomatik' Auris = M/M",
+          "LPG'li 1.6 (eleme)",
+          "Az ilan -> karşılaştırma zor"
+        ],
+        "liquidity": "orta",
+        "typical_ask_basis": "Kurumsal stok (Toyota Xchange, Otokoç; 29.11.2026) + otokarar ilan gözlemi (Kasım 2026) + TSB x gözlenen ilan/kasko oranı. sahibinden/arabam kullanılmadı; önceki araştırmadaki bayi ilanları (otonomi/otosor) yalnız teyit için.",
+        "ask_to_kasko": "≈1,2-1,47 (Xchange 2014-2015)"
+      },
+      "liquidity": "orta",
+      "plan_group": "P2",
+      "verdict": "P2'ye katılıyorum: Corolla E170 ile aynı mekanik, hatchback; az ilan ve satışı biraz daha yavaş.",
+      "disagreement": null,
+      "confidence": "orta",
+      "liquidity_code": "medium"
+    },
+    {
+      "key": "toyota/yaris/xp130/1.33-mds/2012-2017",
+      "make": "Toyota",
+      "model": "Yaris (HB)",
+      "generation": "XP130 (Fransa üretimi)",
+      "engine": "1.33 Dual VVT-i 1NR-FE, 99 PS, zincir",
+      "gearbox": "Multidrive S CVT",
+      "gearbox_type": "cvt",
+      "years": "2012-2017",
+      "model_years": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017
+      ],
+      "trims": [
+        "Fun",
+        "Fun Special",
+        "Cool",
+        "Style (Görüş/İklim/Konfor/Red/X-Trend/Skypack)",
+        "Life = yalnız manuel"
+      ],
+      "detection": {
+        "tsb_codes": [
+          "144-1003",
+          "144-1005",
+          "144-1007",
+          "144-1009",
+          "144-1011",
+          "144-1013",
+          "144-1015",
+          "144-1017",
+          "144-1085",
+          "144-1111",
+          "144-1112",
+          "144-1113",
+          "144-1115",
+          "144-1116",
+          "144-1117",
+          "144-1172",
+          "144-1173",
+          "144-1175",
+          "144-1176",
+          "144-1178",
+          "144-1179",
+          "144-1237",
+          "144-1238",
+          "144-1239",
+          "144-1240",
+          "144-1241",
+          "144-1242",
+          "144-1243",
+          "144-1244"
+        ],
+        "katashiki_prefix": [
+          "NSP130"
+        ],
+        "notes": [
+          "XP130 1.33'te robotize yok: 'Otomatik' = CVT (Xchange 2017 '1.33 Fun Special' ilanında MDS yazmıyor ama otomatik).",
+          "'Sol' / 'Terra Sporty' paket adı = eski XP90 (1.33 M/M robotize, elenir).",
+          "TSB yazımları: MULTIDRIVES, MULTIDRIVRE S, MULTID.S, MULTIDRIV."
+        ]
+      },
+      "issues": [
+        {
+          "title": "Ateşleme bobini ve su pompası kısa ömür",
+          "years": "yüksek km",
+          "severity": "orta",
+          "check": "Tekleme, arıza lambası; pompa çevresinde antifriz izi.",
+          "cost_tl_min": 5000,
+          "cost_tl_max": 20000,
+          "cost_note": "su pompası tahmini (bkz. maliyet tablosu); bobin fiyatı bulunamadı",
+          "sources": [
+            "mml_1nr",
+            "mml_2nr"
+          ]
+        },
+        {
+          "title": "Hafif yağ eksiltme, karbon birikmesi (dalgalı rölanti), soğuk çalıştırma VVT sesi",
+          "years": "km arttıkça",
+          "severity": "düşük",
+          "check": "Yağ seviyesi, rölanti düzgünlüğü, soğukta kısa tıkırtı normal.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_note": "izleme",
+          "sources": [
+            "mml_1nr",
+            "mml_2nr"
+          ]
+        },
+        {
+          "title": "CVT: manuelden daha az güvenilir; yağı değişmemiş araçta titreme/vınlama",
+          "years": "2011-2020",
+          "severity": "orta",
+          "check": "CVT testi; yağ değişim faturası.",
+          "cost_tl_min": 4000,
+          "cost_tl_max": 15000,
+          "cost_note": "yağ değişimi; ünite arızasında 60-150 bin (tahmin)",
+          "sources": [
+            "ae_yaris",
+            "arc_cvt_oil"
+          ]
+        },
+        {
+          "title": "Bagaj kapağı plaka çıtası altında korozyon",
+          "years": "2011-2020",
+          "severity": "düşük",
+          "check": "Plaka çıtası çevresinde kabarma/pas.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_note": "kaporta",
+          "sources": [
+            "ae_yaris"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Sürücü hava yastığı şişiricisi nem alabilir / yırtılabilir (RDW MGP200243 / 20SMD-005, 22.01.2020, 172.875; ayrıca GGG35 24.04.2017, UGG88 02.03.2020)",
+          "scope": "Yaris XP130, üretim 24.08.2011-30.12.2014 ve 05.01.2015-14.09.2016 (What Car? İngiltere)",
+          "severity": "yüksek",
+          "check": "Şasi no ile sorgu; yapılmadıysa ücretsiz",
+          "sources": [
+            "rdw",
+            "whatcar_yaris"
+          ]
+        },
+        {
+          "title": "Direksiyon (EPS) kontrol ünitesine nem, kısa devre (RDW MGP130102 / 3501G, 26.08.2013)",
+          "scope": "Yaris, üretim 20.07.2011-21.03.2012",
+          "severity": "orta",
+          "check": "Şasi no ile sorgu",
+          "sources": [
+            "rdw",
+            "whatcar_yaris"
+          ]
+        },
+        {
+          "title": "Fren: arka fren hortumu cıvatası (3523G, 08/2013), sağ ön kaliper keçesi (AGGD7, 11/2014; üretim 10-15.04.2014), fren hidroliği deposu bölmesi (BGG06, 02/2015, 120.977)",
+          "scope": "Yaris XP130",
+          "severity": "orta",
+          "check": "Şasi no ile sorgu; fren hidroliği seviyesi/kaçak",
+          "sources": [
+            "rdw",
+            "whatcar_yaris",
+            "ae_yaris"
+          ]
+        },
+        {
+          "title": "Şasi/ön düzen: arka poyra cıvataları (BGG12, 02/2015; üretim 08.09.2014-09.01.2015), ön amortisör üst yatağı (CGG43, 05/2016; üretim 13.01-27.02.2015)",
+          "scope": "Yaris XP130",
+          "severity": "orta",
+          "check": "Şasi no ile sorgu",
+          "sources": [
+            "rdw",
+            "whatcar_yaris"
+          ]
+        },
+        {
+          "title": "Arka emniyet kemeri ankrajında keskin kenar (CGG30, 04/2016; üretim 30.08.2011-26.01.2016); ön kapı kablosu kısa devre (UGG16, 05/2019); ön koltuk kablo demeti (üretim 30.06.2014-17.02.2017); enjektör keçesi (üretim 18.07.2017-12.04.2018)",
+          "scope": "Yaris XP130",
+          "severity": "orta",
+          "check": "Şasi no ile sorgu",
+          "sources": [
+            "rdw",
+            "whatcar_yaris"
+          ]
+        },
+        {
+          "title": "Genel kontrol",
+          "scope": "her araç",
+          "severity": "orta",
+          "check": "Toyota Geri Çağırma Sorgulama (şasi no) + e-Devlet Otomotiv Gönüllü Geri Çağırma; Toyota Plaza'dan kampanya dökümü",
+          "sources": [
+            "toyota_recall_check",
+            "edevlet_recall",
+            "arc_recall_blog"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "item": "D/R'ye geçiş",
+          "normal": "0,5-1 sn içinde yumuşak tutuş",
+          "red_flag": "gecikme, vuruntu, R'de silkeleme"
+        },
+        {
+          "item": "20-40 km/s hafif gaz ve 40-60 km/s sabit hız",
+          "normal": "pürüzsüz",
+          "red_flag": "titreme/sarsıntı (judder)"
+        },
+        {
+          "item": "Isınmış araçta 40-80 km/s",
+          "normal": "sessiz",
+          "red_flag": "yüksek frekanslı ıslık/vınlama"
+        },
+        {
+          "item": "Tam gaz",
+          "normal": "devir ~5.500-6.000'e çıkar, hız devirle birlikte artar",
+          "red_flag": "devir fırlıyor hız gelmiyor (kayma)"
+        },
+        {
+          "item": "Manuel mod",
+          "normal": "kademeler hızlı geçer",
+          "red_flag": "gecikmeli/sert geçiş"
+        },
+        {
+          "item": "Rölanti ve hızlanma",
+          "normal": "düzgün, tekleme yok",
+          "red_flag": "tekleme (bobin), arıza lambası"
+        },
+        {
+          "item": "Bagaj kapağı plaka çıtası",
+          "normal": "temiz",
+          "red_flag": "pas/kabarma"
+        },
+        {
+          "item": "LPG izleri",
+          "normal": "yok",
+          "red_flag": "stepne yuvasında tank, yakıt kapağı yanında/tampon altında dolum ağzı, konsolda LPG anahtarı, ruhsatta LPG -> ELENİR"
+        },
+        {
+          "item": "Taksi/filo izleri",
+          "normal": "yok",
+          "red_flag": "tavanda lamba/anten delikleri, torpidoda taksimetre kablo izi, ruhsat/tramerde ticari kayıt, yılda 30-40 bin km+"
+        }
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (yağ+filtre)",
+          "interval": "10.000 km / 1 yıl (Toyota TR benzinli)",
+          "cost_tl_min": 4000,
+          "cost_tl_max": 18000,
+          "note": "özel 4-8 bin / yetkili 10-18 bin",
+          "sources": [
+            "garanti_on",
+            "arc_14d4d",
+            "skv_bakim",
+            "sibling_hibrit"
+          ]
+        },
+        {
+          "item": "Ağır bakım (iridyum buji, tüm filtreler, fren hidroliği)",
+          "interval": "~80.000-100.000 km",
+          "cost_tl_min": 10000,
+          "cost_tl_max": 35000,
+          "note": "özel 10-18 bin / yetkili 20-35 bin",
+          "sources": [
+            "skv_bakim",
+            "arc_heavy"
+          ]
+        },
+        {
+          "item": "CVT yağı (Toyota CVT sıvısı)",
+          "interval": "Toyota 'ömürlük' der; uzman önerisi 40-60 bin km. Faturası yoksa yakın masraf yaz.",
+          "cost_tl_min": 4000,
+          "cost_tl_max": 15000,
+          "note": "özel 4-9 bin / yetkili 8-15 bin (tahmin)",
+          "sources": [
+            "arc_cvt_oil",
+            "tsb_us_k313"
+          ]
+        },
+        {
+          "item": "Zincir",
+          "interval": "periyodik değişim yok; ses/P0016 varsa",
+          "cost_tl_min": 12000,
+          "cost_tl_max": 50000,
+          "note": "özel 12-32 bin / yetkili 30-50 bin",
+          "sources": [
+            "arc_heavy"
+          ]
+        },
+        {
+          "item": "12V akü",
+          "interval": "4-6 yıl",
+          "cost_tl_min": 3500,
+          "cost_tl_max": 10000,
+          "note": "türetilmiş",
+          "sources": [
+            "dh_yaris_108",
+            "sibling_hibrit"
+          ]
+        },
+        {
+          "item": "Garanti ON",
+          "interval": "Toyota'da her bakımda 1 yıl/10.000 km uzar (<10 yıl, <160 bin km)",
+          "cost_tl_min": 0,
+          "cost_tl_max": 0,
+          "note": "ücretsiz; motor+CVT dahil",
+          "sources": [
+            "garanti_on",
+            "garanti_on_kapsam"
+          ]
+        }
+      ],
+      "seller_questions": [
+        "1.33 mü 1.5 mi, vites Multidrive S mi?",
+        "LPG hiç oldu mu? Taksi/kiralık geçmişi var mı?",
+        "Bakımlar nerede, CVT yağı değişti mi (fatura)?",
+        "Kaput/tavan/direkler orijinal mi, tramer kaydı ne kadar?",
+        "Arka tarafta pas/boya işlemi var mı?"
+      ],
+      "market": {
+        "tsb_kasko_dec2026_tl": {
+          "2014": [
+            668501,
+            808301
+          ],
+          "2015": [
+            706182,
+            892582
+          ],
+          "2016": [
+            748693,
+            970865
+          ],
+          "2017": [
+            812553,
+            1078808
+          ]
+        },
+        "asks_nov2026": [
+          {
+            "src": "xchange",
+            "year": 2017,
+            "trim": "1.33 Fun Special (otomatik)",
+            "km": 71000,
+            "price": 1135000
+          },
+          {
+            "src": "okr_yaris",
+            "year": 2016,
+            "trim": "tüm versiyonlar ortanca (107 bin km)",
+            "km": 107000,
+            "price": 1135000
+          },
+          {
+            "src": "okr_yaris",
+            "year": 2017,
+            "trim": "tüm versiyonlar ortanca (89 bin km)",
+            "km": 89000,
+            "price": 1110000
+          },
+          {
+            "src": "repo",
+            "year": 2016,
+            "trim": "1.33 Style (otonomi bayi)",
+            "km": 125000,
+            "price": 1047000
+          }
+        ],
+        "typical_ask_tl": {
+          "2014": [
+            850000,
+            1050000
+          ],
+          "2015": [
+            950000,
+            1150000
+          ],
+          "2016": [
+            950000,
+            1200000
+          ],
+          "2017": [
+            1000000,
+            1200000
+          ]
+        },
+        "in_budget": "yüksek",
+        "packages_value": "Style/X-Trend > Fun/Cool.",
+        "price_traps": [
+          "Eski XP90 'Sol/Terra' robotize",
+          "LPG'li (eleme)",
+          "Küçük B segment; aile kullanımı sınırlı"
+        ],
+        "liquidity": "yüksek",
+        "typical_ask_basis": "Kurumsal stok (Toyota Xchange, Otokoç; 29.11.2026) + otokarar ilan gözlemi (Kasım 2026) + TSB x gözlenen ilan/kasko oranı. sahibinden/arabam kullanılmadı; önceki araştırmadaki bayi ilanları (otonomi/otosor) yalnız teyit için.",
+        "ask_to_kasko": "≈1,25 (Xchange 2017)"
+      },
+      "liquidity": "yüksek",
+      "plan_group": "P2",
+      "verdict": "P2'ye katılıyorum: küçük ama sağlam; 99 PS zayıf. 2016-2017 ve düşük km tercih.",
+      "disagreement": null,
+      "confidence": "orta",
+      "liquidity_code": "high"
+    },
+    {
+      "key": "toyota/yaris/xp130/1.5-mds/2017-2020",
+      "make": "Toyota",
+      "model": "Yaris (HB)",
+      "generation": "XP130 makyajlı (Fransa üretimi)",
+      "engine": "1.5 Dual VVT-iE 2NR-FKE, 111 PS, zincir",
+      "gearbox": "Multidrive S CVT",
+      "gearbox_type": "cvt",
+      "years": "2017-2020",
+      "model_years": [
+        2017,
+        2018,
+        2019,
+        2020
+      ],
+      "trims": [
+        "Fun Special MDS (Multimedya/Plus)",
+        "Style (Konfor) MDS",
+        "Style X-Trend MDS"
+      ],
+      "detection": {
+        "tsb_codes": [
+          "144-1248",
+          "144-1250",
+          "144-1251",
+          "144-1252",
+          "144-1254",
+          "144-1255"
+        ],
+        "katashiki_prefix": [
+          "NSP131"
+        ],
+        "notes": [
+          "TSB yazımı 'YARIS 1,5 STYLE MDS' (virgüllü)."
+        ]
+      },
+      "issues": [
+        {
+          "title": "Ateşleme bobini ve su pompası kısa ömür",
+          "years": "yüksek km",
+          "severity": "orta",
+          "check": "Tekleme, arıza lambası; pompa çevresinde antifriz izi.",
+          "cost_tl_min": 5000,
+          "cost_tl_max": 20000,
+          "cost_note": "su pompası tahmini (bkz. maliyet tablosu); bobin fiyatı bulunamadı",
+          "sources": [
+            "mml_1nr",
+            "mml_2nr"
+          ]
+        },
+        {
+          "title": "Hafif yağ eksiltme, karbon birikmesi (dalgalı rölanti), soğuk çalıştırma VVT sesi",
+          "years": "km arttıkça",
+          "severity": "düşük",
+          "check": "Yağ seviyesi, rölanti düzgünlüğü, soğukta kısa tıkırtı normal.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_note": "izleme",
+          "sources": [
+            "mml_1nr",
+            "mml_2nr"
+          ]
+        },
+        {
+          "title": "CVT: manuelden daha az güvenilir; yağı değişmemiş araçta titreme/vınlama",
+          "years": "2011-2020",
+          "severity": "orta",
+          "check": "CVT testi; yağ değişim faturası.",
+          "cost_tl_min": 4000,
+          "cost_tl_max": 15000,
+          "cost_note": "yağ değişimi; ünite arızasında 60-150 bin (tahmin)",
+          "sources": [
+            "ae_yaris",
+            "arc_cvt_oil"
+          ]
+        },
+        {
+          "title": "Bagaj kapağı plaka çıtası altında korozyon",
+          "years": "2011-2020",
+          "severity": "düşük",
+          "check": "Plaka çıtası çevresinde kabarma/pas.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_note": "kaporta",
+          "sources": [
+            "ae_yaris"
+          ]
+        },
+        {
+          "title": "2NR-FKE: yakıt/yağ kalitesine hassas; emmede erken karbon (30 bin km+)",
+          "years": "2017-2020",
+          "severity": "düşük",
+          "check": "Rölanti düzgünlüğü; bakım kayıtları.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_note": "izleme",
+          "sources": [
+            "mml_2nr"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Sürücü hava yastığı şişiricisi nem alabilir / yırtılabilir (RDW MGP200243 / 20SMD-005, 22.01.2020, 172.875; ayrıca GGG35 24.04.2017, UGG88 02.03.2020)",
+          "scope": "Yaris XP130, üretim 24.08.2011-30.12.2014 ve 05.01.2015-14.09.2016 (What Car? İngiltere)",
+          "severity": "yüksek",
+          "check": "Şasi no ile sorgu; yapılmadıysa ücretsiz",
+          "sources": [
+            "rdw",
+            "whatcar_yaris"
+          ]
+        },
+        {
+          "title": "Direksiyon (EPS) kontrol ünitesine nem, kısa devre (RDW MGP130102 / 3501G, 26.08.2013)",
+          "scope": "Yaris, üretim 20.07.2011-21.03.2012",
+          "severity": "orta",
+          "check": "Şasi no ile sorgu",
+          "sources": [
+            "rdw",
+            "whatcar_yaris"
+          ]
+        },
+        {
+          "title": "Fren: arka fren hortumu cıvatası (3523G, 08/2013), sağ ön kaliper keçesi (AGGD7, 11/2014; üretim 10-15.04.2014), fren hidroliği deposu bölmesi (BGG06, 02/2015, 120.977)",
+          "scope": "Yaris XP130",
+          "severity": "orta",
+          "check": "Şasi no ile sorgu; fren hidroliği seviyesi/kaçak",
+          "sources": [
+            "rdw",
+            "whatcar_yaris",
+            "ae_yaris"
+          ]
+        },
+        {
+          "title": "Şasi/ön düzen: arka poyra cıvataları (BGG12, 02/2015; üretim 08.09.2014-09.01.2015), ön amortisör üst yatağı (CGG43, 05/2016; üretim 13.01-27.02.2015)",
+          "scope": "Yaris XP130",
+          "severity": "orta",
+          "check": "Şasi no ile sorgu",
+          "sources": [
+            "rdw",
+            "whatcar_yaris"
+          ]
+        },
+        {
+          "title": "Arka emniyet kemeri ankrajında keskin kenar (CGG30, 04/2016; üretim 30.08.2011-26.01.2016); ön kapı kablosu kısa devre (UGG16, 05/2019); ön koltuk kablo demeti (üretim 30.06.2014-17.02.2017); enjektör keçesi (üretim 18.07.2017-12.04.2018)",
+          "scope": "Yaris XP130",
+          "severity": "orta",
+          "check": "Şasi no ile sorgu",
+          "sources": [
+            "rdw",
+            "whatcar_yaris"
+          ]
+        },
+        {
+          "title": "Genel kontrol",
+          "scope": "her araç",
+          "severity": "orta",
+          "check": "Toyota Geri Çağırma Sorgulama (şasi no) + e-Devlet Otomotiv Gönüllü Geri Çağırma; Toyota Plaza'dan kampanya dökümü",
+          "sources": [
+            "toyota_recall_check",
+            "edevlet_recall",
+            "arc_recall_blog"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "item": "D/R'ye geçiş",
+          "normal": "0,5-1 sn içinde yumuşak tutuş",
+          "red_flag": "gecikme, vuruntu, R'de silkeleme"
+        },
+        {
+          "item": "20-40 km/s hafif gaz ve 40-60 km/s sabit hız",
+          "normal": "pürüzsüz",
+          "red_flag": "titreme/sarsıntı (judder)"
+        },
+        {
+          "item": "Isınmış araçta 40-80 km/s",
+          "normal": "sessiz",
+          "red_flag": "yüksek frekanslı ıslık/vınlama"
+        },
+        {
+          "item": "Tam gaz",
+          "normal": "devir ~5.500-6.000'e çıkar, hız devirle birlikte artar",
+          "red_flag": "devir fırlıyor hız gelmiyor (kayma)"
+        },
+        {
+          "item": "Manuel mod",
+          "normal": "kademeler hızlı geçer",
+          "red_flag": "gecikmeli/sert geçiş"
+        },
+        {
+          "item": "Rölanti ve hızlanma",
+          "normal": "düzgün, tekleme yok",
+          "red_flag": "tekleme (bobin), arıza lambası"
+        },
+        {
+          "item": "Bagaj kapağı plaka çıtası",
+          "normal": "temiz",
+          "red_flag": "pas/kabarma"
+        },
+        {
+          "item": "LPG izleri",
+          "normal": "yok",
+          "red_flag": "stepne yuvasında tank, yakıt kapağı yanında/tampon altında dolum ağzı, konsolda LPG anahtarı, ruhsatta LPG -> ELENİR"
+        },
+        {
+          "item": "Taksi/filo izleri",
+          "normal": "yok",
+          "red_flag": "tavanda lamba/anten delikleri, torpidoda taksimetre kablo izi, ruhsat/tramerde ticari kayıt, yılda 30-40 bin km+"
+        }
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (yağ+filtre)",
+          "interval": "10.000 km / 1 yıl (Toyota TR benzinli)",
+          "cost_tl_min": 4000,
+          "cost_tl_max": 18000,
+          "note": "özel 4-8 bin / yetkili 10-18 bin",
+          "sources": [
+            "garanti_on",
+            "arc_14d4d",
+            "skv_bakim",
+            "sibling_hibrit"
+          ]
+        },
+        {
+          "item": "Ağır bakım (iridyum buji, tüm filtreler, fren hidroliği)",
+          "interval": "~80.000-100.000 km",
+          "cost_tl_min": 10000,
+          "cost_tl_max": 35000,
+          "note": "özel 10-18 bin / yetkili 20-35 bin",
+          "sources": [
+            "skv_bakim",
+            "arc_heavy"
+          ]
+        },
+        {
+          "item": "CVT yağı (Toyota CVT sıvısı)",
+          "interval": "Toyota 'ömürlük' der; uzman önerisi 40-60 bin km. Faturası yoksa yakın masraf yaz.",
+          "cost_tl_min": 4000,
+          "cost_tl_max": 15000,
+          "note": "özel 4-9 bin / yetkili 8-15 bin (tahmin)",
+          "sources": [
+            "arc_cvt_oil",
+            "tsb_us_k313"
+          ]
+        },
+        {
+          "item": "Zincir",
+          "interval": "periyodik değişim yok; ses/P0016 varsa",
+          "cost_tl_min": 12000,
+          "cost_tl_max": 50000,
+          "note": "özel 12-32 bin / yetkili 30-50 bin",
+          "sources": [
+            "arc_heavy"
+          ]
+        },
+        {
+          "item": "12V akü",
+          "interval": "4-6 yıl",
+          "cost_tl_min": 3500,
+          "cost_tl_max": 10000,
+          "note": "türetilmiş",
+          "sources": [
+            "dh_yaris_108",
+            "sibling_hibrit"
+          ]
+        },
+        {
+          "item": "Garanti ON",
+          "interval": "Toyota'da her bakımda 1 yıl/10.000 km uzar (<10 yıl, <160 bin km)",
+          "cost_tl_min": 0,
+          "cost_tl_max": 0,
+          "note": "ücretsiz; motor+CVT dahil",
+          "sources": [
+            "garanti_on",
+            "garanti_on_kapsam"
+          ]
+        }
+      ],
+      "seller_questions": [
+        "1.33 mü 1.5 mi, vites Multidrive S mi?",
+        "LPG hiç oldu mu? Taksi/kiralık geçmişi var mı?",
+        "Bakımlar nerede, CVT yağı değişti mi (fatura)?",
+        "Kaput/tavan/direkler orijinal mi, tramer kaydı ne kadar?",
+        "Arka tarafta pas/boya işlemi var mı?"
+      ],
+      "market": {
+        "tsb_kasko_dec2026_tl": {
+          "2017": [
+            860511,
+            983212
+          ],
+          "2018": [
+            871140,
+            993145
+          ],
+          "2019": [
+            883028,
+            1048793
+          ],
+          "2020": [
+            948346,
+            1247523
+          ]
+        },
+        "asks_nov2026": [
+          {
+            "src": "xchange",
+            "year": 2018,
+            "trim": "1.5 Fun Special MDS",
+            "km": 33928,
+            "price": 1325000
+          },
+          {
+            "src": "okr_yaris",
+            "year": 2018,
+            "trim": "tüm versiyonlar ortanca",
+            "km": null,
+            "price": 1200000
+          },
+          {
+            "src": "okr_yaris",
+            "year": 2019,
+            "trim": "tüm versiyonlar ortanca",
+            "km": null,
+            "price": 1240000
+          },
+          {
+            "src": "okr_yaris",
+            "year": 2020,
+            "trim": "tüm versiyonlar ortanca",
+            "km": null,
+            "price": 1385000
+          }
+        ],
+        "typical_ask_tl": {
+          "2017": [
+            1050000,
+            1250000
+          ],
+          "2018": [
+            1100000,
+            1350000
+          ],
+          "2019": [
+            1150000,
+            1350000
+          ],
+          "2020": [
+            1200000,
+            1450000
+          ]
+        },
+        "in_budget": "orta",
+        "packages_value": "Style X-Trend en değerli.",
+        "price_traps": [
+          "Az ilan",
+          "LPG'li (eleme)"
+        ],
+        "liquidity": "yüksek",
+        "typical_ask_basis": "Kurumsal stok (Toyota Xchange, Otokoç; 29.11.2026) + otokarar ilan gözlemi (Kasım 2026) + TSB x gözlenen ilan/kasko oranı. sahibinden/arabam kullanılmadı; önceki araştırmadaki bayi ilanları (otonomi/otosor) yalnız teyit için.",
+        "ask_to_kasko": "≈1,5 (Xchange 2018, 34 bin km)"
+      },
+      "liquidity": "yüksek",
+      "plan_group": "P2",
+      "verdict": "P2'ye katılıyorum: XP130'un en iyi benzinli otomatiği; az ilan.",
+      "disagreement": null,
+      "confidence": "orta",
+      "liquidity_code": "high"
+    },
+    {
+      "key": "toyota/yaris/xp130/1.5-hybrid/2012-2020",
+      "make": "Toyota",
+      "model": "Yaris Hybrid (HB)",
+      "generation": "XP130 (Fransa üretimi)",
+      "engine": "1.5 1NZ-FXE (Atkinson) + elektrik motoru, sistem 100 PS, Ni-MH batarya",
+      "gearbox": "e-CVT (planet dişli, kayış yok)",
+      "gearbox_type": "e_cvt",
+      "years": "2012-2020",
+      "model_years": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020
+      ],
+      "trims": [
+        "Cool",
+        "Spirit",
+        "Spirit X-Trend",
+        "X-Trend"
+      ],
+      "detection": {
+        "tsb_codes": [
+          "144-1033",
+          "144-1034",
+          "144-1188",
+          "144-1256"
+        ],
+        "katashiki_prefix": [
+          "NHP130"
+        ],
+        "notes": [
+          "TSB adında vites yok ('YARIS 1.5 HYBRID COOL') -> HYBRID = e-CVT kabul.",
+          "2019 'YARIS 1.5 HYBRID SPIRIT' kaskosu 1.470.930 aykırı; değerlemede kullanma.",
+          "Otokoç gibi sitelerde hibrit yakıtı 'Benzin' görünebilir."
+        ]
+      },
+      "issues": [
+        {
+          "title": "12V akü zayıflığı (READY'e geçmeme)",
+          "years": "tüm yıllar",
+          "severity": "düşük",
+          "check": "Güç düğmesine tek basışta READY; akü testi.",
+          "cost_tl_min": 3500,
+          "cost_tl_max": 10000,
+          "cost_note": "özel 3,5-6 bin / yetkili 8-10 bin (türetilmiş)",
+          "sources": [
+            "dh_yaris_106",
+            "dh_yaris_108"
+          ]
+        },
+        {
+          "title": "Hibrit batarya yaşlanması",
+          "years": "6-14 yaş; DH: 2013 araç 108 bin km hibrit aksam, 2015 araç 142,5 bin km batarya",
+          "severity": "yüksek",
+          "check": "Son 12 ay içinde Toyota Hibrit Sistem Kontrolü raporu; OBD (ELM327 + Hybrid Assistant vb.) blok voltaj farkı yükte ~0,3 V altı (pratik eşik), P0A80 yok, yakıt şehirde ~4,5-5,5 L/100 km.",
+          "cost_tl_min": 25000,
+          "cost_tl_max": 160000,
+          "cost_note": "yetkili yeni 100-160 bin (türetilmiş) / özel yenilenmiş 25-60 bin (tahmin); güvence sürüyorsa Toyota karşılar",
+          "sources": [
+            "dh_yaris_106",
+            "dh_yaris_108",
+            "hibrit_kontrol",
+            "sibling_hibrit"
+          ]
+        },
+        {
+          "title": "Batarya soğutma fanı/filtresi tozlanması",
+          "years": "tüm yıllar",
+          "severity": "orta",
+          "check": "Arka koltuk yanındaki hava girişi temiz mi, fan aşırı ses yapıyor mu; bakımda filtre değişti mi.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_note": "temizlik/filtre; düşük maliyet",
+          "sources": [
+            "webtekno",
+            "skv_bakim"
+          ]
+        },
+        {
+          "title": "Fren sistemi (hibrit fren hidroliği kaçağı geri çağırması 12/2014; fren aktüatörü pahalı kalem)",
+          "years": "2012-2015 ağırlıklı",
+          "severity": "orta",
+          "check": "Fren uyarı lambası yok; düşük hızda frenleme geçişi pürüzsüz; geri çağırma yapılmış mı.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_note": "aktüatör fiyatı bulunamadı",
+          "sources": [
+            "ae_yaris"
+          ]
+        },
+        {
+          "title": "1NZ: zincir gerdirici (150 bin km+), arka krank keçesi yağ kaçağı, karbon kaynaklı dalgalı rölanti",
+          "years": "yüksek km",
+          "severity": "orta",
+          "check": "Soğuk çalıştırma sesi, alt motorda yağ izi.",
+          "cost_tl_min": 12000,
+          "cost_tl_max": 50000,
+          "cost_note": "zincir seti tahmini (bkz. maliyet tablosu)",
+          "sources": [
+            "mml_1nz",
+            "arc_heavy"
+          ]
+        },
+        {
+          "title": "Hibrit sistem DC dönüştürücü arızası (geri çağırma)",
+          "years": "06.02.2018-02.04.2019 üretim (İngiltere)",
+          "severity": "orta",
+          "check": "Şasi no ile sorgu.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_note": "geri çağırma: ücretsiz",
+          "sources": [
+            "whatcar_yaris",
+            "rdw"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Hibrit dönüştürücüde lehim bağlantısı kopabilir, sistem durur; DC dönüştürücü değişimi (RDW MGP190304 / UGG30, 28.06.2019, 24.193)",
+          "scope": "Yaris Hybrid, üretim 06.02.2018-02.04.2019 (What Car? İngiltere)",
+          "severity": "orta",
+          "check": "Şasi no ile sorgu",
+          "sources": [
+            "rdw",
+            "whatcar_yaris"
+          ]
+        },
+        {
+          "title": "Fren hidroliği kaçağı / depo bölmesi (Auto Express 12/2014 hibrit; RDW BGG06 02/2015)",
+          "scope": "Yaris Hybrid 2012-2014 ağırlıklı",
+          "severity": "orta",
+          "check": "Şasi no ile sorgu",
+          "sources": [
+            "ae_yaris",
+            "rdw"
+          ]
+        },
+        {
+          "title": "Sürücü hava yastığı şişiricisi nem alabilir / yırtılabilir (RDW MGP200243 / 20SMD-005, 22.01.2020, 172.875; ayrıca GGG35 24.04.2017, UGG88 02.03.2020)",
+          "scope": "Yaris XP130, üretim 24.08.2011-30.12.2014 ve 05.01.2015-14.09.2016 (What Car? İngiltere)",
+          "severity": "yüksek",
+          "check": "Şasi no ile sorgu; yapılmadıysa ücretsiz",
+          "sources": [
+            "rdw",
+            "whatcar_yaris"
+          ]
+        },
+        {
+          "title": "Direksiyon (EPS) kontrol ünitesine nem, kısa devre (RDW MGP130102 / 3501G, 26.08.2013)",
+          "scope": "Yaris, üretim 20.07.2011-21.03.2012",
+          "severity": "orta",
+          "check": "Şasi no ile sorgu",
+          "sources": [
+            "rdw",
+            "whatcar_yaris"
+          ]
+        },
+        {
+          "title": "Fren: arka fren hortumu cıvatası (3523G, 08/2013), sağ ön kaliper keçesi (AGGD7, 11/2014; üretim 10-15.04.2014), fren hidroliği deposu bölmesi (BGG06, 02/2015, 120.977)",
+          "scope": "Yaris XP130",
+          "severity": "orta",
+          "check": "Şasi no ile sorgu; fren hidroliği seviyesi/kaçak",
+          "sources": [
+            "rdw",
+            "whatcar_yaris",
+            "ae_yaris"
+          ]
+        },
+        {
+          "title": "Şasi/ön düzen: arka poyra cıvataları (BGG12, 02/2015; üretim 08.09.2014-09.01.2015), ön amortisör üst yatağı (CGG43, 05/2016; üretim 13.01-27.02.2015)",
+          "scope": "Yaris XP130",
+          "severity": "orta",
+          "check": "Şasi no ile sorgu",
+          "sources": [
+            "rdw",
+            "whatcar_yaris"
+          ]
+        },
+        {
+          "title": "Arka emniyet kemeri ankrajında keskin kenar (CGG30, 04/2016; üretim 30.08.2011-26.01.2016); ön kapı kablosu kısa devre (UGG16, 05/2019); ön koltuk kablo demeti (üretim 30.06.2014-17.02.2017); enjektör keçesi (üretim 18.07.2017-12.04.2018)",
+          "scope": "Yaris XP130",
+          "severity": "orta",
+          "check": "Şasi no ile sorgu",
+          "sources": [
+            "rdw",
+            "whatcar_yaris"
+          ]
+        },
+        {
+          "title": "Genel kontrol",
+          "scope": "her araç",
+          "severity": "orta",
+          "check": "Toyota Geri Çağırma Sorgulama (şasi no) + e-Devlet Otomotiv Gönüllü Geri Çağırma; Toyota Plaza'dan kampanya dökümü",
+          "sources": [
+            "toyota_recall_check",
+            "edevlet_recall",
+            "arc_recall_blog"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "item": "READY",
+          "normal": "tek basışta READY",
+          "red_flag": "ikinci basışta veya takviyeyle (12V akü)"
+        },
+        {
+          "item": "Toyota Hibrit Sistem Kontrolü raporu",
+          "normal": "son 12 ay içinde, geçti",
+          "red_flag": "rapor yok / kaldı"
+        },
+        {
+          "item": "OBD hibrit tarama",
+          "normal": "blok voltaj farkı yükte ~0,3 V altı, sıcaklıklar birbirine yakın, P0A80/P3000 yok",
+          "red_flag": "0,5 V+ fark, hibrit arıza kodu, 'Hibrit sistemi kontrol et' uyarısı"
+        },
+        {
+          "item": "Batarya hava girişi/fan",
+          "normal": "temiz, sessiz",
+          "red_flag": "tıkalı, yüksek fan sesi"
+        },
+        {
+          "item": "İnverter soğutma suyu deposu",
+          "normal": "seviye tam",
+          "red_flag": "eksik/kirli"
+        },
+        {
+          "item": "Fren",
+          "normal": "uyarı yok, geçiş pürüzsüz",
+          "red_flag": "fren/ABS uyarısı"
+        },
+        {
+          "item": "Taksi/filo izleri",
+          "normal": "yok",
+          "red_flag": "tavanda lamba/anten delikleri, torpidoda taksimetre kablo izi, ruhsat/tramerde ticari kayıt, yılda 30-40 bin km+"
+        }
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım",
+          "interval": "15.000 km / 1 yıl (Toyota TR hibrit)",
+          "cost_tl_min": 4000,
+          "cost_tl_max": 18000,
+          "note": "özel 4-8 bin / yetkili 10-18 bin",
+          "sources": [
+            "garanti_on",
+            "skv_bakim",
+            "sibling_hibrit"
+          ]
+        },
+        {
+          "item": "Hibrit Sistem Kontrolü + batarya güvencesi",
+          "interval": "yıllık; 4 yıl/85 bin km'ye kadar ücretsiz, sonra ücretli; geçen her kontrol +1 yıl/15 bin km, 10 yaşa kadar (km sınırsız); ticari taksi hariç",
+          "cost_tl_min": 3000,
+          "cost_tl_max": 5000,
+          "note": "türetilmiş (DH 04/2023 1.040 TL x TÜFE) + 2026 kullanıcı beyanı ~4-5 bin",
+          "sources": [
+            "hibrit_kontrol",
+            "dh_yaris_108",
+            "sibling_hibrit"
+          ]
+        },
+        {
+          "item": "Hibrit bileşen fabrika garantisi",
+          "interval": "5 yıl / 100.000 km (batarya, kontrol modülleri, inverter)",
+          "cost_tl_min": 0,
+          "cost_tl_max": 0,
+          "note": "XP130'da çoktan bitti",
+          "sources": [
+            "hibrit_kontrol"
+          ]
+        },
+        {
+          "item": "12V akü",
+          "interval": "4-6 yıl",
+          "cost_tl_min": 3500,
+          "cost_tl_max": 10000,
+          "note": "türetilmiş",
+          "sources": [
+            "dh_yaris_108"
+          ]
+        },
+        {
+          "item": "Garanti ON",
+          "interval": "Toyota'da her bakımda 1 yıl/15.000 km (<10 yıl, <160 bin km)",
+          "cost_tl_min": 0,
+          "cost_tl_max": 0,
+          "note": "ücretsiz",
+          "sources": [
+            "garanti_on"
+          ]
+        }
+      ],
+      "seller_questions": [
+        "Yıllık Hibrit Sistem Kontrolü yapıldı mı, son rapor ne zaman? Batarya güvencesi sürüyor mu?",
+        "Hibrit batarya veya inverter hiç değişti/onarıldı mı?",
+        "12V akü kaç yaşında, READY'e geçişte sorun oldu mu?",
+        "Taksi/ticari kullanım oldu mu? Kaçıncı sahibisiniz?",
+        "Bakımlar Toyota'da mı, batarya fan filtresi temizlendi mi?",
+        "Kaput/tavan/direkler orijinal mi, tramer kaydı ne kadar?"
+      ],
+      "market": {
+        "tsb_kasko_dec2026_tl": {
+          "2014": [
+            759382,
+            793564
+          ],
+          "2015": [
+            892553,
+            917985
+          ],
+          "2016": [
+            901448,
+            996963
+          ],
+          "2017": [
+            910553,
+            1073598
+          ],
+          "2018": [
+            919757,
+            1110882
+          ],
+          "2019": [
+            971265,
+            1123921
+          ],
+          "2020": [
+            1155316,
+            1336897
+          ]
+        },
+        "asks_nov2026": [
+          {
+            "src": "xchange",
+            "year": 2016,
+            "trim": "Hybrid Cool",
+            "km": 80600,
+            "price": 1200000
+          },
+          {
+            "src": "repo",
+            "year": 2016,
+            "trim": "Hybrid Spirit (otonomi bayi)",
+            "km": 119000,
+            "price": 1115000
+          }
+        ],
+        "typical_ask_tl": {
+          "2014": [
+            950000,
+            1100000
+          ],
+          "2015": [
+            1000000,
+            1150000
+          ],
+          "2016": [
+            1050000,
+            1250000
+          ],
+          "2017": [
+            1050000,
+            1250000
+          ],
+          "2018": [
+            1100000,
+            1300000
+          ],
+          "2019": [
+            1150000,
+            1350000
+          ],
+          "2020": [
+            1250000,
+            1450000
+          ]
+        },
+        "in_budget": "yüksek",
+        "budget_note": "Tahmini aralıklar (TSB x gözlenen ilan/kasko oranı + az sayıda ilan).",
+        "packages_value": "Spirit / X-Trend > Cool.",
+        "price_traps": [
+          "Batarya güvencesi bitmiş 2015-2016 araçlar",
+          "Taksi/ticari geçmiş (güvence dışı)"
+        ],
+        "liquidity": "yüksek",
+        "typical_ask_basis": "Kurumsal stok (Toyota Xchange, Otokoç; 29.11.2026) + otokarar ilan gözlemi (Kasım 2026) + TSB x gözlenen ilan/kasko oranı. sahibinden/arabam kullanılmadı; önceki araştırmadaki bayi ilanları (otonomi/otosor) yalnız teyit için.",
+        "ask_to_kasko": "≈1,24-1,33 (2016 Cool/Spirit)"
+      },
+      "liquidity": "yüksek",
+      "plan_group": "P2",
+      "verdict": "P2'ye katılıyorum: e-CVT çok sağlam; 2017+ tercih (batarya güvencesi 10. yaşa kadar uzatılabiliyor), kontrol raporu şart.",
+      "disagreement": null,
+      "confidence": "orta",
+      "liquidity_code": "high"
+    },
+    {
+      "key": "toyota/yaris/xp210/1.5-mds-hybrid/2020-2022",
+      "make": "Toyota",
+      "model": "Yaris (HB)",
+      "generation": "XP210",
+      "engine": "1.5 Dynamic Force M15A (MDS) / 1.5 Hybrid M15A-FXE",
+      "gearbox": "Multidrive S CVT / e-CVT",
+      "gearbox_type": "cvt",
+      "years": "2020-2022",
+      "model_years": [
+        2020,
+        2021,
+        2022
+      ],
+      "trims": [
+        "Dream",
+        "Dream X-Pack",
+        "Flame",
+        "Flame X-Pack",
+        "Passion (Hybrid)"
+      ],
+      "detection": {
+        "tsb_codes": [
+          "144-1322",
+          "144-1323",
+          "144-1324",
+          "144-1325",
+          "144-1319",
+          "144-1320",
+          "144-1321"
+        ],
+        "notes": [
+          "2020 'YARIS 1.5 DREAM X-PACK MULTIDRIVE S' 1.048.661 TSB satırı aykırı; değerlemede kullanma."
+        ]
+      },
+      "issues": [
+        {
+          "title": "EGR soğutucu delinmesi / sızıntı",
+          "years": "belirtilmemiş",
+          "severity": "yüksek",
+          "check": "Soğutma suyu eksilmesi, ilk çalıştırmada tatlı kokulu beyaz duman, tekleme; servis bülteni işleminin şasiden sorgulanması.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_note": "TL fiyat bulunamadı; Garanti ON kapsam listesinde 'EGR soğutucusu' var.",
+          "sources": [
+            "arc_e210_15",
+            "mml_m15a",
+            "garanti_on_kapsam"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Genel kontrol",
+          "scope": "her araç",
+          "severity": "orta",
+          "check": "Toyota Geri Çağırma Sorgulama (şasi no) + e-Devlet Otomotiv Gönüllü Geri Çağırma; Toyota Plaza'dan kampanya dökümü",
+          "sources": [
+            "toyota_recall_check",
+            "edevlet_recall",
+            "arc_recall_blog"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "item": "D/R'ye geçiş",
+          "normal": "0,5-1 sn içinde yumuşak tutuş",
+          "red_flag": "gecikme, vuruntu, R'de silkeleme"
+        },
+        {
+          "item": "20-40 km/s hafif gaz ve 40-60 km/s sabit hız",
+          "normal": "pürüzsüz",
+          "red_flag": "titreme/sarsıntı (judder)"
+        },
+        {
+          "item": "Isınmış araçta 40-80 km/s",
+          "normal": "sessiz",
+          "red_flag": "yüksek frekanslı ıslık/vınlama"
+        }
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım (yağ+filtre)",
+          "interval": "10.000 km / 1 yıl (Toyota TR benzinli)",
+          "cost_tl_min": 4000,
+          "cost_tl_max": 18000,
+          "note": "özel 4-8 bin / yetkili 10-18 bin",
+          "sources": [
+            "garanti_on",
+            "arc_14d4d",
+            "skv_bakim",
+            "sibling_hibrit"
+          ]
+        }
+      ],
+      "seller_questions": [
+        "LPG hiç oldu mu? Taksi/kiralık geçmişi var mı?",
+        "Bakımlar nerede, CVT yağı değişti mi (fatura)?",
+        "Kaput/tavan/direkler orijinal mi, tramer kaydı ne kadar?"
+      ],
+      "market": {
+        "tsb_kasko_dec2026_tl": {
+          "2020_mds": [
+            1342258,
+            1505331
+          ],
+          "2021_mds": [
+            1319882,
+            1543173
+          ],
+          "2022_mds": [
+            1405420,
+            1574728
+          ],
+          "2020_hybrid": [
+            1559260,
+            1771219
+          ],
+          "2021_hybrid": [
+            1738093,
+            1815743
+          ],
+          "2022_hybrid": [
+            1774343,
+            1934755
+          ]
+        },
+        "asks_nov2026": [],
+        "typical_ask_tl": {},
+        "in_budget": "düşük",
+        "budget_note": "Bütçe dışı (TSB 1,32-1,94 M).",
+        "liquidity": "yüksek",
+        "typical_ask_basis": "Kurumsal stok (Toyota Xchange, Otokoç; 29.11.2026) + otokarar ilan gözlemi (Kasım 2026) + TSB x gözlenen ilan/kasko oranı. sahibinden/arabam kullanılmadı; önceki araştırmadaki bayi ilanları (otonomi/otosor) yalnız teyit için."
+      },
+      "liquidity": "yüksek",
+      "plan_group": "P2",
+      "verdict": "Plan 'Yaris otomatik/hibrit' diyor ama XP210 bütçe dışı; listede kalabilir, alarm üretmez.",
+      "disagreement": "Bütçe nedeniyle pratikte izleme dışı; aykırı 1,05 M TSB satırı yanlış alarm yaratmamalı.",
+      "confidence": "orta",
+      "liquidity_code": "high"
+    },
+    {
+      "key": "toyota/corolla/e170/1.4-d4d-mm/2013-2018",
+      "make": "Toyota",
+      "model": "Corolla (sedan)",
+      "generation": "E170",
+      "engine": "1.4 D-4D 1ND-TV dizel, 90 PS",
+      "gearbox": "MultiMode (M/M) robotize tek kavrama, 6 ileri",
+      "gearbox_type": "amt",
+      "years": "2013-2018",
+      "model_years": [
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018
+      ],
+      "trims": [
+        "Life (manuel)",
+        "Touch M/M",
+        "Active M/M",
+        "Advance M/M",
+        "Premium M/M",
+        "Premium 50. Yıl M/M (Navi)"
+      ],
+      "detection": {
+        "tsb_codes": [
+          "144-1073",
+          "144-1075",
+          "144-1077",
+          "144-1081",
+          "144-1229",
+          "144-1231"
+        ],
+        "katashiki_prefix": [
+          "NDE180"
+        ],
+        "notes": [
+          "FİYAT BANDINDA: TSB 2016 932-1.016 bin, 2017 994 bin-1,213 M, 2018 1,097-1,287 M.",
+          "Xchange 'Otomatik' etiketli: 2017 Advance M/M 232 bin km 1.199.000; 2018 Touch M/M 109 bin km 1.285.000."
+        ]
+      },
+      "issues": [
+        {
+          "title": "Robotize tek kavrama (MMT/M-M): debriyaj aşınması, rampada geri kaçma, sarsıntılı geçiş",
+          "years": "tümü",
+          "severity": "yüksek",
+          "check": "Kullanıcı kuralı: robotize = manuel sayılır -> F3'te elenir.",
+          "cost_tl_min": 7000,
+          "cost_tl_max": 18000,
+          "cost_note": "debriyaj seti: özel 7-12 bin / yetkili 12-18 bin (araclo 31.07.2026)",
+          "sources": [
+            "arc_14d4d"
+          ]
+        }
+      ],
+      "recalls": [],
+      "checks": [
+        {
+          "item": "Vites tipi",
+          "normal": "-",
+          "red_flag": "M/M, MM, MMT, MultiMode, 'Otomatik' yazan dizel -> robotize, elenir"
+        }
+      ],
+      "maintenance": [],
+      "seller_questions": [],
+      "market": {
+        "tsb_kasko_dec2026_tl": {
+          "2016": [
+            932124,
+            1016290
+          ],
+          "2017": [
+            993960,
+            1213076
+          ],
+          "2018": [
+            1097363,
+            1286904
+          ]
+        },
+        "asks_nov2026": [
+          {
+            "src": "xchange",
+            "year": 2017,
+            "trim": "Advance M/M",
+            "km": 232057,
+            "price": 1199000
+          },
+          {
+            "src": "xchange",
+            "year": 2018,
+            "trim": "Touch M/M",
+            "km": 108831,
+            "price": 1285000
+          }
+        ],
+        "in_budget": "-",
+        "liquidity": "yüksek"
+      },
+      "liquidity": "yüksek",
+      "plan_group": "Asla",
+      "verdict": "Asla'ya katılıyorum. Kural: Corolla/Auris/Yaris + dizel + otomatik (MY<=2018) = M/M -> F3.",
+      "disagreement": null,
+      "confidence": "yüksek",
+      "liquidity_code": "high"
+    },
+    {
+      "key": "toyota/auris/e150-e180/1.4-d4d-mm/2010-2015",
+      "make": "Toyota",
+      "model": "Auris (HB/TS)",
+      "generation": "E150 (2010-2012) ve E180 (2013-2015)",
+      "engine": "1.4 D-4D dizel, 90 PS",
+      "gearbox": "MultiMode (M/M) robotize",
+      "gearbox_type": "amt",
+      "years": "2010-2015",
+      "model_years": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015
+      ],
+      "trims": [
+        "Comfort Extra/Plus M/M (E150)",
+        "Active/Advance/Premium/Touch (Skypack) M/M (E180)"
+      ],
+      "detection": {
+        "tsb_codes": [
+          "144-735",
+          "144-763",
+          "144-1049",
+          "144-1051",
+          "144-1053",
+          "144-1055",
+          "144-1057",
+          "144-1106",
+          "144-1108"
+        ],
+        "notes": [
+          "FİYAT BANDINDA: TSB 2014 861-996 bin, 2015 922 bin-1,047 M. 2016-2018 Auris 1.4 D-4D yalnız manuel.",
+          "otokarar: '1.4 D-4D Dizel Otomatik (2010-2015)' 710 bin-1,214 M, 94 ilan."
+        ]
+      },
+      "issues": [
+        {
+          "title": "Robotize tek kavrama (MMT/M-M): debriyaj aşınması, rampada geri kaçma, sarsıntılı geçiş",
+          "years": "tümü",
+          "severity": "yüksek",
+          "check": "Kullanıcı kuralı: robotize = manuel sayılır -> F3'te elenir.",
+          "cost_tl_min": 7000,
+          "cost_tl_max": 18000,
+          "cost_note": "debriyaj seti: özel 7-12 bin / yetkili 12-18 bin (araclo 31.07.2026)",
+          "sources": [
+            "arc_14d4d"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "1.4 D-4D: emme/intercooler'da yağ birikmesi, yanma odasına yağ kaçabilir (RDW MGP140296 / AGGE2, 25.11.2014, 380.000)",
+          "scope": "Auris, Yaris (dizel)",
+          "severity": "orta",
+          "check": "Şasi no ile sorgu",
+          "sources": [
+            "rdw"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "item": "Vites tipi",
+          "normal": "-",
+          "red_flag": "M/M, MM, MMT, MultiMode, 'Otomatik' yazan dizel -> robotize, elenir"
+        }
+      ],
+      "maintenance": [],
+      "seller_questions": [],
+      "market": {
+        "tsb_kasko_dec2026_tl": {
+          "2013": [
+            803595,
+            915588
+          ],
+          "2014": [
+            860756,
+            996176
+          ],
+          "2015": [
+            922186,
+            1047328
+          ]
+        },
+        "in_budget": "-",
+        "liquidity": "orta"
+      },
+      "liquidity": "orta",
+      "plan_group": "Asla",
+      "verdict": "Asla'ya katılıyorum.",
+      "disagreement": null,
+      "confidence": "yüksek",
+      "liquidity_code": "medium"
+    },
+    {
+      "key": "toyota/yaris/xp90-xp130/mm-1.33-1.4d4d/2006-2014",
+      "make": "Toyota",
+      "model": "Yaris (HB)",
+      "generation": "XP90 (1.33 M/M, 1.4 D-4D M/M) ve XP130 (1.4 D-4D M/M 2012-2014)",
+      "engine": "1.33 Dual VVT-i benzin / 1.4 D-4D dizel",
+      "gearbox": "MultiMode (M/M) robotize",
+      "gearbox_type": "amt",
+      "years": "2006-2014",
+      "model_years": [
+        2012,
+        2013,
+        2014
+      ],
+      "trims": [
+        "1.33 Sol M/M, 1.33 Terra Sporty M/M (XP90)",
+        "1.4 D-4D Fun/Cool/Cool Stil (Plus) M/M (XP130)"
+      ],
+      "detection": {
+        "tsb_codes": [
+          "144-743",
+          "144-753",
+          "144-755",
+          "144-1019",
+          "144-1021",
+          "144-1023",
+          "144-1025"
+        ],
+        "notes": [
+          "Fiyat bandının altında (TSB <= 685 bin) ama ilan 'otomatik' yazar."
+        ]
+      },
+      "issues": [
+        {
+          "title": "Robotize tek kavrama (MMT/M-M): debriyaj aşınması, rampada geri kaçma, sarsıntılı geçiş",
+          "years": "tümü",
+          "severity": "yüksek",
+          "check": "Kullanıcı kuralı: robotize = manuel sayılır -> F3'te elenir.",
+          "cost_tl_min": 7000,
+          "cost_tl_max": 18000,
+          "cost_note": "debriyaj seti: özel 7-12 bin / yetkili 12-18 bin (araclo 31.07.2026)",
+          "sources": [
+            "arc_14d4d"
+          ]
+        }
+      ],
+      "recalls": [],
+      "checks": [
+        {
+          "item": "Vites tipi",
+          "normal": "-",
+          "red_flag": "M/M, MM, MMT, MultiMode, 'Otomatik' yazan dizel -> robotize, elenir"
+        }
+      ],
+      "maintenance": [],
+      "seller_questions": [],
+      "market": {
+        "tsb_kasko_dec2026_tl": {
+          "2012": [
+            549997,
+            583899
+          ],
+          "2013": [
+            607047,
+            643308
+          ],
+          "2014": [
+            648383,
+            684646
+          ]
+        },
+        "in_budget": "-",
+        "liquidity": "orta"
+      },
+      "liquidity": "orta",
+      "plan_group": "Asla",
+      "verdict": "Asla'ya katılıyorum.",
+      "disagreement": null,
+      "confidence": "yüksek",
+      "liquidity_code": "medium"
+    },
+    {
+      "key": "toyota/corolla-auris/e150/1.6-mmt/2007-2014",
+      "make": "Toyota",
+      "model": "Corolla (sedan) / Auris (HB)",
+      "generation": "E150",
+      "engine": "1.6 Dual VVT-i / Valvematic benzin",
+      "gearbox": "MMT robotize (TSB 'OV' yazar; yüksek olasılık)",
+      "gearbox_type": "amt",
+      "years": "2007-2014",
+      "model_years": [
+        2012,
+        2013,
+        2014
+      ],
+      "trims": [
+        "Comfort OV",
+        "Comfort Extra OV",
+        "Elegant OV"
+      ],
+      "detection": {
+        "tsb_codes": [
+          "144-728",
+          "144-729",
+          "144-759",
+          "144-749",
+          "144-750"
+        ],
+        "notes": [
+          "TSB adı 'COROLLA SEDAN 1.6 ... OV' (E150). Otokoç '1.6 ELEGANT MMT' (2009, 341 bin km, 689 bin) 'Otomatik' etiketli.",
+          "Fiyat bandının altında (TSB <= 826 bin); 2013 düşük km ilan 950 bin+ olabilir."
+        ]
+      },
+      "issues": [
+        {
+          "title": "Robotize tek kavrama (MMT/M-M): debriyaj aşınması, rampada geri kaçma, sarsıntılı geçiş",
+          "years": "tümü",
+          "severity": "yüksek",
+          "check": "Kullanıcı kuralı: robotize = manuel sayılır -> F3'te elenir.",
+          "cost_tl_min": 7000,
+          "cost_tl_max": 18000,
+          "cost_note": "debriyaj seti: özel 7-12 bin / yetkili 12-18 bin (araclo 31.07.2026)",
+          "sources": [
+            "arc_14d4d"
+          ]
+        }
+      ],
+      "recalls": [],
+      "checks": [
+        {
+          "item": "Vites tipi",
+          "normal": "-",
+          "red_flag": "M/M, MM, MMT, MultiMode, 'Otomatik' yazan dizel -> robotize, elenir"
+        }
+      ],
+      "maintenance": [],
+      "seller_questions": [],
+      "market": {
+        "tsb_kasko_dec2026_tl": {
+          "2013": [
+            734519,
+            806945
+          ],
+          "2014": [
+            751934,
+            826017
+          ]
+        },
+        "asks_nov2026": [
+          {
+            "src": "otokoc",
+            "year": 2009,
+            "trim": "1.6 Elegant MMT",
+            "km": 341500,
+            "price": 689000
+          }
+        ],
+        "in_budget": "-",
+        "liquidity": "orta"
+      },
+      "liquidity": "orta",
+      "plan_group": "Asla",
+      "verdict": "Asla'ya katılıyorum ('OV' = MMT varsayımı orta-yüksek güven).",
+      "disagreement": null,
+      "confidence": "orta",
+      "liquidity_code": "medium"
+    }
+  ],
+  "parser_rules": {
+    "accept_tokens": [
+      "MULTIDRIVE S",
+      "MULTIDRIVES",
+      "MULDIDRIVE S",
+      "MULTIDRIVRE S",
+      "MULTIDRIV",
+      "MULTID.S",
+      "MDS",
+      "E-CVT",
+      "HYBRID",
+      "Hibrit (yakıt alanı)"
+    ],
+    "reject_tokens_amt": [
+      "M/M",
+      "MM",
+      "MMT",
+      "MultiMode",
+      "M-MT"
+    ],
+    "rules": [
+      "Toyota Corolla/Auris/Yaris + yakıt Dizel + 'Otomatik'/'Yarı Otomatik' (MY<=2018) -> amt (TR'de dizel CVT/AT yok).",
+      "E150 (TSB 'COROLLA SEDAN ...' / Auris 2012-2013 Comfort-Elegant) 1.6 'OV'/otomatik -> amt (MMT).",
+      "Yaris 1.33 otomatik: XP130 paketleri (Fun/Cool/Style/X-Trend) -> cvt; 'Sol'/'Terra' (XP90) -> amt.",
+      "Corolla/Auris 1.33 -> yalnız manuel; 'otomatik' yazıyorsa veri hatası -> ARA.",
+      "Yaris XP130 'HYBRID' (vites token'ı yok) -> e_cvt.",
+      "'M/T' = manuel (MMT ile karıştırma); 'A/T' = otomatik."
+    ],
+    "generation_rules": [
+      "Corolla sedan MY2019-2020 = yalnız 1.6 (E210); MY2021-2022 = yalnız 1.5; MY2023+ 'FL' kodları.",
+      "Paket adları: E150 Comfort/Elegant; E170 Life/Touch/Active/Advance/Premium; E210 Vision/Dream/Flame/Passion.",
+      "2019 tescil + E170 paket adı -> model yılı 2018 -> 'yıl teyit'.",
+      "Ara 2020 tescil Corolla: 1598 cc/4 sil./132 PS = 1.6 (ZRE210); 1490 cc/3 sil./123-125 PS = 1.5 (MZEA11). Xchange'de katashiki ve motor alanı versionName'den güvenilir."
+    ],
+    "keyword_traps": [
+      "'COROLLA LIFE ELEKTRIKLI' (2014-2017) ve 'COROLLA SEDAN COMFORT ELEKTRIKLI' = elektrikli cam paketi, elektrikli araç DEĞİL (1.33 manuel)."
+    ],
+    "katashiki_map": {
+      "ZRE181": "Corolla E170 1.6",
+      "ZRE185": "Auris E180 1.6",
+      "ZRE210": "Corolla E210 1.6",
+      "MZEA11": "Corolla E210 1.5",
+      "NDE180": "Corolla/Auris 1.4 D-4D (otomatikse M/M)",
+      "NSP130": "Yaris 1.33",
+      "NSP131": "Yaris 1.5",
+      "NHP130": "Yaris Hybrid"
+    }
+  },
+  "sources": {
+    "tsb": {
+      "t": "TSB kasko değer listesi, Aralık 2026 dönemi (sorgu.com.tr aynası, 2012-2022 TOYOTA sayfaları)",
+      "url": "https://sorgu.com.tr/kasko/arac/2019/TOYOTA"
+    },
+    "xchange": {
+      "t": "Toyota Xchange (Toyota Plaza) ilan detayları, 21 ilan, 29.11.2026 (JSON: versionName, katashiki, motor, km, fiyat)",
+      "url": "https://www.toyota.com.tr/sitemap-cars.xml"
+    },
+    "otokoc": {
+      "t": "Otokoç 2. El Toyota sayfaları, 29.11.2026",
+      "url": "https://www.otokocikinciel.com/ikinci-el/toyota/corolla"
+    },
+    "okr_corolla": {
+      "t": "otokarar.net Corolla yıl bazlı isteme fiyatı (Kasım 2026 ilan dökümü)",
+      "url": "https://otokarar.net/model/toyota/corolla"
+    },
+    "okr_corolla_2019": {
+      "t": "otokarar.net Corolla 2019 versiyon fiyatları (Ağu-Kas 2026, güncelleme 23.11.2026)",
+      "url": "https://otokarar.net/model/toyota/corolla/2019"
+    },
+    "okr_auris": {
+      "t": "otokarar.net Auris (Kasım 2026)",
+      "url": "https://otokarar.net/model/toyota/auris"
+    },
+    "okr_yaris": {
+      "t": "otokarar.net Yaris (Kasım 2026)",
+      "url": "https://otokarar.net/model/toyota/yaris"
+    },
+    "arc_e170": {
+      "t": "araclo kronik sorunlar: Corolla E170 makyajlı 1.6 Valvematic",
+      "url": "https://www.araclo.com/vehicles/toyota-corolla/e170-makyajli/1-6-valvematic/kronik-sorunlar"
+    },
+    "arc_e210_16": {
+      "t": "araclo kronik sorunlar: Corolla E210 1.6 Valvematic",
+      "url": "https://www.araclo.com/vehicles/toyota-corolla/e210/1-6-valvematic/kronik-sorunlar"
+    },
+    "arc_e210_15": {
+      "t": "araclo kronik sorunlar: Corolla E210 1.5 Dynamic Force",
+      "url": "https://www.araclo.com/vehicles/toyota-corolla/e210/1-5-dynamic-force/kronik-sorunlar"
+    },
+    "mml_1zr": {
+      "t": "mymotorlist 1ZR-FAE",
+      "url": "https://mymotorlist.com/engines/toyota/1zr-fae/"
+    },
+    "mml_m15a": {
+      "t": "mymotorlist M15A-FKS",
+      "url": "https://mymotorlist.com/engines/toyota/m15a-fks/"
+    },
+    "mml_1nr": {
+      "t": "mymotorlist 1NR-FE",
+      "url": "https://mymotorlist.com/engines/toyota/1nr-fe/"
+    },
+    "mml_2nr": {
+      "t": "mymotorlist 2NR-FKE",
+      "url": "https://mymotorlist.com/engines/toyota/2nr-fke/"
+    },
+    "mml_1nz": {
+      "t": "mymotorlist 1NZ-FXE",
+      "url": "https://mymotorlist.com/engines/toyota/1nz-fxe/"
+    },
+    "tsb_us_k313": {
+      "t": "Toyota T-SB-0016-19 (25.01.2019): 2014-2018 ABD Corolla K313 CVT ısınınca ıslık, valf gövdesi (NHTSA 10153252)",
+      "url": "https://carcomplaints.com/Toyota/Corolla/2014/tsbs/tsb-t-sb-0016-19.shtml"
+    },
+    "ccpc_brake": {
+      "t": "Toyota Ireland geri çağırma (26.11.2020): C-HR/Corolla, Haziran 2019-Mart 2020 üretim, fren pedalı braketi cıvatası torku",
+      "url": "https://ccpc.ie/consumers/?p=12621"
+    },
+    "carrecalls_chr": {
+      "t": "car-recalls.eu C-HR listesi (aynı cıvata, 10.06.2019-29.05.2020)",
+      "url": "https://car-recalls.eu/common-problems/toyota/C-HR/"
+    },
+    "kba_14590r": {
+      "t": "KBA 14590R / Toyota 24SD-146 (30.01.2025): Corolla 2022-2024 üretim, virajda fren basıncı yazılımı",
+      "url": "https://car-recalls.eu/one-million-toyota-corolla-brake-problems-cornering-kba/amp/"
+    },
+    "motor1_2020": {
+      "t": "motor1 TR 29.10.2020: Toyota TR, Denso yakıt pompası sorununun TR/AB'de olmadığını açıkladı",
+      "url": "https://tr.motor1.com/news/451446/toyota-rekor-geri-cagirma-karari/"
+    },
+    "toyota_recall_check": {
+      "t": "Toyota Geri Çağırma Sorgulama (şasi no ile)",
+      "url": "https://turkiye.toyota.com.tr/Servis/CampaignCheck.aspx"
+    },
+    "edevlet_recall": {
+      "t": "e-Devlet Otomotiv Gönüllü Geri Çağırma (giriş gerekir)",
+      "url": "https://www.turkiye.gov.tr/sanayi-otomotiv-gonullu-geri-cagirma-4581"
+    },
+    "arc_recall_blog": {
+      "t": "araclo: geri çağırma nasıl sorgulanır (2026); onarım ücretsiz",
+      "url": "https://www.araclo.com/blog/arac-geri-cagirma-recall-nasil-sorgulanir-guncel-kampanyalar-2026"
+    },
+    "garanti_on": {
+      "t": "Toyota Garanti ON (ücretsiz; benzinli 1 yıl/10.000 km, hibrit 1 yıl/15.000 km; <10 yıl ve <160.000 km; 2. sahip dahil)",
+      "url": "https://www.toyota.com.tr/satis-sonrasi-hizmetler/toyota-garanti-sistemi/toyota-garanti-on"
+    },
+    "garanti_on_kapsam": {
+      "t": "Garanti ON kapsam broşürü 2026 (motor, CVT/MMT, EGR soğutucusu, su pompası, marş motoru...)",
+      "url": "https://www.toyota.com.tr/content/dam/toyota/nmsc/turkey/satis-sonrasi-hizmetler/toyota-garanti-sistemi/Toyota_GarantiOnKapsam%C4%B1_Br%C5%9F_A4_2026_WEB%20(1).pdf"
+    },
+    "hibrit_kontrol": {
+      "t": "Toyota Hibrit Sistem Kontrolü (4 yıl/85.000 km'ye kadar ücretsiz; her geçen kontrol +1 yıl/15.000 km, 10 yıla kadar; ticari taksi hariç)",
+      "url": "https://www.toyota.com.tr/elektrikli-araclar/hibrit-arabalar/hibrit-sistem-kontrolu"
+    },
+    "arc_cvt_oil": {
+      "t": "araclo 16.06.2026: CVT yağı 40-60 bin km önerisi, değişim ~4.000-9.000 TL",
+      "url": "https://www.araclo.com/blog/otomatik-sanziman-yagi-ne-zaman-degisir-dsg-cvt-tork-konvertor"
+    },
+    "arc_heavy": {
+      "t": "araclo 27.06.2026: ağır bakım; zincir seti 12-32 bin, buji 1,8-4 bin, CVT yağı+filtre 5-8 bin TL",
+      "url": "https://www.araclo.com/blog/agir-bakimda-degisen-parcalar-ve-100.000-km-bakim-masrafi-2026"
+    },
+    "arc_14d4d": {
+      "t": "araclo 31.07.2026: Corolla 1.4 D-4D rehberi (MMT, bakım ve debriyaj maliyetleri)",
+      "url": "https://www.araclo.com/blog/toyota-corolla-1.4-d-4d-ikinci-el-alim-rehberi-sorunlar-yakit-tuketimi-ve-bakim-maliyetleri-2026"
+    },
+    "skv_bakim": {
+      "t": "şikayetvar Toyota bakım ücreti şikayetleri 2025-2026 (10-15 bin TL teklifler; Ankara 80 bin km ağır bakım en az 23 bin TL)",
+      "url": "https://www.sikayetvar.com/toyota/toyota-yetkili-serviste-80-bin-bakim-ucreti-piyasadan-uc-kat-daha-yuksek"
+    },
+    "skv_idle": {
+      "t": "şikayetvar: Corolla 1.5 rölanti dalgalanması şikayeti",
+      "url": "https://www.sikayetvar.com/en/toyota-us/persistent-idle-fluctuation-in-toyota-corolla"
+    },
+    "dh_yaris_106": {
+      "t": "DonanımHaber Yaris Hybrid başlığı s.106 (02/2021: 2013 araç 108 bin km hibrit aksam 19 bin TL; 2021 hibrit kontrol 325 TL)",
+      "url": "https://forum.donanimhaber.com/yeni-toyota-yaris-hybrid-cool-e-cvt--66619816-106"
+    },
+    "dh_yaris_108": {
+      "t": "DonanımHaber Yaris Hybrid başlığı s.108 (07/2022: 2015 araç 142,5 bin km batarya 26.800 TL indirimli; 05/2022 12V akü 2.000 TL; 04/2023 güvence uzatma 1.040 TL)",
+      "url": "https://forum.donanimhaber.com/yeni-toyota-yaris-hybrid-cool-e-cvt--66619816-108"
+    },
+    "whatcar_yaris": {
+      "t": "What Car? Yaris 2011-2020 güvenilirlik ve geri çağırmalar (üretim tarihleriyle, İngiltere)",
+      "url": "https://whatcar.com/toyota/yaris/hatchback/used-review/n782/reliability"
+    },
+    "ae_yaris": {
+      "t": "Auto Express 03.02.2020 kullanılmış Yaris Mk3 (CVT manuelden az güvenilir; plaka çıtası korozyonu)",
+      "url": "https://www.autoexpress.co.uk/used-toyota-yaris-mk3-2011-2020-review-problems-recalls"
+    },
+    "whatcar_auris": {
+      "t": "What Car? Auris 2013-2019 (2012-2014 üretimde dörtlü flaşör düğmesi akü boşaltma, yazılımla çözüm)",
+      "url": "https://www.whatcar.com/toyota/auris/hatchback/used-review/n17421/reliability"
+    },
+    "motor1_15": {
+      "t": "motor1 TR 17.02.2021: Corolla 1.5 Multidrive S kalkış dişlili CVT, 10 kademe manuel mod, 3 silindir",
+      "url": "https://tr.motor1.com/reviews/488656/toyota-corolla-15-multidrives-16dan-farki-ne/"
+    },
+    "webtekno": {
+      "t": "webtekno 28.05.2026: Corolla motorları (1.6 Valvematic yüksek km'de hafif yağ eksiltme; hibrit hava kanalları)",
+      "url": "https://www.webtekno.com/toyota-corolla-nin-en-sorunsuz-motoru-hangisi-h217608.html"
+    },
+    "partsouq_pump": {
+      "t": "partsouq: Toyota 16100-39466 su pompası (1ZR-FAE) ~93 USD",
+      "url": "https://partsouq.com/ar/shop/product/1610039466-toyota-pump-assy-engine-water/13215188"
+    },
+    "hyundai_labor": {
+      "t": "Hyundai TR periyodik bakım tablosu 2026: yetkili işçilik 3.100 TL+KDV/saat (arama özeti; PDF artık 404) - yalnız ölçek referansı",
+      "url": "https://www.hyundai.com/content/dam/hyundai/tr/tr/images/connect-to-service/maintenance/Periyodik-Bakim-Tablosu-Mart-2026.pdf"
+    },
+    "repo": {
+      "t": "Önceki araştırma: docs/research/priority_models.json, c_d_segment.json, b_segment_suv.json, models_shortlist.json (+verify_*)",
+      "url": "docs/research/"
+    },
+    "rdw": {
+      "t": "RDW (Hollanda) açık veri geri çağırma kayıtları, Toyota Corolla/Auris/Yaris (59 kayıt, 29.11.2026 çekildi); AB referansı, TR kapsamı şasi no ile teyit edilmeli",
+      "url": "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+    },
+    "sibling_hibrit": {
+      "t": "Kardeş bilgi dosyası docs/knowledge/toyota-hibrit.json (Şikayetvar 2026 bakım faturaları 13-18 bin TL, hibrit kontrol ~4-5 bin TL, TCMB 27.11.2026 kuru EUR 55,61 / USD 50,70; Yaris hibrit paketi 2015-16 TR fiyatı ~1.900 EUR)",
+      "url": "docs/knowledge/toyota-hibrit.json"
+    }
+  }
+}

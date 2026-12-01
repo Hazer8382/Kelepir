@@ -1,0 +1,34 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "048"
+title: "E-posta satırı: Clio 1.3 TCe 130 EDC Icon 2022, 950.000 TL (1.3 TCe EDC yalnız 2020'de satıldı)"
+why: "Yalnız satır bilgisi (uyarı e-postası) + imkânsız yıl: ✅ olamaz; 📞 'ilanı aç, ekran görüntüsü at' + yıl/motor teyidi."
+input:
+  channel: email_alert
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-renault-clio-1.3-tce-icon-edc-2022-1300000048/detay"
+  listing_title: "RENAULT CLIO 1.3 TCE 130 ICON EDC 2022"
+  model_year: 2022
+  km: 64000
+  price_text: "950.000 TL"
+  city: Konya
+market:
+  p50_tl: 1185000
+  p25_tl: 1125000
+  p75_tl: 1245000
+  dealer_p50_tl: 1216000
+  n: 12
+  confidence: medium
+  k_tl: 1208743
+  source: "Satır düzeyi koşulsuz medyan: Clio 5 otomatik 2022 Icon (X-Tronic Touch 62,7 bin km 1,169 M bayi; Icon K'sı Touch'tan %4 yüksek → bayi ≈1,216 M; sahibinden ilanları daha düşük); TSB 202611R3 CLIO ICON 1.0 TCE X-TRONIC 90 2022 = 1.208.743 (2022'de 1.3 TCe EDC satırı yok)"
+  calc: "satır düzeyi: spec 6.5 koşulsuz medyan (bayi + sahibinden karışık, hasar terimi yok) ≈ 1.185.000"
+expect:
+  stops_at: F1
+  category: null
+  hidden: true
+  reject_reasons:
+  - step: F1
+    code_any: ['x_model', 'x_aile_clio5_10tce_xtronic']
+    text_any: ['kapsam dışı']
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  notes: 'U23 (30.11.2026, kullanıcı): 1.0 litre motorlu araç alınmaz → F1''de elenir (gizli, Elenenler; AI ve kart yok). Vaka silinmedi; U23 öncesi beklenti: ARA satır 5. 2022''de otomatik Clio 5 yalnız 1.0 TCe X-Tronic (1.3 TCe EDC yalnız 2019-2020): yıl ya da motor yanlış; model eşleşmesi kapsam dışı X-Tronic ailesine düşer (U23). Eski not: priority_models.json ve TSB Kasım 2026: Clio 5 1.3 TCe EDC yalnız MY2020 (TSB''deki MY2019 ''CLIO HB ICON 1.3 TCE EDC 130'' satırı models.yaml''a göre Clio 4; 2021–2024''te satır yok). Veri hatası bayrağı → ✅ engellenir. Satır düzeyi: r = 950.000/1.185.000 − 1 = −%19,8. Satır eşiği P1 −%10; varyant yılı tutmadığı için ilan ''listede yok'' (P4, satır eşiği −%18) sayılsa da pay 1,8 puan (README boşluk 21); ''bilinmeyen satıcı −%2,5'' uygulansa −%17,8 (P1 ile yine geçer) → satır 5 📞 ''ilanı aç, ekran görüntüsü at'' (saatlik paket). Satır 5''in bütçe/P koşulu olmaması (README boşluk 5) burada sonucu değiştirmez: fiyat zaten bütçe altında. 2026-11-30 (U16): satır düzeyi her fiyatta ⏳ İnceleniyor (ARA + pending_detail), sessiz, kart yok; detay okununca (Gözcü U20 ya da kullanıcı) karar verilir.'

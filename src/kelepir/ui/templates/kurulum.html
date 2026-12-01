@@ -1,0 +1,259 @@
+{#- First-run wizard /kurulum (release 1.1, kelepir.ui.wizard / wizard_routes). One template, one step per page. -#}
+{% extends "base.html" %}
+{% block title %}Kurulum · {{ wstep.title }}{% endblock %}
+{% block head %}{% if refresh %}<meta http-equiv="refresh" content="{{ refresh }}">{% endif %}{% endblock %}
+{% block nav %}
+<nav aria-label="Kurulum adımları" class="wizard-nav">
+  <span class="muted small">Kurulum · adım {{ index + 1 }}/{{ total }}</span>
+  {% if has_profile %}<a href="/">Panele dön</a>{% endif %}
+</nav>
+{% if remote_auth %}
+<form method="post" action="/cikis" class="logout">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <button type="submit" class="linklike">Çıkış</button>
+</form>
+{% endif %}
+{% endblock %}
+{% macro buttons(back=True, next_label="İleri →") %}
+<div class="wizard-buttons">
+  {% if back and index > 0 %}<button type="submit" name="eylem" value="geri" class="secondary" formnovalidate>← Geri</button>{% endif %}
+  <button type="submit" name="eylem" value="ileri">{{ next_label }}</button>
+</div>
+{% endmacro %}
+{% block content %}
+<div class="wizard">
+<ol class="wizard-steps" aria-label="Adımlar">
+  {% for s in steps %}
+  <li class="step-{{ s.state }}">{% if s.state == 'done' %}<a href="/kurulum/{{ s.key }}">{{ s.number }}. {{ s.title }}</a>{% elif s.state == 'current' %}<strong aria-current="step">{{ s.number }}. {{ s.title }}</strong>{% else %}{{ s.number }}. {{ s.title }}{% endif %}</li>
+  {% endfor %}
+</ol>
+
+<section class="box wizard-box">
+<h1>{{ index + 1 }}. {{ wstep.title }}</h1>
+<p class="lead">{{ wstep.lead }}</p>
+<form method="post" action="/kurulum/{{ wstep.key }}" class="stack profile-form">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+
+{% if wstep.key == 'mod' %}
+  {% for key, label, help in mode_choices %}
+  <label class="choice"><input type="radio" name="mode" value="{{ key }}"{% if echo.checked('mode', key, key == p.mode) %} checked{% endif %}> <strong>{{ label }}</strong><span class="muted small">{{ help }}</span></label>
+  {% endfor %}
+  <fieldset>
+    <legend>Panel parolası (Sunucu için zorunlu)</legend>
+    <p class="muted small">En az 16 karakter, boşluksuz. Panel ağdan açılırken bu parola sorulur. {% if flags.panel_password %}<strong>•••• kayıtlı</strong> — değiştirmek istemiyorsanız boş bırakın.{% else %}Yerel kurulumda boş bırakabilirsiniz.{% endif %}</p>
+    <div class="profile-grid">
+      <label>Parola<input type="password" name="panel_password" autocomplete="new-password" minlength="16" maxlength="128"></label>
+      <label>Parola (tekrar)<input type="password" name="panel_password2" autocomplete="new-password" minlength="16" maxlength="128"></label>
+    </div>
+  </fieldset>
+  {{ buttons(back=False) }}
+
+{% elif wstep.key == 'yz' %}
+  <p class="muted small">Yapay zekâ, kesin kurallardan geçen ilanlara deneyimli bir alıcı gibi bakar: karar, kısa gerekçe, pazarlık rakamları ve satıcıya sorular. Kapalıyken de uygulama çalışır; kararı kurallar verir.</p>
+  {% for key, label, help in ai_choices %}
+  {% set unavailable = key == 'claude_cli' and not cli_available %}
+  <label class="choice{{ ' muted' if unavailable }}"><input type="radio" name="ai_provider" value="{{ key }}"{% if unavailable %} disabled{% elif echo.checked('ai_provider', key, key == p.ai.provider) %} checked{% endif %}> <strong>{{ label }}</strong><span class="muted small">{% if unavailable %}Kullanılamıyor: {{ cli_missing_text }}{% else %}{{ help }}{% endif %}{% if key in ('anthropic', 'openai', 'gemini') and flags[key] %} · <strong>anahtar •••• kayıtlı</strong>{% endif %}</span></label>
+  {% endfor %}
+  <fieldset>
+    <legend>API anahtarı ve model</legend>
+    <label>API anahtarı (yalnız Claude / ChatGPT / Gemini için; kayıtlıysa boş bırakın)<input type="password" name="ai_key" autocomplete="off" spellcheck="false" maxlength="400"></label>
+    <p class="muted small">Anahtar yalnız bu bilgisayardaki <code>secrets.yaml</code> dosyasına yazılır, bir daha gösterilmez ve hiçbir yere gönderilmez (yalnız seçtiğiniz sağlayıcıya, analiz için).</p>
+    <label>Model
+      <select name="ai_model">
+        <option value="">Sağlayıcının önerdiği (varsayılan)</option>
+        {% if custom_model %}<option value="{{ custom_model }}"{% if echo.checked('ai_model', custom_model, True) %} selected{% endif %}>{{ custom_model }} (şu anki)</option>{% endif %}
+        {% for key, label, help in ai_choices %}{% if models[key] %}
+        <optgroup label="{{ label }}">
+          {% for model, note in models[key] %}<option value="{{ model }}"{% if echo.checked('ai_model', model, model == p.ai.model) %} selected{% endif %}>{{ model }} — {{ note }}</option>{% endfor %}
+        </optgroup>
+        {% endif %}{% endfor %}
+      </select>
+    </label>
+    <p class="muted small">Maliyet notu: ilan başına bir analiz yapılır (fotoğraflar + sayfa görüntüleri). Ucuz modeller birkaç kat daha ucuzdur ama daha yüzeysel değerlendirir. Seçtiğiniz sağlayıcıyla eşleşmeyen model yok sayılır.</p>
+    <div class="profile-grid">
+      <label>Günlük otomatik analiz sınırı<input type="text" name="ai_daily_limit" inputmode="numeric" value="{{ echo.text('ai_daily_limit', p.ai.daily_limit) }}" required></label>
+      <label>Saatlik elle analiz sınırı<input type="text" name="ai_hourly_limit" inputmode="numeric" value="{{ echo.text('ai_hourly_limit', p.ai.hourly_user_limit) }}" required></label>
+    </div>
+    <p class="muted small">Sınırlar harcamayı korur: günde en çok bu kadar ilan otomatik analiz edilir (fazlası ertesi güne kalır); sizin gönderdikleriniz saatte en çok bu kadar.</p>
+    <button type="submit" name="eylem" value="dene" class="secondary">🔑 Anahtarı dene</button>
+  </fieldset>
+  {{ buttons() }}
+
+{% elif wstep.key == 'depolama' %}
+  <p class="muted small">Veritabanı, ilan ekran görüntüleri, raporlar, günlükler ve günlük yedekler bu klasörde durur. En az <strong>2 GB</strong> boş yer gerekir, <strong>5 GB</strong> önerilir. <code>profile.yaml</code> ve <code>secrets.yaml</code> da buraya yazılır.</p>
+  <label>Klasör<input type="text" name="data_dir" value="{{ echo.text('data_dir', folder) }}" spellcheck="false" required></label>
+  {% if check %}<p class="small {{ 'muted' if check.ok else 'flash flash-error' }}">Şu anki seçim: {{ check.message }}{% if check.warning %} {{ check.warning }}{% endif %}</p>{% endif %}
+  <p class="muted small">Şu an kullanılan klasör: <code>{{ current_dir }}</code>. Başka bir klasör seçerseniz, kurulum bitince uygulamayı yeniden başlatmanız gerekir (başlatıcı yeni klasörü kullanır).</p>
+  {{ buttons() }}
+
+{% elif wstep.key == 'platform' %}
+  <p class="muted small">Gözcü, sizin Chrome'unuzda kayıtlı aramalarınızı açar ve yeni ilanları uygulamaya gönderir. Uygulamanın kendisi bu sitelere asla bağlanmaz. İkisini birden seçmeniz önerilir.</p>
+  {% for key, label in platform_labels.items() %}
+  <label class="radio"><input type="checkbox" name="platform" value="{{ key }}"{% if echo.checked('platform', key, key in p.platforms) %} checked{% endif %}> {{ label }}</label>
+  {% endfor %}
+  {{ buttons() }}
+
+{% elif wstep.key == 'filtre' %}
+  <fieldset>
+    <legend>Fiyat ve bütçe</legend>
+    <p class="muted small">Fiyat aralığı ilanların nakit fiyatıdır. Bütçe, pazarlıktan sonra en çok ödeyeceğiniz tutardır (boş = en yüksek fiyat).</p>
+    <div class="profile-grid">
+      <label>En düşük fiyat (TL)<input type="text" name="price_min" inputmode="numeric" value="{{ echo.text('price_min', f.price_min) }}" required></label>
+      <label>En yüksek fiyat (TL)<input type="text" name="price_max" inputmode="numeric" value="{{ echo.text('price_max', f.price_max) }}" required></label>
+      <label>Pazarlık sonrası bütçe (TL)<input type="text" name="budget" inputmode="numeric" value="{{ echo.text('budget', f.budget) }}"></label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Yıl, km, vites</legend>
+    <div class="profile-grid">
+      <label>En eski model yılı (boş = sınır yok)<input type="text" name="year_min" inputmode="numeric" value="{{ echo.text('year_min', f.year_min) }}"></label>
+      <label>En yeni model yılı (boş = sınır yok)<input type="text" name="year_max" inputmode="numeric" value="{{ echo.text('year_max', f.year_max) }}"></label>
+      <label>En yüksek km (boş = sınır yok)<input type="text" name="km_max" inputmode="numeric" value="{{ echo.text('km_max', f.km_max) }}"></label>
+    </div>
+    <label class="radio"><input type="checkbox" name="automatic_only" value="1"{% if echo.checked('automatic_only', '1', f.automatic_only) %} checked{% endif %}> Yalnız otomatik vites (manuel ve tek kavramalı robotize gösterilmez)</label>
+    {% if catalog and catalog.shown_families %}
+    <details>
+      <summary class="small">km sınırından muaf modeller ({{ f.km_max_exempt|length }} seçili) — ör. yüksek km'de bile güvendiğiniz hibritler</summary>
+      <div class="checklist">
+        {% for fam in catalog.shown_families %}
+        <input type="hidden" name="km_exempt_shown" value="{{ fam.key }}">
+        <label class="radio"><input type="checkbox" name="km_exempt" value="{{ fam.key }}"{% if echo.checked('km_exempt', fam.key, fam.key in f.km_max_exempt) %} checked{% endif %}> {{ fam.label }}{% if fam.years %} · {{ fam.years }}{% endif %}</label>
+        {% endfor %}
+      </div>
+    </details>
+    {% endif %}
+  </fieldset>
+  {{ buttons() }}
+
+{% elif wstep.key == 'marka' %}
+  <div class="wizard-search">
+    <label>Ara (marka, model, motor)<input type="search" name="ara" value="{{ query }}"></label>
+    <button type="submit" name="eylem" value="ara" class="secondary">🔎 Listeyi süz</button>
+    {% if query %}<a href="/kurulum/marka">Süzmeyi kaldır</a>{% endif %}
+  </div>
+  <fieldset>
+    <legend>Markalar ({{ f.makes|length or 'hepsi' }})</legend>
+    <p class="muted small">Hiç işaretlemezseniz bütün markalar değerlendirilir; işaretlerseniz yalnız onlar.</p>
+    <div class="checklist">
+      {% for make in catalog.makes %}
+      <input type="hidden" name="make_shown" value="{{ make }}">
+      <label class="radio"><input type="checkbox" name="make" value="{{ make }}"{% if echo.checked('make', make, make in f.makes) %} checked{% endif %}> {{ make }}</label>
+      {% endfor %}
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Favori modeller ({{ f.favourites|length }} seçili)</legend>
+    <p class="muted small">Favoriler önce gösterilir, ⭐ Favori rozeti alır ve en geniş fiyat kademesiyle (P1) değerlendirilir.</p>
+    {% for make, fams in catalog.families_by_make %}
+    <details{% if query or (fams|selectattr('key', 'in', f.favourites)|list) %} open{% endif %}>
+      <summary>{{ make }} ({{ fams|length }})</summary>
+      <div class="checklist">
+        {% for fam in fams %}
+        <input type="hidden" name="favourite_shown" value="{{ fam.key }}">
+        <label class="radio"><input type="checkbox" name="favourite" value="{{ fam.key }}"{% if echo.checked('favourite', fam.key, fam.key in f.favourites) %} checked{% endif %}> {{ fam.model }}{% if fam.generation %} ({{ fam.generation }}){% endif %} — {{ fam.engine }}{% if fam.gearbox %} · {{ fam.gearbox }}{% endif %}{% if fam.years %} · {{ fam.years }}{% endif %}</label>
+        {% endfor %}
+      </div>
+    </details>
+    {% else %}
+    <p class="muted">Aramaya uyan model yok.</p>
+    {% endfor %}
+  </fieldset>
+  {{ buttons() }}
+
+{% elif wstep.key == 'riskli' %}
+  <p>{{ W.RISKY_INTRO }}</p>
+  <div class="table-wrap">
+  <table class="list">
+    <thead><tr><th>Göster</th><th>Kombinasyon ve sebep</th></tr></thead>
+    <tbody>
+    {% for r in catalog.risky %}
+    <tr>
+      <td><input type="checkbox" name="risky" value="{{ r.id }}" id="risky_{{ r.id }}" aria-label="Göster: {{ r.label }}"{% if echo.checked('risky', r.id, r.id in f.show_risky) %} checked{% endif %}></td>
+      <td><label for="risky_{{ r.id }}">{{ r.label }}</label><span class="risky-reason">{{ r.reason }}</span></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="2" class="muted">Katalogda riskli kombinasyon yok.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {{ buttons() }}
+
+{% elif wstep.key == 'boya' %}
+  <p class="muted small">Ekspertizde veya ilanda bu durumlar görülen araçlar hiç gösterilmez. Kapatırsanız gösterilir ama uyarıyla (ve asla ✅ ALINIR olmaz).</p>
+  <label class="choice"><input type="checkbox" name="hide_hood_roof" value="1"{% if echo.checked('hide_hood_roof', '1', f.paint.hide_hood_roof) %} checked{% endif %}> <strong>Kaput veya tavanı boyalı/değişen araçları gösterme</strong><span class="muted small">Kaput ve tavan, kazanın en çok iz bıraktığı ve satarken değer kaybettiren parçalardır. Boyasız göçük düzeltmesi sorun sayılmaz.</span></label>
+  <label class="choice"><input type="checkbox" name="hide_heavy_paint" value="1"{% if echo.checked('hide_heavy_paint', '1', f.paint.hide_heavy_paint) %} checked{% endif %}> <strong>Çok parçası boyalı/değişen ya da komple boyalı araçları gösterme</strong><span class="muted small">5 veya daha fazla işlemli parça, 3 veya daha fazla değişen parça ya da "her yeri boyalı".</span></label>
+  <label class="choice"><input type="checkbox" checked disabled> <strong>Direk, şasi, podye, taban, kesme/kaynak işlemi olan araçları gösterme (her zaman açık)</strong><span class="muted small">Bunlar aracın taşıyıcı yapısıdır: kaza güvenliğini etkiler ve onarımı güvenilir değildir. Bu kural kapatılamaz.</span></label>
+  {{ buttons() }}
+
+{% elif wstep.key == 'gozcu' %}
+  <p class="muted small">Gözcü, Chrome'a kurduğunuz Kelepir Radar eklentisidir: sizin tarayıcınızda kayıtlı aramaları açar ve yeni ilanları bu uygulamaya gönderir.</p>
+  <ol class="wizard-list">
+    <li>Chrome'da adres çubuğuna <code>chrome://extensions</code> yazın.</li>
+    <li>Sağ üstte <strong>Geliştirici modu</strong>nu açın.</li>
+    <li><strong>Paketlenmemiş öğe yükle</strong>'ye basın ve şu klasörü seçin:<br><code class="copyable">{{ extension_dir }}</code></li>
+    <li>Eklentinin simgesine basın → <strong>Uygulama bağlantısı</strong> bölümüne şunları yazın ve <strong>Bağlantıyı test et</strong>'e basın:
+      <table class="kv">
+        <tr><th>Uygulama adresi</th><td>{% for a in addresses %}<code class="copyable">{{ a }}</code>{% if not loop.last %}<br>{% endif %}{% endfor %}</td></tr>
+        <tr><th>Eşleşme kodu</th><td>{% if token %}<code class="copyable">{{ token }}</code>{% else %}<span class="muted">henüz yok — aşağıdan üretin</span>{% endif %}</td></tr>
+      </table>
+    </li>
+  </ol>
+  {% if p.mode == 'server' %}<p class="muted small">Sunucu modunda eklentinin çalıştığı bilgisayar sunucuya ağdan erişebilmeli (aynı ev/iş ağı ya da VPN).</p>{% endif %}
+  <p class="wizard-status {{ 'ok' if seen else 'wait' }}" role="status"><strong>Gözcü bağlandı mı?</strong> {% if seen %}✅ Evet — son bağlantı {{ seen|dt }} ({{ 'yakalama' if seen_kind == 'capture' else 'bağlantı testi' }}).{% else %}⏳ Henüz bağlantı yok. Eklentide "Bağlantıyı test et"e basın; bu sayfa {{ refresh }} saniyede bir yenilenir.{% endif %}</p>
+  <p class="muted small">Eklentiyi şimdi kurmak zorunda değilsiniz: kurulumu bitirip sonra da bağlayabilirsiniz (Ayarlar → Kurulum sihirbazı).</p>
+  <button type="submit" name="eylem" value="kod" class="secondary" formnovalidate>🔁 {{ 'Yeni kod üret' if token else 'Eşleşme kodu üret' }}</button>
+  {% if token %}<span class="muted small">Yeni kod üretirseniz eski kod hemen geçersiz olur.</span>{% endif %}
+  {{ buttons() }}
+
+{% elif wstep.key == 'takvim' %}
+  <p class="muted small">Gözcü bu saatlerde ve günlerde arama sayfalarınızı yeniler; dışında bekler (bilgisayarın açık olması gerekir).</p>
+  <div class="profile-grid">
+    <label>Başlangıç<input type="time" name="active_start" value="{{ echo.text('active_start', p.schedule.active_hours.start) }}" required></label>
+    <label>Bitiş (24:00 = gece yarısı)<input type="text" name="active_end" value="{{ echo.text('active_end', p.schedule.active_hours.end) }}" pattern="[0-2]?[0-9]:[0-5][0-9]" required></label>
+  </div>
+  <div class="checklist">
+    {% for key, label in weekdays %}
+    <label class="radio"><input type="checkbox" name="day" value="{{ key }}"{% if echo.checked('day', key, key in p.schedule.days) %} checked{% endif %}> {{ label }}</label>
+    {% endfor %}
+  </div>
+  {{ buttons() }}
+
+{% elif wstep.key == 'telegram' %}
+  <p class="muted small">İsteğe bağlı. Açarsanız yalnız gerçek fırsatlar (⭐ FIRSAT / ✅ ALINIR) ve önemli uyarılar telefonunuza gelir. Bot kurmak 2 dakika: Telegram'da <strong>@BotFather</strong>'a <code>/newbot</code> yazın, verdiği token'ı buraya yapıştırın; sonra botunuza bir mesaj atın ve chat_id'nizi (ör. <strong>@userinfobot</strong> söyler) yazın. İkisi <code>secrets.yaml</code> dosyasına <code>telegram.token</code> ve <code>telegram.chat_id</code> olarak yazılır (Ayarlar → Telegram ile aynı yer).</p>
+  <label class="radio"><input type="checkbox" name="telegram" value="1"{% if echo.checked('telegram', '1', p.notify.telegram) %} checked{% endif %}> Telegram bildirimleri açık</label>
+  <div class="profile-grid">
+    <label>Bot token{% if flags.telegram_token %} (•••• kayıtlı; değiştirmek için yazın){% endif %}<input type="password" name="telegram_token" autocomplete="off" spellcheck="false"></label>
+    <label>chat_id{% if flags.telegram_chat %} (kayıtlı; değiştirmek için yazın){% endif %}<input type="text" name="telegram_chat_id" inputmode="numeric" spellcheck="false" value="{{ echo.text('telegram_chat_id', '') }}"></label>
+  </div>
+  <button type="submit" name="eylem" value="test" class="secondary">📨 Test mesajı gönder</button>
+  {{ buttons(next_label="İleri → (ya da atla)") }}
+
+{% elif wstep.key == 'ozet' %}
+  <table class="kv">
+    <tr><th>Kurulum türü</th><td>{{ 'Sunucu (ağdan erişim, parolalı)' if p.mode == 'server' else 'Yerel (bu bilgisayar)' }}{% if p.mode == 'server' %} · parola {{ '•••• kayıtlı' if flags.panel_password else 'YOK' }}{% endif %}</td></tr>
+    <tr><th>Yapay zekâ</th><td>{{ ai_label }}{% if p.ai.model %} · {{ p.ai.model }}{% endif %}{% if p.ai.provider != 'none' %} · günde {{ p.ai.daily_limit }} otomatik, saatte {{ p.ai.hourly_user_limit }} elle{% endif %}</td></tr>
+    <tr><th>Veri klasörü</th><td><code>{{ p.storage.data_dir or 'varsayılan (data/)' }}</code></td></tr>
+    <tr><th>Platformlar</th><td>{% for s in p.platforms %}{{ platform_labels.get(s, s) }}{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>
+    <tr><th>Fiyat</th><td>{{ f.price_min|tl }} – {{ f.price_max|tl }} · bütçe {{ (f.budget or f.price_max)|tl }}</td></tr>
+    <tr><th>Yıl / km / vites</th><td>{{ f.year_min or '…' }} – {{ f.year_max or '…' }} · {{ (f.km_max|km) if f.km_max else 'km sınırı yok' }}{% if exempt %} (muaf: {{ exempt|join(', ') }}){% endif %} · {{ 'yalnız otomatik' if f.automatic_only else 'manuel de olur' }}</td></tr>
+    <tr><th>Markalar</th><td>{{ f.makes|join(', ') if f.makes else 'hepsi' }}</td></tr>
+    <tr><th>Favoriler</th><td>{{ favourites|join(', ') if favourites else '—' }}</td></tr>
+    <tr><th>Gösterilecek riskli kombinasyonlar</th><td>{{ risky_shown|join(', ') if risky_shown else '— (hiçbiri)' }}</td></tr>
+    <tr><th>Boya kuralları</th><td>kaput/tavan: {{ 'gizle' if f.paint.hide_hood_roof else 'uyar' }} · çok boyalı: {{ 'gizle' if f.paint.hide_heavy_paint else 'uyar' }} · yapısal: her zaman gizle</td></tr>
+    <tr><th>Çalışma saatleri</th><td>{{ p.schedule.active_hours.start }}–{{ p.schedule.active_hours.end }} · {% for key, label in weekdays %}{% if key in p.schedule.days %}{{ label[:3] }} {% endif %}{% endfor %}</td></tr>
+    <tr><th>Telegram</th><td>{{ 'açık' if p.notify.telegram else 'kapalı' }}</td></tr>
+  </table>
+  {% if problems %}
+  <div class="flash flash-error" role="alert"><strong>Bitirmeden önce:</strong><ul>{% for item in problems %}<li>{{ item }}</li>{% endfor %}</ul></div>
+  {% endif %}
+  <p class="muted small">Her şeyi daha sonra Ayarlar sayfasından değiştirebilir ya da bu sihirbazı yeniden çalıştırabilirsiniz.</p>
+  <div class="wizard-buttons">
+    <button type="submit" name="eylem" value="geri" class="secondary" formnovalidate>← Geri</button>
+    <button type="submit" name="eylem" value="bitir"{% if problems %} disabled{% endif %}>✅ Kurulumu bitir</button>
+  </div>
+{% endif %}
+</form>
+</section>
+</div>
+{% endblock %}

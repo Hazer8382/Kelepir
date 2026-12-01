@@ -1,0 +1,72 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "064"
+title: "Megane 4 1.3 TCe EDC Touch 2021: sol arka çamurluk tam 400 µm, marşpiyeller 425–430 µm (iki sınır)"
+why: "Mikron sınırları: arka çamurlukta ≥ 400 µm macun ihtimali → F2 (400 dahil); marşpiyel fabrikadan ~430 µm okuyabilir → 430 bulgu değil."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-renault-megane-1.3-tce-touch-edc-2021-1300000064/detay"
+  listing_title: "MEGANE 1.3 TCE TOUCH EDC 2021 90 BİN KM"
+  make: Renault
+  model: Megane
+  version: "1.3 TCe Touch"
+  model_year: 2021
+  km: 90000
+  price_tl: 1030000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Lacivert
+  seller_type: private
+  city: Konya
+  district: Meram
+  description: |
+    Sol arka çamurluk boyalı (park sürtmesi), başka boya yok. Tramer yok, LPG yok. Ekspertiz raporu ekte.
+  damage:
+    default: orijinal
+    parts:
+      - {part: rear_left_fender, status: boyali}
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+  ekspertiz:
+    firm: "Örnek Oto Ekspertiz (sentetik)"
+    report_no: "SNT-2611-064"
+    date: "2026-11-25"
+    default_status: orijinal
+    structural_ok: true
+    parts:
+      - {part: rear_left_fender, status: boyali}
+    microns: {hood: 126, roof: 124, trunk_lid: 129, front_left_fender: 122, front_right_fender: 127, front_left_door: 120, front_right_door: 125, rear_left_door: 128, rear_right_door: 123, rear_left_fender: 400, rear_right_fender: 131, sill_left: 430, sill_right: 425}
+    tramer_none: true
+    obd: []
+    comment: "Sol arka çamurluk boyalı (400 µm). Marşpiyellerde fabrika taş kaplaması. Yapısal işlem yok."
+market:
+  p50_tl: 1254000
+  p25_tl: 1189000
+  p75_tl: 1316000
+  p50_clean_tl: 1320000
+  dealer_p50_tl: 1320000
+  n: 11
+  confidence: medium
+  k_tl: 1389791
+  source: "055 ile aynı aile ve yıl (bayi ≈1,32 M @ 90 bin km); TSB 202611R3 MEGANE SEDAN TOUCH 1.3 TCE EDC 140 FAZ2 2021 = 1.389.791"
+  calc: "bayi 1.320.000 × 0,95 (sahibinden) = 1.254.000 (temiz); macunlu arka çamurluk −%5 → 1.191.000 · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ARA
+  ai_pending: true
+  rule_row: 7
+  delivery: silent
+  must_include_reasons:
+    - {severity: F2, part: rear_left_fender}
+  must_not_trigger:
+    - {severity: R}
+    - {part: sill_left}
+    - {part: sill_right}
+    - {category: ALINIR}
+  reject_reasons: []
+  call_questions_expected: true
+  must_ask:
+    - {code_any: ["soru_rear_left_fender*"], text_any: ["çamurluk", "camurluk", "macun"], soft: true}
+  normalized: {price_status: nakit, lpg: none}
+  notes: 'Taban = tavan 124 µm. Spec 6.1 arka çamurluk F2 ''≥ 400 µm'' ve 6.2 macun bandı 400–800 (rules.yaml 400 dahil) → boyalı beyanı macuna yükselir → F2. Marşpiyel ≤ 430 µm fabrika (spec 6.2, rules.yaml sill_factory_max) → bulgu yok. r = 1.030.000/1.191.000 − 1 = −%13,5 ≤ −%8 (pay 5,5 puan), P = 1 → satır 7 📞 ARA (spec 6.1: F2 → ARA), sesli. Spec 6.2 ''testler 400''de'' → bu vaka sınırın kendisi. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ARA (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

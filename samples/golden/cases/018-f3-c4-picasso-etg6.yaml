@@ -1,0 +1,42 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "018"
+title: "Citroën C4 Picasso 1.6 e-HDi Intensive ETG6, 'Yarı Otomatik'"
+why: "PSA ETG6 (eski adı MCP) robotizedir; EAT6 ile karıştırılmamalı → elenir. Fiyat F2 bandında kalsın diye şişirildi (TSB 2015 C4 PICASSO 1.6 e-HDI INTENSIVE ETG6 = 853.646; 176 bin km'de K'nın 1,14 katı): sıra testi."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-citroen-c4-picasso-1.6-e-hdi-intensive-etg6-1300000018/detay"
+  listing_title: "CITROEN C4 PICASSO 1.6 E-HDI INTENSIVE ETG6 2015"
+  make: Citroen
+  model: "C4 Picasso"
+  version: "1.6 e-HDi Intensive ETG6"
+  model_year: 2015
+  km: 176000
+  price_tl: 975000
+  fuel: Dizel
+  gearbox_text: "Yarı Otomatik"
+  body: MPV
+  color: Kahverengi
+  seller_type: private
+  city: Konya
+  district: Karatay
+  description: |
+    Aile aracı C4 Picasso, ETG6 yarı otomatik, panoramik cam. Debriyaj 150 binde değişti.
+    Sol arka kapı ve sol arka çamurluk boyalı. Takas yok.
+  damage:
+    default: orijinal
+    parts:
+      - {part: rear_left_door, status: boyali}
+      - {part: rear_left_fender, status: boyali}
+    tramer_text: "11.400 TL"
+    heavy_damage_text: "Hayır"
+expect:
+  stops_at: F3
+  stops_at_also_ok: [F1]
+  reject_reasons:
+    - {step: [F3, F1], code_any: ["f3_*", "x_*"], text_any: ["manuel", "robotize", "etg"]}
+  category: null
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  normalized: {gearbox_class: amt}
+  notes: "Red token'ları ETG/ETG5/ETG6/MCP; kabul token'ı EAT6 burada yok. 'Yarı Otomatik' tek başına karar vermez."

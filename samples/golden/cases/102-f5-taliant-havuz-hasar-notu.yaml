@@ -1,0 +1,61 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "102"
+title: "Taliant 1.0 TCe X-Tronic Touch 2024 (galeri): rapor 'ARKA HAVUZ SACI – ORİJİNAL – HAVUZ İÇİNDE HASAR MEVCUTTUR'"
+why: "Canlı EXTRACT değerlendirmesi (samples/eval/REPORT.md, Konya Taliant): rapor havuzu 'orijinal' yazıp yanına hasar notu düşüyor. Not bir bulgudur: bagaj havuzu bilinmiyor sayılır → asla ✅ olmaz, 📞 'Bagaj havuzu orijinal mi?'."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-renault-taliant-1.0-tce-touch-x-tronic-2024-1300000102/detay"
+  listing_title: "RENAULT TALIANT 1.0 TCE TOUCH X-TRONIC 2024 25 BİN KM"
+  make: Renault
+  model: Taliant
+  version: "1.0 TCe Touch X-Tronic"
+  model_year: 2024
+  km: 25000
+  price_tl: 955000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Gri
+  seller_type: gallery
+  city: Konya
+  district: Karatay
+  description: |
+    Galerimizden garantili Taliant X-Tronic. Boyasız, değişensiz. Ekspertiz raporu ektedir. LPG yok.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+  ekspertiz:
+    firm: "Örnek Oto Ekspertiz (sentetik)"
+    report_no: "SNT-2611-102"
+    date: "2026-11-29"
+    default_status: orijinal
+    structural_ok: true
+    parts:
+      - {part: trunk_floor, status: orijinal, note: "ARKA HAVUZ SACI – ORİJİNAL – HAVUZ İÇİNDE HASAR MEVCUTTUR"}
+    microns: {hood: 112, roof: 108, trunk_lid: 115, front_left_fender: 110, front_right_fender: 113, front_left_door: 109, front_right_door: 111, rear_left_door: 114, rear_right_door: 110, rear_left_fender: 116, rear_right_fender: 112}
+    tramer_none: true
+    obd: []
+    comment: "Gövde orijinal. Arka havuz sacı orijinal, havuz içinde hasar mevcuttur."
+market:
+  p50_tl: 1120000
+  p25_tl: 1064000
+  p75_tl: 1176000
+  dealer_p50_tl: 1120000
+  n: 9
+  confidence: medium
+  k_tl: 1128726
+  source: "models.yaml taliant price_hints (otosor 2026-11: 2023 0,93–1,04 M, 64–135 bin km); 2024 25 bin km ≈ K'nın %99'u; TSB 202611R3 TALIANT TOUCH 1.0 TURBO X-TRONIC 90 2024 = 1.128.726"
+  calc: "galeri = bayi düzeyi (satıcı farkı 0) → 1.120.000; hasar notu değerlemeye girmez (karar kuraldan)"
+expect:
+  stops_at: F1
+  category: null
+  hidden: true
+  reject_reasons:
+  - step: F1
+    code_any: ['x_engine_10_litre', 'x_renault_taliant_10']
+    text_any: ['1.0']
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  notes: 'U23 (30.11.2026, kullanıcı): 1.0 litre motorlu araç alınmaz → F1''de elenir (gizli, Elenenler; AI ve kart yok). Vaka silinmedi; U23 öncesi beklenti: ARA satır 7. Eski not: r = 955.000/1.120.000 − 1 = −%14,7 ≤ P2 −%10 (Taliant U3 ile P2; pay 4,7 puan); galeri pazarlığı %3–5, fiyat 1.150.000 altında → P = 1. Kaput/tavan orijinal, rapor var (K12 tamam). Ama rapor havuz satırında ''ORİJİNAL'' yazıp ''HAVUZ İÇİNDE HASAR MEVCUTTUR'' notu düşüyor: not bir bulgudur, en ağır durum esas alınır → bagaj havuzu bilinmiyor (F2; rules.yaml gate.unknown_to_ara''da) → satır 7 📞 ARA ''Bagaj havuzu orijinal mi?''. Galeri → paket bildirim. ANALYZE''ın ''durum=null'' olgusu ve EXTRACT''ın ''görünmüyor + not'' kaydı da artık UNKNOWN olarak tutuluyor (ai/facts.py, birim testleri).'

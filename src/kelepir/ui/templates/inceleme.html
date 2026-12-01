@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "_macros.html" import verdict_badge, user_mark, thumb, tags, city, mark_buttons with context %}
+{% block title %}İnceleme{% endblock %}
+{% block content %}
+<h1>🔍 İnceleme <span class="group-count">· {{ cards|length }} ilan</span></h1>
+<p class="muted small">Kafanın karıştığı ilanlar: değişen ön çamurluk, direkte / podyede / marşpiyelde lokal boya, kaput · tavan ·
+  ön çamurluk · direk bilgisi eksik ya da çelişkili, ya da yapay zekânın emin olamadığı ilanlar. Sistem karar vermez ve Telegram'a
+  göndermez: tek tıkla <b>✅ Alınır</b> (Alınabilir'e), <b>📞 Ara</b> (Aranacaklar'a) ya da <b>❌ Alınmaz</b> (Elenenler'e) de.
+  Senin kararın yapay zekâdan ve sonraki değerlendirmelerden önce gelir.</p>
+{% if cards %}
+<div class="table-wrap">
+<table class="list cards">
+  <thead><tr><th class="col-thumb"><span class="sr-only">Fotoğraf</span></th><th>Karar</th><th>Araç ve neden</th><th class="num">Fiyat</th><th class="num">Km</th><th>Şehir</th></tr></thead>
+  <tbody>
+  {% for card in cards %}
+  <tr>
+    <td class="col-thumb">{{ thumb(card) }}</td>
+    <td class="nolabel col-verdict">{{ verdict_badge(card) }}{{ user_mark(card) }}</td>
+    <td class="nolabel col-car"><a class="car" href="/ilan/{{ card.listing_id }}">{{ card.listing.car_label }}</a>{{ tags(card) }}
+      <div class="muted small">{{ card.source_label }}</div>
+      <div class="small summary-line">🔍 {{ card.inceleme_reason or 'kararı sen ver' }}</div>
+      {% if card.ai_short %}<div class="muted small">🤖 Yapay zekânın görüşü: {{ card.ai_label }} — {{ card.ai_short }}</div>{% endif %}
+      {% if card.offer %}<div class="offer small">🤝 Teklif: <b>{{ card.offer.opening|tl }}</b>{% if card.offer.target %} · hedef {{ card.offer.target|tl }}{% endif %}</div>{% endif %}
+      {{ mark_buttons(card, '/inceleme', big=true) }}</td>
+    <td class="num price" data-label="Fiyat">{{ card.current_price|tl }}</td>
+    <td class="num" data-label="Km">{{ card.listing.km|km }}</td>
+    <td data-label="Şehir">{{ city(card) }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="empty">İncelemeni bekleyen ilan yok.</p>
+{% endif %}
+{% endblock %}

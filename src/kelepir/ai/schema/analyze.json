@@ -1,0 +1,637 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KelepirAnalyze",
+  "description": "ANALYZE (F6, U24): kesin kurallara takilmayan aracin kararini yapay zeka verir; kesin kurala takilan araci gosteremez. Kaynakli olgular + karar + kisa gerekce + (ALINIR/ARA icin) detay + Turkce rapor. Fiyat uydurulmaz; fiyat motorunun ciktisi kullanilir.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "karar",
+    "kisa_gerekce",
+    "guclu",
+    "detay",
+    "karar_gerekceleri",
+    "fiyat_itirazi",
+    "olgular",
+    "rapor"
+  ],
+  "properties": {
+    "karar": {
+      "type": "string",
+      "enum": [
+        "ALINIR",
+        "ARA",
+        "RISKLI_UCUZ",
+        "ALINMAZ",
+        "DOLANDIRICILIK",
+        "INCELE"
+      ],
+      "description": "INCELE = emin degilim, kullanici karar versin (U25)"
+    },
+    "kisa_gerekce": {
+      "type": "string",
+      "description": "En fazla 2 cumle, Turkce: kararin asil sebebi"
+    },
+    "guclu": {
+      "type": "boolean",
+      "description": "ARA icin: guclu aday (kart gonderilir); digerlerinde false"
+    },
+    "detay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "neden_deger",
+        "ekspertizde_bak",
+        "acilis_tl",
+        "hedef_tl",
+        "son_sinir_tl",
+        "saticiya_sorular"
+      ],
+      "description": "Yalniz ALINIR/ARA icin doldur (kisa maddeler); digerlerinde bos liste ve null",
+      "properties": {
+        "neden_deger": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Neden almaya deger (2-4 kisa madde)"
+        },
+        "ekspertizde_bak": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Ekspertizde kontrol edilecek riskler"
+        },
+        "acilis_tl": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Acilis teklifi (TL)"
+        },
+        "hedef_tl": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Hedef fiyat (TL)"
+        },
+        "son_sinir_tl": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "En fazla verilecek (TL)"
+        },
+        "saticiya_sorular": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Saticiya 2-4 soru"
+        }
+      }
+    },
+    "karar_gerekceleri": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kod",
+          "mesaj",
+          "parca"
+        ],
+        "properties": {
+          "kod": {
+            "type": "string",
+            "description": "snake_case kisa kod"
+          },
+          "mesaj": {
+            "type": "string",
+            "description": "Turkce gerekce"
+          },
+          "parca": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "hood",
+              "roof",
+              "glass_roof",
+              "trunk_lid",
+              "front_bumper",
+              "rear_bumper",
+              "front_left_fender",
+              "front_right_fender",
+              "rear_left_fender",
+              "rear_right_fender",
+              "front_left_door",
+              "front_right_door",
+              "rear_left_door",
+              "rear_right_door",
+              "a_pillar_left",
+              "a_pillar_right",
+              "b_pillar_left",
+              "b_pillar_right",
+              "c_pillar_left",
+              "c_pillar_right",
+              "d_pillar_left",
+              "d_pillar_right",
+              "podye_left",
+              "podye_right",
+              "chassis_front_left",
+              "chassis_front_right",
+              "chassis_rear_left",
+              "chassis_rear_right",
+              "sill_left",
+              "sill_right",
+              "front_panel",
+              "rear_panel",
+              "front_bulkhead",
+              "roof_rail_left",
+              "roof_rail_right",
+              "floor",
+              "trunk_floor",
+              "windshield",
+              "headlight_left",
+              "headlight_right",
+              null
+            ]
+          }
+        }
+      }
+    },
+    "fiyat_itirazi": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Fiyat motoruna gerekceli itiraz; yoksa null"
+    },
+    "olgular": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "alan",
+          "parca",
+          "durum",
+          "mikron",
+          "evet_hayir",
+          "lpg",
+          "km_geri",
+          "tramer_tl",
+          "tramer_yil",
+          "sadece_sokulur_takilir",
+          "sayi",
+          "metin",
+          "kaynak",
+          "kanit",
+          "guven"
+        ],
+        "properties": {
+          "alan": {
+            "type": "string",
+            "enum": [
+              "damage",
+              "heavy_damage",
+              "flood_fire",
+              "airbag_deployed",
+              "lpg",
+              "taxi_commercial",
+              "fleet_rental",
+              "ma_plate",
+              "otv_exempt_recent",
+              "proxy_sale",
+              "km_rollback",
+              "full_repaint",
+              "film_ppf",
+              "tramer",
+              "ekspertiz",
+              "mechanical",
+              "legal",
+              "scam_signal",
+              "motivated_signal",
+              "note",
+              "km",
+              "model_year",
+              "first_reg_year",
+              "owner_count",
+              "fuel",
+              "gearbox",
+              "package",
+              "engine",
+              "body",
+              "color",
+              "listing_date"
+            ]
+          },
+          "parca": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "hood",
+              "roof",
+              "glass_roof",
+              "trunk_lid",
+              "front_bumper",
+              "rear_bumper",
+              "front_left_fender",
+              "front_right_fender",
+              "rear_left_fender",
+              "rear_right_fender",
+              "front_left_door",
+              "front_right_door",
+              "rear_left_door",
+              "rear_right_door",
+              "a_pillar_left",
+              "a_pillar_right",
+              "b_pillar_left",
+              "b_pillar_right",
+              "c_pillar_left",
+              "c_pillar_right",
+              "d_pillar_left",
+              "d_pillar_right",
+              "podye_left",
+              "podye_right",
+              "chassis_front_left",
+              "chassis_front_right",
+              "chassis_rear_left",
+              "chassis_rear_right",
+              "sill_left",
+              "sill_right",
+              "front_panel",
+              "rear_panel",
+              "front_bulkhead",
+              "roof_rail_left",
+              "roof_rail_right",
+              "floor",
+              "trunk_floor",
+              "windshield",
+              "headlight_left",
+              "headlight_right",
+              null
+            ],
+            "description": "alan=damage icin"
+          },
+          "durum": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "original",
+              "pdr",
+              "removed_refitted",
+              "local_painted",
+              "painted",
+              "putty",
+              "straightened",
+              "replaced",
+              "welded",
+              null
+            ],
+            "description": "alan=damage icin"
+          },
+          "mikron": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "evet_hayir": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Evet/hayir alanlari; tramer icin false = tramer yok"
+          },
+          "lpg": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "none",
+              "present",
+              "removed",
+              null
+            ]
+          },
+          "km_geri": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "documented",
+              "inferred",
+              null
+            ]
+          },
+          "tramer_tl": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "tramer_yil": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sadece_sokulur_takilir": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "sayi": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "km, model_year, first_reg_year, owner_count"
+          },
+          "metin": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Metin degerleri ve kodlar"
+          },
+          "kaynak": {
+            "type": "string",
+            "enum": [
+              "ilan",
+              "ekspertiz",
+              "fotograf",
+              "kullanici",
+              "satici_telefon"
+            ]
+          },
+          "kanit": {
+            "type": "string",
+            "description": "Kanit: sayfa, fotograf, alinti"
+          },
+          "guven": {
+            "type": "number"
+          }
+        }
+      },
+      "description": "Kanita dayali olgular (kaynakli)"
+    },
+    "rapor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ozet",
+        "hasar_yorumu",
+        "ekspertiz_ozeti",
+        "kirmizi_bayraklar",
+        "eksik_bilgiler",
+        "saticiya_sorular",
+        "pazarlik",
+        "senaryolar",
+        "yakin_masraflar",
+        "satis_kolayligi",
+        "model_arastirmasi"
+      ],
+      "properties": {
+        "ozet": {
+          "type": "string"
+        },
+        "hasar_yorumu": {
+          "type": "string"
+        },
+        "ekspertiz_ozeti": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kirmizi_bayraklar": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "eksik_bilgiler": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "saticiya_sorular": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pazarlik": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "acilis",
+            "hedef",
+            "tavan",
+            "kozlar",
+            "satici_derse"
+          ],
+          "properties": {
+            "acilis": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "TL"
+            },
+            "hedef": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "TL"
+            },
+            "tavan": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "TL; en fazla butce"
+            },
+            "kozlar": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "satici_derse": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "satici",
+                  "cevap"
+                ],
+                "properties": {
+                  "satici": {
+                    "type": "string"
+                  },
+                  "cevap": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "senaryolar": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "baslik",
+              "aciklama"
+            ],
+            "properties": {
+              "baslik": {
+                "type": "string"
+              },
+              "aciklama": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "yakin_masraflar": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kalem",
+              "tutar_alt_tl",
+              "tutar_ust_tl",
+              "not"
+            ],
+            "properties": {
+              "kalem": {
+                "type": "string"
+              },
+              "tutar_alt_tl": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "tutar_ust_tl": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "not": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "satis_kolayligi": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seviye",
+            "engeller"
+          ],
+          "properties": {
+            "seviye": {
+              "type": "string",
+              "enum": [
+                "kolay",
+                "orta",
+                "zor",
+                "bilinmiyor"
+              ]
+            },
+            "engeller": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "model_arastirmasi": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ozet",
+            "kronik_sorunlar",
+            "geri_cagirmalar",
+            "fiyat_gozlemleri",
+            "kaynaklar"
+          ],
+          "properties": {
+            "ozet": {
+              "type": "string",
+              "description": "Kisa ozet"
+            },
+            "kronik_sorunlar": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Bu motor+sanzimana ozgu kronik sorunlar; sonuna [n] kaynak no"
+            },
+            "geri_cagirmalar": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Geri cagirma / servis kampanyalari [n]"
+            },
+            "fiyat_gozlemleri": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Guncel fiyat gozlemleri: site, yil, km, fiyat, tarih [n]"
+            },
+            "kaynaklar": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "baslik",
+                  "url"
+                ],
+                "properties": {
+                  "baslik": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  }
+                }
+              },
+              "description": "Numarali kaynak listesi (1'den baslar)"
+            }
+          }
+        }
+      }
+    }
+  }
+}

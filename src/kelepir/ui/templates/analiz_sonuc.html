@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card_table with context %}
+{% block title %}Analiz{% endblock %}
+{% block head %}{% if task.running %}<meta http-equiv="refresh" content="2">{% endif %}{% endblock %}
+{% block content %}
+<h1>Analiz · {{ task.summary }}</h1>
+<p class="muted small">Başladı: {{ task.created_at|dt }}{% if task.finished_at %} · bitti: {{ task.finished_at|dt }}{% endif %}</p>
+{% if task.running %}
+<div class="flash flash-info">⏳ Analiz ediliyor… Görseller için Claude okuması 30 sn–birkaç dakika sürebilir. Sayfa kendini yeniler.</div>
+{% elif task.state == 'error' %}
+<div class="flash flash-error">⚠️ {{ task.error }}</div>
+{% else %}
+  {% if task.result.messages %}
+  <ul class="plain">{% for m in task.result.messages %}<li>{{ m }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% if task.result.errors %}
+  <div class="flash flash-error"><ul class="plain">{% for e in task.result.errors %}<li>⚠️ {{ e|clean_error }}</li>{% endfor %}</ul></div>
+  {% endif %}
+  {{ card_table(cards, empty='Bu gönderimden ilan çıkmadı.', back=request.url.path) }}
+  {% if task.result.job_ids %}<p class="muted small">🔎 Derin analiz kuyruğa alındı; sonuç ilan sayfasında görünecek.</p>{% endif %}
+{% endif %}
+<p><a href="/analiz">← Yeni analiz</a></p>
+{% endblock %}

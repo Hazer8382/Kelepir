@@ -1,0 +1,38 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "007"
+title: "Corolla 1.8 Hybrid Flame 2021, 1.400.000 TL (plan doğrulaması)"
+why: "Planın '1,4 M ilan → hiç bakılmaz' örneği: öncelikli model ama nakit fiyat bant üstünde."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.8-hybrid-flame-2021-1300000007/detay"
+  listing_title: "SAHİBİNDEN 2021 COROLLA 1.8 HYBRID FLAME X-PACK 96 BİN KM"
+  make: Toyota
+  model: Corolla
+  version: "1.8 Hybrid Flame X-Pack"
+  model_year: 2021
+  km: 96000
+  price_tl: 1400000
+  fuel: Hibrit
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Gri
+  seller_type: private
+  city: Konya
+  district: Selçuklu
+  description: |
+    İlk sahibinden Flame X-Pack, Toyota Plaza bakımlı. Hatasız boyasız, tramer yok.
+    Hibrit batarya kontrolü yaptırıldı, sorun yok. Pazarlık payı vardır.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+expect:
+  stops_at: F2
+  reject_reasons:
+    - {step: F2, code_any: ["f2_bant_ustu"], text_any: ["bant", "1.400.000"]}
+  category: null
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  normalized: {price_status: nakit, price_cash: 1400000}
+  notes: "F2: nakit 1.400.000 > 1.300.000 → gösterilmez (pazarlık payı yazsa da bant ilan fiyatına uygulanır)."

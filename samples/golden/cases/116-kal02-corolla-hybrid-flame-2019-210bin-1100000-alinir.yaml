@@ -1,0 +1,58 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: '116'
+title: 'Kalibrasyon #2: Corolla 1.8 Hybrid Flame 2019, 210 bin km, 3 boyalı parça, tramer 60 bin, raporsuz, 1.100.000
+  TL → ✅ ALINIR'
+why: 'Kullanıcı: ''Alınır''. Favori: 220 bin km''ye kadar km cezası yok, 3 boyalı parça normal, yılı bilinmeyen 60 bin
+  tramer kaskonun %4''ü.'
+input:
+  channel: user_text
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.8-hybrid-flame-1300000116/detay
+  listing_title: SAHİBİNDEN COROLLA 1.8 HYBRID FLAME 2019 210 BİN KM
+  make: Toyota
+  model: Corolla
+  version: 1.8 Hybrid Flame
+  model_year: 2019
+  km: 210000
+  price_tl: 1100000
+  fuel: Hibrit
+  body: Sedan
+  color: Gri
+  description: Sol ön ve sol arka kapı ile sol arka çamurluk boyalı, kaput tavan orijinal. Tramer 60.000 TL. Ağır hasar
+    kaydı yoktur.
+  damage:
+    default: orijinal
+    parts:
+    - {part: front_left_door, status: boyali}
+    - {part: rear_left_door, status: boyali}
+    - {part: rear_left_fender, status: boyali}
+    tramer_text: 60.000 TL
+    heavy_damage_text: Hayır
+market: {p50_tl: 1170000, p25_tl: 1112000, p75_tl: 1228000, n: 12, confidence: medium, k_tl: 1434438, app_prior_tl: 1170000,
+  source: 'docs/kullanici-kalibrasyon.md #2; TSB 202611R3 COROLLA 1.8 HYBRID FLAME E-CVT 2019 = 1.434.438', calc: 'uygulama
+    önseli 2019 Flame 210 bin km (kapı boyaları favoride düşülmez, arka çamurluk −%1)', calibration: uygulamanın önseliyle
+    aynı (fark %0)}
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINIR
+  ai_pending: true
+  rule_row: 6
+  hidden: false
+  price_band: alinir
+  favourite: true
+  olur: yuksek
+  first_action_any: [Ekspertiz raporu iste]
+  budget_tl: 1200000
+  offer_tl: [1065000, 1070000]
+  must_not_trigger:
+  - {severity: R}
+  normalized: {price_status: nakit, gearbox_class: e_cvt, tier: P1}
+  notes: 'r = 1.100.000/1.170.000 − 1 = −%6,0 → ✅. Yılı bilinmeyen tramer: 60.000 / 1.434.438 = %4,2 (nominal) → favoride sorun değil (koordinatör 2026-11-30 (1)); bugünkü kod 2019 TÜFE ×10 ile %42''ye kadar hesaplayıp F2 soruyor → 📞 satır 7 (P2 yaması bekliyor). Teklif 1.100.000 − 33.000 = 1.067.000 → 1.065.000. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ALINIR (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'
+  reject_reasons: []
+  must_include_reasons: []
+  call_questions_expected: false

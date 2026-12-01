@@ -1,0 +1,297 @@
+# Anonymised panel paste of listing 3394 (2026-11-30): [Metin 1] = the sahibinden listing's
+# description, [Metin 2] = an ekspertiz report page. Plate, chassis number, report numbers, the
+# staff name and the masked buyer / engine values are fakes; everything else is as pasted.
+[Metin 1]
+2020-01.Ay Çıkış / Metalik Bej Renk
+
+Toyota COROLLA 1.8 e-CVT DREAM OTOMATİK 122 HP_HYBRİD
+
+Kablosuz ŞARJ+Şerit Takip ve Şeritten Ayrılma İkazı+Uzun Far Asistanı
+
+Hatasız - Değişensiz - Sadece 138.000 Km
+
+
+✓ Ekspertiz...
+
+Sağ Ön Kapı Boya, Sağ Arka Kapı Boya ve Sağ Arka Çamurluk Boya
+
+Haricinde - HATASIZ - DEĞİŞENSİZ
+
+Hasar Kaydı 44.000 TL
+
+
+(Tampon ve Marşpiyel Gibi Plastik Parçalar Ekspertize Dahil Değildir.)
+
+
+23.01.2027 Tarihine Kadar Muayenesi Vardır. Yedek Anahtar Mevcuttur.
+
+Aracımızın Son Bakımı TSE'li Toyota Servisinde 130.000 Km'de Yapılmıştır.
+
+Not : Kredi Kartı ile Tek Çekim ve Taksitli İşlem Yapılır.
+
+
+TASARRUF FİNANSMAN KURUMLARIYLA ÇALIŞMAKTAYIZ
+
+
+DREAM Paket ;
+
+Kablosuz ŞARJ, Led Far, Şerit Takip, Uzun Far Asistan ı, Geri Görüş Kamerası
+
+Apple Car Play, Navigasyon, Hız Sabitleme, Dijital Klima, Fonksiyonel Direksiyon
+
+Anahtarsız Çalıştırma, Katlanır Ayna, Köşe Aydınlatmalı Sis Farı, 8 Airbag, Start/Stop
+
+Elektrikli ve Isıtmalı Yan Aynalar, Kol Dayama, Bluetooth, Otomatik Vites
+
+[Metin 2]
+Ekspertiz 100001 · Corolla 1.8 Hybrid 2019 · 34QXW001
+Oto ekspertiz raporu · temiz kopya
+Toyota Corolla 1.8 Hybrid Dream e-CVT · 2019
+34QXW001 · Şasi XXXXXXXXXXX000001 · Gri (Elmas Gümüş) · 138.068 km
+Rapor no 100001-00001 · 21.10.2026 · İş emri 12:07:44 – 12:30:19 · Örnek Oto Ekspertiz, Örnek/İzmir
+Yazdır / PDF kaydet
+Bu sayfayı Claude, arabam.com oto ekspertiz bağlantısındaki orijinal rapordan 27.11.2026'da yeniden düzenledi. Rapordaki değerler aynen aktarıldı, yalnızca yazım düzeltildi. Fotoğraflar orijinal çözünürlükleriyle bu dosyanın içine gömüldü. "Benim notlarım" bölümü ve fotoğraf açıklamaları rapora ait değildir. Bu sayfa resmi belge yerine geçmez.
+Orijinal rapor: https://storage.googleapis.com/arabam-oto-ekspertiz/eft/raporlar/2026_10/100001_00000000000000000000000000000000.html
+Kilometre
+138.068
+Gösterge fotoğrafıyla aynı
+Kaporta
+3 boyalı
+Hepsi sağ tarafta · lokal boya ve değişen yok
+Şasi · direk · podye
+Orijinal
+21 parçanın hepsi
+Hasar kaydı (SBM)
+44.340,47 TL
+1 kayıt · 15.06.2026 · çarpışma
+Arıza kodu
+Yok
+Diagnostik testi
+CO2 kaçak testi
+Normal
+Würth testi
+Rapordaki olumsuz bulgular "İyi" ya da "Orijinal" olmayan her madde
+Hasar kaydı15.06.2026 · çarpışma · 44.340,47 TL
+BoyaSağ ön kapı boyalı (90–180 µm, çizik var)
+BoyaSağ arka kapı boyalı (90–800 µm)
+BoyaSağ arka çamurluk boyalı (90–200 µm; ezik, gamze ve çizik var)
+KaportaTavanda dolu ezikleri; sol ön çamurlukta ezik ve gamzeler; sol arka çamurlukta ezik, gamze ve çizik
+TamponArka tampon kırık ve çatlak, çizik ve sürtme var (dış kontrolde "hasarlı"); ön tamponda çizik, sürtme ve taş izi
+CamÖn camda çatlak ve taş izi
+Mekanik"V kayışı alttan görünen" Orta: bilya ve rulmanlarında ses var
+JantDört jant da Orta: kaldırım sürtmesi ve çizikler var
+İçKoltuk, kapı ve yer döşemeleri Orta (deformasyon ve lekeler); tavan döşemesi lekeli ve deforme; direksiyonda ve vites topuzunda deformasyon
+EksikYedek anahtar yok (tek anahtar, problemsiz) · stepne yok
+Benim notlarım Rapora ait değil · Claude'un yorumu
+Kısaca: Aradığın boyasız, tramersiz araba bu değil. Km düşük, şasi ve podye temiz. Ama sağ tarafta 3 boyalı parça var (biri 800 µm), Haziran 2026'da 44 bin TL'lik bir çarpışma kaydı var, ön cam çatlak ve arka tampon kırık.
+Tramer ile boya aynı olay gibi. 15.06.2026'daki 44.340 TL'lik çarpışma kaydı ile sağ taraftaki üç boyalı parça (ön kapı, arka kapı, arka çamurluk) büyük ihtimalle aynı hasar.
+Sağ arka kapı 800 µm. Bu raporda orijinal boya 90–120 µm ölçülmüş. 800 µm çok kalın; kapıda macun ya da dolgu olabilir. Kendi eksperinde bu kapıya özellikle baktır.
+Hibrit batarya ölçülmemiş. Rapordaki "akü testi" 12 V akünün voltmetre ölçümü (14,45 V). Hibrit batarya sağlığı için Toyota yetkili serviste kontrol yaptır.
+Rapor genel bir şablon. Bu arabada turbo, direksiyon pompası ve debriyaj yok ama raporda "İyi" yazıyor. Bildiğim kadarıyla bu hibrit motorda klasik V kayışı da yok; eksperin duyduğu bilya/rulman sesinin nereden geldiğine (ör. teker rulmanı) ayrıca baktır.
+Gösterge uyarısı. 7 numaralı fotoğrafta lastik basınç (TPMS) uyarı lambası yanıyor gibi görünüyor; rapor "ikaz yok" diyor. Lastik basınçlarını ve sensörleri kontrol ettir.
+Lastik derinliği. Dört lastikte de "0 mm" yazıyor ama durum "İyi"; büyük ihtimalle ölçülmemiş. Lastikler 2024 üretim, dişlere kendin bak.
+Pazarlık kalemleri. Çatlak ön cam (muayenede sorun çıkarabilir), kırık arka tampon, dört sürtmeli jant, yedek anahtarın olmaması.
+İç yıpranma. Koltuklar, kapı ve tavan döşemeleri, direksiyon ve vites topuzu deforme ya da lekeli. 138 bin km için dikkat çekici; aracın filo ya da kiralık geçmişi olup olmadığını sor.
+Güncellik. Rapor ve hasar sorgusu 21.10.2026 tarihli. Almadan önce yeni bir tramer sorgusu yap ve kendi seçtiğin yerde ekspertiz yaptır. Muayene geçerlilik tarihi raporda boş; ruhsattan kontrol et.
+Araç bilgileri
+Plaka
+34QXW001
+Şasi no
+XXXXXXXXXXX000001
+Motor no
+2ZR******** (raporda gizli)
+Marka / model
+Toyota Corolla
+Versiyon
+1.8 Hybrid Dream e-CVT (SBM kaydı)
+Model yılı
+2019
+Yakıt / şanzıman
+Benzin - Elektrik / Otomatik
+Tescil / ilk tescil
+04.01.2023 / 01.01.2020
+Muayene geçerlilik
+—
+Kasa tipi
+Sedan
+Renk
+Gri (Elmas Gümüş)
+Motor hacmi / gücü
+1798 cc / 72 kW
+Kilometre
+138.068
+Çekiş tipi
+Önden çekiş
+Yedek anahtar
+Yok
+Yakıt durumu
+0 (raporda böyle)
+Paket içeriği
+Kaporta / boyaMotor ekspertizMekanik ekspertizWürth CO2 kaçak testiDiagnostikDış ekspertiz / elektronik kontrollerHasar kaydı durumu
+Taraflar
+Hizmeti verenÖrnek Oto Ekspertiz Ltd. Şti.
+İş yeri yetkilisi: [gizlendi]
+Mersis no: 0000000000000001 · TSE: —
+Örnek Cad. No:1 Örnek/İzmir
+Alıcı (veya vekili)*** (raporda gizli)
+Diğer alanlar boş
+Satıcı (veya vekili)Raporda boş
+Kaporta ve boya 3 boyalı · 0 lokal boyalı · 0 değişen
+Orijinal (8)
+Lokal boyalı (0)
+Boyalı (3)
+Değişen (0)
+Plastik (2)
+Ezik / çizik notu var
+Parça Durum Mikron (µm) Not
+Tavan Orijinal 90–120 Dolu ezikleri mevcut
+Kaput Orijinal 90–120
+Sol ön çamurluk Orijinal 90–120 Ezik ve gamzeler var
+Sol ön kapı Orijinal 90–120
+Sol arka kapı Orijinal 90–120
+Sol arka çamurluk Orijinal 90–120 Ezik ve gamzeler var, çizik var
+Bagaj Orijinal 90–120
+Sağ arka çamurluk Boyalı 90–200 Ezik ve gamzeler var, çizik var
+Sağ arka kapı Boyalı 90–800
+Sağ ön kapı Boyalı 90–180 Çizik var
+Sağ ön çamurluk Orijinal 90–120
+Ön tampon Plastik/karbon — Çizik, sürtme var
+Arka tampon Plastik/karbon — Kırık, çatlak var; çizik, sürtme var
+Raporda genel detay: ezik, çizik, kuş pisliği var. Mikron sütunu, parçada ölçülen boya kalınlığı aralığı.
+Şasi, direk ve podye 21 parça · hepsi orijinal
+Sol orta direk40–60 µmOrijinal
+Sol ön direk40–60 µmOrijinal
+Sol üst direk90–120 µmOrijinal
+Sol arka iç direk40–60 µmOrijinal
+Havuz sacıOrijinal
+Arka panelOrijinal
+Sağ ön direk40–60 µmOrijinal
+Sağ orta direk40–60 µmOrijinal
+Sağ üst direk90–120 µmOrijinal
+Sağ arka iç direk40–60 µmOrijinal
+Ön panelOrijinal
+Sol ön şasiOrijinal
+Sağ ön şasiOrijinal
+Sol tüfek sacıOrijinal
+Sağ tüfek sacıOrijinal
+Sol arka şasiOrijinal
+Sağ arka şasiOrijinal
+Sol taban sacıOrijinal
+Sağ taban sacıOrijinal
+Sol marşpiyelOrijinal
+Sağ marşpiyelOrijinal
+Hasar kaydı (tramer) SBM sorgusu · 21.10.2026 12:07
+Hasar tarihi
+15.06.2026
+Hasar nedeni
+ERP-Çarpışma
+Hasar tutarı
+44.340,47 TL
+Sorgulanan araç: Toyota Corolla 1.8 Hybrid Dream e-CVT, şasi no ***0001. Sonuç: 1 kayıt. Sorgu, Sigorta Bilgi ve Gözetim Merkezi (SBM) kayıtlarından yapılmış; işlem no 00000000000000000000000000000000. SBM'nin notuna göre bu bilgi yalnızca bilgilendirme amaçlıdır, resmi belge yerine geçmez; tutara dava faizi ve yargılama giderleri dahil değildir.
+Motor ekspertiz 20 madde · hepsi iyi
+Hava filtre kabin kontrolüİyi
+Motor ısı ve ses izolasyonuİyi
+Enjektör kontrolüİyi
+Yakıt sistemi sızdırmazlık kontrolüİyi
+Yağ soğutucusuİyi
+Turbo kontrolleriİyi
+Turbo intercooler kontrolİyi
+Direksiyon pompası kontrolleriİyi
+V kayışı (görünen) ve kasnakİyi
+Fren hidroliğiİyi
+Motor buharı / üflemeİyi
+Su sızdırmazlığı, termostat gövdesiİyi
+Antifriz derecesi−20 °Cİyi
+Motor yağı seviyesiİyi
+Soğutma fanlarıİyi
+Motor su radyatörü ve paneliİyi
+Klima radyatörü ve klima borularıİyi
+Motor yağ sızdırmasıİyi
+Motor elektrik tesisatıİyi
+Akü testiİyi
+Mekanik ekspertiz 40 madde · 5 orta · 2 yok
+Kontrol Durum Not
+Lastik (sol ön) İyi Üretim: 2024 · Derinlik: 0 mm
+Lastik (sağ ön) İyi Üretim: 2024 · Derinlik: 0 mm
+Lastik (sol arka) İyi Üretim: 2024 · Derinlik: 0 mm
+Lastik (sağ arka) İyi Üretim: 2024 · Derinlik: 0 mm
+Jant (sol ön) Orta Kaldırım sürtmesi ve çizikler var
+Jant (sağ ön) Orta Kaldırım sürtmesi ve çizikler var
+Jant (sol arka) Orta Kaldırım sürtmesi ve çizikler var
+Jant (sağ arka) Orta Kaldırım sürtmesi ve çizikler var
+Rot kolları, rot başları İyi
+Salıncak, burç, rotiller İyi
+Aks kontrol İyi
+Aks körükleri İyi
+Yaylar, helezonlar İyi
+Amortisör kontrolü İyi
+Fren diski (sol ön) İyi
+Fren diski (sağ ön) İyi
+Fren diski (sol arka) İyi
+Fren diski (sağ arka) İyi
+Fren balataları (sol ön) İyi
+Fren balataları (sağ ön) İyi
+Fren balataları (sol arka) İyi
+Fren balataları (sağ arka) İyi
+Motor / şanzıman takozları İyi
+Yağ sızdırmazlık (motor) İyi
+Fren hortumları İyi
+Klima kompresörü İyi
+Soğutucu fan (alttan kontrol) İyi
+V kayışı (alttan görünen) Orta Bilya ve rulmanlarında ses var
+Turbo, intercooler ve hortumları İyi
+Debriyaj kontrol İyi
+Şanzıman kontrol İyi
+Direksiyon kutusu yağ sızdırmazlık İyi
+Egzoz sistemi İyi
+Yakıt deposu ve yakıt hortumları İyi
+Diferansiyel kontrol Yok
+Dingil kontrol İyi
+Araç altı muhafazalar kontrol İyi
+Davlumbazların kontrolü İyi
+Şanzıman yağ kaçakları İyi
+Diferansiyel yağ kaçakları Yok
+Dış ekspertiz ve elektronik kontroller 32 madde · 7 orta · 3 yok
+Kontrol Durum Not
+Anahtar İyi 1 anahtarı var, problemsiz
+Şase numarası kontrolü İyi
+Korna İyi
+El freni kontrolü İyi
+Ön tampon çizik, hasar kontrol Orta Sol kısımda çizik var; çizik, taş izi
+Arka tampon çizik, hasar kontrol Orta Sol kısımda çizik var, sağ kısımda çizik var, orta kısımda çizik var; çizik, hasarlı
+Ön panjur İyi
+Camlar Orta Ön camda taş izi var
+Kapı kilitleri kontrol İyi
+Döşeme deformasyon Orta Tavan döşemesinde leke var, tavan döşemesi deforme, direksiyonda deformasyon var, kullanıma bağlı deformasyon var, kullanıma bağlı lekeler var, vites topuzunda deformasyon var
+Sunroof veya açılır cam tavan Yok
+Emniyet kemeri kontrol İyi
+Aynalar İyi
+Silecekler İyi
+Park sensörü / park asistanı İyi
+İç aydınlatma kontrol İyi
+Ön farlar İyi
+Gösterge paneli kontrolü İyi Gösterge panelinde arıza ya da ikaz bildirimi yok
+Ön sinyal İyi
+Ön sis farları İyi
+Arka stoplar İyi
+Far yıkama Yok
+Plaka aydınlatma İyi
+Radyo-teyp-navigasyon kontrol İyi
+Klima testi İyi
+Bagaj içi İyi
+Bagaj amortisörü İyi
+Stepne Yok
+Koltuk döşemesi Orta Sol ön, sağ ön ve arka koltukta deformasyon var; sol ön, sağ ön ve arka koltuk genelinde lekeler var; koltuk genelinde kullanıma bağlı lekeler ve deformasyon var
+Kapı döşemesi Orta Sol ön, sol arka, sağ ön ve sağ arka kapı döşemesinde deformasyon var
+Yer döşemesi Orta Taban döşemesi deforme, taban döşemesinde leke var
+Kumanda kontrol üniteleri İyi
+Bölüm notu (raporda): Ön camda çatlak var.
+Testler
+Würth CO2 kaçak testi YapıldıCO2 kaçak testi yapıldı. Test sonucu normaldir.
+Diagnostik (araç beyin testi) YapıldıAraç kontrol ünitesine LAUNCH cihazıyla bağlanılmış, arıza bildirimi yok. Ekran fotoğrafında: "Araçta kayıtlı hata sayısı: –" ve "Arıza kodu verilmedi".
+Akü testi (12 V) İyiTest cihazının fotoğrafında voltmetre 14,45 V gösteriyor.
+Fotoğraflar 20 araç fotoğrafı + 5 rapor görseli
+Fotoğraflar 27.11.2026'da orijinal sunuculardan indirilip bu dosyanın içine gömüldü; rapor silinse de burada kalır, internet olmadan da açılır. Büyütmek için tıkla. Açıklamaları ben yazdım.
+Görsel artık yayında değil1 · Ön
+Görsel artık yayında değil2 · Ön çapraz
+Görsel artık yayında değil3 · Yan

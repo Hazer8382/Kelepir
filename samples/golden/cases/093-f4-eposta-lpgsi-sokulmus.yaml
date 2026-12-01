@@ -1,0 +1,22 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "093"
+title: "E-posta satırı: 'RENAULT CLIO 1.3 TCE EDC TOUCH 2020 LPG'Sİ SÖKÜLMÜŞTÜR', 985.000 TL"
+why: "Spec 5.4: 'LPG söküldü/iptal' de elenir (rules.yaml lpg_removed_rejects). Satır düzeyinde yalnız başlık var; ekli -miş + -tür biçimi."
+input:
+  channel: email_alert
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-renault-clio-1.3-tce-touch-edc-2020-1300000093/detay"
+  listing_title: "RENAULT CLIO 1.3 TCE EDC TOUCH 2020 LPG'Sİ SÖKÜLMÜŞTÜR"
+  model_year: 2020
+  km: 118000
+  price_text: "985.000 TL"
+  city: Konya
+expect:
+  stops_at: F4
+  reject_reasons:
+    - {step: F4, code_any: ["f4_lpg*"], text_any: ["lpg"]}
+  category: null
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  normalized: {lpg: removed, row_level: true}
+  notes: "068'in satır düzeyi ve ekli biçimi. Spec 0: 'never LPG'; spec 5.4: sökülmüş LPG → ret (ayarlanabilir, varsayılan açık) → F4, hiç gösterilmez. U23 (30.11.2026): 1.0 motor F1'de elendiği için satırdaki araç Clio 5 1.3 TCe EDC Touch 2020 yapıldı (eski: 1.0 TCe X-Tronic Touch 2021); F1 (P1), F2 (985.000) ve F3 (EDC) geçer; beklenti aynı (satır düzeyinde sökülmüş LPG F4 kapsamı korunuyor)."

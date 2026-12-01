@@ -1,0 +1,61 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "077"
+title: "Corolla 1.8 Hybrid Dream 2022, galeri, 1.200.000 TL: kaput belirtilmemiş + P(≤ 1,15 M) ≈ 0,4"
+why: "Kapı kalemi bilinmiyor (F2) ve bütçe ancak pazarlıkla tutuyor: satır 7 mi, satır 8 mi? Kategori her iki okumada 📞 ARA (README boşluk 4)."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-toyota-galeriden-corolla-1.8-hybrid-dream-2022-1300000077/detay"
+  listing_title: "GALERİDEN 2022 COROLLA 1.8 HYBRID DREAM 120 BİN KM"
+  make: Toyota
+  model: Corolla
+  version: "1.8 Hybrid Dream"
+  model_year: 2022
+  km: 120000
+  price_tl: 1200000
+  fuel: Hibrit
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Siyah
+  seller_type: gallery
+  seller_text: Galeriden
+  city: Konya
+  district: Selçuklu
+  description: |
+    Galerimizden Corolla Hybrid Dream. Kapılar, çamurluklar ve tavan orijinal. Tramer yok.
+  damage:
+    default: orijinal
+    parts:
+      - {part: hood, status: belirtilmemis}
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1440000
+  p25_tl: 1370000
+  p75_tl: 1510000
+  dealer_p50_tl: 1440000
+  n: 14
+  confidence: medium
+  k_tl: 1721407
+  source: "priority_models.json: Otokoç 2022 Hybrid Dream 80–156 bin km 1,39–1,49 M (bayi); TSB 202611R3 COROLLA 1.8 HYBRID DREAM E-CVT 2022 = 1.721.407"
+  calc: "galeri: satıcı farkı 0 → 1.440.000 (120 bin km); kaput bilinmiyor (değer etkisi yok)"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ARA
+  inceleme: true
+  inceleme_reason_any: ['kaput']
+  rule_row: 7
+  rule_row_also_ok: [8]
+  delivery: silent
+  must_include_reasons:
+    - {severity: F2, part: hood}
+  must_not_trigger:
+    - {severity: R}
+    - {category: ALINIR}
+    - {category: ALINMAZ}
+  reject_reasons: []
+  call_questions_expected: true
+  must_ask:
+    - {code_any: ["soru_hood*"], text_any: ["kaput"]}
+  normalized: {price_status: nakit, seller_type: gallery}
+  notes: 'r = 1.200.000/1.440.000 − 1 = −%16,7 ≤ −%8 (pay 8,7 puan; 2022 ''extension_years'' okumasında eşik −%15, pay 1,7 puan). Galeri payı %3–5, gereken %4,17 → P = 0,42. Spec 6.6 satır 7 ''price qualifies but a gate item is unknown/F2'' → satır 7 (fiyat yeterli = yalnız r); rules/decision.py satır 7 için P ≥ 0,5 de istiyor → satır 8 ''pazarlıkla bütçeye girebilir''. İkisi de 📞 ARA, kaput sorusu her iki yolda gerekli. Galeri → saatlik paket. U25 (30.11.2026 akşam, İnceleme): kaput: durum belirtilmemiş / okunamadı → ''🔍 İnceleme'', kararı kullanıcı tek tıkla verir (kategori ARA, kart yok); kuralların sonucu rule_category = ARA.'

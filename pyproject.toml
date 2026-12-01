@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kelepir-radar"
+version = "1.1.0"
+description = "Kelepir Radar: kişisel ikinci el araç fırsat değerlendirici (tek kullanıcı, Türkiye)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "jinja2>=3.1",
+    "python-multipart>=0.0.9",
+    "pydantic>=2.7,<3",
+    "pyyaml>=6.0",
+    "httpx>=0.27,<1",
+    "aiosqlite>=0.20",
+    "openpyxl>=3.1",
+    "pymupdf>=1.24",
+    "pillow>=10",
+    "apscheduler>=3.10,<4",
+    "aioimaplib>=1.1",
+    "python-telegram-bot[rate-limiter]>=21",
+    "rapidfuzz>=3.0",
+    "tzdata>=2024.1",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[project.scripts]
+kelepir = "kelepir.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+kelepir = [
+    "db/migrations/*.sql",
+    "ai/schema/*.json",
+    "ai/prompts/*.md",
+    "ui/templates/*.html",
+    "ui/templates/**/*.html",
+    "ui/static/*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra"
+markers = [
+    "network: needs real network access (skipped unless KELEPIR_NETWORK_TESTS=1)",
+    "live_claude: calls the real claude binary (skipped unless KELEPIR_LIVE_CLAUDE=1)",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+src = ["src", "tests"]

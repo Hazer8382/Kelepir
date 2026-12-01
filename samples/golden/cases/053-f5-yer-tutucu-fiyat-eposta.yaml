@@ -1,0 +1,43 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "053"
+title: "E-posta satırı: Megane 1.3 TCe EDC Touch 2021, '1.111.111 TL' (yer tutucu fiyat)"
+why: "Otomatik kaynakta yer tutucu fiyat: F2'ye girmez, satır 2 → sessiz ❌ (kullanıcı göndermedi; soru yok)."
+input:
+  channel: email_alert
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-renault-megane-1.3-tce-touch-edc-2021-1300000053/detay"
+  listing_title: "RENAULT MEGANE 1.3 TCE TOUCH EDC 2021"
+  model_year: 2021
+  km: 78000
+  price_text: "1.111.111 TL"
+  city: Konya
+market:
+  p50_tl: 1300000
+  p25_tl: 1235000
+  p75_tl: 1365000
+  dealer_p50_tl: 1300000
+  n: 11
+  confidence: medium
+  k_tl: 1389791
+  source: "Satır düzeyi koşulsuz medyan: Megane 1.3 TCe EDC 2021 Touch (kasko_ratio_prior tce13_edc); TSB 202611R3 MEGANE SEDAN TOUCH 1.3 TCE EDC 140 FAZ2 2021 = 1.389.791"
+  calc: "satır düzeyi koşulsuz medyan; nakit fiyat olmadığı için r hesaplanmaz"
+expect:
+  stops_at: null
+  category: ARA
+  rule_row: 5
+  delivery: silent
+  hidden: false
+  pending_detail: true
+  auto_card: none
+  must_include_reasons: []
+  must_not_trigger:
+    - {stops_at: F2}
+    - {category: ALINIR}
+    - {category: ALINMAZ}
+  reject_reasons: []
+  call_questions_expected: false
+  normalized: {price_status: placeholder, price_cash: null, row_level: true}
+  notes: >-
+    Spec 5.1: 1.111.111 yer tutucu listesinde (settings.price.placeholder_prices) → nakit yok, F2 uygulanmaz.
+    Spec 6.6 satır 2: otomatik kaynakta ❌ (quiet), sessiz. Satır 2, satır 5'ten (satır düzeyi) önce gelir.
+    2026-11-30 (U16): ilanı açılmamış satır fiyat yüzünden ❌ almaz → yer tutucu fiyatlı satır da ⏳ İnceleniyor
+    (satır 5, kart yok); satır 2 yalnız detay bilinen ilanlar için.

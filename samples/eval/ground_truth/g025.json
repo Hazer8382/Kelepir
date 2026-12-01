@@ -1,0 +1,176 @@
+{
+ "id": "g025",
+ "doc": "samples/golden/artifacts/025/ (ilan.png + ekspertiz.pdf, layout two_column)",
+ "title": "Temiz Corolla 1.8 Hybrid Dream 2022, 1.200.000 TL, sahibinden (plan doğrulaması)",
+ "layout": "two_column",
+ "how_built": "generated from the case YAML with samples/golden/tools/artifact_content.py (same content model as the renderers)",
+ "sources": {
+  "ilan": {
+   "parts": {
+    "rear_right_fender": "original",
+    "rear_right_door": "original",
+    "trunk_lid": "original",
+    "hood": "original",
+    "front_right_door": "original",
+    "rear_bumper": "original",
+    "roof": "original",
+    "front_right_fender": "original",
+    "rear_left_fender": "original",
+    "front_left_fender": "original",
+    "front_left_door": "original",
+    "front_bumper": "painted",
+    "rear_left_door": "original"
+   },
+   "alt": {},
+   "flagged": {},
+   "not_reported": []
+  },
+  "ekspertiz": {
+   "parts": {
+    "front_bumper": "painted",
+    "hood": "original",
+    "roof": "original",
+    "trunk_lid": "original",
+    "rear_bumper": "original",
+    "front_left_fender": "original",
+    "front_left_door": "original",
+    "rear_left_door": "original",
+    "rear_left_fender": "original",
+    "front_right_fender": "original",
+    "front_right_door": "original",
+    "rear_right_door": "original",
+    "rear_right_fender": "original",
+    "chassis_front_left": "original",
+    "chassis_front_right": "original",
+    "chassis_rear_left": "original",
+    "chassis_rear_right": "original",
+    "podye_left": "original",
+    "podye_right": "original",
+    "a_pillar_left": "original",
+    "a_pillar_right": "original",
+    "b_pillar_left": "original",
+    "b_pillar_right": "original",
+    "c_pillar_left": "original",
+    "c_pillar_right": "original",
+    "sill_left": "original",
+    "sill_right": "original",
+    "trunk_floor": "original",
+    "floor": "original",
+    "front_bulkhead": "original",
+    "roof_rail_left": "original",
+    "roof_rail_right": "original"
+   },
+   "alt": {},
+   "flagged": {},
+   "not_reported": []
+  }
+ },
+ "microns": {
+  "hood": 98,
+  "roof": 92,
+  "trunk_lid": 95,
+  "front_left_fender": 101,
+  "front_left_door": 94,
+  "rear_left_door": 96,
+  "rear_left_fender": 104,
+  "front_right_fender": 97,
+  "front_right_door": 99,
+  "rear_right_door": 93,
+  "rear_right_fender": 100
+ },
+ "optional_parts": {},
+ "must_not": [],
+ "tramer": {
+  "durum": "var",
+  "toplam_tl": 9800,
+  "records": [
+   {
+    "tutar_tl": 9800,
+    "yil": 2025,
+    "ay": null
+   }
+  ]
+ },
+ "agir_hasar": "hayir",
+ "lpg": null,
+ "ekspertiz": {
+  "var_mi": "evet",
+  "firma_any": [
+   "ornek oto ekspertiz merkezi"
+  ],
+  "rapor_no": "SNT-2611-025",
+  "tarih_any": [
+   "2026-11-24"
+  ],
+  "km": 60000
+ },
+ "obd": {
+  "has_codes": false
+ },
+ "tyres": {
+  "mm": {
+   "on_sol": 5.8,
+   "on_sag": 5.9,
+   "arka_sol": 6.4,
+   "arka_sag": 6.3
+  },
+  "terms_any": [
+   "lastik"
+  ]
+ },
+ "mechanical_terms_any": [],
+ "vehicle": {
+  "marka": "Toyota",
+  "model_any": [
+   "corolla"
+  ],
+  "yil": 2022,
+  "km": 60000,
+  "yakit_any": [
+   "hibrit"
+  ],
+  "vites_any": [
+   "otomatik"
+  ]
+ },
+ "listing_fields": {
+  "ilan_no": "1300000025",
+  "ilan_tarihi": "27 Kasım 2026",
+  "marka": "Toyota",
+  "seri": "Corolla",
+  "model": "1.8 Hybrid Dream",
+  "yil": "2022",
+  "yakit": "Hibrit",
+  "vites": "Otomatik",
+  "km": "60.000",
+  "kasa_tipi": "Sedan",
+  "motor_gucu": "122 hp",
+  "renk": "Beyaz",
+  "garanti": "Yok",
+  "agir_hasar_kayitli": "Hayır",
+  "tramer_metni": "9.800 TL (2025, ön tampon)",
+  "kimden": "Sahibinden",
+  "fiyat_metni": "1.200.000 TL",
+  "baslik": "SAHİBİNDEN 2022 COROLLA 1.8 HYBRID DREAM 60 BİN KM HATASIZ",
+  "sehir": "Konya",
+  "ilce": "Selçuklu"
+ },
+ "listing_fields_optional": {},
+ "platform_any": [
+  "diger",
+  "gorunmuyor"
+ ],
+ "pii_forbidden": [
+  "XXXXXXXXXXXXX0025"
+ ],
+ "image_classes": {
+  "ilan.png": [
+   "ilan_bilgi",
+   "boya_semasi"
+  ],
+  "default": [
+   "ekspertiz"
+  ]
+ },
+ "notes": []
+}

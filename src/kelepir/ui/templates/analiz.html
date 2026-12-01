@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Yeni analiz{% endblock %}
+{% block content %}
+<h1>Yeni analiz</h1>
+{% if not pipeline_ready %}
+<div class="flash flash-error">İşlem hattı henüz hazır değil: gönderilen ilan kaydedilir ama analiz edilemez.</div>
+{% endif %}
+<form method="post" action="/analiz" enctype="multipart/form-data" class="stack">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label for="dosyalar">Ekran görüntüleri / PDF (birden çok seçebilirsiniz)</label>
+  <input id="dosyalar" type="file" name="dosyalar" multiple accept="image/*,.pdf,.txt,.json,.html,.htm">
+  <p class="muted small">Desteklenen: {{ suffixes }} · en çok {{ max_files or 30 }} dosya, dosya başına en çok {{ max_file_mb or 40 }} MB. Uzun (kaydırmalı) ekran görüntüleri otomatik bölünür.</p>
+
+  <label for="metin">İlan metni (kopyala-yapıştır)</label>
+  <textarea id="metin" name="metin" rows="8" placeholder="İlan başlığı, bilgi tablosu, açıklama…"></textarea>
+
+  <label for="linkler">Linkler (her satıra bir link)</label>
+  <textarea id="linkler" name="linkler" rows="3" placeholder="https://…"></textarea>
+  <p class="muted small">Renew / Toyota / Otokoç linkleri otomatik okunur. sahibinden ve arabam linkleri <b>açılmaz</b>:
+    yalnız ilan numarası okunur; bilgi tablosu, boya/değişen şeması, açıklama ve ekspertizi ekran görüntüsü veya PDF olarak ekleyin.</p>
+
+  <button type="submit" class="primary">🔍 Analiz et</button>
+</form>
+
+{% if tasks %}
+<h2>Bu oturumdaki analizler</h2>
+<ul class="plain">
+  {% for t in tasks %}
+  <li><a href="/analiz/{{ t.id }}">{{ t.created_at|dt }} · {{ t.summary }}</a> —
+    {% if t.state == 'running' %}işleniyor…{% elif t.state == 'done' %}tamamlandı{% else %}hata{% endif %}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,245 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge, verdict_badge, user_mark, ai_badge, tags, mark_buttons with context %}
+{% block title %}{{ listing.car_label }}{% endblock %}
+{% block content %}
+<div class="detail-head">
+  <div class="tagline">{{ verdict_badge(card) }}{{ user_mark(card) }}{% if evaluation and evaluation.stage == 'deep' %} <span class="tag">🔎 derin analiz</span>{% endif %}{{ tags(card) }}{% if card.call_status %} <span class="tag">📞 {{ card.call_status.label_tr }}</span>{% endif %}</div>
+  <h1>{{ listing.car_label }}</h1>
+  <p class="facts-line">
+    <span class="price-big">{{ card.current_price|tl if card.current_price is not none else (listing.price.raw|tlraw if listing.price and listing.price.raw else 'fiyat belirsiz') }}</span>
+    {% if card.offer %}<span class="offer">🤝 Teklif: <b>{{ card.offer.opening|tl }}</b>{% if card.offer.target %} · hedef {{ card.offer.target|tl }}{% endif %}</span>{% endif %}
+    <span>{{ listing.km|km }}</span>
+    <span>{{ listing.city or 'şehir bilinmiyor' }}{% if listing.district %} / {{ listing.district }}{% endif %}</span>
+    <span class="muted">{{ card.source_label }} · ilan {{ card.listed_on|date }}</span>
+  </p>
+  {% if card.ai_review %}<p class="ai-status small"><span class="status status-{{ card.ai_review.css }}">{{ card.ai_review.text }}</span></p>{% endif %}
+  {% if card.hidden_reason %}<p class="flash flash-error small">Bu ilan listelerde gösterilmiyor (Elenenler): {{ card.hidden_reason }}</p>{% endif %}
+  {{ mark_buttons(card, '/ilan/' ~ listing.id) }}
+  {% if verdict %}<p class="headline">{{ verdict.headline }}</p>
+  {% elif evaluation and not evaluation.filter_result.passed %}
+  <p class="headline">Filtrede elendi ({{ evaluation.filter_result.failed_step }} · {{ STEP_LABELS.get(evaluation.filter_result.failed_step, '') }}): {{ evaluation.filter_result.reasons|map(attribute='message')|join(', ') or 'gerekçe yok' }}</p>
+  {% elif not evaluation %}<p class="headline muted">Henüz değerlendirme yok.</p>{% endif %}
+  {% if listing.url|http_url %}
+  <p class="go-row"><a class="button primary" href="{{ listing.url|http_url }}" target="_blank" rel="noopener noreferrer">İlana git ↗</a>
+    <span class="muted small">İlan tarayıcınızda açılır; uygulama sahibinden/arabam'a istek göndermez.</span></p>
+  {% endif %}
+</div>
+
+{% if d.photos %}
+<h2>Fotoğraflar <span class="muted small">({{ d.photos|length }})</span></h2>
+<div class="gallery photos">
+  {% for a in d.photos %}<a href="/ek/{{ a.id }}" target="_blank" rel="noopener"><img src="/ek/{{ a.id }}/kucuk" alt="Araç fotoğrafı {{ loop.index }}" loading="lazy"></a>{% endfor %}
+</div>
+{% endif %}
+
+{% if verdict %}
+<section class="box verdict-box verdict-{{ card.css }}">
+  <h2>Karar: {{ card.label }}{% if card.user_verdict_label %} <span class="muted small">· Benim kararım: {{ card.user_verdict_label }}</span>{% endif %}</h2>
+  {% if verdict.action %}<p class="action-line">{{ verdict.action }}</p>{% endif %}
+  {% if card.summary_line %}<p class="summary-line">{{ card.summary_line }}</p>{% endif %}
+  {% if verdict.reasons %}
+  <h3>Gerekçeler</h3>
+  <ul class="reasons">{% for r in verdict.reasons[:10] %}<li>{{ r }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% if verdict.questions %}
+  <h3>Satıcıya sorulacaklar</h3>
+  <ol class="questions">{% for q in verdict.questions %}<li>{{ q }}</li>{% endfor %}</ol>
+  {% endif %}
+</section>
+{% endif %}
+
+<div class="actions">
+  <form method="post" action="/ilan/{{ listing.id }}/takip">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="takip" value="{{ '0' if card.tracked else '1' }}">
+    <button type="submit">{{ '⭐ Takipten çıkar' if card.tracked else '⭐ Takibe al' }}</button>
+  </form>
+  <form method="post" action="/ilan/{{ listing.id }}/yeniden">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <button type="submit">🔁 Yeniden analiz</button>
+  </form>
+  <form method="post" action="/ilan/{{ listing.id }}/gec" class="inline">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <select name="neden" aria-label="Geç nedeni">
+      {% for key, label in GEC_REASONS.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+    </select>
+    <input type="text" name="not" placeholder="not (isteğe bağlı)" aria-label="Geç notu">
+    <button type="submit">🙈 Geç</button>
+  </form>
+  <form method="post" action="/ilan/{{ listing.id }}/sonuc" class="inline">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <select name="sonuc" aria-label="Sonuç">
+      {% for value, label in OUTCOMES %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+    </select>
+    <input type="text" name="not" placeholder="tutar / not" aria-label="Sonuç notu">
+    <button type="submit">📞 Sonuç</button>
+  </form>
+  <form method="post" action="/ilan/{{ listing.id }}/arama" class="inline">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <select name="durum" aria-label="Arama durumu">
+      {% for value, label in CALL_STATUSES %}<option value="{{ value }}"{% if card.call_status and card.call_status.value == value %} selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+    <button type="submit">Arama durumu</button>
+  </form>
+</div>
+
+<form method="post" action="/ilan/{{ listing.id }}/not" class="note-form">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label for="metin">Not ekle (satıcıyla konuştuktan sonra, ör. "kaput orijinal, tramer 2023 12 bin, LPG yok")</label>
+  <textarea id="metin" name="metin" rows="2" required></textarea>
+  <button type="submit">💬 Not ekle ve yeniden değerlendir</button>
+</form>
+
+<h2>Fiyat ve km karşılaştırması</h2>
+{% if d.chart %}
+{% set c = d.chart %}
+<figure class="chart">
+  <svg viewBox="0 0 {{ c.width }} {{ c.height }}" role="img" aria-labelledby="grafik-baslik grafik-aciklama">
+    <title id="grafik-baslik">{{ c.title }}</title>
+    <desc id="grafik-aciklama">{{ c.desc }}</desc>
+    {% for t in c.y_ticks %}
+    <line class="grid" x1="{{ c.left }}" x2="{{ c.right }}" y1="{{ t.pos }}" y2="{{ t.pos }}"></line>
+    <text class="tick" x="{{ c.left - 6 }}" y="{{ t.pos + 3.5 }}" text-anchor="end">{{ t.label }}</text>
+    {% endfor %}
+    <line class="axis" x1="{{ c.left }}" x2="{{ c.right }}" y1="{{ c.bottom }}" y2="{{ c.bottom }}"></line>
+    {% for t in c.x_ticks %}
+    <text class="tick" x="{{ t.pos }}" y="{{ c.bottom + 15 }}" text-anchor="{{ 'end' if loop.last else 'middle' }}">{{ t.label }}</text>
+    {% endfor %}
+    <text class="axis-title" x="{{ c.right }}" y="{{ c.height - 5 }}" text-anchor="end">km</text>
+    <text class="axis-title" x="4" y="{{ c.top - 10 }}">nakit fiyat (TL)</text>
+    {% for p in c.context %}
+    <a href="/ilan/{{ p.listing_id }}"><g class="pt"><title>{{ p.title }}</title><circle class="hit" cx="{{ p.cx }}" cy="{{ p.cy }}" r="12"></circle><circle class="dot" cx="{{ p.cx }}" cy="{{ p.cy }}" r="4"></circle></g></a>
+    {% endfor %}
+    {% if c.subject %}
+    <g class="pt"><title>{{ c.subject.title }}</title><circle class="hit" cx="{{ c.subject.cx }}" cy="{{ c.subject.cy }}" r="12"></circle><circle class="dot-me" cx="{{ c.subject.cx }}" cy="{{ c.subject.cy }}" r="6"></circle></g>
+    <text class="me-label" x="{{ c.label_x }}" y="{{ c.label_y }}" text-anchor="{{ c.label_anchor }}">bu ilan</text>
+    {% endif %}
+  </svg>
+  <figcaption class="small">
+    <span class="legend-item"><span class="key key-me" aria-hidden="true"></span> bu ilan</span>
+    <span class="legend-item"><span class="key key-ctx" aria-hidden="true"></span> aynı modelden {{ c.count }} ilan (model yılı ±1, son 90 gün)</span>
+    <span class="muted">· {{ c.desc }}</span>
+  </figcaption>
+</figure>
+<details class="table-view">
+  <summary>Grafiği tablo olarak göster</summary>
+  <div class="table-wrap">
+  <table class="list cards nothumb">
+    <thead><tr><th>İlan</th><th class="num">Nakit fiyat</th><th class="num">Km</th><th>Model yılı</th><th>Şehir</th></tr></thead>
+    <tbody>
+    {% for p in c.rows %}
+    <tr{% if p.highlight %} class="me-row"{% endif %}>
+      <td class="nolabel">{% if p.highlight %}<b>bu ilan</b>{% else %}<a href="/ilan/{{ p.listing_id }}">{{ p.label }}</a>{% endif %}</td>
+      <td class="num" data-label="Fiyat">{{ p.price|tl }}</td>
+      <td class="num" data-label="Km">{{ p.km|km }}</td>
+      <td data-label="Model yılı">{{ p.model_year or '—' }}</td>
+      <td data-label="Şehir">{{ p.city or '—' }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</details>
+{% else %}
+<p class="muted small">{{ d.chart_note or 'Karşılaştırma için yeterli ilan yok.' }}</p>
+{% endif %}
+
+{% if verdict %}
+<div class="sections">
+  {% for title, body in verdict.sections.items() %}{% if title != 'Sorular' %}
+  <section class="box"><h3>{{ title }}</h3><div class="body">{{ body }}</div></section>
+  {% endif %}{% endfor %}
+  {% if verdict.seller_message %}
+  <section class="box"><h3>Satıcıya mesaj</h3>
+    <textarea readonly rows="3" class="copy" aria-label="Satıcıya mesaj (kopyalayın)">{{ verdict.seller_message }}</textarea>
+  </section>
+  {% endif %}
+  {% if verdict.cost_line or verdict.resale_line %}
+  <section class="box"><h3>Masraf ve satış</h3><div class="body">{{ verdict.cost_line or '' }}
+{{ verdict.resale_line or '' }}</div></section>
+  {% endif %}
+</div>
+{% endif %}
+
+{% if d.report and not (evaluation and evaluation.stage == 'deep') and not card.ai_alinmaz_only %}
+<h2>Derin analiz raporu</h2>
+<div class="sections">
+  {% for title, body in d.report.items() %}
+  <section class="box"><h3>{{ title }}</h3><div class="body">{{ body }}</div></section>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if d.files %}
+<h2>Dosyalar</h2>
+<div class="gallery">
+  {% for a in d.files %}
+  {% if a.missing %}<span class="file muted">📄 {{ a.name }} <span class="small">({{ a.kind }} · dosya yok: 14 günlük saklama süresi dolmuş olabilir)</span></span>
+  {% elif a.is_image %}<a href="/ek/{{ a.id }}" target="_blank" rel="noopener"><img src="/ek/{{ a.id }}/kucuk" alt="{{ a.name }}" loading="lazy"></a>
+  {% else %}<a class="file" href="/ek/{{ a.id }}" target="_blank" rel="noopener">📄 {{ a.name }} <span class="muted small">({{ a.kind }})</span></a>{% endif %}
+  {% endfor %}
+</div>
+{% endif %}
+
+<h2>İlan bilgileri</h2>
+<div class="table-wrap">
+<table class="kv">
+  <tr><th>Kaynak</th><td>{{ card.source_label }} · {{ listing.source_listing_id }}</td></tr>
+  <tr><th>Marka / model</th><td>{{ listing.make or '—' }} {{ listing.model or '' }}</td></tr>
+  <tr><th>Motor / paket</th><td>{{ listing.engine_text or '—' }} {{ listing.package_text or '' }}</td></tr>
+  <tr><th>Model yılı</th><td>{{ listing.model_year or '—' }}{% if listing.first_reg_year %} (ilk tescil {{ listing.first_reg_year }}){% endif %}</td></tr>
+  <tr><th>Km</th><td>{{ listing.km|km }}</td></tr>
+  <tr><th>Yakıt / vites</th><td>{{ listing.fuel or '—' }} · {{ listing.gearbox_raw or '—' }} ({{ listing.gearbox_class.label_tr }})</td></tr>
+  <tr><th>Fiyat</th><td>{% if listing.price %}{{ listing.price.raw|tlraw if listing.price.raw else '' }} {% if listing.price.cash is not none %}→ nakit {{ listing.price.cash|tl }}{% endif %} ({{ listing.price.status.label_tr }}){% else %}—{% endif %}</td></tr>
+  <tr><th>Şehir</th><td>{{ listing.city or '—' }}{% if listing.district %} / {{ listing.district }}{% endif %}</td></tr>
+  <tr><th>Satıcı</th><td>{{ listing.seller_type.label_tr }}</td></tr>
+  <tr><th>Renk</th><td>{{ listing.color or '—' }}</td></tr>
+  <tr><th>İlan tarihi</th><td>{{ listing.listing_date|date }}</td></tr>
+  <tr><th>İlk / son görülme</th><td>{{ listing.first_seen|dt }} · {{ listing.last_seen|dt }}</td></tr>
+</table>
+</div>
+
+{% if d.facts %}
+<h2>Bilgiler ve kaynakları</h2>
+<div class="table-wrap">
+<table class="list cards nothumb">
+  <thead><tr><th>Bilgi</th><th>Kaynak</th><th class="num">Güven</th><th>Kanıt</th><th>Zaman</th></tr></thead>
+  <tbody>
+  {% for f in d.facts %}
+  <tr><td class="nolabel">{{ f|fact_text }}</td><td data-label="Kaynak">{{ SOURCE_LABELS.get(f.source.value, f.source.value) }}</td><td class="num" data-label="Güven">{{ '%.0f'|format(f.confidence * 100) }}%</td><td class="small" data-label="Kanıt">{{ f.evidence or '' }}</td><td class="small" data-label="Zaman">{{ f.created_at|dt }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+
+{% if d.observations %}
+<h2>Fiyat / km geçmişi</h2>
+<div class="table-wrap">
+<table class="list cards nothumb">
+  <thead><tr><th>Zaman</th><th>Fiyat (yazılan)</th><th class="num">Nakit</th><th class="num">Km</th><th>Kanal</th></tr></thead>
+  <tbody>
+  {% for o in d.observations %}
+  <tr><td class="nolabel">{{ o.observed_at|dt }}</td><td data-label="Yazılan">{{ o.price_raw|tlraw if o.price_raw else '—' }}</td><td class="num" data-label="Nakit">{{ o.price_cash|tl if o.price_cash is not none else '—' }}</td><td class="num" data-label="Km">{{ o.km|km if o.km is not none else '—' }}</td><td data-label="Kanal">{{ o.channel }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+
+{% if d.evaluations %}
+<h2>Değerlendirmeler</h2>
+<ul class="plain">
+  {% for e in d.evaluations %}
+  <li>{{ e.created_at|dt }} · {{ 'derin' if e.stage == 'deep' else 'hızlı' }} · {{ badge(e.category) }}{% if e.ai_category %} <span class="muted small">(AI: {{ e.ai_category|category_label }})</span>{% endif %}{% if e.rule_row %} <span class="muted small">kural satırı {{ e.rule_row }}</span>{% endif %}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+{% if d.outcomes %}
+<h2>Sonuçlar ve notlar</h2>
+<ul class="plain">
+  {% for o in d.outcomes %}<li>{{ o.created_at[:16]|replace('T', ' ') }} · {{ o.outcome }}{% if o.note %}: {{ o.note }}{% endif %}</li>{% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

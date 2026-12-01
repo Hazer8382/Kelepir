@@ -1,0 +1,22 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "008"
+title: "Egea 1.6 Multijet DCT 2022, e-posta satırı, 949.999 TL"
+why: "Bant alt sınırının 1 TL altı: 949.999 dışarıda kalmalı (F2)."
+input:
+  channel: email_alert
+  url: "https://www.arabam.com/ilan/sahibinden-satilik-fiat-egea-1-6-multijet-easy/egea-dct/31000008"
+  listing_title: "Fiat Egea 1.6 M.Jet Easy DCT 2022"
+  model_year: 2022
+  km: 132000
+  price_text: "949.999 TL"
+  city: Konya
+expect:
+  stops_at: F2
+  reject_reasons:
+    - {step: F2, code_any: ["f2_bant_alti"], text_any: ["bant"]}
+  category: null
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  normalized: {price_status: nakit, price_cash: 949999, row_level: true}
+  notes: "949.999 ayarlardaki yer tutucu listesinde yok → nakit; 950.000'in altında → F2."

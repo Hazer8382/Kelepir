@@ -1,0 +1,29 @@
+# Direct dependencies, pinned from the working venv (Python 3.12). Install:
+#   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+# Transitive packages are resolved by pip. Add a dependency only when essential.
+
+# runtime
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+Jinja2==3.1.6
+python-multipart==0.0.34
+pydantic==2.14.4
+PyYAML==6.0.4
+httpx==0.28.1
+aiosqlite==0.22.1
+openpyxl==3.1.5
+pymupdf==2.2
+pillow==13.0.0
+APScheduler==3.11.3
+aioimaplib==2.0.3
+python-telegram-bot[rate-limiter]==22.8
+RapidFuzz==3.14.6
+tzdata==2026.6
+# AI providers (release 1.1, kelepir.ai.providers; imported lazily, only for the chosen provider)
+anthropic==2.15.0
+openai==3.61.0
+google-genai==3.6.1
+
+# tests
+pytest==9.2.0
+pytest-asyncio==1.5.0

@@ -1,0 +1,342 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --fg: #1f2933;
+  --muted: #5f6b76;
+  --line: #d3dce6;
+  --field: #f5f7fa;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-fg: #ffffff;
+  --ok: #15803d;
+  --warn: #a16207;
+  --err: #b91c1c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1f24;
+    --fg: #e5e9f0;
+    --muted: #9aa5b1;
+    --line: #36404b;
+    --field: #252b33;
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --accent-fg: #062925;
+    --ok: #4ade80;
+    --warn: #facc15;
+    --err: #f87171;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  width: 340px;
+  font: 13px/1.4 system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 15px;
+}
+
+h2 {
+  margin: 4px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+button,
+textarea,
+input {
+  font: inherit;
+}
+
+.send {
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.send:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.send:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.field {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+textarea,
+input[type="text"],
+input[type="password"],
+input[type="number"] {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--field);
+  color: var(--fg);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.check input {
+  accent-color: var(--accent);
+}
+
+.status {
+  min-height: 18px;
+  margin: 2px 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.status[data-kind="ok"] {
+  color: var(--ok);
+}
+
+.status[data-kind="warn"] {
+  color: var(--warn);
+}
+
+.status[data-kind="error"] {
+  color: var(--err);
+}
+
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history button {
+  display: block;
+  width: 100%;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--fg);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.history button:hover {
+  background: var(--field);
+}
+
+.muted {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.settings summary {
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.settings[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.row {
+  display: flex;
+  gap: 6px;
+}
+
+input.count {
+  width: 80px;
+}
+
+.small {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--field);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.small:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* ------------------------------------------------------------ Gözcü */
+
+.gozcu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.wide {
+  width: 100%;
+  min-height: 32px;
+  font-weight: 600;
+}
+
+.gozcu-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gozcu-tabs li {
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.gozcu-tabs li[data-current="true"] {
+  border-color: var(--accent);
+}
+
+.gz-state {
+  font-weight: 700;
+}
+
+.gz-state[data-state="izleniyor"] {
+  color: var(--ok);
+}
+
+.gz-state[data-state="dogrulama_bekliyor"] {
+  color: var(--warn);
+}
+
+.gz-state[data-state="hata"] {
+  color: var(--err);
+}
+
+.gz-state[data-state="duraklatildi"] {
+  color: var(--muted);
+}
+
+.gz-error {
+  color: var(--err);
+}
+
+.gz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.gz-actions .small {
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+.gz-interval {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.gz-interval input.count {
+  width: 56px;
+  padding: 2px 6px;
+}
+
+.gz-interval .small {
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+.gz-shot {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gz-shot [hidden] {
+  display: none;
+}
+
+input.clock {
+  width: 64px;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------ Uygulama bağlantısı (1.5) */
+
+.app-link {
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.app-state[data-state="on"] {
+  color: var(--ok);
+}
+
+.app-state[data-state="nopermission"] {
+  color: var(--warn);
+}
+
+.dash {
+  align-self: center;
+}

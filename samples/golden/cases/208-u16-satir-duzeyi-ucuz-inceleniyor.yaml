@@ -1,0 +1,46 @@
+# Golden case (synthetic, staging 2026-11-30). Format: samples/golden/README.md
+# Beklenti anahtarları depodaki koşucunun biçimine çevrildi (entegrasyon, 30.11.2026).
+id: '208'
+title: 'E-posta satırı: Corolla 1.8 Hybrid Dream 2020, 980.000 TL (detay açılmadı)'
+why: 'U16: satır düzeyindeki ucuz ilan ❌ ya da ✅ olmaz → ⏳ İnceleniyor (detay okunana kadar).'
+input:
+  channel: email_alert
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.8-hybrid-dream-satir-1300000110/detay
+  listing_title: Toyota Corolla 1.8 Hybrid Dream
+  make: Toyota
+  model: Corolla
+  version: 1.8 Hybrid Dream
+  model_year: 2020
+  km: 140000
+  price_tl: 980000
+  city: Konya
+market:
+  p50_tl: 1331000
+  p25_tl: 1264000
+  p75_tl: 1398000
+  n: 12
+  confidence: medium
+  k_tl: 1499955
+  source: uygulama önseli (TSB 1.499.955 × hybrid 2020 @140 bin km)
+  calc: 'satır düzeyi: koşulsuz ortanca'
+expect:
+  stops_at: null
+  category: ARA
+  rule_row: 5
+  delivery: silent
+  pending_detail: true
+  hidden: false
+  must_include_reasons:
+  - code_any:
+    - inceleniyor
+    text_any:
+    - inceleniyor
+  must_not_trigger:
+  - category: ALINMAZ
+  - category: ALINIR
+  reject_reasons: []
+  call_questions_expected: false
+  normalized:
+    row_level: true
+  notes: 'U16: r = −%26 olsa da detay (hasar) bilinmeden karar yok → ⏳ İnceleniyor, kart yok; Gözcü detayı okuyunca (U20)
+    yeniden.'

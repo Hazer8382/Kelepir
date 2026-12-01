@@ -1,0 +1,41 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "090"
+title: "Egea Station Wagon 1.6 Multijet Lounge Plus 2019, vites 'Manuel': başlıktaki 'STATION' AT belirteci değil"
+why: "Spec 5.2/10: 'AT' yalnız tam kelime (STATION/LAUREATE tuzağı). Varyantta manuel + kuru DCT var; ham alt dize eşleşseydi 'AT' → tablo DCT'ye çevirir ve manuel araç F3'ü geçerdi."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-fiat-egea-station-wagon-1.6-multijet-lounge-plus-2019-1300000090/detay"
+  listing_title: "FIAT EGEA STATION WAGON 1.6 MULTIJET LOUNGE PLUS 2019"
+  make: Fiat
+  model: Egea
+  version: "1.6 Multijet Lounge Plus"
+  model_year: 2019
+  km: 142000
+  price_tl: 1000000
+  fuel: Dizel
+  gearbox_text: Manuel
+  body: "Station wagon"
+  color: Beyaz
+  seller_type: private
+  city: Konya
+  district: Karatay
+  description: |
+    Egea Station Wagon, geniş bagaj. Bakımları yeni, boyasız. Takas düşünmüyorum.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+expect:
+  stops_at: F3
+  reject_reasons:
+    - {step: F3, code_any: ["f3_manuel*"], text_any: ["manuel"]}
+  category: null
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  normalized: {gearbox_class: manual}
+  notes: >-
+    models.yaml egea_16_mjet_120_dct (2016–2020, kasa station_wagon dahil): seçenekler manuel + kuru DCT; vites
+    alanı 'Manuel' → manuel → F3. 'STATION' içinde 'AT' tam kelime değildir (normalize.text.contains_word). TSB
+    202611R3 EGEA STATION WAGON LOUNGE PLUS 1.6 M.JET 120 (manuel) 2019 = 1.133.514; fiyat yalnız F2 bandında
+    kalsın diye seçildi.

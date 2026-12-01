@@ -1,0 +1,4116 @@
+{
+  "group": "Toyota hibrit (1.8 Hybrid Synergy Drive: Corolla E210, C-HR, Auris E180, Prius 3/4)",
+  "updated": "2026-11-29",
+  "language": "tr",
+  "scope": "Toyota 2ZR-FXE 1.8 hibrit + e-CVT ailesi: Corolla E210 sedan/HB/TS, C-HR 1. nesil, Auris E180 hibrit, Prius 3 ve 4. Hepsi gerçek otomatik (planet dişli e-CVT).",
+  "summary_md": "docs/knowledge/toyota-hibrit.md",
+  "market_key_format": "tsb_kasko_nov2026_tl / typical_ask_tl anahtarları: 'YYYY' model yılı; değerler [min, max] TL. corporate_asks = kurumsal stok ilanları (pazar yeri değil).",
+  "cost_method": "Kasım 2026 TL, kaba aralık (±%30). (1) Türkiye 2026 veri noktaları önceliklidir (Şikayetvar faturaları Temmuz-Kasım 2026, araclo 2026 tahminleri); 2026 içi rakamlar düzeltilmeden kullanıldı. (2) Yoksa parça = AB liste fiyatı varsayımı × TCMB 27.11.2026 döviz satış kuru (1 EUR = 55,61 TL; 1 USD = 50,70 TL; 1 GBP = 66,66 TL) + işçilik: yetkili ~3.600 TL+KDV/saat (Hyundai TR Eylül 2026 önerisi, vekil; fiat-egea.json ile aynı varsayım), özel servis ~1.200-2.000 TL/saat (varsayım). Muadil parça OEM'in ~%40-60'ı. 'tahmin' yazan kalemler tek kaynaklı ya da varsayıma dayalıdır.",
+  "fx_tcmb_2026_11_27": {
+    "EUR": 55.6058,
+    "GBP": 66.6556,
+    "USD": 50.6955
+  },
+  "global_rules": [
+    "Aktarma: 2ZR-FXE 1.8 + e-CVT (planet dişli güç bölücü). Debriyaj, tork konvertörü, triger kayışı ve DPF yok. 'Otomatik' ya da 'Yarı otomatik' yazması fark etmez → gerçek otomatik (F3 geçer).",
+    "Var olan yıllar (TSB Kasım 2026): Corolla sedan hibrit 2019-22; Corolla HB hibrit 2020-22; Corolla TS hibrit yalnız 2019; C-HR hibrit eski kasa 2016-19, makyaj 2019-24; Auris hibrit yalnız 2017-18; Prius 3 2011-15; Prius 4 2016-18. Dışı = yıl/ruhsat hatası ya da yurt dışı ithal → soru (ALINIR'ı bloklar).",
+    "2023+ Corolla/C-HR hibrit = 140 PS makyaj/yeni nesil ('FL', '(140)') → bant dışı. 'PRIUS C HYBRID 1.5' Prius değildir.",
+    "Toyota TR programları (Garanti ON, Hibrit Akü Güvencesi) yalnız Toyota TR ithali araçlar için; batarya güvencesi taksiyi kapsamaz; galeri üzerine kayıtlı araç Garanti ON dışıdır (alıcıya geçtikten sonra Toyota bakımında aktive olur).",
+    "İlan/kasko: Corolla sedan kurumsal ilanlar kaskonun ~0,74-0,91'i (94-239 bin km); C-HR ~0,98-1,05; Auris tek örnek 1,25 (bayi, düşük km).",
+    "TSB kasko Aralık 2025 → Kasım 2026 bu gruptaki tüm satırlarda ~+%5,5 (TÜFE ~%26, spec §6.3 çarpanı): ikinci el reel olarak geriliyor.",
+    "1.8 hibrit port enjeksiyonludur: 'yüksek basınç yakıt pompası' geri çağırmaları (1.2T, 1.5, 2.0) bu motora uygulanmaz."
+  ],
+  "recall_howto": [
+    "Toyota Türkiye 'Servis Kampanyası Araç Sorgulama': https://turkiye.toyota.com.tr/Servis/CampaignCheck.aspx (17 haneli şasi no; ruhsatta ve ön cam köşesinde).",
+    "e-Devlet 'Otomotiv Gönüllü Geri Çağırma' (Sanayi ve Teknoloji Bakanlığı): https://www.turkiye.gov.tr/sanayi-otomotiv-gonullu-geri-cagirma-4581 — e-Devlet girişi gerekir; araç sahibine sorgulatıp ekran görüntüsü iste.",
+    "Toyota Plaza şasi no ile kontrol eder; geri çağırma işleri ücretsizdir.",
+    "AB referansı: RDW açık veri (https://opendata.rdw.nl/resource/j9yg-7rg9.json) ve car-recalls.eu. TR'de uygulanıp uygulanmadığı her zaman şasi no ile teyit edilmeli."
+  ],
+  "variants": [
+    {
+      "key": "toyota/corolla/e210/1.8-hybrid/2019-2022",
+      "family_key": "corolla_e210_sedan_hybrid",
+      "make": "Toyota",
+      "model": "Corolla Sedan",
+      "body": "sedan",
+      "generation": "E210 makyaj öncesi, Toyota Sakarya üretimi",
+      "engine": "2ZR-FXE 1.8 benzinli (98 PS) + elektrik motoru, 122 PS sistem gücü, 4. nesil hibrit; zincirli, port enjeksiyon",
+      "gearbox": "e-CVT (planet dişli güç bölücü; debriyaj/tork konvertörü yok)",
+      "gearbox_type": "e_cvt",
+      "years": "MY2019-2022 (TSB). 2023+ = makyajlı 140 PS ('... E-CVT FL', 144-1373..1376), bant dışı.",
+      "valid_model_years": [
+        2019,
+        2020,
+        2021,
+        2022
+      ],
+      "fuel": "hibrit (benzin + elektrik); Otokoç gibi bazı siteler 'Benzin' yazar",
+      "hv_battery": "NiMH, 168 hücre (Toyota UK teknik föyü: Saloon = nikel-metal hidrit)",
+      "tsb_type_codes": [
+        "144-1281",
+        "144-1282",
+        "144-1283",
+        "144-1284",
+        "144-1285",
+        "144-1286"
+      ],
+      "tsb_names": [
+        "COROLLA 1.8 HYBRID VISION E-CVT (2019-2020)",
+        "COROLLA 1.8 HYBRID DREAM E-CVT",
+        "COROLLA 1.8 HYBRID FLAME E-CVT",
+        "COROLLA 1.8 HYBRID FLAME X-PACK E-CVT",
+        "COROLLA 1.8 HYBRID PASSION E-CVT (2019-2020)",
+        "COROLLA 1.8 HYBRID PASSION X-PACK E-CVT"
+      ],
+      "packages": "Vision (yalnız 2019-20), Dream, Flame, Flame X-Pack, Passion (2019-20), Passion X-Pack.",
+      "issues": [
+        {
+          "title": "Hibrit (HV) batarya yaşlanması / zayıf blok",
+          "years": "tümü; 2019-2022 araçlar 10 yaşa kadar Toyota batarya güvencesine girebilir (yıllık kontrolle)",
+          "severity": "orta",
+          "symptoms": "Batarya göstergesi hızlı dolup boşalır, motor daha sık çalışır, tüketim artar; 'Hibrit sistemi kontrol edin'; P0A80 / P0A7F.",
+          "check": "Toyota Plaza Hibrit Sistem Kontrolü raporu + OBD (Hybrid Assistant / Dr. Prius) blok voltaj farkı ve iç direnç (checks).",
+          "cost_tl_min": 35000,
+          "cost_tl_max": 170000,
+          "cost_tl_authorized": [
+            110000,
+            170000
+          ],
+          "cost_tl_independent": [
+            35000,
+            70000
+          ],
+          "cost_basis": "Yetkili: 2015-16'da Toyota TR Yaris hibrit paketi 6.111 TL (≈1.900 €) → 27.11.2026 kuruyla ≈106 bin TL; 1.8 paketleri için AB fiyatı ≈2.000-2.800 € varsayımı + 2-3 saat işçilik → 110-170 bin TL. araclo 2026: 'garanti sonrası 60-80 bin' ve '80-150 bin TL' (yetkili/özel ayrımı yok) ile tutarlı. Bağımsız yenilenmiş paket/modül değişimi OEM'in ~%30-45'i (tahmin).",
+          "confidence": "orta-düşük",
+          "sources": [
+            "https://www.toyota.com.tr/elektrikli-araclar/hibrit-arabalar/hibrit-sistem-kontrolu",
+            "https://forum.donanimhaber.com/yaris-hybrit-batarya-fiyati--106640853",
+            "https://www.araclo.com/blog/toyota-corolla-1.5-mi-1.8-hybrid-mi-2026-karsilastirma-ve-satin-alma-rehberi",
+            "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali",
+            "https://www.tcmb.gov.tr/kurlar/today.xml"
+          ]
+        },
+        {
+          "title": "12V AGM akü zayıflığı: READY olmaz, takviye sonrası uyarı mesajları",
+          "years": "tümü (UK güvenilirlik anketlerinde C-HR ve Corolla'nın en sık arızası)",
+          "severity": "düşük",
+          "symptoms": "Sabah READY'ye geçmez, gösterge uyarıları, kapı kilidi/anahtar algılama sorunları.",
+          "check": "Akü üretim tarihi (5 yaş üstü = yakın masraf) ve yük testi; READY'de 10 dk bekletip uyarı var mı bak.",
+          "cost_tl_min": 5000,
+          "cost_tl_max": 9000,
+          "cost_tl_authorized": [
+            6000,
+            9000
+          ],
+          "cost_tl_independent": [
+            5000,
+            8000
+          ],
+          "cost_basis": "Şikayetvar: Toyota'da 12V değişimi ~6 bin TL (kullanıcı beyanı); muadil AGM 45-60 Ah 5-8 bin TL (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.whatcar.com/toyota/c-hr/hatchback/used-review/n892/reliability",
+            "https://whatcar.com/toyota/corolla/hatchback/used-review/n20451/reliability",
+            "https://www.araclo.com/blog/toyota-kronik-sorunlari-2020-sonrasi-modeller-gercekten-sorunsuz-mu",
+            "https://www.sikayetvar.com/toyota/yetkili-servis/araba"
+          ]
+        },
+        {
+          "title": "Batarya soğutma fanı / filtresi tıkanması (toz, evcil hayvan tüyü)",
+          "years": "tümü (E210 ve C-HR'da emiş filtresi var)",
+          "severity": "düşük",
+          "symptoms": "Fan yüksek sesli çalışır, batarya ısınır, güç kısılır; uzun vadede batarya ömrü kısalır.",
+          "check": "Arka koltuk yanındaki emiş ızgarası ve filtre temiz mi; OBD'de batarya sıcaklık sensörleri birbirine yakın mı.",
+          "cost_tl_min": 1000,
+          "cost_tl_max": 3000,
+          "cost_tl_authorized": null,
+          "cost_tl_independent": null,
+          "cost_basis": "Temizlik/filtre (tahmin). Şikayetvar 2026: bakımda 'hibrit soğutma filtresi' stokta yok şikâyeti.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-kronik-sorunlari-2020-sonrasi-modeller-gercekten-sorunsuz-mu",
+            "https://www.sikayetvar.com/toyota/corolla-hybrid/periyodik-bakim"
+          ]
+        },
+        {
+          "title": "Fren: arka disk paslanması, kaliper sıkışması, ön balata ötmesi (rejeneratif fren yüzünden az kullanılır)",
+          "years": "tümü",
+          "severity": "düşük",
+          "symptoms": "Düşük hızda gıcırtı/sürtme, disk yüzeyinde pas halkası, fren sonrası jant ısınması.",
+          "check": "Lift: disk yüzeyi, kaliper serbestliği; test sürüşünde düşük hızda fren sesi.",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 15000,
+          "cost_tl_authorized": null,
+          "cost_tl_independent": [
+            6000,
+            15000
+          ],
+          "cost_basis": "Aks başı disk+balata/kaliper tamiri, özel servis (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-corolla-1.5-mi-1.8-hybrid-mi-2026-karsilastirma-ve-satin-alma-rehberi",
+            "https://www.sikayetvar.com/toyota/corolla-hybrid/periyodik-bakim"
+          ]
+        },
+        {
+          "title": "e-CVT (planet dişli): kronik arıza bilinmiyor; tam gazda yüksek devir uğultusu normal",
+          "years": "tümü",
+          "severity": "düşük",
+          "symptoms": "Uğultu karakteristiktir; vuruntu, metalik ses, güç kesilmesi anormaldir. Aks keçesinden yağ kaçağı olabilir.",
+          "check": "Tam gaz ve kickdown denemesi; şanzıman altında yağ izi.",
+          "cost_tl_min": 3000,
+          "cost_tl_max": 10000,
+          "cost_tl_authorized": [
+            6000,
+            10000
+          ],
+          "cost_tl_independent": [
+            3000,
+            6000
+          ],
+          "cost_basis": "Yalnız yağ değişimi (Toyota WS) maliyeti (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-corolla-1.8-hybrid-neden-eskisi-kadar-tutulmuyor-2026",
+            "docs/research/priority_models.json"
+          ]
+        },
+        {
+          "title": "Elektrikli motor su pompası sızıntısı / arızası",
+          "years": "tümü; çoğunlukla 3. nesil ve 150 bin km üstü",
+          "severity": "düşük",
+          "symptoms": "Pompa çevresinde pembe kurum, antifriz azalması, hararet uyarısı.",
+          "check": "Kaput altında pompa çevresi ve antifriz seviyesi; servis kayıtlarında hararet arızası.",
+          "cost_tl_min": 12000,
+          "cost_tl_max": 40000,
+          "cost_tl_authorized": [
+            25000,
+            40000
+          ],
+          "cost_tl_independent": [
+            12000,
+            25000
+          ],
+          "cost_basis": "OEM pompa ≈300-450 €, muadil ≈150-250 € + 1,5-2 saat işçilik (tahmin).",
+          "confidence": "düşük (genel servis bilgisi, kaynak taranmadı)",
+          "sources": []
+        },
+        {
+          "title": "Egzoz ısı geri kazanım eşanjörü antifriz kaçağı → antifriz azalır, P148F, kalorifer zayıf",
+          "years": "4. nesil: Prius 4 2016-2019 (Toyota ABD bülteni T-SB-0135-19); C-HR/Corolla 1.8'de benzer sistem (doğrulanmadı)",
+          "severity": "düşük",
+          "symptoms": "Antifriz deposu azalır, motor arıza lambası (P148F), kalorifer geç ısınır.",
+          "check": "Antifriz seviyesi, ön egzoz borusu çevresinde kaçak izi, P148F geçmişi.",
+          "cost_tl_min": 15000,
+          "cost_tl_max": 50000,
+          "cost_tl_authorized": [
+            30000,
+            50000
+          ],
+          "cost_tl_independent": [
+            15000,
+            30000
+          ],
+          "cost_basis": "Ön egzoz borusu (eşanjörlü) değişimi, 1,5 saat işçilik (tahmin).",
+          "confidence": "orta (Prius 4 için Toyota bülteni; diğerleri için çıkarım)",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2019/MC-10166037-9999.pdf"
+          ]
+        },
+        {
+          "title": "Ses/ısı yalıtımı zayıf, torpido/ayna gıcırtısı, multimedya donması, direksiyon derisi soyulması (<50 bin km)",
+          "years": "E210 2019-2022 (ve sonrası)",
+          "severity": "düşük",
+          "symptoms": "Bozuk yolda torpido/dikiz aynası sesi, ekran kendiliğinden kapanıp açılır ya da donar.",
+          "check": "Bozuk yolda dinle; ekranı, Bluetooth'u ve kamerayı 15 dk kullan; direksiyon derisine bak.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_tl_authorized": null,
+          "cost_tl_independent": null,
+          "cost_basis": "Çoğu garanti/yazılım; maliyet verisi yok.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-corolla-1.5-mi-1.8-hybrid-mi-2026-karsilastirma-ve-satin-alma-rehberi",
+            "https://whatcar.com/toyota/corolla/hatchback/used-review/n20451/reliability"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "eCall sistemi etkinleştirilmemiş",
+          "market": "AB (RDW MGP190214, UGG14)",
+          "date": "2019-04-12",
+          "scope": "Corolla E210 erken üretim",
+          "remedy": "Bayi eCall'ı etkinleştirir",
+          "units": "50.896 (AB)",
+          "applies_tr": "AB eCall'ına özgü; TR araçları için şasi no ile sor",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+          ]
+        },
+        {
+          "title": "DCM (acil çağrı modülü) yazılımı istemsiz resetlenir, modül hasar görebilir",
+          "market": "AB (RDW MGP210445, WGG58)",
+          "date": "2021-09-07",
+          "scope": "Corolla E210",
+          "remedy": "DCM yeniden programlama / değişim",
+          "units": "248.122 (AB)",
+          "applies_tr": "AB eCall'ına özgü; şasi no ile sor",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+          ]
+        },
+        {
+          "title": "DCM kontak kapanınca tam kapanmaz → eCall çalışmaz",
+          "market": "AB (RDW MGP230387, YGG63)",
+          "date": "2023-09-28",
+          "scope": "C-HR, Corolla, Corolla Cross, Prius",
+          "remedy": "SMS ile uzaktan güncelleme",
+          "units": "247.951 (AB)",
+          "applies_tr": "AB'ye özgü",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+          ]
+        },
+        {
+          "title": "Fren pedalı braketi cıvatası doğru torkta sıkılmamış olabilir",
+          "market": "UK (What Car listesi)",
+          "date": "tarih belirtilmemiş",
+          "scope": "Corolla (yıl aralığı belirsiz)",
+          "remedy": "Cıvatayı torkla",
+          "units": null,
+          "applies_tr": "şasi no ile sor",
+          "sources": [
+            "https://whatcar.com/toyota/corolla/hatchback/used-review/n20451/reliability"
+          ]
+        },
+        {
+          "title": "ABD'ye özgü: fren güçlendirici pompası (19V-544) ve arka emniyet kemeri kilidi (19V-877), 2020 Corolla Hybrid",
+          "market": "ABD (NHTSA)",
+          "date": "2019",
+          "scope": "ABD pazarı 2020 Corolla HV",
+          "remedy": "—",
+          "units": null,
+          "applies_tr": "AB/TR kaydı bulunamadı",
+          "sources": [
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=TOYOTA&model=COROLLA%20HYBRID&modelYear=2020"
+          ]
+        },
+        {
+          "title": "Kapsam dışı notu: yüksek basınç pompası (1.2T/1.5/2.0 direkt enjeksiyon), fren ECU yazılımı (2023-24 makyajlı) ve dijital gösterge (2022-25) kampanyaları 2019-2022 1.8 hibrite uygulanmaz",
+          "market": "AB",
+          "date": "2021-2025",
+          "scope": "diğer motorlar / makyajlı kasa",
+          "remedy": "—",
+          "units": null,
+          "applies_tr": "uygulanmaz",
+          "sources": [
+            "https://car-recalls.eu/model/corolla/",
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+          ]
+        }
+      ],
+      "checks": [
+        "Toyota Plaza 'Hibrit Sistem Kontrolü' raporu iste: 4 yıl / 85 bin km'ye kadar yılda bir ücretsiz, sonra ücretli (~4-5 bin TL, 2026 kullanıcı beyanı). Geçen araç 10 yaşına kadar +1 yıl / 15 bin km batarya güvencesi alır; km sınırı yok; taksi ve Toyota TR dışı ithal araçlar kapsam dışı.",
+        "OBD (ELM327 + Hybrid Assistant / Dr. Prius): en yüksek - en düşük blok voltajı farkı (ΔV) sakin sürüşte ~0,1-0,2 V normal; yük altında sürekli 0,3 V üstü = zayıf blok; 0,5 V üstü ya da P0A80 / P0A7F = batarya masrafı. Blok iç dirençleri birbirine yakın olmalı (1-2 mΩ fark); batarya sıcaklık sensörleri birbirine yakın olmalı.",
+        "Arıza kodu geçmişi: P0A80, P0A7F, P0A93 (invertör soğutma), P0401 (EGR), P0300-P0304 (tekleme), P148F (egzoz ısı eşanjörü), C1256 (fren pompası akümülatörü).",
+        "Soğuk çalıştırma: READY sessiz gelir; motor ilk dakikada ısınmak için devreye girer (normal). Şiddetli tıkırtı ya da titreme anormal.",
+        "20-60 km/s: elektrik ↔ motor geçişi sarsıntısız; enerji ekranında batarya genelde 8 çubuktan 4-6 arası; birkaç saniyede 6'dan 2'ye düşüyorsa batarya zayıf; 'Hibrit sistemi kontrol edin' uyarısı yok.",
+        "Tam gaz: motor yüksek devirde uğuldar (e-CVT, normal); güç kesilmesi, titreme, vuruntu yok.",
+        "Fren: rejeneratiften hidroliğe geçişte hafif his değişimi normal; gıcırtı, sürtme, süngerimsi pedal ya da sürekli pompa sesi anormal.",
+        "Motor dururken (READY) klima soğutmalı (elektrikli kompresör).",
+        "Kaput altı: motor ve invertör antifriz depoları dolu, pembe ve tortusuz; su pompası çevresinde kurum yok.",
+        "Arka koltuk yanındaki batarya fan ızgarası/filtresi temiz; 12V akü üretim tarihi.",
+        "Sel izi: arka koltuk altı (batarya) ve bagaj tabanında nem, pas, çamur → hibritte ağır risk.",
+        "Taksi/filo/engelli izi: ruhsat kullanım şekli, yılda 35 bin km üstü, beyaz/gri taban paket, ilk tescil tarihi; Toyota servis kayıtlarında km sürekliliği.",
+        "Geri çağırmalar: şasi no ile turkiye.toyota.com.tr/Servis/CampaignCheck.aspx ve Toyota Plaza.",
+        "E210: bozuk yolda torpido/ayna gıcırtısı, multimedya donması, direksiyon derisi."
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım",
+          "interval": "15.000 km / 1 yıl (Toyota TR hibrit)",
+          "cost_tl_authorized": [
+            13000,
+            18000
+          ],
+          "cost_tl_independent": [
+            5000,
+            9000
+          ],
+          "basis": "Şikayetvar 2026: Temmuz 2026 periyodik bakım ~15 bin TL; Ağustos 2026 2020 Corolla Hybrid 60 bin km bakımı 17.886 TL. araclo 2026: özel serviste yağ-filtre 4-7 bin TL.",
+          "sources": [
+            "https://www.sikayetvar.com/toyota/corolla-hybrid/periyodik-bakim",
+            "https://www.sikayetvar.com/toyota/c-hr-hybrid",
+            "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali"
+          ]
+        },
+        {
+          "item": "Ağır bakım (buji, filtreler, sıvı kontrolleri)",
+          "interval": "~90.000 km",
+          "cost_tl_authorized": [
+            20000,
+            30000
+          ],
+          "cost_tl_independent": [
+            9000,
+            15000
+          ],
+          "basis": "Şikayetvar: '80 bin km ağır bakım en az 23 bin TL'; araclo 2026 tahmini 15-25 bin TL; özel servis tahmin.",
+          "sources": [
+            "https://www.sikayetvar.com/toyota/bakim-ucreti",
+            "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali"
+          ]
+        },
+        {
+          "item": "Hibrit Sistem Kontrolü (batarya güvencesi uzatma)",
+          "interval": "yılda bir / 15.000 km; 4 yıl / 85 bin km'ye kadar ücretsiz",
+          "cost_tl_authorized": [
+            4000,
+            5000
+          ],
+          "cost_tl_independent": null,
+          "basis": "Toyota TR sayfası (ücretsiz sınır); Şikayetvar 2026 kullanıcı beyanları (~4 bin TL ek).",
+          "sources": [
+            "https://www.toyota.com.tr/elektrikli-araclar/hibrit-arabalar/hibrit-sistem-kontrolu",
+            "https://www.sikayetvar.com/toyota/c-hr-hybrid",
+            "https://www.sikayetvar.com/toyota/bakim-ucreti"
+          ]
+        },
+        {
+          "item": "e-CVT yağı (Toyota WS)",
+          "interval": "Toyota 'kontrol' der; 80-100 bin km'de değişim önerilir (taksi 60 bin)",
+          "cost_tl_authorized": [
+            6000,
+            10000
+          ],
+          "cost_tl_independent": [
+            3000,
+            6000
+          ],
+          "basis": "~4 L yağ + işçilik (tahmin).",
+          "sources": []
+        },
+        {
+          "item": "Motor + invertör antifrizi (SLLC)",
+          "interval": "ilk ~160.000 km / 10 yıl, sonra ~80.000 km",
+          "cost_tl_authorized": [
+            8000,
+            14000
+          ],
+          "cost_tl_independent": [
+            4000,
+            8000
+          ],
+          "basis": "tahmin",
+          "sources": []
+        },
+        {
+          "item": "Fren hidroliği",
+          "interval": "2 yılda bir",
+          "cost_tl_authorized": [
+            2500,
+            4000
+          ],
+          "cost_tl_independent": [
+            1500,
+            3000
+          ],
+          "basis": "tahmin",
+          "sources": []
+        },
+        {
+          "item": "12V AGM akü",
+          "interval": "5-8 yıl",
+          "cost_tl_authorized": [
+            6000,
+            9000
+          ],
+          "cost_tl_independent": [
+            5000,
+            8000
+          ],
+          "basis": "Şikayetvar: Toyota'da ~6 bin TL (kullanıcı beyanı); muadil tahmin.",
+          "sources": [
+            "https://www.sikayetvar.com/toyota/yetkili-servis/araba"
+          ]
+        },
+        {
+          "item": "Hibrit batarya",
+          "interval": "çoğu 250 bin km+; 10 yaşa kadar Toyota güvencesi (yıllık kontrolle)",
+          "cost_tl_authorized": [
+            110000,
+            170000
+          ],
+          "cost_tl_independent": [
+            35000,
+            70000
+          ],
+          "basis": "Yetkili: 2015-16'da Toyota TR Yaris hibrit paketi 6.111 TL (≈1.900 €) → 27.11.2026 kuruyla ≈106 bin TL; 1.8 paketleri için AB fiyatı ≈2.000-2.800 € varsayımı + 2-3 saat işçilik → 110-170 bin TL. araclo 2026: 'garanti sonrası 60-80 bin' ve '80-150 bin TL' (yetkili/özel ayrımı yok) ile tutarlı. Bağımsız yenilenmiş paket/modül değişimi OEM'in ~%30-45'i (tahmin).",
+          "sources": [
+            "https://www.toyota.com.tr/elektrikli-araclar/hibrit-arabalar/hibrit-sistem-kontrolu",
+            "https://forum.donanimhaber.com/yaris-hybrit-batarya-fiyati--106640853",
+            "https://www.araclo.com/blog/toyota-corolla-1.5-mi-1.8-hybrid-mi-2026-karsilastirma-ve-satin-alma-rehberi",
+            "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali"
+          ]
+        },
+        {
+          "item": "Triger kayışı / debriyaj / DPF",
+          "interval": "yok (zincir, e-CVT, benzinli)",
+          "cost_tl_authorized": [
+            0,
+            0
+          ],
+          "cost_tl_independent": [
+            0,
+            0
+          ],
+          "basis": "teknik",
+          "sources": []
+        },
+        {
+          "item": "Garanti ON (Toyota TR)",
+          "interval": "10 yıl / 160 bin km altı; her Toyota periyodik bakımından sonra 1 yıl / 15 bin km",
+          "cost_tl_authorized": [
+            0,
+            0
+          ],
+          "cost_tl_independent": null,
+          "basis": "Ücretsiz; ikinci sahip de yararlanır, araca bağlı ve devredilir; bakımda bulunan arıza önce müşteri tarafından giderilir; galeri üzerine kayıtlı araç ve yurt dışı ithal kapsam dışı. 160 bin km üstünde yok (Garanti Spesiyal ücretli).",
+          "sources": [
+            "https://www.toyota.com.tr/satis-sonrasi-hizmetler/toyota-garanti-sistemi/toyota-garanti-on"
+          ]
+        },
+        {
+          "item": "MTV",
+          "interval": "yıllık",
+          "cost_tl_authorized": null,
+          "cost_tl_independent": null,
+          "basis": "1.8 = 1601-1800 cc dilimi, 1.6 benzinliden yüksek; araclo 2026 tahmini: 4-6 yaş ~16,6 bin TL/yıl, 7-11 yaş daha düşük. Uygulama MTV'yi ayrıca hesaplar.",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-corolla-1.8-hybrid-neden-eskisi-kadar-tutulmuyor-2026"
+          ]
+        }
+      ],
+      "seller_questions": [
+        "Bakımlar Toyota'da mı yapıldı? Son bakım kaç km'de, kayıt ya da fatura var mı?",
+        "Son Hibrit Sistem Kontrolü ne zaman yapıldı, raporu var mı?",
+        "Hibrit batarya, invertör, su pompası ya da 12V akü hiç değişti mi?",
+        "'Hibrit sistemi kontrol edin' ya da fren/ABS uyarısı hiç yandı mı?",
+        "Taksi, kiralık/filo ya da engelli (ÖTV muaf) alımı mı? İlk tescil ne zaman?",
+        "Geri çağırmalar yapıldı mı? Şasi numarasını paylaşır mısınız?",
+        "Satıştan önce Toyota'da periyodik bakım ve hibrit kontrol yaptırır mısınız? (Garanti ON ve batarya güvencesi araca bağlı, alıcıya geçer.)"
+      ],
+      "market": {
+        "liquidity": "very_high",
+        "tsb_kasko_nov2026_tl": {
+          "2019": [
+            1377000,
+            1667000
+          ],
+          "2020": [
+            1449000,
+            1688000
+          ],
+          "2021": [
+            1461000,
+            1781000
+          ],
+          "2022": [
+            1598000,
+            1947000
+          ]
+        },
+        "typical_ask_tl": {
+          "2019": [
+            1200000,
+            1450000
+          ],
+          "2020": [
+            1115000,
+            1530000
+          ],
+          "2021": [
+            1300000,
+            1500000
+          ],
+          "2022": [
+            1390000,
+            1780000
+          ]
+        },
+        "typical_ask_basis": "Kurumsal stoklar (Toyota Xchange 29.11.2026, Otokoç ve otosor Kasım 2026) + kasko oranı; pazar yeri (sahibinden/arabam/otonomi) kullanılmadı. Özel satıcı ilanları kurumsalın ~%5-10 altı varsayılır (doğrulanmadı).",
+        "corporate_asks": [
+          {
+            "model_year": 2020,
+            "trim": "Dream",
+            "km": 239240,
+            "ask_tl": 1115000,
+            "city": "Kocaeli",
+            "source": "Toyota Xchange (Toyota Plaza)",
+            "date": "2026-11-29",
+            "url": "https://www.toyota.com.tr/ikinci-el/arac-detay.toyota-corolla-2020-sedan-otomatik-hibrit-1ac9db0c-0fac-41e5-a981-dda4b583270c"
+          },
+          {
+            "model_year": 2020,
+            "trim": "Dream",
+            "km": 96683,
+            "ask_tl": 1345000,
+            "city": "Kocaeli",
+            "source": "Toyota Xchange",
+            "date": "2026-11-29",
+            "url": "https://www.toyota.com.tr/ikinci-el/arac-detay.toyota-corolla-2020-sedan-otomatik-hibrit-e23367c4-a62d-4c73-8410-fc3af997e9b4"
+          },
+          {
+            "model_year": 2020,
+            "trim": "Flame X-Pack",
+            "km": 94000,
+            "ask_tl": 1525000,
+            "city": "Konya",
+            "source": "Toyota Xchange",
+            "date": "2026-11-29",
+            "url": "https://www.toyota.com.tr/ikinci-el/arac-detay.toyota-corolla-2020-sedan-otomatik-hibrit-45ad56a3-6150-47d0-8a2b-3eba118b0339"
+          },
+          {
+            "model_year": 2021,
+            "trim": "Flame X-Pack",
+            "km": 165081,
+            "ask_tl": 1370000,
+            "city": "Kocaeli",
+            "source": "Toyota Xchange",
+            "date": "2026-11-29",
+            "url": "https://www.toyota.com.tr/ikinci-el/arac-detay.toyota-corolla-2021-sedan-otomatik-hibrit-3e997346-425c-487b-ae02-9ea22f927466"
+          },
+          {
+            "model_year": 2022,
+            "trim": "Flame",
+            "km": 47000,
+            "ask_tl": 1779000,
+            "city": "Aydın",
+            "source": "Toyota Xchange",
+            "date": "2026-11-29",
+            "url": "https://www.toyota.com.tr/ikinci-el/arac-detay.toyota-corolla-2022-sedan-otomatik-hibrit-d441977c-4440-4695-8f09-08dd95d89847"
+          },
+          {
+            "model_year": 2022,
+            "trim": "Flame",
+            "km": 119375,
+            "ask_tl": 1629000,
+            "city": "Sakarya",
+            "source": "Toyota Xchange",
+            "date": "2026-11-29",
+            "url": "https://www.toyota.com.tr/ikinci-el/arac-detay.toyota-corolla-2022-sedan-otomatik-hibrit-09461486-bb94-4364-832c-ad41646bb2b6"
+          },
+          {
+            "model_year": 2022,
+            "trim": "Flame",
+            "km": 151222,
+            "ask_tl": 1579000,
+            "city": "Sakarya",
+            "source": "Toyota Xchange",
+            "date": "2026-11-29",
+            "url": "https://www.toyota.com.tr/ikinci-el/arac-detay.toyota-corolla-2022-sedan-otomatik-hibrit-4e82e308-0309-4b93-bf65-537063d15c17"
+          },
+          {
+            "model_year": 2022,
+            "trim": "Dream",
+            "km": [
+              80000,
+              156000
+            ],
+            "ask_tl": [
+              1390000,
+              1489000
+            ],
+            "city": null,
+            "source": "Otokoç 2. El (önceki araştırma, verify_priority_models.json)",
+            "date": "2026-11",
+            "url": "https://www.otokocikinciel.com/ikinci-el/toyota/corolla"
+          },
+          {
+            "model_year": 2019,
+            "trim": null,
+            "km": 188000,
+            "ask_tl": 1210000,
+            "city": null,
+            "source": "otosor (önceki araştırma, models_shortlist.json)",
+            "date": "2026-11",
+            "url": "docs/research/models_shortlist.json"
+          }
+        ],
+        "ask_to_kasko": "Xchange 2020-2021, 94-239 bin km: 0,74-0,91 (kaskonun %9-26 altı). 2022 Flame 0,99-1,11 çünkü TSB'de 2022 Flame kaskosu (1,598 M) Dream'den (1,721 M) düşük → trim değil aile düzeyi kullan.",
+        "in_budget": "≤1,30 M ilan (pazarlıkla ≤1,15 M ihtimali): 2019-2020'de ~150 bin km üstü, 2021'de ~180 bin km üstü ya da özel satıcı. 2022 çoğunlukla bütçe üstü.",
+        "packages_value": "Dream en yaygın (filo: beyaz/gri) ve en kolay satılan; Flame X-Pack / Passion X-Pack donanım farkını kısmen korur; Vision (2019-20) taban, ucuz ama alıcısı az.",
+        "price_traps": [
+          "2023+ Corolla hibrit = makyajlı 140 PS, 1,59 M altı neredeyse yok; 1,3 M altı 2023 ilanı hasar/km/taksi şüphesi.",
+          "Sürüm alanında yalnız '1.8 Dream' yazıp yakıtı 'Hibrit' olan ilan hibrittir; '1.6' / '1.5 Multidrive S' hibrit değildir.",
+          "TSB 2022 trim anomalisi (Flame < Dream): trim bazlı kasko kıyası yanıltır.",
+          "Taksi/filo çıkışı 200 bin km üstü araçlar (taksi Toyota batarya güvencesinden hariç).",
+          "Engelli/ÖTV muaf alınıp 5 yılı dolmamış araç (2022 alımlar) satış sorunu yaratır (F4).",
+          "Kasko Aralık 2025 → Kasım 2026 yalnız +%5,6 (2020 Dream 1,421 → 1,500 M); ikinci el reel olarak geriliyor."
+        ]
+      },
+      "liquidity": "very_high",
+      "plan_group": "P1",
+      "verdict": "P1 — katılıyorum. Bütçeye gerçekçi giriş 2019-2021 ve yüksek km (≥150 bin) ile.",
+      "disagreement": null,
+      "confidence": "yüksek (yıl/aktarma), orta (fiyat: kurumsal örneklem küçük), orta-düşük (TL maliyetler)",
+      "sources": [
+        "https://www.tsb.org.tr/content/InsuranceExcelFiles/202611R3.xlsx",
+        "https://www.tsb.org.tr/content/InsuranceExcelFiles/202512R6.xlsx",
+        "https://www.toyota.com.tr/sitemap-cars.xml",
+        "https://www.otokocikinciel.com/ikinci-el/toyota/corolla",
+        "docs/research/priority_models.json",
+        "docs/research/verify_priority_models.json",
+        "https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/220111M-Corolla-Tech-Spec.pdf",
+        "https://www.toyota.com.tr/elektrikli-araclar/hibrit-arabalar/hibrit-sistem-kontrolu",
+        "https://www.toyota.com.tr/satis-sonrasi-hizmetler/toyota-garanti-sistemi/toyota-garanti-on"
+      ]
+    },
+    {
+      "key": "toyota/corolla-hb/e210/1.8-hybrid/2020-2022",
+      "family_key": "corolla_e210_hb_ts_hybrid",
+      "make": "Toyota",
+      "model": "Corolla Hatchback",
+      "body": "hatchback",
+      "generation": "E210 makyaj öncesi, İngiltere (Burnaston) üretimi ithal",
+      "engine": "2ZR-FXE 1.8 hibrit, 122 PS sistem gücü, 4. nesil",
+      "gearbox": "e-CVT (planet dişli güç bölücü; debriyaj/tork konvertörü yok)",
+      "gearbox_type": "e_cvt",
+      "years": "MY2020-2022 (TSB). MY2019 HB hibrit satırı yok; 2023+ makyajlı ('... E-CVT FL', GR Sport 2025+) bant dışı.",
+      "valid_model_years": [
+        2020,
+        2021,
+        2022
+      ],
+      "fuel": "hibrit (benzin + elektrik); Otokoç gibi bazı siteler 'Benzin' yazar",
+      "hv_battery": "Li-ion, 56 hücre (Toyota UK teknik föyü)",
+      "tsb_type_codes": [
+        "144-1302",
+        "144-1303",
+        "144-1304",
+        "144-1305",
+        "144-1306"
+      ],
+      "tsb_names": [
+        "COROLLA HB 1.8 HYBRID DREAM E-CVT",
+        "COROLLA HB 1.8 HYBRID DREAM X-PACK E-CVT",
+        "COROLLA HB 1.8 HYBRID FLAME E-CVT",
+        "COROLLA HB 1.8 HYBRID FLAME X-PACK E-CVT",
+        "COROLLA HB 1.8 HYBRID PASSION X-PACK E-CVT (2020-2021)"
+      ],
+      "packages": "Dream, Dream X-Pack, Flame, Flame X-Pack, Passion X-Pack.",
+      "issues": [
+        {
+          "title": "Hibrit (HV) batarya yaşlanması / zayıf blok — Li-ion paket; NiMH'den farklı hücre yapısı, OBD'de hücre grupları görünür",
+          "years": "tümü; risk 10 yaş ve ~200 bin km sonrası artar",
+          "severity": "orta",
+          "symptoms": "Batarya göstergesi hızlı dolup boşalır, motor daha sık çalışır, tüketim artar; 'Hibrit sistemi kontrol edin'; P0A80 / P0A7F.",
+          "check": "Toyota Plaza Hibrit Sistem Kontrolü raporu + OBD (Hybrid Assistant / Dr. Prius) blok voltaj farkı ve iç direnç (checks).",
+          "cost_tl_min": 35000,
+          "cost_tl_max": 170000,
+          "cost_tl_authorized": [
+            110000,
+            170000
+          ],
+          "cost_tl_independent": [
+            35000,
+            70000
+          ],
+          "cost_basis": "Yetkili: 2015-16'da Toyota TR Yaris hibrit paketi 6.111 TL (≈1.900 €) → 27.11.2026 kuruyla ≈106 bin TL; 1.8 paketleri için AB fiyatı ≈2.000-2.800 € varsayımı + 2-3 saat işçilik → 110-170 bin TL. araclo 2026: 'garanti sonrası 60-80 bin' ve '80-150 bin TL' (yetkili/özel ayrımı yok) ile tutarlı. Bağımsız yenilenmiş paket/modül değişimi OEM'in ~%30-45'i (tahmin).",
+          "confidence": "orta-düşük",
+          "sources": [
+            "https://www.toyota.com.tr/elektrikli-araclar/hibrit-arabalar/hibrit-sistem-kontrolu",
+            "https://forum.donanimhaber.com/yaris-hybrit-batarya-fiyati--106640853",
+            "https://www.araclo.com/blog/toyota-corolla-1.5-mi-1.8-hybrid-mi-2026-karsilastirma-ve-satin-alma-rehberi",
+            "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali",
+            "https://www.tcmb.gov.tr/kurlar/today.xml"
+          ]
+        },
+        {
+          "title": "12V AGM akü zayıflığı: READY olmaz, takviye sonrası uyarı mesajları",
+          "years": "tümü (UK güvenilirlik anketlerinde C-HR ve Corolla'nın en sık arızası)",
+          "severity": "düşük",
+          "symptoms": "Sabah READY'ye geçmez, gösterge uyarıları, kapı kilidi/anahtar algılama sorunları.",
+          "check": "Akü üretim tarihi (5 yaş üstü = yakın masraf) ve yük testi; READY'de 10 dk bekletip uyarı var mı bak.",
+          "cost_tl_min": 5000,
+          "cost_tl_max": 9000,
+          "cost_tl_authorized": [
+            6000,
+            9000
+          ],
+          "cost_tl_independent": [
+            5000,
+            8000
+          ],
+          "cost_basis": "Şikayetvar: Toyota'da 12V değişimi ~6 bin TL (kullanıcı beyanı); muadil AGM 45-60 Ah 5-8 bin TL (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.whatcar.com/toyota/c-hr/hatchback/used-review/n892/reliability",
+            "https://whatcar.com/toyota/corolla/hatchback/used-review/n20451/reliability",
+            "https://www.araclo.com/blog/toyota-kronik-sorunlari-2020-sonrasi-modeller-gercekten-sorunsuz-mu",
+            "https://www.sikayetvar.com/toyota/yetkili-servis/araba"
+          ]
+        },
+        {
+          "title": "Batarya soğutma fanı / filtresi tıkanması (toz, evcil hayvan tüyü)",
+          "years": "tümü (E210 ve C-HR'da emiş filtresi var)",
+          "severity": "düşük",
+          "symptoms": "Fan yüksek sesli çalışır, batarya ısınır, güç kısılır; uzun vadede batarya ömrü kısalır.",
+          "check": "Arka koltuk yanındaki emiş ızgarası ve filtre temiz mi; OBD'de batarya sıcaklık sensörleri birbirine yakın mı.",
+          "cost_tl_min": 1000,
+          "cost_tl_max": 3000,
+          "cost_tl_authorized": null,
+          "cost_tl_independent": null,
+          "cost_basis": "Temizlik/filtre (tahmin). Şikayetvar 2026: bakımda 'hibrit soğutma filtresi' stokta yok şikâyeti.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-kronik-sorunlari-2020-sonrasi-modeller-gercekten-sorunsuz-mu",
+            "https://www.sikayetvar.com/toyota/corolla-hybrid/periyodik-bakim"
+          ]
+        },
+        {
+          "title": "Fren: arka disk paslanması, kaliper sıkışması, ön balata ötmesi (rejeneratif fren yüzünden az kullanılır)",
+          "years": "tümü",
+          "severity": "düşük",
+          "symptoms": "Düşük hızda gıcırtı/sürtme, disk yüzeyinde pas halkası, fren sonrası jant ısınması.",
+          "check": "Lift: disk yüzeyi, kaliper serbestliği; test sürüşünde düşük hızda fren sesi.",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 15000,
+          "cost_tl_authorized": null,
+          "cost_tl_independent": [
+            6000,
+            15000
+          ],
+          "cost_basis": "Aks başı disk+balata/kaliper tamiri, özel servis (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-corolla-1.5-mi-1.8-hybrid-mi-2026-karsilastirma-ve-satin-alma-rehberi",
+            "https://www.sikayetvar.com/toyota/corolla-hybrid/periyodik-bakim"
+          ]
+        },
+        {
+          "title": "e-CVT (planet dişli): kronik arıza bilinmiyor; tam gazda yüksek devir uğultusu normal",
+          "years": "tümü",
+          "severity": "düşük",
+          "symptoms": "Uğultu karakteristiktir; vuruntu, metalik ses, güç kesilmesi anormaldir. Aks keçesinden yağ kaçağı olabilir.",
+          "check": "Tam gaz ve kickdown denemesi; şanzıman altında yağ izi.",
+          "cost_tl_min": 3000,
+          "cost_tl_max": 10000,
+          "cost_tl_authorized": [
+            6000,
+            10000
+          ],
+          "cost_tl_independent": [
+            3000,
+            6000
+          ],
+          "cost_basis": "Yalnız yağ değişimi (Toyota WS) maliyeti (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-corolla-1.8-hybrid-neden-eskisi-kadar-tutulmuyor-2026",
+            "docs/research/priority_models.json"
+          ]
+        },
+        {
+          "title": "Elektrikli motor su pompası sızıntısı / arızası",
+          "years": "tümü; çoğunlukla 3. nesil ve 150 bin km üstü",
+          "severity": "düşük",
+          "symptoms": "Pompa çevresinde pembe kurum, antifriz azalması, hararet uyarısı.",
+          "check": "Kaput altında pompa çevresi ve antifriz seviyesi; servis kayıtlarında hararet arızası.",
+          "cost_tl_min": 12000,
+          "cost_tl_max": 40000,
+          "cost_tl_authorized": [
+            25000,
+            40000
+          ],
+          "cost_tl_independent": [
+            12000,
+            25000
+          ],
+          "cost_basis": "OEM pompa ≈300-450 €, muadil ≈150-250 € + 1,5-2 saat işçilik (tahmin).",
+          "confidence": "düşük (genel servis bilgisi, kaynak taranmadı)",
+          "sources": []
+        },
+        {
+          "title": "Egzoz ısı geri kazanım eşanjörü antifriz kaçağı → antifriz azalır, P148F, kalorifer zayıf",
+          "years": "4. nesil: Prius 4 2016-2019 (Toyota ABD bülteni T-SB-0135-19); C-HR/Corolla 1.8'de benzer sistem (doğrulanmadı)",
+          "severity": "düşük",
+          "symptoms": "Antifriz deposu azalır, motor arıza lambası (P148F), kalorifer geç ısınır.",
+          "check": "Antifriz seviyesi, ön egzoz borusu çevresinde kaçak izi, P148F geçmişi.",
+          "cost_tl_min": 15000,
+          "cost_tl_max": 50000,
+          "cost_tl_authorized": [
+            30000,
+            50000
+          ],
+          "cost_tl_independent": [
+            15000,
+            30000
+          ],
+          "cost_basis": "Ön egzoz borusu (eşanjörlü) değişimi, 1,5 saat işçilik (tahmin).",
+          "confidence": "orta (Prius 4 için Toyota bülteni; diğerleri için çıkarım)",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2019/MC-10166037-9999.pdf"
+          ]
+        },
+        {
+          "title": "Ses/ısı yalıtımı zayıf, torpido/ayna gıcırtısı, multimedya donması, direksiyon derisi soyulması (<50 bin km)",
+          "years": "E210 2019-2022 (ve sonrası)",
+          "severity": "düşük",
+          "symptoms": "Bozuk yolda torpido/dikiz aynası sesi, ekran kendiliğinden kapanıp açılır ya da donar.",
+          "check": "Bozuk yolda dinle; ekranı, Bluetooth'u ve kamerayı 15 dk kullan; direksiyon derisine bak.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_tl_authorized": null,
+          "cost_tl_independent": null,
+          "cost_basis": "Çoğu garanti/yazılım; maliyet verisi yok.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-corolla-1.5-mi-1.8-hybrid-mi-2026-karsilastirma-ve-satin-alma-rehberi",
+            "https://whatcar.com/toyota/corolla/hatchback/used-review/n20451/reliability"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "eCall sistemi etkinleştirilmemiş",
+          "market": "AB (RDW MGP190214, UGG14)",
+          "date": "2019-04-12",
+          "scope": "Corolla E210 erken üretim",
+          "remedy": "Bayi eCall'ı etkinleştirir",
+          "units": "50.896 (AB)",
+          "applies_tr": "AB eCall'ına özgü; TR araçları için şasi no ile sor",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+          ]
+        },
+        {
+          "title": "DCM (acil çağrı modülü) yazılımı istemsiz resetlenir, modül hasar görebilir",
+          "market": "AB (RDW MGP210445, WGG58)",
+          "date": "2021-09-07",
+          "scope": "Corolla E210",
+          "remedy": "DCM yeniden programlama / değişim",
+          "units": "248.122 (AB)",
+          "applies_tr": "AB eCall'ına özgü; şasi no ile sor",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+          ]
+        },
+        {
+          "title": "DCM kontak kapanınca tam kapanmaz → eCall çalışmaz",
+          "market": "AB (RDW MGP230387, YGG63)",
+          "date": "2023-09-28",
+          "scope": "C-HR, Corolla, Corolla Cross, Prius",
+          "remedy": "SMS ile uzaktan güncelleme",
+          "units": "247.951 (AB)",
+          "applies_tr": "AB'ye özgü",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+          ]
+        },
+        {
+          "title": "Fren pedalı braketi cıvatası doğru torkta sıkılmamış olabilir",
+          "market": "UK (What Car listesi)",
+          "date": "tarih belirtilmemiş",
+          "scope": "Corolla (yıl aralığı belirsiz)",
+          "remedy": "Cıvatayı torkla",
+          "units": null,
+          "applies_tr": "şasi no ile sor",
+          "sources": [
+            "https://whatcar.com/toyota/corolla/hatchback/used-review/n20451/reliability"
+          ]
+        },
+        {
+          "title": "ABD'ye özgü: fren güçlendirici pompası (19V-544) ve arka emniyet kemeri kilidi (19V-877), 2020 Corolla Hybrid",
+          "market": "ABD (NHTSA)",
+          "date": "2019",
+          "scope": "ABD pazarı 2020 Corolla HV",
+          "remedy": "—",
+          "units": null,
+          "applies_tr": "AB/TR kaydı bulunamadı",
+          "sources": [
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=TOYOTA&model=COROLLA%20HYBRID&modelYear=2020"
+          ]
+        },
+        {
+          "title": "Kapsam dışı notu: yüksek basınç pompası (1.2T/1.5/2.0 direkt enjeksiyon), fren ECU yazılımı (2023-24 makyajlı) ve dijital gösterge (2022-25) kampanyaları 2019-2022 1.8 hibrite uygulanmaz",
+          "market": "AB",
+          "date": "2021-2025",
+          "scope": "diğer motorlar / makyajlı kasa",
+          "remedy": "—",
+          "units": null,
+          "applies_tr": "uygulanmaz",
+          "sources": [
+            "https://car-recalls.eu/model/corolla/",
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+          ]
+        },
+        {
+          "title": "Panoramik cam tavan rüzgârlığı klipsi takılmamış olabilir → rüzgârlık düşebilir",
+          "market": "AB (RDW MGP190403, UGG10)",
+          "date": "2019-04-12",
+          "scope": "Corolla (cam tavanlı HB/TS)",
+          "remedy": "Bağlantı kontrolü",
+          "units": "419 (AB)",
+          "applies_tr": "şasi no ile sor",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+          ]
+        }
+      ],
+      "checks": [
+        "Toyota Plaza 'Hibrit Sistem Kontrolü' raporu iste: 4 yıl / 85 bin km'ye kadar yılda bir ücretsiz, sonra ücretli (~4-5 bin TL, 2026 kullanıcı beyanı). Geçen araç 10 yaşına kadar +1 yıl / 15 bin km batarya güvencesi alır; km sınırı yok; taksi ve Toyota TR dışı ithal araçlar kapsam dışı.",
+        "OBD (ELM327 + Hybrid Assistant / Dr. Prius): en yüksek - en düşük blok voltajı farkı (ΔV) sakin sürüşte ~0,1-0,2 V normal; yük altında sürekli 0,3 V üstü = zayıf blok; 0,5 V üstü ya da P0A80 / P0A7F = batarya masrafı. Blok iç dirençleri birbirine yakın olmalı (1-2 mΩ fark); batarya sıcaklık sensörleri birbirine yakın olmalı.",
+        "Arıza kodu geçmişi: P0A80, P0A7F, P0A93 (invertör soğutma), P0401 (EGR), P0300-P0304 (tekleme), P148F (egzoz ısı eşanjörü), C1256 (fren pompası akümülatörü).",
+        "Soğuk çalıştırma: READY sessiz gelir; motor ilk dakikada ısınmak için devreye girer (normal). Şiddetli tıkırtı ya da titreme anormal.",
+        "20-60 km/s: elektrik ↔ motor geçişi sarsıntısız; enerji ekranında batarya genelde 8 çubuktan 4-6 arası; birkaç saniyede 6'dan 2'ye düşüyorsa batarya zayıf; 'Hibrit sistemi kontrol edin' uyarısı yok.",
+        "Tam gaz: motor yüksek devirde uğuldar (e-CVT, normal); güç kesilmesi, titreme, vuruntu yok.",
+        "Fren: rejeneratiften hidroliğe geçişte hafif his değişimi normal; gıcırtı, sürtme, süngerimsi pedal ya da sürekli pompa sesi anormal.",
+        "Motor dururken (READY) klima soğutmalı (elektrikli kompresör).",
+        "Kaput altı: motor ve invertör antifriz depoları dolu, pembe ve tortusuz; su pompası çevresinde kurum yok.",
+        "Arka koltuk yanındaki batarya fan ızgarası/filtresi temiz; 12V akü üretim tarihi.",
+        "Sel izi: arka koltuk altı (batarya) ve bagaj tabanında nem, pas, çamur → hibritte ağır risk.",
+        "Taksi/filo/engelli izi: ruhsat kullanım şekli, yılda 35 bin km üstü, beyaz/gri taban paket, ilk tescil tarihi; Toyota servis kayıtlarında km sürekliliği.",
+        "Geri çağırmalar: şasi no ile turkiye.toyota.com.tr/Servis/CampaignCheck.aspx ve Toyota Plaza.",
+        "HB: cam tavanlıysa rüzgârlık klipsi kampanyası; bagaj tabanında (12V/servis kapağı) nem."
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım",
+          "interval": "15.000 km / 1 yıl (Toyota TR hibrit)",
+          "cost_tl_authorized": [
+            13000,
+            18000
+          ],
+          "cost_tl_independent": [
+            5000,
+            9000
+          ],
+          "basis": "Şikayetvar 2026: Temmuz 2026 periyodik bakım ~15 bin TL; Ağustos 2026 2020 Corolla Hybrid 60 bin km bakımı 17.886 TL. araclo 2026: özel serviste yağ-filtre 4-7 bin TL.",
+          "sources": [
+            "https://www.sikayetvar.com/toyota/corolla-hybrid/periyodik-bakim",
+            "https://www.sikayetvar.com/toyota/c-hr-hybrid",
+            "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali"
+          ]
+        },
+        {
+          "item": "Ağır bakım (buji, filtreler, sıvı kontrolleri)",
+          "interval": "~90.000 km",
+          "cost_tl_authorized": [
+            20000,
+            30000
+          ],
+          "cost_tl_independent": [
+            9000,
+            15000
+          ],
+          "basis": "Şikayetvar: '80 bin km ağır bakım en az 23 bin TL'; araclo 2026 tahmini 15-25 bin TL; özel servis tahmin.",
+          "sources": [
+            "https://www.sikayetvar.com/toyota/bakim-ucreti",
+            "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali"
+          ]
+        },
+        {
+          "item": "Hibrit Sistem Kontrolü (batarya güvencesi uzatma)",
+          "interval": "yılda bir / 15.000 km; 4 yıl / 85 bin km'ye kadar ücretsiz",
+          "cost_tl_authorized": [
+            4000,
+            5000
+          ],
+          "cost_tl_independent": null,
+          "basis": "Toyota TR sayfası (ücretsiz sınır); Şikayetvar 2026 kullanıcı beyanları (~4 bin TL ek).",
+          "sources": [
+            "https://www.toyota.com.tr/elektrikli-araclar/hibrit-arabalar/hibrit-sistem-kontrolu",
+            "https://www.sikayetvar.com/toyota/c-hr-hybrid",
+            "https://www.sikayetvar.com/toyota/bakim-ucreti"
+          ]
+        },
+        {
+          "item": "e-CVT yağı (Toyota WS)",
+          "interval": "Toyota 'kontrol' der; 80-100 bin km'de değişim önerilir (taksi 60 bin)",
+          "cost_tl_authorized": [
+            6000,
+            10000
+          ],
+          "cost_tl_independent": [
+            3000,
+            6000
+          ],
+          "basis": "~4 L yağ + işçilik (tahmin).",
+          "sources": []
+        },
+        {
+          "item": "Motor + invertör antifrizi (SLLC)",
+          "interval": "ilk ~160.000 km / 10 yıl, sonra ~80.000 km",
+          "cost_tl_authorized": [
+            8000,
+            14000
+          ],
+          "cost_tl_independent": [
+            4000,
+            8000
+          ],
+          "basis": "tahmin",
+          "sources": []
+        },
+        {
+          "item": "Fren hidroliği",
+          "interval": "2 yılda bir",
+          "cost_tl_authorized": [
+            2500,
+            4000
+          ],
+          "cost_tl_independent": [
+            1500,
+            3000
+          ],
+          "basis": "tahmin",
+          "sources": []
+        },
+        {
+          "item": "12V AGM akü",
+          "interval": "5-8 yıl",
+          "cost_tl_authorized": [
+            6000,
+            9000
+          ],
+          "cost_tl_independent": [
+            5000,
+            8000
+          ],
+          "basis": "Şikayetvar: Toyota'da ~6 bin TL (kullanıcı beyanı); muadil tahmin.",
+          "sources": [
+            "https://www.sikayetvar.com/toyota/yetkili-servis/araba"
+          ]
+        },
+        {
+          "item": "Hibrit batarya",
+          "interval": "çoğu 250 bin km+; 10 yaşa kadar Toyota güvencesi (yıllık kontrolle)",
+          "cost_tl_authorized": [
+            110000,
+            170000
+          ],
+          "cost_tl_independent": [
+            35000,
+            70000
+          ],
+          "basis": "Yetkili: 2015-16'da Toyota TR Yaris hibrit paketi 6.111 TL (≈1.900 €) → 27.11.2026 kuruyla ≈106 bin TL; 1.8 paketleri için AB fiyatı ≈2.000-2.800 € varsayımı + 2-3 saat işçilik → 110-170 bin TL. araclo 2026: 'garanti sonrası 60-80 bin' ve '80-150 bin TL' (yetkili/özel ayrımı yok) ile tutarlı. Bağımsız yenilenmiş paket/modül değişimi OEM'in ~%30-45'i (tahmin).",
+          "sources": [
+            "https://www.toyota.com.tr/elektrikli-araclar/hibrit-arabalar/hibrit-sistem-kontrolu",
+            "https://forum.donanimhaber.com/yaris-hybrit-batarya-fiyati--106640853",
+            "https://www.araclo.com/blog/toyota-corolla-1.5-mi-1.8-hybrid-mi-2026-karsilastirma-ve-satin-alma-rehberi",
+            "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali"
+          ]
+        },
+        {
+          "item": "Triger kayışı / debriyaj / DPF",
+          "interval": "yok (zincir, e-CVT, benzinli)",
+          "cost_tl_authorized": [
+            0,
+            0
+          ],
+          "cost_tl_independent": [
+            0,
+            0
+          ],
+          "basis": "teknik",
+          "sources": []
+        },
+        {
+          "item": "Garanti ON (Toyota TR)",
+          "interval": "10 yıl / 160 bin km altı; her Toyota periyodik bakımından sonra 1 yıl / 15 bin km",
+          "cost_tl_authorized": [
+            0,
+            0
+          ],
+          "cost_tl_independent": null,
+          "basis": "Ücretsiz; ikinci sahip de yararlanır, araca bağlı ve devredilir; bakımda bulunan arıza önce müşteri tarafından giderilir; galeri üzerine kayıtlı araç ve yurt dışı ithal kapsam dışı. 160 bin km üstünde yok (Garanti Spesiyal ücretli).",
+          "sources": [
+            "https://www.toyota.com.tr/satis-sonrasi-hizmetler/toyota-garanti-sistemi/toyota-garanti-on"
+          ]
+        },
+        {
+          "item": "MTV",
+          "interval": "yıllık",
+          "cost_tl_authorized": null,
+          "cost_tl_independent": null,
+          "basis": "1.8 = 1601-1800 cc dilimi, 1.6 benzinliden yüksek; araclo 2026 tahmini: 4-6 yaş ~16,6 bin TL/yıl, 7-11 yaş daha düşük. Uygulama MTV'yi ayrıca hesaplar.",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-corolla-1.8-hybrid-neden-eskisi-kadar-tutulmuyor-2026"
+          ]
+        }
+      ],
+      "seller_questions": [
+        "Bakımlar Toyota'da mı yapıldı? Son bakım kaç km'de, kayıt ya da fatura var mı?",
+        "Son Hibrit Sistem Kontrolü ne zaman yapıldı, raporu var mı?",
+        "Hibrit batarya, invertör, su pompası ya da 12V akü hiç değişti mi?",
+        "'Hibrit sistemi kontrol edin' ya da fren/ABS uyarısı hiç yandı mı?",
+        "Taksi, kiralık/filo ya da engelli (ÖTV muaf) alımı mı? İlk tescil ne zaman?",
+        "Geri çağırmalar yapıldı mı? Şasi numarasını paylaşır mısınız?",
+        "Satıştan önce Toyota'da periyodik bakım ve hibrit kontrol yaptırır mısınız? (Garanti ON ve batarya güvencesi araca bağlı, alıcıya geçer.)"
+      ],
+      "market": {
+        "liquidity": "medium",
+        "tsb_kasko_nov2026_tl": {
+          "2020": [
+            1376000,
+            1736000
+          ],
+          "2021": [
+            1795000,
+            2235000
+          ],
+          "2022": [
+            1963000,
+            2271000
+          ]
+        },
+        "typical_ask_tl": {
+          "2020": [
+            1300000,
+            1650000
+          ],
+          "2021": [
+            1500000,
+            1900000
+          ],
+          "2022": [
+            1650000,
+            2000000
+          ]
+        },
+        "typical_ask_basis": "İlan kanıtı yok (Xchange ve Otokoç'ta 29.11.2026 itibarıyla yok); kasko × 0,85-0,95 (sedan oranı) varsayımı.",
+        "corporate_asks": [],
+        "in_budget": "Pratikte yok; yalnız yüksek km 2020 Dream.",
+        "packages_value": "Sedandan az bulunur; alıcı kitlesi dar.",
+        "price_traps": [
+          "'2019 Corolla HB Hybrid' = TSB'de yok → model yılı/ilk tescil teyidi.",
+          "1.2 Turbo Multidrive S HB hibrit değildir (listede yok)."
+        ]
+      },
+      "liquidity": "medium",
+      "plan_group": "P1",
+      "verdict": "P1 — katılıyorum (mekanik), ama kasko 1,38 M'den başlar; pratikte bütçe dışı.",
+      "disagreement": "Plan 'Corolla HB/TS (2019-22)' diyor; TSB'ye göre HB hibrit yalnız MY2020-2022, TS yalnız MY2019.",
+      "confidence": "yüksek (yıl/TSB), düşük (fiyat)",
+      "sources": [
+        "https://www.tsb.org.tr/content/InsuranceExcelFiles/202611R3.xlsx",
+        "https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/220111M-Corolla-Tech-Spec.pdf",
+        "https://www.toyota.com.tr/sitemap-cars.xml",
+        "https://www.otokocikinciel.com/ikinci-el/toyota/corolla"
+      ]
+    },
+    {
+      "key": "toyota/corolla-ts/e210/1.8-hybrid/2019",
+      "family_key": "corolla_e210_hb_ts_hybrid",
+      "make": "Toyota",
+      "model": "Corolla Touring Sports",
+      "body": "station_wagon",
+      "generation": "E210 makyaj öncesi, İngiltere (Burnaston) üretimi ithal",
+      "engine": "2ZR-FXE 1.8 hibrit, 122 PS sistem gücü, 4. nesil",
+      "gearbox": "e-CVT (planet dişli güç bölücü; debriyaj/tork konvertörü yok)",
+      "gearbox_type": "e_cvt",
+      "years": "Yalnız MY2019 (TSB tek satır).",
+      "valid_model_years": [
+        2019
+      ],
+      "fuel": "hibrit (benzin + elektrik); Otokoç gibi bazı siteler 'Benzin' yazar",
+      "hv_battery": "Li-ion, 56 hücre (Toyota UK teknik föyü)",
+      "tsb_type_codes": [
+        "144-1395"
+      ],
+      "tsb_names": [
+        "COROLLA TOURING SPORTS 1.8 HYBRID"
+      ],
+      "packages": "Tek satır (paket adı yok).",
+      "issues": [
+        {
+          "title": "Hibrit (HV) batarya yaşlanması / zayıf blok — Li-ion paket; NiMH'den farklı hücre yapısı, OBD'de hücre grupları görünür",
+          "years": "tümü; risk 10 yaş ve ~200 bin km sonrası artar",
+          "severity": "orta",
+          "symptoms": "Batarya göstergesi hızlı dolup boşalır, motor daha sık çalışır, tüketim artar; 'Hibrit sistemi kontrol edin'; P0A80 / P0A7F.",
+          "check": "Toyota Plaza Hibrit Sistem Kontrolü raporu + OBD (Hybrid Assistant / Dr. Prius) blok voltaj farkı ve iç direnç (checks).",
+          "cost_tl_min": 35000,
+          "cost_tl_max": 170000,
+          "cost_tl_authorized": [
+            110000,
+            170000
+          ],
+          "cost_tl_independent": [
+            35000,
+            70000
+          ],
+          "cost_basis": "Yetkili: 2015-16'da Toyota TR Yaris hibrit paketi 6.111 TL (≈1.900 €) → 27.11.2026 kuruyla ≈106 bin TL; 1.8 paketleri için AB fiyatı ≈2.000-2.800 € varsayımı + 2-3 saat işçilik → 110-170 bin TL. araclo 2026: 'garanti sonrası 60-80 bin' ve '80-150 bin TL' (yetkili/özel ayrımı yok) ile tutarlı. Bağımsız yenilenmiş paket/modül değişimi OEM'in ~%30-45'i (tahmin).",
+          "confidence": "orta-düşük",
+          "sources": [
+            "https://www.toyota.com.tr/elektrikli-araclar/hibrit-arabalar/hibrit-sistem-kontrolu",
+            "https://forum.donanimhaber.com/yaris-hybrit-batarya-fiyati--106640853",
+            "https://www.araclo.com/blog/toyota-corolla-1.5-mi-1.8-hybrid-mi-2026-karsilastirma-ve-satin-alma-rehberi",
+            "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali",
+            "https://www.tcmb.gov.tr/kurlar/today.xml"
+          ]
+        },
+        {
+          "title": "12V AGM akü zayıflığı: READY olmaz, takviye sonrası uyarı mesajları",
+          "years": "tümü (UK güvenilirlik anketlerinde C-HR ve Corolla'nın en sık arızası)",
+          "severity": "düşük",
+          "symptoms": "Sabah READY'ye geçmez, gösterge uyarıları, kapı kilidi/anahtar algılama sorunları.",
+          "check": "Akü üretim tarihi (5 yaş üstü = yakın masraf) ve yük testi; READY'de 10 dk bekletip uyarı var mı bak.",
+          "cost_tl_min": 5000,
+          "cost_tl_max": 9000,
+          "cost_tl_authorized": [
+            6000,
+            9000
+          ],
+          "cost_tl_independent": [
+            5000,
+            8000
+          ],
+          "cost_basis": "Şikayetvar: Toyota'da 12V değişimi ~6 bin TL (kullanıcı beyanı); muadil AGM 45-60 Ah 5-8 bin TL (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.whatcar.com/toyota/c-hr/hatchback/used-review/n892/reliability",
+            "https://whatcar.com/toyota/corolla/hatchback/used-review/n20451/reliability",
+            "https://www.araclo.com/blog/toyota-kronik-sorunlari-2020-sonrasi-modeller-gercekten-sorunsuz-mu",
+            "https://www.sikayetvar.com/toyota/yetkili-servis/araba"
+          ]
+        },
+        {
+          "title": "Batarya soğutma fanı / filtresi tıkanması (toz, evcil hayvan tüyü)",
+          "years": "tümü (E210 ve C-HR'da emiş filtresi var)",
+          "severity": "düşük",
+          "symptoms": "Fan yüksek sesli çalışır, batarya ısınır, güç kısılır; uzun vadede batarya ömrü kısalır.",
+          "check": "Arka koltuk yanındaki emiş ızgarası ve filtre temiz mi; OBD'de batarya sıcaklık sensörleri birbirine yakın mı.",
+          "cost_tl_min": 1000,
+          "cost_tl_max": 3000,
+          "cost_tl_authorized": null,
+          "cost_tl_independent": null,
+          "cost_basis": "Temizlik/filtre (tahmin). Şikayetvar 2026: bakımda 'hibrit soğutma filtresi' stokta yok şikâyeti.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-kronik-sorunlari-2020-sonrasi-modeller-gercekten-sorunsuz-mu",
+            "https://www.sikayetvar.com/toyota/corolla-hybrid/periyodik-bakim"
+          ]
+        },
+        {
+          "title": "Fren: arka disk paslanması, kaliper sıkışması, ön balata ötmesi (rejeneratif fren yüzünden az kullanılır)",
+          "years": "tümü",
+          "severity": "düşük",
+          "symptoms": "Düşük hızda gıcırtı/sürtme, disk yüzeyinde pas halkası, fren sonrası jant ısınması.",
+          "check": "Lift: disk yüzeyi, kaliper serbestliği; test sürüşünde düşük hızda fren sesi.",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 15000,
+          "cost_tl_authorized": null,
+          "cost_tl_independent": [
+            6000,
+            15000
+          ],
+          "cost_basis": "Aks başı disk+balata/kaliper tamiri, özel servis (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-corolla-1.5-mi-1.8-hybrid-mi-2026-karsilastirma-ve-satin-alma-rehberi",
+            "https://www.sikayetvar.com/toyota/corolla-hybrid/periyodik-bakim"
+          ]
+        },
+        {
+          "title": "e-CVT (planet dişli): kronik arıza bilinmiyor; tam gazda yüksek devir uğultusu normal",
+          "years": "tümü",
+          "severity": "düşük",
+          "symptoms": "Uğultu karakteristiktir; vuruntu, metalik ses, güç kesilmesi anormaldir. Aks keçesinden yağ kaçağı olabilir.",
+          "check": "Tam gaz ve kickdown denemesi; şanzıman altında yağ izi.",
+          "cost_tl_min": 3000,
+          "cost_tl_max": 10000,
+          "cost_tl_authorized": [
+            6000,
+            10000
+          ],
+          "cost_tl_independent": [
+            3000,
+            6000
+          ],
+          "cost_basis": "Yalnız yağ değişimi (Toyota WS) maliyeti (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-corolla-1.8-hybrid-neden-eskisi-kadar-tutulmuyor-2026",
+            "docs/research/priority_models.json"
+          ]
+        },
+        {
+          "title": "Elektrikli motor su pompası sızıntısı / arızası",
+          "years": "tümü; çoğunlukla 3. nesil ve 150 bin km üstü",
+          "severity": "düşük",
+          "symptoms": "Pompa çevresinde pembe kurum, antifriz azalması, hararet uyarısı.",
+          "check": "Kaput altında pompa çevresi ve antifriz seviyesi; servis kayıtlarında hararet arızası.",
+          "cost_tl_min": 12000,
+          "cost_tl_max": 40000,
+          "cost_tl_authorized": [
+            25000,
+            40000
+          ],
+          "cost_tl_independent": [
+            12000,
+            25000
+          ],
+          "cost_basis": "OEM pompa ≈300-450 €, muadil ≈150-250 € + 1,5-2 saat işçilik (tahmin).",
+          "confidence": "düşük (genel servis bilgisi, kaynak taranmadı)",
+          "sources": []
+        },
+        {
+          "title": "Egzoz ısı geri kazanım eşanjörü antifriz kaçağı → antifriz azalır, P148F, kalorifer zayıf",
+          "years": "4. nesil: Prius 4 2016-2019 (Toyota ABD bülteni T-SB-0135-19); C-HR/Corolla 1.8'de benzer sistem (doğrulanmadı)",
+          "severity": "düşük",
+          "symptoms": "Antifriz deposu azalır, motor arıza lambası (P148F), kalorifer geç ısınır.",
+          "check": "Antifriz seviyesi, ön egzoz borusu çevresinde kaçak izi, P148F geçmişi.",
+          "cost_tl_min": 15000,
+          "cost_tl_max": 50000,
+          "cost_tl_authorized": [
+            30000,
+            50000
+          ],
+          "cost_tl_independent": [
+            15000,
+            30000
+          ],
+          "cost_basis": "Ön egzoz borusu (eşanjörlü) değişimi, 1,5 saat işçilik (tahmin).",
+          "confidence": "orta (Prius 4 için Toyota bülteni; diğerleri için çıkarım)",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2019/MC-10166037-9999.pdf"
+          ]
+        },
+        {
+          "title": "Ses/ısı yalıtımı zayıf, torpido/ayna gıcırtısı, multimedya donması, direksiyon derisi soyulması (<50 bin km)",
+          "years": "E210 2019-2022 (ve sonrası)",
+          "severity": "düşük",
+          "symptoms": "Bozuk yolda torpido/dikiz aynası sesi, ekran kendiliğinden kapanıp açılır ya da donar.",
+          "check": "Bozuk yolda dinle; ekranı, Bluetooth'u ve kamerayı 15 dk kullan; direksiyon derisine bak.",
+          "cost_tl_min": null,
+          "cost_tl_max": null,
+          "cost_tl_authorized": null,
+          "cost_tl_independent": null,
+          "cost_basis": "Çoğu garanti/yazılım; maliyet verisi yok.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-corolla-1.5-mi-1.8-hybrid-mi-2026-karsilastirma-ve-satin-alma-rehberi",
+            "https://whatcar.com/toyota/corolla/hatchback/used-review/n20451/reliability"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "eCall sistemi etkinleştirilmemiş",
+          "market": "AB (RDW MGP190214, UGG14)",
+          "date": "2019-04-12",
+          "scope": "Corolla E210 erken üretim",
+          "remedy": "Bayi eCall'ı etkinleştirir",
+          "units": "50.896 (AB)",
+          "applies_tr": "AB eCall'ına özgü; TR araçları için şasi no ile sor",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+          ]
+        },
+        {
+          "title": "DCM (acil çağrı modülü) yazılımı istemsiz resetlenir, modül hasar görebilir",
+          "market": "AB (RDW MGP210445, WGG58)",
+          "date": "2021-09-07",
+          "scope": "Corolla E210",
+          "remedy": "DCM yeniden programlama / değişim",
+          "units": "248.122 (AB)",
+          "applies_tr": "AB eCall'ına özgü; şasi no ile sor",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+          ]
+        },
+        {
+          "title": "DCM kontak kapanınca tam kapanmaz → eCall çalışmaz",
+          "market": "AB (RDW MGP230387, YGG63)",
+          "date": "2023-09-28",
+          "scope": "C-HR, Corolla, Corolla Cross, Prius",
+          "remedy": "SMS ile uzaktan güncelleme",
+          "units": "247.951 (AB)",
+          "applies_tr": "AB'ye özgü",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+          ]
+        },
+        {
+          "title": "Fren pedalı braketi cıvatası doğru torkta sıkılmamış olabilir",
+          "market": "UK (What Car listesi)",
+          "date": "tarih belirtilmemiş",
+          "scope": "Corolla (yıl aralığı belirsiz)",
+          "remedy": "Cıvatayı torkla",
+          "units": null,
+          "applies_tr": "şasi no ile sor",
+          "sources": [
+            "https://whatcar.com/toyota/corolla/hatchback/used-review/n20451/reliability"
+          ]
+        },
+        {
+          "title": "ABD'ye özgü: fren güçlendirici pompası (19V-544) ve arka emniyet kemeri kilidi (19V-877), 2020 Corolla Hybrid",
+          "market": "ABD (NHTSA)",
+          "date": "2019",
+          "scope": "ABD pazarı 2020 Corolla HV",
+          "remedy": "—",
+          "units": null,
+          "applies_tr": "AB/TR kaydı bulunamadı",
+          "sources": [
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=TOYOTA&model=COROLLA%20HYBRID&modelYear=2020"
+          ]
+        },
+        {
+          "title": "Kapsam dışı notu: yüksek basınç pompası (1.2T/1.5/2.0 direkt enjeksiyon), fren ECU yazılımı (2023-24 makyajlı) ve dijital gösterge (2022-25) kampanyaları 2019-2022 1.8 hibrite uygulanmaz",
+          "market": "AB",
+          "date": "2021-2025",
+          "scope": "diğer motorlar / makyajlı kasa",
+          "remedy": "—",
+          "units": null,
+          "applies_tr": "uygulanmaz",
+          "sources": [
+            "https://car-recalls.eu/model/corolla/",
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+          ]
+        },
+        {
+          "title": "Panoramik cam tavan rüzgârlığı klipsi takılmamış olabilir → rüzgârlık düşebilir",
+          "market": "AB (RDW MGP190403, UGG10)",
+          "date": "2019-04-12",
+          "scope": "Corolla (cam tavanlı HB/TS)",
+          "remedy": "Bağlantı kontrolü",
+          "units": "419 (AB)",
+          "applies_tr": "şasi no ile sor",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+          ]
+        }
+      ],
+      "checks": [
+        "Toyota Plaza 'Hibrit Sistem Kontrolü' raporu iste: 4 yıl / 85 bin km'ye kadar yılda bir ücretsiz, sonra ücretli (~4-5 bin TL, 2026 kullanıcı beyanı). Geçen araç 10 yaşına kadar +1 yıl / 15 bin km batarya güvencesi alır; km sınırı yok; taksi ve Toyota TR dışı ithal araçlar kapsam dışı.",
+        "OBD (ELM327 + Hybrid Assistant / Dr. Prius): en yüksek - en düşük blok voltajı farkı (ΔV) sakin sürüşte ~0,1-0,2 V normal; yük altında sürekli 0,3 V üstü = zayıf blok; 0,5 V üstü ya da P0A80 / P0A7F = batarya masrafı. Blok iç dirençleri birbirine yakın olmalı (1-2 mΩ fark); batarya sıcaklık sensörleri birbirine yakın olmalı.",
+        "Arıza kodu geçmişi: P0A80, P0A7F, P0A93 (invertör soğutma), P0401 (EGR), P0300-P0304 (tekleme), P148F (egzoz ısı eşanjörü), C1256 (fren pompası akümülatörü).",
+        "Soğuk çalıştırma: READY sessiz gelir; motor ilk dakikada ısınmak için devreye girer (normal). Şiddetli tıkırtı ya da titreme anormal.",
+        "20-60 km/s: elektrik ↔ motor geçişi sarsıntısız; enerji ekranında batarya genelde 8 çubuktan 4-6 arası; birkaç saniyede 6'dan 2'ye düşüyorsa batarya zayıf; 'Hibrit sistemi kontrol edin' uyarısı yok.",
+        "Tam gaz: motor yüksek devirde uğuldar (e-CVT, normal); güç kesilmesi, titreme, vuruntu yok.",
+        "Fren: rejeneratiften hidroliğe geçişte hafif his değişimi normal; gıcırtı, sürtme, süngerimsi pedal ya da sürekli pompa sesi anormal.",
+        "Motor dururken (READY) klima soğutmalı (elektrikli kompresör).",
+        "Kaput altı: motor ve invertör antifriz depoları dolu, pembe ve tortusuz; su pompası çevresinde kurum yok.",
+        "Arka koltuk yanındaki batarya fan ızgarası/filtresi temiz; 12V akü üretim tarihi.",
+        "Sel izi: arka koltuk altı (batarya) ve bagaj tabanında nem, pas, çamur → hibritte ağır risk.",
+        "Taksi/filo/engelli izi: ruhsat kullanım şekli, yılda 35 bin km üstü, beyaz/gri taban paket, ilk tescil tarihi; Toyota servis kayıtlarında km sürekliliği.",
+        "Geri çağırmalar: şasi no ile turkiye.toyota.com.tr/Servis/CampaignCheck.aspx ve Toyota Plaza.",
+        "HB: cam tavanlıysa rüzgârlık klipsi kampanyası; bagaj tabanında (12V/servis kapağı) nem."
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım",
+          "interval": "15.000 km / 1 yıl (Toyota TR hibrit)",
+          "cost_tl_authorized": [
+            13000,
+            18000
+          ],
+          "cost_tl_independent": [
+            5000,
+            9000
+          ],
+          "basis": "Şikayetvar 2026: Temmuz 2026 periyodik bakım ~15 bin TL; Ağustos 2026 2020 Corolla Hybrid 60 bin km bakımı 17.886 TL. araclo 2026: özel serviste yağ-filtre 4-7 bin TL.",
+          "sources": [
+            "https://www.sikayetvar.com/toyota/corolla-hybrid/periyodik-bakim",
+            "https://www.sikayetvar.com/toyota/c-hr-hybrid",
+            "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali"
+          ]
+        },
+        {
+          "item": "Ağır bakım (buji, filtreler, sıvı kontrolleri)",
+          "interval": "~90.000 km",
+          "cost_tl_authorized": [
+            20000,
+            30000
+          ],
+          "cost_tl_independent": [
+            9000,
+            15000
+          ],
+          "basis": "Şikayetvar: '80 bin km ağır bakım en az 23 bin TL'; araclo 2026 tahmini 15-25 bin TL; özel servis tahmin.",
+          "sources": [
+            "https://www.sikayetvar.com/toyota/bakim-ucreti",
+            "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali"
+          ]
+        },
+        {
+          "item": "Hibrit Sistem Kontrolü (batarya güvencesi uzatma)",
+          "interval": "yılda bir / 15.000 km; 4 yıl / 85 bin km'ye kadar ücretsiz",
+          "cost_tl_authorized": [
+            4000,
+            5000
+          ],
+          "cost_tl_independent": null,
+          "basis": "Toyota TR sayfası (ücretsiz sınır); Şikayetvar 2026 kullanıcı beyanları (~4 bin TL ek).",
+          "sources": [
+            "https://www.toyota.com.tr/elektrikli-araclar/hibrit-arabalar/hibrit-sistem-kontrolu",
+            "https://www.sikayetvar.com/toyota/c-hr-hybrid",
+            "https://www.sikayetvar.com/toyota/bakim-ucreti"
+          ]
+        },
+        {
+          "item": "e-CVT yağı (Toyota WS)",
+          "interval": "Toyota 'kontrol' der; 80-100 bin km'de değişim önerilir (taksi 60 bin)",
+          "cost_tl_authorized": [
+            6000,
+            10000
+          ],
+          "cost_tl_independent": [
+            3000,
+            6000
+          ],
+          "basis": "~4 L yağ + işçilik (tahmin).",
+          "sources": []
+        },
+        {
+          "item": "Motor + invertör antifrizi (SLLC)",
+          "interval": "ilk ~160.000 km / 10 yıl, sonra ~80.000 km",
+          "cost_tl_authorized": [
+            8000,
+            14000
+          ],
+          "cost_tl_independent": [
+            4000,
+            8000
+          ],
+          "basis": "tahmin",
+          "sources": []
+        },
+        {
+          "item": "Fren hidroliği",
+          "interval": "2 yılda bir",
+          "cost_tl_authorized": [
+            2500,
+            4000
+          ],
+          "cost_tl_independent": [
+            1500,
+            3000
+          ],
+          "basis": "tahmin",
+          "sources": []
+        },
+        {
+          "item": "12V AGM akü",
+          "interval": "5-8 yıl",
+          "cost_tl_authorized": [
+            6000,
+            9000
+          ],
+          "cost_tl_independent": [
+            5000,
+            8000
+          ],
+          "basis": "Şikayetvar: Toyota'da ~6 bin TL (kullanıcı beyanı); muadil tahmin.",
+          "sources": [
+            "https://www.sikayetvar.com/toyota/yetkili-servis/araba"
+          ]
+        },
+        {
+          "item": "Hibrit batarya",
+          "interval": "çoğu 250 bin km+; 10 yaşa kadar Toyota güvencesi (yıllık kontrolle)",
+          "cost_tl_authorized": [
+            110000,
+            170000
+          ],
+          "cost_tl_independent": [
+            35000,
+            70000
+          ],
+          "basis": "Yetkili: 2015-16'da Toyota TR Yaris hibrit paketi 6.111 TL (≈1.900 €) → 27.11.2026 kuruyla ≈106 bin TL; 1.8 paketleri için AB fiyatı ≈2.000-2.800 € varsayımı + 2-3 saat işçilik → 110-170 bin TL. araclo 2026: 'garanti sonrası 60-80 bin' ve '80-150 bin TL' (yetkili/özel ayrımı yok) ile tutarlı. Bağımsız yenilenmiş paket/modül değişimi OEM'in ~%30-45'i (tahmin).",
+          "sources": [
+            "https://www.toyota.com.tr/elektrikli-araclar/hibrit-arabalar/hibrit-sistem-kontrolu",
+            "https://forum.donanimhaber.com/yaris-hybrit-batarya-fiyati--106640853",
+            "https://www.araclo.com/blog/toyota-corolla-1.5-mi-1.8-hybrid-mi-2026-karsilastirma-ve-satin-alma-rehberi",
+            "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali"
+          ]
+        },
+        {
+          "item": "Triger kayışı / debriyaj / DPF",
+          "interval": "yok (zincir, e-CVT, benzinli)",
+          "cost_tl_authorized": [
+            0,
+            0
+          ],
+          "cost_tl_independent": [
+            0,
+            0
+          ],
+          "basis": "teknik",
+          "sources": []
+        },
+        {
+          "item": "Garanti ON (Toyota TR)",
+          "interval": "10 yıl / 160 bin km altı; her Toyota periyodik bakımından sonra 1 yıl / 15 bin km",
+          "cost_tl_authorized": [
+            0,
+            0
+          ],
+          "cost_tl_independent": null,
+          "basis": "Ücretsiz; ikinci sahip de yararlanır, araca bağlı ve devredilir; bakımda bulunan arıza önce müşteri tarafından giderilir; galeri üzerine kayıtlı araç ve yurt dışı ithal kapsam dışı. 160 bin km üstünde yok (Garanti Spesiyal ücretli).",
+          "sources": [
+            "https://www.toyota.com.tr/satis-sonrasi-hizmetler/toyota-garanti-sistemi/toyota-garanti-on"
+          ]
+        },
+        {
+          "item": "MTV",
+          "interval": "yıllık",
+          "cost_tl_authorized": null,
+          "cost_tl_independent": null,
+          "basis": "1.8 = 1601-1800 cc dilimi, 1.6 benzinliden yüksek; araclo 2026 tahmini: 4-6 yaş ~16,6 bin TL/yıl, 7-11 yaş daha düşük. Uygulama MTV'yi ayrıca hesaplar.",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-corolla-1.8-hybrid-neden-eskisi-kadar-tutulmuyor-2026"
+          ]
+        }
+      ],
+      "seller_questions": [
+        "Bakımlar Toyota'da mı yapıldı? Son bakım kaç km'de, kayıt ya da fatura var mı?",
+        "Son Hibrit Sistem Kontrolü ne zaman yapıldı, raporu var mı?",
+        "Hibrit batarya, invertör, su pompası ya da 12V akü hiç değişti mi?",
+        "'Hibrit sistemi kontrol edin' ya da fren/ABS uyarısı hiç yandı mı?",
+        "Taksi, kiralık/filo ya da engelli (ÖTV muaf) alımı mı? İlk tescil ne zaman?",
+        "Geri çağırmalar yapıldı mı? Şasi numarasını paylaşır mısınız?",
+        "Satıştan önce Toyota'da periyodik bakım ve hibrit kontrol yaptırır mısınız? (Garanti ON ve batarya güvencesi araca bağlı, alıcıya geçer.)"
+      ],
+      "market": {
+        "liquidity": "low",
+        "tsb_kasko_nov2026_tl": {
+          "2019": [
+            1565000,
+            1565000
+          ]
+        },
+        "typical_ask_tl": {
+          "2019": [
+            1300000,
+            1500000
+          ]
+        },
+        "typical_ask_basis": "İlan kanıtı yok; kasko × 0,85-0,95 varsayımı.",
+        "corporate_asks": [],
+        "in_budget": "Çok nadir; görülürse yüksek km.",
+        "packages_value": "Çok nadir, satışı zor.",
+        "price_traps": [
+          "2020+ 'Touring Sports' hibrit TSB'de yok → yıl teyidi."
+        ]
+      },
+      "liquidity": "low",
+      "plan_group": "P1",
+      "verdict": "P1 — katılıyorum; çok nadir, satışı zor.",
+      "disagreement": "TSB'de yalnız MY2019; plan 2019-22 diyor.",
+      "confidence": "yüksek (yıl/TSB), düşük (fiyat)",
+      "sources": [
+        "https://www.tsb.org.tr/content/InsuranceExcelFiles/202611R3.xlsx",
+        "https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/220111M-Corolla-Tech-Spec.pdf",
+        "https://www.toyota.com.tr/sitemap-cars.xml",
+        "https://www.otokocikinciel.com/ikinci-el/toyota/corolla"
+      ]
+    },
+    {
+      "key": "toyota/c-hr/ax10/1.8-hybrid/2016-2020",
+      "family_key": "chr_ax10_hybrid",
+      "make": "Toyota",
+      "model": "C-HR",
+      "body": "suv",
+      "generation": "1. nesil (AX10), Toyota Sakarya üretimi; makyaj MY2019-2020 (Flame/Passion), 1. nesil makyajlı hibrit 2024'e kadar",
+      "engine": "2ZR-FXE 1.8 hibrit, 122 PS sistem gücü, 4. nesil (Prius 4 ile aynı)",
+      "gearbox": "e-CVT (planet dişli güç bölücü; debriyaj/tork konvertörü yok)",
+      "gearbox_type": "e_cvt",
+      "years": "Eski kasa MY2016-2019 (Advance, Dynamic, Diamond + Navi/Techno/Premium/JBL); makyaj MY2019-2024 (Flame, Passion, Passion X-Pack). Plan kapsamı 2016-2020. 'C-HR 1.8 (140)' = 2. nesil, bant dışı.",
+      "valid_model_years": [
+        2016,
+        2017,
+        2018,
+        2019,
+        2020
+      ],
+      "fuel": "hibrit (benzin + elektrik); Otokoç gibi bazı siteler 'Benzin' yazar",
+      "hv_battery": "Eski kasa NiMH; makyajlı (2020+) Li-ion (Toyota UK)",
+      "tsb_type_codes": [
+        "144-1213..1223 (eski kasa)",
+        "144-1295",
+        "144-1296",
+        "144-1297"
+      ],
+      "tsb_names": [
+        "C-HR 1.8 HYBRID <ADVANCE|DYNAMIC|DIAMOND ...> E-CVT",
+        "C-HR 1.8 HYBRID FLAME|PASSION|PASSION X-PACK E-CVT"
+      ],
+      "packages": "Eski: Advance, Dynamic (Navi, Techno, Techno JBL, Premium, Premium JBL), Diamond (Navi, Premium, Premium JBL). Makyaj: Flame, Passion, Passion X-Pack.",
+      "issues": [
+        {
+          "title": "Hibrit (HV) batarya yaşlanması / zayıf blok",
+          "years": "tümü; risk 10 yaş ve ~200 bin km sonrası artar",
+          "severity": "orta",
+          "symptoms": "Batarya göstergesi hızlı dolup boşalır, motor daha sık çalışır, tüketim artar; 'Hibrit sistemi kontrol edin'; P0A80 / P0A7F.",
+          "check": "Toyota Plaza Hibrit Sistem Kontrolü raporu + OBD (Hybrid Assistant / Dr. Prius) blok voltaj farkı ve iç direnç (checks).",
+          "cost_tl_min": 35000,
+          "cost_tl_max": 170000,
+          "cost_tl_authorized": [
+            110000,
+            170000
+          ],
+          "cost_tl_independent": [
+            35000,
+            70000
+          ],
+          "cost_basis": "Yetkili: 2015-16'da Toyota TR Yaris hibrit paketi 6.111 TL (≈1.900 €) → 27.11.2026 kuruyla ≈106 bin TL; 1.8 paketleri için AB fiyatı ≈2.000-2.800 € varsayımı + 2-3 saat işçilik → 110-170 bin TL. araclo 2026: 'garanti sonrası 60-80 bin' ve '80-150 bin TL' (yetkili/özel ayrımı yok) ile tutarlı. Bağımsız yenilenmiş paket/modül değişimi OEM'in ~%30-45'i (tahmin).",
+          "confidence": "orta-düşük",
+          "sources": [
+            "https://www.toyota.com.tr/elektrikli-araclar/hibrit-arabalar/hibrit-sistem-kontrolu",
+            "https://forum.donanimhaber.com/yaris-hybrit-batarya-fiyati--106640853",
+            "https://www.araclo.com/blog/toyota-corolla-1.5-mi-1.8-hybrid-mi-2026-karsilastirma-ve-satin-alma-rehberi",
+            "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali",
+            "https://www.tcmb.gov.tr/kurlar/today.xml"
+          ]
+        },
+        {
+          "title": "12V AGM akü zayıflığı: READY olmaz, takviye sonrası uyarı mesajları — 2018-19'da şikâyet daha sık",
+          "years": "tümü (UK güvenilirlik anketlerinde C-HR ve Corolla'nın en sık arızası)",
+          "severity": "düşük",
+          "symptoms": "Sabah READY'ye geçmez, gösterge uyarıları, kapı kilidi/anahtar algılama sorunları.",
+          "check": "Akü üretim tarihi (5 yaş üstü = yakın masraf) ve yük testi; READY'de 10 dk bekletip uyarı var mı bak.",
+          "cost_tl_min": 5000,
+          "cost_tl_max": 9000,
+          "cost_tl_authorized": [
+            6000,
+            9000
+          ],
+          "cost_tl_independent": [
+            5000,
+            8000
+          ],
+          "cost_basis": "Şikayetvar: Toyota'da 12V değişimi ~6 bin TL (kullanıcı beyanı); muadil AGM 45-60 Ah 5-8 bin TL (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.whatcar.com/toyota/c-hr/hatchback/used-review/n892/reliability",
+            "https://whatcar.com/toyota/corolla/hatchback/used-review/n20451/reliability",
+            "https://www.araclo.com/blog/toyota-kronik-sorunlari-2020-sonrasi-modeller-gercekten-sorunsuz-mu",
+            "https://www.sikayetvar.com/toyota/yetkili-servis/araba"
+          ]
+        },
+        {
+          "title": "Batarya soğutma fanı / filtresi tıkanması (toz, evcil hayvan tüyü)",
+          "years": "tümü (E210 ve C-HR'da emiş filtresi var)",
+          "severity": "düşük",
+          "symptoms": "Fan yüksek sesli çalışır, batarya ısınır, güç kısılır; uzun vadede batarya ömrü kısalır.",
+          "check": "Arka koltuk yanındaki emiş ızgarası ve filtre temiz mi; OBD'de batarya sıcaklık sensörleri birbirine yakın mı.",
+          "cost_tl_min": 1000,
+          "cost_tl_max": 3000,
+          "cost_tl_authorized": null,
+          "cost_tl_independent": null,
+          "cost_basis": "Temizlik/filtre (tahmin). Şikayetvar 2026: bakımda 'hibrit soğutma filtresi' stokta yok şikâyeti.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-kronik-sorunlari-2020-sonrasi-modeller-gercekten-sorunsuz-mu",
+            "https://www.sikayetvar.com/toyota/corolla-hybrid/periyodik-bakim"
+          ]
+        },
+        {
+          "title": "Fren: arka disk paslanması, kaliper sıkışması, ön balata ötmesi (rejeneratif fren yüzünden az kullanılır)",
+          "years": "tümü",
+          "severity": "düşük",
+          "symptoms": "Düşük hızda gıcırtı/sürtme, disk yüzeyinde pas halkası, fren sonrası jant ısınması.",
+          "check": "Lift: disk yüzeyi, kaliper serbestliği; test sürüşünde düşük hızda fren sesi.",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 15000,
+          "cost_tl_authorized": null,
+          "cost_tl_independent": [
+            6000,
+            15000
+          ],
+          "cost_basis": "Aks başı disk+balata/kaliper tamiri, özel servis (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-corolla-1.5-mi-1.8-hybrid-mi-2026-karsilastirma-ve-satin-alma-rehberi",
+            "https://www.sikayetvar.com/toyota/corolla-hybrid/periyodik-bakim"
+          ]
+        },
+        {
+          "title": "e-CVT (planet dişli): kronik arıza bilinmiyor; tam gazda yüksek devir uğultusu normal",
+          "years": "tümü",
+          "severity": "düşük",
+          "symptoms": "Uğultu karakteristiktir; vuruntu, metalik ses, güç kesilmesi anormaldir. Aks keçesinden yağ kaçağı olabilir.",
+          "check": "Tam gaz ve kickdown denemesi; şanzıman altında yağ izi.",
+          "cost_tl_min": 3000,
+          "cost_tl_max": 10000,
+          "cost_tl_authorized": [
+            6000,
+            10000
+          ],
+          "cost_tl_independent": [
+            3000,
+            6000
+          ],
+          "cost_basis": "Yalnız yağ değişimi (Toyota WS) maliyeti (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-corolla-1.8-hybrid-neden-eskisi-kadar-tutulmuyor-2026",
+            "docs/research/priority_models.json"
+          ]
+        },
+        {
+          "title": "Elektrikli motor su pompası sızıntısı / arızası",
+          "years": "tümü; çoğunlukla 3. nesil ve 150 bin km üstü",
+          "severity": "düşük",
+          "symptoms": "Pompa çevresinde pembe kurum, antifriz azalması, hararet uyarısı.",
+          "check": "Kaput altında pompa çevresi ve antifriz seviyesi; servis kayıtlarında hararet arızası.",
+          "cost_tl_min": 12000,
+          "cost_tl_max": 40000,
+          "cost_tl_authorized": [
+            25000,
+            40000
+          ],
+          "cost_tl_independent": [
+            12000,
+            25000
+          ],
+          "cost_basis": "OEM pompa ≈300-450 €, muadil ≈150-250 € + 1,5-2 saat işçilik (tahmin).",
+          "confidence": "düşük (genel servis bilgisi, kaynak taranmadı)",
+          "sources": []
+        },
+        {
+          "title": "Egzoz ısı geri kazanım eşanjörü antifriz kaçağı → antifriz azalır, P148F, kalorifer zayıf",
+          "years": "4. nesil: Prius 4 2016-2019 (Toyota ABD bülteni T-SB-0135-19); C-HR/Corolla 1.8'de benzer sistem (doğrulanmadı)",
+          "severity": "düşük",
+          "symptoms": "Antifriz deposu azalır, motor arıza lambası (P148F), kalorifer geç ısınır.",
+          "check": "Antifriz seviyesi, ön egzoz borusu çevresinde kaçak izi, P148F geçmişi.",
+          "cost_tl_min": 15000,
+          "cost_tl_max": 50000,
+          "cost_tl_authorized": [
+            30000,
+            50000
+          ],
+          "cost_tl_independent": [
+            15000,
+            30000
+          ],
+          "cost_basis": "Ön egzoz borusu (eşanjörlü) değişimi, 1,5 saat işçilik (tahmin).",
+          "confidence": "orta (Prius 4 için Toyota bülteni; diğerleri için çıkarım)",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2019/MC-10166037-9999.pdf"
+          ]
+        },
+        {
+          "title": "Ön cam üst köşeden çatlar; değişimde ön kamera kalibrasyonu gerekir",
+          "years": "C-HR 2016-2023",
+          "severity": "düşük",
+          "symptoms": "Üst köşeden aşağı yayılan çatlak.",
+          "check": "Cam üst köşeleri; kasko cam teminatı var mı.",
+          "cost_tl_min": 15000,
+          "cost_tl_max": 45000,
+          "cost_tl_authorized": [
+            30000,
+            45000
+          ],
+          "cost_tl_independent": [
+            15000,
+            30000
+          ],
+          "cost_basis": "Cam + kalibrasyon (tahmin; kasko genelde karşılar).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.whatcar.com/toyota/c-hr/hatchback/used-review/n892/reliability"
+          ]
+        },
+        {
+          "title": "Makyajlı C-HR LED far / gündüz farı arızası",
+          "years": "C-HR 2020+ (Passion / X-Pack LED far)",
+          "severity": "orta",
+          "symptoms": "Gündüz farı ya da LED far kendiliğinden söner.",
+          "check": "Tüm far fonksiyonlarını çalıştır, farda nem var mı bak.",
+          "cost_tl_min": 40000,
+          "cost_tl_max": 75000,
+          "cost_tl_authorized": [
+            70000,
+            75000
+          ],
+          "cost_tl_independent": [
+            40000,
+            60000
+          ],
+          "cost_basis": "Şikayetvar Kasım 2026: 2020 Passion X-Pack LED arızası için garanti dışı teklif 73 bin TL; çıkma/muadil tahmini 40-60 bin.",
+          "confidence": "orta-düşük (tek şikâyet)",
+          "sources": [
+            "https://www.sikayetvar.com/toyota/c-hr-hybrid"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Yakıt deposu duvarı yer yer ince → çatlak, yakıt sızıntısı",
+          "market": "AB (RDW MGP170398, Toyota GGG66)",
+          "date": "2017-07-28",
+          "scope": "C-HR Hybrid 2016-2017",
+          "remedy": "Depo kontrolü, gerekirse değişim",
+          "units": "43.668 (AB)",
+          "applies_tr": "TR üretimi; şasi no ile sor",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json",
+            "https://car-recalls.eu/model/c-hr/page/2/"
+          ]
+        },
+        {
+          "title": "Elektronik park freni: ABS beyni direnç artışını erken hata sayar → park freni kumanda edilemez",
+          "market": "AB (RDW MGP170580, GGG87)",
+          "date": "2017-11-15",
+          "scope": "C-HR 2017",
+          "remedy": "ABS beyni yeniden programlama",
+          "units": "34.951 (AB)",
+          "applies_tr": "şasi no ile sor",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json",
+            "https://car-recalls.eu/model/c-hr/page/2/"
+          ]
+        },
+        {
+          "title": "Motor kablo demeti PCU (hibrit güç ünitesi) kapağına sürtünür → kısa devre, yangın riski",
+          "market": "AB (RDW MGP180427, LGG58); ABD 18V-579 (Prius)",
+          "date": "2018-09-05",
+          "scope": "C-HR Hybrid 2016-2018 ve Prius 4 (Haziran 2015 - Mayıs 2018 üretimi)",
+          "remedy": "Demet kontrolü, koruma, gerekirse değişim",
+          "units": "1,03 milyon (dünya), AB ~219 bin",
+          "applies_tr": "AB kapsamında; TR üretimi C-HR için büyük ihtimalle uygulandı, şasi no ile teyit",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json",
+            "https://autoexpress.co.uk/car-news/104529/toyota-recalls-a-million-prius-and-c-hrs-over-fire-risk",
+            "https://car-recalls.eu/model/c-hr/page/2/",
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=TOYOTA&model=PRIUS&modelYear=2017"
+          ]
+        },
+        {
+          "title": "Arka aks göbek cıvataları yeterince sıkılmamış → fren parçası hasarı, teker çıkma riski",
+          "market": "AB (RDW MGP180516, LGG81)",
+          "date": "2018-10-11",
+          "scope": "C-HR 2018",
+          "remedy": "Tork kontrolü, hasarlı parça değişimi",
+          "units": "18.000 (AB)",
+          "applies_tr": "şasi no ile sor",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json",
+            "https://car-recalls.eu/model/c-hr/page/2/"
+          ]
+        },
+        {
+          "title": "Sağ ön aks mili malzeme mukavemeti düşük → kırılma riski",
+          "market": "AB (RDW MGP200486, 20SMD-051)",
+          "date": "2020-10-15",
+          "scope": "C-HR Hybrid 2020",
+          "remedy": "Aks mili değişimi",
+          "units": null,
+          "applies_tr": "şasi no ile sor",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json",
+            "https://car-recalls.eu/model/c-hr/page/2/"
+          ]
+        },
+        {
+          "title": "Çarpışma önleme (PCS) radar sensörü kurulumu/ayarı hatalı",
+          "market": "AB (RDW MGP220076, 22SMD-016)",
+          "date": "2022-02-24",
+          "scope": "C-HR 2020-2021",
+          "remedy": "Radar yeniden ayarı",
+          "units": "319.183 (AB)",
+          "applies_tr": "şasi no ile sor",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json",
+            "https://car-recalls.eu/model/c-hr/"
+          ]
+        },
+        {
+          "title": "Kapsam dışı notu: yüksek basınç yakıt pompası kampanyaları (2021, 2023, 2024) yalnız 1.2 Turbo içindir; 1.8 hibrit port enjeksiyonludur",
+          "market": "AB",
+          "date": "2021-2024",
+          "scope": "C-HR 1.2T",
+          "remedy": "—",
+          "units": null,
+          "applies_tr": "hibritte uygulanmaz",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json",
+            "https://car-recalls.eu/model/c-hr/"
+          ]
+        }
+      ],
+      "checks": [
+        "Toyota Plaza 'Hibrit Sistem Kontrolü' raporu iste: 4 yıl / 85 bin km'ye kadar yılda bir ücretsiz, sonra ücretli (~4-5 bin TL, 2026 kullanıcı beyanı). Geçen araç 10 yaşına kadar +1 yıl / 15 bin km batarya güvencesi alır; km sınırı yok; taksi ve Toyota TR dışı ithal araçlar kapsam dışı.",
+        "OBD (ELM327 + Hybrid Assistant / Dr. Prius): en yüksek - en düşük blok voltajı farkı (ΔV) sakin sürüşte ~0,1-0,2 V normal; yük altında sürekli 0,3 V üstü = zayıf blok; 0,5 V üstü ya da P0A80 / P0A7F = batarya masrafı. Blok iç dirençleri birbirine yakın olmalı (1-2 mΩ fark); batarya sıcaklık sensörleri birbirine yakın olmalı.",
+        "Arıza kodu geçmişi: P0A80, P0A7F, P0A93 (invertör soğutma), P0401 (EGR), P0300-P0304 (tekleme), P148F (egzoz ısı eşanjörü), C1256 (fren pompası akümülatörü).",
+        "Soğuk çalıştırma: READY sessiz gelir; motor ilk dakikada ısınmak için devreye girer (normal). Şiddetli tıkırtı ya da titreme anormal.",
+        "20-60 km/s: elektrik ↔ motor geçişi sarsıntısız; enerji ekranında batarya genelde 8 çubuktan 4-6 arası; birkaç saniyede 6'dan 2'ye düşüyorsa batarya zayıf; 'Hibrit sistemi kontrol edin' uyarısı yok.",
+        "Tam gaz: motor yüksek devirde uğuldar (e-CVT, normal); güç kesilmesi, titreme, vuruntu yok.",
+        "Fren: rejeneratiften hidroliğe geçişte hafif his değişimi normal; gıcırtı, sürtme, süngerimsi pedal ya da sürekli pompa sesi anormal.",
+        "Motor dururken (READY) klima soğutmalı (elektrikli kompresör).",
+        "Kaput altı: motor ve invertör antifriz depoları dolu, pembe ve tortusuz; su pompası çevresinde kurum yok.",
+        "Arka koltuk yanındaki batarya fan ızgarası/filtresi temiz; 12V akü üretim tarihi.",
+        "Sel izi: arka koltuk altı (batarya) ve bagaj tabanında nem, pas, çamur → hibritte ağır risk.",
+        "Taksi/filo/engelli izi: ruhsat kullanım şekli, yılda 35 bin km üstü, beyaz/gri taban paket, ilk tescil tarihi; Toyota servis kayıtlarında km sürekliliği.",
+        "Geri çağırmalar: şasi no ile turkiye.toyota.com.tr/Servis/CampaignCheck.aspx ve Toyota Plaza.",
+        "C-HR: ön cam üst köşeleri; makyajlıda LED far/gündüz farı; arka görüş zayıf → tampon park hasarları; yakıt deposu ve kablo demeti kampanyaları (2016-18)."
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım",
+          "interval": "15.000 km / 1 yıl (Toyota TR hibrit)",
+          "cost_tl_authorized": [
+            13000,
+            18000
+          ],
+          "cost_tl_independent": [
+            5000,
+            9000
+          ],
+          "basis": "Şikayetvar 2026: Temmuz 2026 periyodik bakım ~15 bin TL; Ağustos 2026 2020 Corolla Hybrid 60 bin km bakımı 17.886 TL. araclo 2026: özel serviste yağ-filtre 4-7 bin TL.",
+          "sources": [
+            "https://www.sikayetvar.com/toyota/corolla-hybrid/periyodik-bakim",
+            "https://www.sikayetvar.com/toyota/c-hr-hybrid",
+            "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali"
+          ]
+        },
+        {
+          "item": "Ağır bakım (buji, filtreler, sıvı kontrolleri)",
+          "interval": "~90.000 km",
+          "cost_tl_authorized": [
+            20000,
+            30000
+          ],
+          "cost_tl_independent": [
+            9000,
+            15000
+          ],
+          "basis": "Şikayetvar: '80 bin km ağır bakım en az 23 bin TL'; araclo 2026 tahmini 15-25 bin TL; özel servis tahmin.",
+          "sources": [
+            "https://www.sikayetvar.com/toyota/bakim-ucreti",
+            "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali"
+          ]
+        },
+        {
+          "item": "Hibrit Sistem Kontrolü (batarya güvencesi uzatma)",
+          "interval": "yılda bir / 15.000 km; 4 yıl / 85 bin km'ye kadar ücretsiz",
+          "cost_tl_authorized": [
+            4000,
+            5000
+          ],
+          "cost_tl_independent": null,
+          "basis": "Toyota TR sayfası (ücretsiz sınır); Şikayetvar 2026 kullanıcı beyanları (~4 bin TL ek).",
+          "sources": [
+            "https://www.toyota.com.tr/elektrikli-araclar/hibrit-arabalar/hibrit-sistem-kontrolu",
+            "https://www.sikayetvar.com/toyota/c-hr-hybrid",
+            "https://www.sikayetvar.com/toyota/bakim-ucreti"
+          ]
+        },
+        {
+          "item": "e-CVT yağı (Toyota WS)",
+          "interval": "Toyota 'kontrol' der; 80-100 bin km'de değişim önerilir (taksi 60 bin)",
+          "cost_tl_authorized": [
+            6000,
+            10000
+          ],
+          "cost_tl_independent": [
+            3000,
+            6000
+          ],
+          "basis": "~4 L yağ + işçilik (tahmin).",
+          "sources": []
+        },
+        {
+          "item": "Motor + invertör antifrizi (SLLC)",
+          "interval": "ilk ~160.000 km / 10 yıl, sonra ~80.000 km",
+          "cost_tl_authorized": [
+            8000,
+            14000
+          ],
+          "cost_tl_independent": [
+            4000,
+            8000
+          ],
+          "basis": "tahmin",
+          "sources": []
+        },
+        {
+          "item": "Fren hidroliği",
+          "interval": "2 yılda bir",
+          "cost_tl_authorized": [
+            2500,
+            4000
+          ],
+          "cost_tl_independent": [
+            1500,
+            3000
+          ],
+          "basis": "tahmin",
+          "sources": []
+        },
+        {
+          "item": "12V AGM akü",
+          "interval": "5-8 yıl",
+          "cost_tl_authorized": [
+            6000,
+            9000
+          ],
+          "cost_tl_independent": [
+            5000,
+            8000
+          ],
+          "basis": "Şikayetvar: Toyota'da ~6 bin TL (kullanıcı beyanı); muadil tahmin.",
+          "sources": [
+            "https://www.sikayetvar.com/toyota/yetkili-servis/araba"
+          ]
+        },
+        {
+          "item": "Hibrit batarya",
+          "interval": "çoğu 250 bin km+; 10 yaşa kadar Toyota güvencesi (yıllık kontrolle)",
+          "cost_tl_authorized": [
+            110000,
+            170000
+          ],
+          "cost_tl_independent": [
+            35000,
+            70000
+          ],
+          "basis": "Yetkili: 2015-16'da Toyota TR Yaris hibrit paketi 6.111 TL (≈1.900 €) → 27.11.2026 kuruyla ≈106 bin TL; 1.8 paketleri için AB fiyatı ≈2.000-2.800 € varsayımı + 2-3 saat işçilik → 110-170 bin TL. araclo 2026: 'garanti sonrası 60-80 bin' ve '80-150 bin TL' (yetkili/özel ayrımı yok) ile tutarlı. Bağımsız yenilenmiş paket/modül değişimi OEM'in ~%30-45'i (tahmin).",
+          "sources": [
+            "https://www.toyota.com.tr/elektrikli-araclar/hibrit-arabalar/hibrit-sistem-kontrolu",
+            "https://forum.donanimhaber.com/yaris-hybrit-batarya-fiyati--106640853",
+            "https://www.araclo.com/blog/toyota-corolla-1.5-mi-1.8-hybrid-mi-2026-karsilastirma-ve-satin-alma-rehberi",
+            "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali"
+          ]
+        },
+        {
+          "item": "Triger kayışı / debriyaj / DPF",
+          "interval": "yok (zincir, e-CVT, benzinli)",
+          "cost_tl_authorized": [
+            0,
+            0
+          ],
+          "cost_tl_independent": [
+            0,
+            0
+          ],
+          "basis": "teknik",
+          "sources": []
+        },
+        {
+          "item": "Garanti ON (Toyota TR)",
+          "interval": "10 yıl / 160 bin km altı; her Toyota periyodik bakımından sonra 1 yıl / 15 bin km",
+          "cost_tl_authorized": [
+            0,
+            0
+          ],
+          "cost_tl_independent": null,
+          "basis": "Ücretsiz; ikinci sahip de yararlanır, araca bağlı ve devredilir; bakımda bulunan arıza önce müşteri tarafından giderilir; galeri üzerine kayıtlı araç ve yurt dışı ithal kapsam dışı. 160 bin km üstünde yok (Garanti Spesiyal ücretli).",
+          "sources": [
+            "https://www.toyota.com.tr/satis-sonrasi-hizmetler/toyota-garanti-sistemi/toyota-garanti-on"
+          ]
+        },
+        {
+          "item": "MTV",
+          "interval": "yıllık",
+          "cost_tl_authorized": null,
+          "cost_tl_independent": null,
+          "basis": "1.8 = 1601-1800 cc dilimi, 1.6 benzinliden yüksek; araclo 2026 tahmini: 4-6 yaş ~16,6 bin TL/yıl, 7-11 yaş daha düşük. Uygulama MTV'yi ayrıca hesaplar.",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-corolla-1.8-hybrid-neden-eskisi-kadar-tutulmuyor-2026"
+          ]
+        }
+      ],
+      "seller_questions": [
+        "Bakımlar Toyota'da mı yapıldı? Son bakım kaç km'de, kayıt ya da fatura var mı?",
+        "Son Hibrit Sistem Kontrolü ne zaman yapıldı, raporu var mı?",
+        "Hibrit batarya, invertör, su pompası ya da 12V akü hiç değişti mi?",
+        "'Hibrit sistemi kontrol edin' ya da fren/ABS uyarısı hiç yandı mı?",
+        "Taksi, kiralık/filo ya da engelli (ÖTV muaf) alımı mı? İlk tescil ne zaman?",
+        "Geri çağırmalar yapıldı mı? Şasi numarasını paylaşır mısınız?",
+        "Satıştan önce Toyota'da periyodik bakım ve hibrit kontrol yaptırır mısınız? (Garanti ON ve batarya güvencesi araca bağlı, alıcıya geçer.)"
+      ],
+      "market": {
+        "liquidity": "high",
+        "tsb_kasko_nov2026_tl": {
+          "2016": [
+            1273000,
+            1401000
+          ],
+          "2017": [
+            1367000,
+            1452000
+          ],
+          "2018": [
+            1414000,
+            1640000
+          ],
+          "2019": [
+            1487000,
+            1683000
+          ],
+          "2020": [
+            1610000,
+            1846000
+          ]
+        },
+        "typical_ask_tl": {
+          "2016": [
+            1210000,
+            1470000
+          ],
+          "2017": [
+            1300000,
+            1520000
+          ],
+          "2018": [
+            1350000,
+            1700000
+          ],
+          "2019": [
+            1400000,
+            1750000
+          ],
+          "2020": [
+            1550000,
+            1900000
+          ]
+        },
+        "typical_ask_basis": "Kasko × 0,95-1,05 (config/kasko_ratio_prior.yaml C-HR 1,00-1,05; Xchange 2020 Passion 0,98).",
+        "corporate_asks": [
+          {
+            "model_year": 2020,
+            "trim": "Passion",
+            "km": 58170,
+            "ask_tl": 1710000,
+            "city": "Kocaeli",
+            "source": "Toyota Xchange",
+            "date": "2026-11-29",
+            "url": "https://www.toyota.com.tr/ikinci-el/arac-detay.toyota-c-hr-2020-4x2-otomatik-hibrit-8f513686-7844-42ab-9822-e9f8a9ea9156"
+          }
+        ],
+        "corporate_note": "Otokoç (yalnız 2026 C-HR) ve otosor'da 1. nesil C-HR hibrit yok (29.11.2026).",
+        "ask_to_kasko": "~0,98-1,05: ilanlar kaskoya eşit ya da üstünde.",
+        "in_budget": "Yalnız çok yüksek km'li 2016-2017 ilanlar 1,30 M sınırına yaklaşır; daha ucuzsa hasar/km/taksi şüphesi.",
+        "packages_value": "Eski kasada Diamond / Dynamic Premium JBL üst donanım; makyajlıda Passion X-Pack. Hibrit, 1.2 Turbo'dan daha aranır.",
+        "price_traps": [
+          "'C-HR 1.2 Turbo (Multidrive S)' hibrit değildir; TSB 2019 'C-HR 1.2 TURBO FLAME MULTIDRIVE S' 1,131 M satırı ucuz kasko algısı yaratır.",
+          "'C-HR 1.8 (140)' = 2. nesil (2023+), bant dışı."
+        ]
+      },
+      "liquidity": "high",
+      "plan_group": "P1",
+      "verdict": "P1 — mekanik olarak katılıyorum; fiyat nedeniyle fiilen bütçe dışı, ucuz ilan = şüphe.",
+      "disagreement": "Kalite değil fiyat: ilanlar kaskoya eşit (Xchange 2020 Passion 58 bin km 1,71 M; kasko 1,74 M). Bütçe içi temiz C-HR hibrit beklenmemeli.",
+      "confidence": "yüksek (yıl/TSB/geri çağırma), orta (fiyat), orta-düşük (TL maliyet)",
+      "sources": [
+        "https://www.tsb.org.tr/content/InsuranceExcelFiles/202611R3.xlsx",
+        "https://www.toyota.com.tr/sitemap-cars.xml",
+        "https://www.otokocikinciel.com/ikinci-el/toyota/c-hr",
+        "https://opendata.rdw.nl/resource/j9yg-7rg9.json",
+        "https://car-recalls.eu/model/c-hr/",
+        "https://car-recalls.eu/model/c-hr/page/2/",
+        "https://www.whatcar.com/toyota/c-hr/hatchback/used-review/n892/reliability",
+        "https://www.sikayetvar.com/toyota/c-hr-hybrid",
+        "https://mag.toyota.co.uk/2020-toyota-c-hr"
+      ]
+    },
+    {
+      "key": "toyota/auris/e180/1.8-hybrid/2017-2018",
+      "family_key": "auris_e180_hybrid",
+      "make": "Toyota",
+      "model": "Auris HB / Auris Touring Sports",
+      "body": "hatchback / station_wagon",
+      "generation": "E180 makyajlı, İngiltere üretimi ithal",
+      "engine": "2ZR-FXE 1.8 hibrit, 136 PS sistem gücü, 3. nesil (Prius 3 ile aynı aile)",
+      "gearbox": "e-CVT (planet dişli güç bölücü; debriyaj/tork konvertörü yok)",
+      "gearbox_type": "e_cvt",
+      "years": "Toyota TR ithali yalnız MY2017-2018 (TSB). Plan/görev 2013-2018 diyor; MY2013-2016 Auris hibrit TSB'de yok → yurt dışı ithal ya da yıl hatası.",
+      "valid_model_years": [
+        2017,
+        2018
+      ],
+      "fuel": "hibrit (benzin + elektrik); Otokoç gibi bazı siteler 'Benzin' yazar",
+      "hv_battery": "NiMH",
+      "tsb_type_codes": [
+        "144-1257",
+        "144-1258",
+        "144-1259",
+        "144-1260",
+        "144-1261",
+        "144-1262",
+        "144-1263"
+      ],
+      "tsb_names": [
+        "AURIS 1.8 HYBRID E-CVT ACTIVE|ACTIVE SKYPACK|ADVANCE|ADVANCE SKYPACK|PREMIUM",
+        "AURIS TS 1.8 HYBRID E-CVT ADVANCE SKYPACK|PREMIUM"
+      ],
+      "packages": "HB: Active, Active Skypack, Advance, Advance Skypack, Premium. TS: Advance Skypack, Premium.",
+      "issues": [
+        {
+          "title": "Hibrit (HV) batarya yaşlanması / zayıf blok",
+          "years": "tümü; MY2017-18 araçlar 2027-28'e kadar (10 yaş) Toyota batarya güvencesine girebilir",
+          "severity": "orta",
+          "symptoms": "Batarya göstergesi hızlı dolup boşalır, motor daha sık çalışır, tüketim artar; 'Hibrit sistemi kontrol edin'; P0A80 / P0A7F.",
+          "check": "Toyota Plaza Hibrit Sistem Kontrolü raporu + OBD (Hybrid Assistant / Dr. Prius) blok voltaj farkı ve iç direnç (checks).",
+          "cost_tl_min": 35000,
+          "cost_tl_max": 170000,
+          "cost_tl_authorized": [
+            110000,
+            170000
+          ],
+          "cost_tl_independent": [
+            35000,
+            70000
+          ],
+          "cost_basis": "Yetkili: 2015-16'da Toyota TR Yaris hibrit paketi 6.111 TL (≈1.900 €) → 27.11.2026 kuruyla ≈106 bin TL; 1.8 paketleri için AB fiyatı ≈2.000-2.800 € varsayımı + 2-3 saat işçilik → 110-170 bin TL. araclo 2026: 'garanti sonrası 60-80 bin' ve '80-150 bin TL' (yetkili/özel ayrımı yok) ile tutarlı. Bağımsız yenilenmiş paket/modül değişimi OEM'in ~%30-45'i (tahmin).",
+          "confidence": "orta-düşük",
+          "sources": [
+            "https://www.toyota.com.tr/elektrikli-araclar/hibrit-arabalar/hibrit-sistem-kontrolu",
+            "https://forum.donanimhaber.com/yaris-hybrit-batarya-fiyati--106640853",
+            "https://www.araclo.com/blog/toyota-corolla-1.5-mi-1.8-hybrid-mi-2026-karsilastirma-ve-satin-alma-rehberi",
+            "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali",
+            "https://www.tcmb.gov.tr/kurlar/today.xml"
+          ]
+        },
+        {
+          "title": "12V AGM akü zayıflığı: READY olmaz, takviye sonrası uyarı mesajları",
+          "years": "tümü (UK güvenilirlik anketlerinde C-HR ve Corolla'nın en sık arızası)",
+          "severity": "düşük",
+          "symptoms": "Sabah READY'ye geçmez, gösterge uyarıları, kapı kilidi/anahtar algılama sorunları.",
+          "check": "Akü üretim tarihi (5 yaş üstü = yakın masraf) ve yük testi; READY'de 10 dk bekletip uyarı var mı bak.",
+          "cost_tl_min": 5000,
+          "cost_tl_max": 9000,
+          "cost_tl_authorized": [
+            6000,
+            9000
+          ],
+          "cost_tl_independent": [
+            5000,
+            8000
+          ],
+          "cost_basis": "Şikayetvar: Toyota'da 12V değişimi ~6 bin TL (kullanıcı beyanı); muadil AGM 45-60 Ah 5-8 bin TL (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.whatcar.com/toyota/c-hr/hatchback/used-review/n892/reliability",
+            "https://whatcar.com/toyota/corolla/hatchback/used-review/n20451/reliability",
+            "https://www.araclo.com/blog/toyota-kronik-sorunlari-2020-sonrasi-modeller-gercekten-sorunsuz-mu",
+            "https://www.sikayetvar.com/toyota/yetkili-servis/araba"
+          ]
+        },
+        {
+          "title": "Batarya soğutma fanı / filtresi tıkanması (toz, evcil hayvan tüyü)",
+          "years": "tümü (E210 ve C-HR'da emiş filtresi var)",
+          "severity": "düşük",
+          "symptoms": "Fan yüksek sesli çalışır, batarya ısınır, güç kısılır; uzun vadede batarya ömrü kısalır.",
+          "check": "Arka koltuk yanındaki emiş ızgarası ve filtre temiz mi; OBD'de batarya sıcaklık sensörleri birbirine yakın mı.",
+          "cost_tl_min": 1000,
+          "cost_tl_max": 3000,
+          "cost_tl_authorized": null,
+          "cost_tl_independent": null,
+          "cost_basis": "Temizlik/filtre (tahmin). Şikayetvar 2026: bakımda 'hibrit soğutma filtresi' stokta yok şikâyeti.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-kronik-sorunlari-2020-sonrasi-modeller-gercekten-sorunsuz-mu",
+            "https://www.sikayetvar.com/toyota/corolla-hybrid/periyodik-bakim"
+          ]
+        },
+        {
+          "title": "Fren: arka disk paslanması, kaliper sıkışması, ön balata ötmesi (rejeneratif fren yüzünden az kullanılır)",
+          "years": "tümü",
+          "severity": "düşük",
+          "symptoms": "Düşük hızda gıcırtı/sürtme, disk yüzeyinde pas halkası, fren sonrası jant ısınması.",
+          "check": "Lift: disk yüzeyi, kaliper serbestliği; test sürüşünde düşük hızda fren sesi.",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 15000,
+          "cost_tl_authorized": null,
+          "cost_tl_independent": [
+            6000,
+            15000
+          ],
+          "cost_basis": "Aks başı disk+balata/kaliper tamiri, özel servis (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-corolla-1.5-mi-1.8-hybrid-mi-2026-karsilastirma-ve-satin-alma-rehberi",
+            "https://www.sikayetvar.com/toyota/corolla-hybrid/periyodik-bakim"
+          ]
+        },
+        {
+          "title": "e-CVT (planet dişli): kronik arıza bilinmiyor; tam gazda yüksek devir uğultusu normal",
+          "years": "tümü",
+          "severity": "düşük",
+          "symptoms": "Uğultu karakteristiktir; vuruntu, metalik ses, güç kesilmesi anormaldir. Aks keçesinden yağ kaçağı olabilir.",
+          "check": "Tam gaz ve kickdown denemesi; şanzıman altında yağ izi.",
+          "cost_tl_min": 3000,
+          "cost_tl_max": 10000,
+          "cost_tl_authorized": [
+            6000,
+            10000
+          ],
+          "cost_tl_independent": [
+            3000,
+            6000
+          ],
+          "cost_basis": "Yalnız yağ değişimi (Toyota WS) maliyeti (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-corolla-1.8-hybrid-neden-eskisi-kadar-tutulmuyor-2026",
+            "docs/research/priority_models.json"
+          ]
+        },
+        {
+          "title": "Elektrikli motor su pompası sızıntısı / arızası",
+          "years": "tümü; çoğunlukla 3. nesil ve 150 bin km üstü",
+          "severity": "orta",
+          "symptoms": "Pompa çevresinde pembe kurum, antifriz azalması, hararet uyarısı.",
+          "check": "Kaput altında pompa çevresi ve antifriz seviyesi; servis kayıtlarında hararet arızası.",
+          "cost_tl_min": 12000,
+          "cost_tl_max": 40000,
+          "cost_tl_authorized": [
+            25000,
+            40000
+          ],
+          "cost_tl_independent": [
+            12000,
+            25000
+          ],
+          "cost_basis": "OEM pompa ≈300-450 €, muadil ≈150-250 € + 1,5-2 saat işçilik (tahmin).",
+          "confidence": "düşük (genel servis bilgisi, kaynak taranmadı)",
+          "sources": []
+        },
+        {
+          "title": "EGR valfi/soğutucusu karbonla tıkanır → soğuk ilk çalışmada titreme/tıkırtı, P0401; ilerlerse silindir kapak contası (antifriz eksiltme, tekleme) — Auris'te az veri; MY2017-18 genç ama aynı motor",
+          "years": "3. nesil 2ZR-FXE: Prius 3 2010-2015 (Toyota bülteni 2010-2012 üretimi kapsar, 2012'de üretim değişikliği); Auris hibrit aynı motor (az veri)",
+          "severity": "orta",
+          "symptoms": "Soğukta şiddetli tıkırtı/titreme, rölanti dalgalanması, antifriz deposu azalması, beyaz duman, P0401 / P0300-P0304.",
+          "check": "Soğuk motorla çalıştır; antifriz seviyesi ve geçmiş eksiltme; OBD tekleme sayaçları; ~150 bin km'de EGR temizliği faturası; şüphede egzoz gazı (CO2) antifriz testi.",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 120000,
+          "cost_tl_authorized": [
+            70000,
+            120000
+          ],
+          "cost_tl_independent": [
+            6000,
+            70000
+          ],
+          "cost_basis": "EGR + soğutucu + emme manifoldu temizliği 6-12 bin TL (ABD'de ~4,5 saat işçilik); conta işi özel 35-70 bin, yetkili 70-120 bin TL (tahmin).",
+          "confidence": "orta (Toyota bülteni EGR karbonunu doğrular; conta bağlantısı forum kaynaklı)",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2016/MC-10134238-9999.pdf",
+            "https://www.priuschat.com/goto/post?id=3009628",
+            "https://www.go-parts.com/garage/obd-p0404-toyota-prius-2010-2015-2zr-fxe-1"
+          ]
+        },
+        {
+          "title": "İnvertör soğutma pompası arızası (P0A93) → invertör ısınır, güç kesilir",
+          "years": "3. nesil: Prius 3 (AB geri çağırması 2012, pompa bobini); Auris hibrit benzer tasarım (az veri)",
+          "severity": "orta",
+          "symptoms": "'Hibrit sistemi kontrol edin', güç kısılması, P0A93.",
+          "check": "READY'de invertör antifriz deposunda akış görülmeli; P0A93 geçmişi; geri çağırma yapılmış mı (şasi no).",
+          "cost_tl_min": 8000,
+          "cost_tl_max": 25000,
+          "cost_tl_authorized": [
+            15000,
+            25000
+          ],
+          "cost_tl_independent": [
+            8000,
+            16000
+          ],
+          "cost_basis": "OEM pompa ≈250-350 €, muadil ≈120-200 € + 1 saat işçilik (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+          ]
+        },
+        {
+          "title": "İnvertör IPM/IGBT hasarı → limp mod ya da sürüşte stop — 2020 fail-safe yazılım kampanyası TR MY2017-18'i kapsayabilir, şasi no ile sor",
+          "years": "3. nesil: Prius 3 2010-2015, Auris hibrit 2010-2018 (AB yazılım geri çağırmaları 2014, 2015, 2018, 2020; 2020 kampanyası geç üretimleri de kapsayabilir)",
+          "severity": "düşük",
+          "symptoms": "Uyarı lambaları, güç kaybı, en kötü durumda sürüşte hibrit sistemin kapanması.",
+          "check": "Geri çağırma yazılımları yapılmış mı (şasi no); arıza kodu geçmişi.",
+          "cost_tl_min": 35000,
+          "cost_tl_max": 250000,
+          "cost_tl_authorized": [
+            150000,
+            250000
+          ],
+          "cost_tl_independent": [
+            35000,
+            80000
+          ],
+          "cost_basis": "Geri çağırma yazılımı ücretsiz. Arıza çıkarsa invertör: OEM ≈2.700-4.500 € → yetkili 150-250 bin; onarım/çıkma 35-80 bin TL (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json",
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=TOYOTA&model=PRIUS&modelYear=2012",
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=TOYOTA&model=PRIUS&modelYear=2015",
+            "https://www.autoexpress.co.uk/toyota/104858/toyota-recalls-24-million-prius-and-auris-over-stalling-issue"
+          ]
+        },
+        {
+          "title": "Elektronik fren (ECB) pompası/aktüatörü: pompa sürekli çalışır, fren-ABS-VSC uyarıları, süngerimsi pedal — Auris'te az veri",
+          "years": "Prius 3 (AB geri çağırması 2013: güçlendirici pompa diyaframı, 2009-2011 üretimi); Auris hibrit benzer sistem (az veri)",
+          "severity": "düşük",
+          "symptoms": "Kapı açılınca kısa pompa sesi normaldir; sürekli çalışma, C1256/C1391, uzayan/süngerimsi pedal anormaldir.",
+          "check": "Gösterge uyarıları, OBD fren kodları, pompa sesi; geri çağırma kaydı.",
+          "cost_tl_min": 25000,
+          "cost_tl_max": 180000,
+          "cost_tl_authorized": [
+            90000,
+            180000
+          ],
+          "cost_tl_independent": [
+            25000,
+            60000
+          ],
+          "cost_basis": "OEM aktüatör/pompa grubu ≈1.600-3.000 € → yetkili 90-180 bin; çıkma/revizyon 25-60 bin TL (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "İnvertör IGBT voltaj dalgalanması → limp mod, en kötü durumda stop",
+          "market": "AB (RDW MGP150222, BGG34)",
+          "date": "2015-07-15",
+          "scope": "Auris Hybrid ve Prius+ (2015 öncesi üretim)",
+          "remedy": "Yazılım",
+          "units": "159.996 (AB)",
+          "applies_tr": "TR'deki MY2017-18 büyük ihtimalle dışında; şasi no",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+          ]
+        },
+        {
+          "title": "Hibrit sistem fail-safe'e geçmeden kapanabilir → sürüşte güç kaybı",
+          "market": "AB (RDW MGP180484, LGG76/LGG78); ABD 18V-684",
+          "date": "2018-10-05",
+          "scope": "Auris HV, Prius, Prius+ (Ekim 2008 - Kasım 2014 üretimi)",
+          "remedy": "Güç yönetim ECU yazılımı",
+          "units": "2,43 milyon (dünya), AB ~290 bin",
+          "applies_tr": "TR'deki MY2017-18 Auris üretim tarihi itibarıyla dışında",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json",
+            "https://www.autoexpress.co.uk/toyota/104858/toyota-recalls-24-million-prius-and-auris-over-stalling-issue"
+          ]
+        },
+        {
+          "title": "IPM iç arızasında fail-safe devreye girmez (2018 kampanyasına girmeyenler)",
+          "market": "AB (RDW MGP200328, VGG42); ABD 20V-369",
+          "date": "2020-06-24",
+          "scope": "Auris, Prius, Prius+ (ABD eşdeğeri: Prius 2013-2015, Prius v 2014-2017)",
+          "remedy": "Güç yönetim ECU yazılımı",
+          "units": "203.629 (AB)",
+          "applies_tr": "TR MY2017-18 Auris kapsamda olabilir; şasi no ile sor",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json",
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=TOYOTA&model=PRIUS&modelYear=2015"
+          ]
+        },
+        {
+          "title": "Aktif karbon kutusu gövdesi köşeden çatlar → yakıt/yakıt buharı sızıntısı, yangın riski",
+          "market": "AB (RDW MGP180579, LGG84; benzeri 2016 CGG32)",
+          "date": "2018-11-29",
+          "scope": "Auris, Corolla",
+          "remedy": "Karbon kutusu gövdesi değişimi",
+          "units": "569.000 (AB)",
+          "applies_tr": "şasi no ile sor",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+          ]
+        },
+        {
+          "title": "Kapsam dışı notu: 2021 'EGR soğutucu' kampanyası dizel Auris/Avensis/Verso/RAV4 (2015-2018) içindir; hibrite uygulanmaz",
+          "market": "AB",
+          "date": "2021-03-25",
+          "scope": "dizel",
+          "remedy": "—",
+          "units": "121.850 (AB)",
+          "applies_tr": "hibritte uygulanmaz",
+          "sources": [
+            "https://www.ccpc.ie/consumers/?p=13454",
+            "https://car-recalls.eu/common-problems/toyota%20/auris/"
+          ]
+        }
+      ],
+      "checks": [
+        "Toyota Plaza 'Hibrit Sistem Kontrolü' raporu iste: 4 yıl / 85 bin km'ye kadar yılda bir ücretsiz, sonra ücretli (~4-5 bin TL, 2026 kullanıcı beyanı). Geçen araç 10 yaşına kadar +1 yıl / 15 bin km batarya güvencesi alır; km sınırı yok; taksi ve Toyota TR dışı ithal araçlar kapsam dışı.",
+        "OBD (ELM327 + Hybrid Assistant / Dr. Prius): en yüksek - en düşük blok voltajı farkı (ΔV) sakin sürüşte ~0,1-0,2 V normal; yük altında sürekli 0,3 V üstü = zayıf blok; 0,5 V üstü ya da P0A80 / P0A7F = batarya masrafı. Blok iç dirençleri birbirine yakın olmalı (1-2 mΩ fark); batarya sıcaklık sensörleri birbirine yakın olmalı.",
+        "Arıza kodu geçmişi: P0A80, P0A7F, P0A93 (invertör soğutma), P0401 (EGR), P0300-P0304 (tekleme), P148F (egzoz ısı eşanjörü), C1256 (fren pompası akümülatörü).",
+        "Soğuk çalıştırma: READY sessiz gelir; motor ilk dakikada ısınmak için devreye girer (normal). Şiddetli tıkırtı ya da titreme anormal.",
+        "20-60 km/s: elektrik ↔ motor geçişi sarsıntısız; enerji ekranında batarya genelde 8 çubuktan 4-6 arası; birkaç saniyede 6'dan 2'ye düşüyorsa batarya zayıf; 'Hibrit sistemi kontrol edin' uyarısı yok.",
+        "Tam gaz: motor yüksek devirde uğuldar (e-CVT, normal); güç kesilmesi, titreme, vuruntu yok.",
+        "Fren: rejeneratiften hidroliğe geçişte hafif his değişimi normal; gıcırtı, sürtme, süngerimsi pedal ya da sürekli pompa sesi anormal.",
+        "Motor dururken (READY) klima soğutmalı (elektrikli kompresör).",
+        "Kaput altı: motor ve invertör antifriz depoları dolu, pembe ve tortusuz; su pompası çevresinde kurum yok.",
+        "Arka koltuk yanındaki batarya fan ızgarası/filtresi temiz; 12V akü üretim tarihi.",
+        "Sel izi: arka koltuk altı (batarya) ve bagaj tabanında nem, pas, çamur → hibritte ağır risk.",
+        "Taksi/filo/engelli izi: ruhsat kullanım şekli, yılda 35 bin km üstü, beyaz/gri taban paket, ilk tescil tarihi; Toyota servis kayıtlarında km sürekliliği.",
+        "Geri çağırmalar: şasi no ile turkiye.toyota.com.tr/Servis/CampaignCheck.aspx ve Toyota Plaza.",
+        "3. nesil: soğuk motorda tıkırtı/titreme (EGR), antifriz eksiltme geçmişi, EGR temizliği faturası (~150 bin km).",
+        "3. nesil: READY'de invertör antifriz deposunda akış görülmeli (pompa çalışıyor); P0A93 yok.",
+        "3. nesil: fren pompası sürekli çalışmıyor; fren/ABS/VSC uyarısı yok.",
+        "Auris: 2017 öncesi 'Auris Hybrid' ise yurt dışı ithal ihtimali → Toyota TR güvenceleri (Garanti ON, batarya) geçmez."
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım",
+          "interval": "15.000 km / 1 yıl (Toyota TR hibrit)",
+          "cost_tl_authorized": [
+            13000,
+            18000
+          ],
+          "cost_tl_independent": [
+            5000,
+            9000
+          ],
+          "basis": "Şikayetvar 2026: Temmuz 2026 periyodik bakım ~15 bin TL; Ağustos 2026 2020 Corolla Hybrid 60 bin km bakımı 17.886 TL. araclo 2026: özel serviste yağ-filtre 4-7 bin TL.",
+          "sources": [
+            "https://www.sikayetvar.com/toyota/corolla-hybrid/periyodik-bakim",
+            "https://www.sikayetvar.com/toyota/c-hr-hybrid",
+            "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali"
+          ]
+        },
+        {
+          "item": "Ağır bakım (buji, filtreler, sıvı kontrolleri)",
+          "interval": "~90.000 km",
+          "cost_tl_authorized": [
+            20000,
+            30000
+          ],
+          "cost_tl_independent": [
+            9000,
+            15000
+          ],
+          "basis": "Şikayetvar: '80 bin km ağır bakım en az 23 bin TL'; araclo 2026 tahmini 15-25 bin TL; özel servis tahmin.",
+          "sources": [
+            "https://www.sikayetvar.com/toyota/bakim-ucreti",
+            "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali"
+          ]
+        },
+        {
+          "item": "Hibrit Sistem Kontrolü (batarya güvencesi uzatma)",
+          "interval": "yılda bir / 15.000 km; 4 yıl / 85 bin km'ye kadar ücretsiz",
+          "cost_tl_authorized": [
+            4000,
+            5000
+          ],
+          "cost_tl_independent": null,
+          "basis": "Toyota TR sayfası (ücretsiz sınır); Şikayetvar 2026 kullanıcı beyanları (~4 bin TL ek).",
+          "sources": [
+            "https://www.toyota.com.tr/elektrikli-araclar/hibrit-arabalar/hibrit-sistem-kontrolu",
+            "https://www.sikayetvar.com/toyota/c-hr-hybrid",
+            "https://www.sikayetvar.com/toyota/bakim-ucreti"
+          ]
+        },
+        {
+          "item": "e-CVT yağı (Toyota WS)",
+          "interval": "Toyota 'kontrol' der; 80-100 bin km'de değişim önerilir (taksi 60 bin)",
+          "cost_tl_authorized": [
+            6000,
+            10000
+          ],
+          "cost_tl_independent": [
+            3000,
+            6000
+          ],
+          "basis": "~4 L yağ + işçilik (tahmin).",
+          "sources": []
+        },
+        {
+          "item": "Motor + invertör antifrizi (SLLC)",
+          "interval": "ilk ~160.000 km / 10 yıl, sonra ~80.000 km",
+          "cost_tl_authorized": [
+            8000,
+            14000
+          ],
+          "cost_tl_independent": [
+            4000,
+            8000
+          ],
+          "basis": "tahmin",
+          "sources": []
+        },
+        {
+          "item": "Fren hidroliği",
+          "interval": "2 yılda bir",
+          "cost_tl_authorized": [
+            2500,
+            4000
+          ],
+          "cost_tl_independent": [
+            1500,
+            3000
+          ],
+          "basis": "tahmin",
+          "sources": []
+        },
+        {
+          "item": "12V AGM akü",
+          "interval": "5-8 yıl",
+          "cost_tl_authorized": [
+            6000,
+            9000
+          ],
+          "cost_tl_independent": [
+            5000,
+            8000
+          ],
+          "basis": "Şikayetvar: Toyota'da ~6 bin TL (kullanıcı beyanı); muadil tahmin.",
+          "sources": [
+            "https://www.sikayetvar.com/toyota/yetkili-servis/araba"
+          ]
+        },
+        {
+          "item": "Hibrit batarya",
+          "interval": "çoğu 250 bin km+; 10 yaşa kadar Toyota güvencesi (yıllık kontrolle)",
+          "cost_tl_authorized": [
+            110000,
+            170000
+          ],
+          "cost_tl_independent": [
+            35000,
+            70000
+          ],
+          "basis": "Yetkili: 2015-16'da Toyota TR Yaris hibrit paketi 6.111 TL (≈1.900 €) → 27.11.2026 kuruyla ≈106 bin TL; 1.8 paketleri için AB fiyatı ≈2.000-2.800 € varsayımı + 2-3 saat işçilik → 110-170 bin TL. araclo 2026: 'garanti sonrası 60-80 bin' ve '80-150 bin TL' (yetkili/özel ayrımı yok) ile tutarlı. Bağımsız yenilenmiş paket/modül değişimi OEM'in ~%30-45'i (tahmin).",
+          "sources": [
+            "https://www.toyota.com.tr/elektrikli-araclar/hibrit-arabalar/hibrit-sistem-kontrolu",
+            "https://forum.donanimhaber.com/yaris-hybrit-batarya-fiyati--106640853",
+            "https://www.araclo.com/blog/toyota-corolla-1.5-mi-1.8-hybrid-mi-2026-karsilastirma-ve-satin-alma-rehberi",
+            "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali"
+          ]
+        },
+        {
+          "item": "Triger kayışı / debriyaj / DPF",
+          "interval": "yok (zincir, e-CVT, benzinli)",
+          "cost_tl_authorized": [
+            0,
+            0
+          ],
+          "cost_tl_independent": [
+            0,
+            0
+          ],
+          "basis": "teknik",
+          "sources": []
+        },
+        {
+          "item": "Garanti ON (Toyota TR)",
+          "interval": "10 yıl / 160 bin km altı; her Toyota periyodik bakımından sonra 1 yıl / 15 bin km",
+          "cost_tl_authorized": [
+            0,
+            0
+          ],
+          "cost_tl_independent": null,
+          "basis": "Ücretsiz; ikinci sahip de yararlanır, araca bağlı ve devredilir; bakımda bulunan arıza önce müşteri tarafından giderilir; galeri üzerine kayıtlı araç ve yurt dışı ithal kapsam dışı. 160 bin km üstünde yok (Garanti Spesiyal ücretli).",
+          "sources": [
+            "https://www.toyota.com.tr/satis-sonrasi-hizmetler/toyota-garanti-sistemi/toyota-garanti-on"
+          ]
+        },
+        {
+          "item": "MTV",
+          "interval": "yıllık",
+          "cost_tl_authorized": null,
+          "cost_tl_independent": null,
+          "basis": "1.8 = 1601-1800 cc dilimi, 1.6 benzinliden yüksek; araclo 2026 tahmini: 4-6 yaş ~16,6 bin TL/yıl, 7-11 yaş daha düşük. Uygulama MTV'yi ayrıca hesaplar.",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-corolla-1.8-hybrid-neden-eskisi-kadar-tutulmuyor-2026"
+          ]
+        },
+        {
+          "item": "EGR valfi + soğutucu + emme manifoldu temizliği",
+          "interval": "~150.000 km (önleyici)",
+          "cost_tl_authorized": null,
+          "cost_tl_independent": [
+            6000,
+            12000
+          ],
+          "basis": "ABD kılavuzu ~4,5 saat işçilik; TR özel servis tahmini.",
+          "sources": [
+            "https://www.go-parts.com/garage/obd-p0404-toyota-prius-2010-2015-2zr-fxe-1",
+            "https://static.nhtsa.gov/odi/tsbs/2016/MC-10134238-9999.pdf"
+          ]
+        },
+        {
+          "item": "İnvertör soğutma pompası",
+          "interval": "arızada (150 bin km+ sık)",
+          "cost_tl_authorized": [
+            15000,
+            25000
+          ],
+          "cost_tl_independent": [
+            8000,
+            16000
+          ],
+          "basis": "tahmin",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+          ]
+        }
+      ],
+      "seller_questions": [
+        "Bakımlar Toyota'da mı yapıldı? Son bakım kaç km'de, kayıt ya da fatura var mı?",
+        "Son Hibrit Sistem Kontrolü ne zaman yapıldı, raporu var mı?",
+        "Hibrit batarya, invertör, su pompası ya da 12V akü hiç değişti mi?",
+        "'Hibrit sistemi kontrol edin' ya da fren/ABS uyarısı hiç yandı mı?",
+        "Taksi, kiralık/filo ya da engelli (ÖTV muaf) alımı mı? İlk tescil ne zaman?",
+        "Geri çağırmalar yapıldı mı? Şasi numarasını paylaşır mısınız?",
+        "Satıştan önce Toyota'da periyodik bakım ve hibrit kontrol yaptırır mısınız? (Garanti ON ve batarya güvencesi araca bağlı, alıcıya geçer.)",
+        "Antifriz eksiltiyor mu? EGR temizliği yapıldı mı, hangi km'de?"
+      ],
+      "market": {
+        "liquidity": "medium",
+        "tsb_kasko_nov2026_tl": {
+          "2017": [
+            1088000,
+            1237000
+          ],
+          "2018": [
+            1131000,
+            1279000
+          ]
+        },
+        "typical_ask_tl": {
+          "2017": [
+            1050000,
+            1550000
+          ],
+          "2018": [
+            1100000,
+            1550000
+          ]
+        },
+        "typical_ask_basis": "Tek kurumsal örnek (Xchange 2017 Premium 69 bin km 1,53 M = kaskonun 1,25 katı, bayi + düşük km); özel satıcı için kasko × 0,95-1,10 tahmini.",
+        "corporate_asks": [
+          {
+            "model_year": 2017,
+            "trim": "Premium",
+            "km": 69170,
+            "ask_tl": 1529800,
+            "city": "Ankara",
+            "source": "Toyota Xchange",
+            "date": "2026-11-29",
+            "url": "https://www.toyota.com.tr/ikinci-el/arac-detay.toyota-auris-2017-hatchback-otomatik-hibrit-2c552c47-0ab1-4dc2-91c2-093f34ab899b"
+          }
+        ],
+        "corporate_note": "Otokoç ve otonomi'de Kasım 2026'da Auris hibrit yoktu (önceki araştırma).",
+        "ask_to_kasko": "Tek örnek 1,25 (bayi, düşük km); özel satıcıda ~0,95-1,10 bekleniyor (düşük güven).",
+        "in_budget": "Kasko 1,09-1,28 M → bütçe içinde; ama nadir.",
+        "packages_value": "Advance Skypack / Premium (cam tavan) aranır; TS (station) daha nadir.",
+        "price_traps": [
+          "'Auris 1.4 D-4D M/M' / 'MMT' otomatik yazılsa da tek kavramalı robotize → kullanıcı kuralı: manuel.",
+          "'Auris 1.6 Multidrive S' benzinli CVT'dir, hibrit değildir.",
+          "2013-2016 'Auris Hybrid' TSB'de yok → ithal/yıl hatası, soru sor."
+        ]
+      },
+      "liquidity": "medium",
+      "plan_group": "P1",
+      "verdict": "P1 — MY2017-2018 (Toyota TR ithali) için katılıyorum; MY2013-2016 → Dikkat.",
+      "disagreement": "Plan yıl vermiyor (görev 2013-2018 diyor); TSB'de Auris hibrit yalnız MY2017-2018. 3. nesil sistemin EGR/invertör pompası riskleri Corolla'dan biraz yüksek.",
+      "confidence": "yüksek (yıl/TSB), düşük (fiyat), orta-düşük (TL maliyet)",
+      "sources": [
+        "https://www.tsb.org.tr/content/InsuranceExcelFiles/202611R3.xlsx",
+        "https://www.toyota.com.tr/sitemap-cars.xml",
+        "https://opendata.rdw.nl/resource/j9yg-7rg9.json",
+        "https://car-recalls.eu/common-problems/toyota%20/auris/",
+        "https://www.autoexpress.co.uk/toyota/104858/toyota-recalls-24-million-prius-and-auris-over-stalling-issue",
+        "https://www.ccpc.ie/consumers/?p=13454",
+        "https://static.nhtsa.gov/odi/tsbs/2016/MC-10134238-9999.pdf",
+        "docs/research/priority_models.json",
+        "docs/research/models_shortlist.json"
+      ]
+    },
+    {
+      "key": "toyota/prius/xw30/1.8-hybrid/2011-2015",
+      "family_key": "prius_xw30_hybrid",
+      "make": "Toyota",
+      "model": "Prius",
+      "body": "hatchback",
+      "generation": "3. nesil (XW30), Japonya üretimi",
+      "engine": "2ZR-FXE 1.8 hibrit, 136 PS sistem gücü, 3. nesil",
+      "gearbox": "e-CVT (planet dişli güç bölücü; debriyaj/tork konvertörü yok)",
+      "gearbox_type": "e_cvt",
+      "years": "TSB: MY2011-2015 (Aralık 2025 listesinde 2011 var; Kasım 2026 listesi 2012'den başlar). Daha eskisi listede yok.",
+      "valid_model_years": [
+        2011,
+        2012,
+        2013,
+        2014,
+        2015
+      ],
+      "fuel": "hibrit (benzin + elektrik); Otokoç gibi bazı siteler 'Benzin' yazar",
+      "hv_battery": "NiMH (28 modül / 168 hücre)",
+      "tsb_type_codes": [
+        "144-745",
+        "144-746",
+        "144-1126",
+        "144-1127"
+      ],
+      "tsb_names": [
+        "PRIUS 1.8 VVT-i HIBRID CVT ELEGANT|PREMIUM (2012-2015)",
+        "PRIUS 1.8 HYBRID SYNERGY DRIVE ELEGANT|PREMIUM (2015)"
+      ],
+      "packages": "Elegant, Premium.",
+      "issues": [
+        {
+          "title": "Hibrit (HV) batarya yaşlanması / zayıf blok — paketler 11-15 yaşında, Toyota güvencesi (10 yıl) bitti",
+          "years": "tümü; risk 10 yaş ve ~200 bin km sonrası artar",
+          "severity": "yüksek",
+          "symptoms": "Batarya göstergesi hızlı dolup boşalır, motor daha sık çalışır, tüketim artar; 'Hibrit sistemi kontrol edin'; P0A80 / P0A7F.",
+          "check": "Toyota Plaza Hibrit Sistem Kontrolü raporu + OBD (Hybrid Assistant / Dr. Prius) blok voltaj farkı ve iç direnç (checks).",
+          "cost_tl_min": 35000,
+          "cost_tl_max": 170000,
+          "cost_tl_authorized": [
+            110000,
+            170000
+          ],
+          "cost_tl_independent": [
+            35000,
+            70000
+          ],
+          "cost_basis": "Yetkili: 2015-16'da Toyota TR Yaris hibrit paketi 6.111 TL (≈1.900 €) → 27.11.2026 kuruyla ≈106 bin TL; 1.8 paketleri için AB fiyatı ≈2.000-2.800 € varsayımı + 2-3 saat işçilik → 110-170 bin TL. araclo 2026: 'garanti sonrası 60-80 bin' ve '80-150 bin TL' (yetkili/özel ayrımı yok) ile tutarlı. Bağımsız yenilenmiş paket/modül değişimi OEM'in ~%30-45'i (tahmin).",
+          "confidence": "orta-düşük",
+          "sources": [
+            "https://www.toyota.com.tr/elektrikli-araclar/hibrit-arabalar/hibrit-sistem-kontrolu",
+            "https://forum.donanimhaber.com/yaris-hybrit-batarya-fiyati--106640853",
+            "https://www.araclo.com/blog/toyota-corolla-1.5-mi-1.8-hybrid-mi-2026-karsilastirma-ve-satin-alma-rehberi",
+            "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali",
+            "https://www.tcmb.gov.tr/kurlar/today.xml"
+          ]
+        },
+        {
+          "title": "12V AGM akü zayıflığı: READY olmaz, takviye sonrası uyarı mesajları",
+          "years": "tümü (UK güvenilirlik anketlerinde C-HR ve Corolla'nın en sık arızası)",
+          "severity": "düşük",
+          "symptoms": "Sabah READY'ye geçmez, gösterge uyarıları, kapı kilidi/anahtar algılama sorunları.",
+          "check": "Akü üretim tarihi (5 yaş üstü = yakın masraf) ve yük testi; READY'de 10 dk bekletip uyarı var mı bak.",
+          "cost_tl_min": 5000,
+          "cost_tl_max": 9000,
+          "cost_tl_authorized": [
+            6000,
+            9000
+          ],
+          "cost_tl_independent": [
+            5000,
+            8000
+          ],
+          "cost_basis": "Şikayetvar: Toyota'da 12V değişimi ~6 bin TL (kullanıcı beyanı); muadil AGM 45-60 Ah 5-8 bin TL (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.whatcar.com/toyota/c-hr/hatchback/used-review/n892/reliability",
+            "https://whatcar.com/toyota/corolla/hatchback/used-review/n20451/reliability",
+            "https://www.araclo.com/blog/toyota-kronik-sorunlari-2020-sonrasi-modeller-gercekten-sorunsuz-mu",
+            "https://www.sikayetvar.com/toyota/yetkili-servis/araba"
+          ]
+        },
+        {
+          "title": "Batarya soğutma fanı / filtresi tıkanması (toz, evcil hayvan tüyü)",
+          "years": "tümü (E210 ve C-HR'da emiş filtresi var)",
+          "severity": "düşük",
+          "symptoms": "Fan yüksek sesli çalışır, batarya ısınır, güç kısılır; uzun vadede batarya ömrü kısalır.",
+          "check": "Arka koltuk yanındaki emiş ızgarası ve filtre temiz mi; OBD'de batarya sıcaklık sensörleri birbirine yakın mı.",
+          "cost_tl_min": 1000,
+          "cost_tl_max": 3000,
+          "cost_tl_authorized": null,
+          "cost_tl_independent": null,
+          "cost_basis": "Temizlik/filtre (tahmin). Şikayetvar 2026: bakımda 'hibrit soğutma filtresi' stokta yok şikâyeti.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-kronik-sorunlari-2020-sonrasi-modeller-gercekten-sorunsuz-mu",
+            "https://www.sikayetvar.com/toyota/corolla-hybrid/periyodik-bakim"
+          ]
+        },
+        {
+          "title": "Fren: arka disk paslanması, kaliper sıkışması, ön balata ötmesi (rejeneratif fren yüzünden az kullanılır)",
+          "years": "tümü",
+          "severity": "düşük",
+          "symptoms": "Düşük hızda gıcırtı/sürtme, disk yüzeyinde pas halkası, fren sonrası jant ısınması.",
+          "check": "Lift: disk yüzeyi, kaliper serbestliği; test sürüşünde düşük hızda fren sesi.",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 15000,
+          "cost_tl_authorized": null,
+          "cost_tl_independent": [
+            6000,
+            15000
+          ],
+          "cost_basis": "Aks başı disk+balata/kaliper tamiri, özel servis (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-corolla-1.5-mi-1.8-hybrid-mi-2026-karsilastirma-ve-satin-alma-rehberi",
+            "https://www.sikayetvar.com/toyota/corolla-hybrid/periyodik-bakim"
+          ]
+        },
+        {
+          "title": "e-CVT (planet dişli): kronik arıza bilinmiyor; tam gazda yüksek devir uğultusu normal",
+          "years": "tümü",
+          "severity": "düşük",
+          "symptoms": "Uğultu karakteristiktir; vuruntu, metalik ses, güç kesilmesi anormaldir. Aks keçesinden yağ kaçağı olabilir.",
+          "check": "Tam gaz ve kickdown denemesi; şanzıman altında yağ izi.",
+          "cost_tl_min": 3000,
+          "cost_tl_max": 10000,
+          "cost_tl_authorized": [
+            6000,
+            10000
+          ],
+          "cost_tl_independent": [
+            3000,
+            6000
+          ],
+          "cost_basis": "Yalnız yağ değişimi (Toyota WS) maliyeti (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-corolla-1.8-hybrid-neden-eskisi-kadar-tutulmuyor-2026",
+            "docs/research/priority_models.json"
+          ]
+        },
+        {
+          "title": "Elektrikli motor su pompası sızıntısı / arızası",
+          "years": "tümü; çoğunlukla 3. nesil ve 150 bin km üstü",
+          "severity": "orta",
+          "symptoms": "Pompa çevresinde pembe kurum, antifriz azalması, hararet uyarısı.",
+          "check": "Kaput altında pompa çevresi ve antifriz seviyesi; servis kayıtlarında hararet arızası.",
+          "cost_tl_min": 12000,
+          "cost_tl_max": 40000,
+          "cost_tl_authorized": [
+            25000,
+            40000
+          ],
+          "cost_tl_independent": [
+            12000,
+            25000
+          ],
+          "cost_basis": "OEM pompa ≈300-450 €, muadil ≈150-250 € + 1,5-2 saat işçilik (tahmin).",
+          "confidence": "düşük (genel servis bilgisi, kaynak taranmadı)",
+          "sources": []
+        },
+        {
+          "title": "EGR valfi/soğutucusu karbonla tıkanır → soğuk ilk çalışmada titreme/tıkırtı, P0401; ilerlerse silindir kapak contası (antifriz eksiltme, tekleme)",
+          "years": "3. nesil 2ZR-FXE: Prius 3 2010-2015 (Toyota bülteni 2010-2012 üretimi kapsar, 2012'de üretim değişikliği); Auris hibrit aynı motor (az veri)",
+          "severity": "yüksek",
+          "symptoms": "Soğukta şiddetli tıkırtı/titreme, rölanti dalgalanması, antifriz deposu azalması, beyaz duman, P0401 / P0300-P0304.",
+          "check": "Soğuk motorla çalıştır; antifriz seviyesi ve geçmiş eksiltme; OBD tekleme sayaçları; ~150 bin km'de EGR temizliği faturası; şüphede egzoz gazı (CO2) antifriz testi.",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 120000,
+          "cost_tl_authorized": [
+            70000,
+            120000
+          ],
+          "cost_tl_independent": [
+            6000,
+            70000
+          ],
+          "cost_basis": "EGR + soğutucu + emme manifoldu temizliği 6-12 bin TL (ABD'de ~4,5 saat işçilik); conta işi özel 35-70 bin, yetkili 70-120 bin TL (tahmin).",
+          "confidence": "orta (Toyota bülteni EGR karbonunu doğrular; conta bağlantısı forum kaynaklı)",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2016/MC-10134238-9999.pdf",
+            "https://www.priuschat.com/goto/post?id=3009628",
+            "https://www.go-parts.com/garage/obd-p0404-toyota-prius-2010-2015-2zr-fxe-1"
+          ]
+        },
+        {
+          "title": "İnvertör soğutma pompası arızası (P0A93) → invertör ısınır, güç kesilir",
+          "years": "3. nesil: Prius 3 (AB geri çağırması 2012, pompa bobini); Auris hibrit benzer tasarım (az veri)",
+          "severity": "orta",
+          "symptoms": "'Hibrit sistemi kontrol edin', güç kısılması, P0A93.",
+          "check": "READY'de invertör antifriz deposunda akış görülmeli; P0A93 geçmişi; geri çağırma yapılmış mı (şasi no).",
+          "cost_tl_min": 8000,
+          "cost_tl_max": 25000,
+          "cost_tl_authorized": [
+            15000,
+            25000
+          ],
+          "cost_tl_independent": [
+            8000,
+            16000
+          ],
+          "cost_basis": "OEM pompa ≈250-350 €, muadil ≈120-200 € + 1 saat işçilik (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+          ]
+        },
+        {
+          "title": "İnvertör IPM/IGBT hasarı → limp mod ya da sürüşte stop",
+          "years": "3. nesil: Prius 3 2010-2015, Auris hibrit 2010-2018 (AB yazılım geri çağırmaları 2014, 2015, 2018, 2020; 2020 kampanyası geç üretimleri de kapsayabilir)",
+          "severity": "orta",
+          "symptoms": "Uyarı lambaları, güç kaybı, en kötü durumda sürüşte hibrit sistemin kapanması.",
+          "check": "Geri çağırma yazılımları yapılmış mı (şasi no); arıza kodu geçmişi.",
+          "cost_tl_min": 35000,
+          "cost_tl_max": 250000,
+          "cost_tl_authorized": [
+            150000,
+            250000
+          ],
+          "cost_tl_independent": [
+            35000,
+            80000
+          ],
+          "cost_basis": "Geri çağırma yazılımı ücretsiz. Arıza çıkarsa invertör: OEM ≈2.700-4.500 € → yetkili 150-250 bin; onarım/çıkma 35-80 bin TL (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json",
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=TOYOTA&model=PRIUS&modelYear=2012",
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=TOYOTA&model=PRIUS&modelYear=2015",
+            "https://www.autoexpress.co.uk/toyota/104858/toyota-recalls-24-million-prius-and-auris-over-stalling-issue"
+          ]
+        },
+        {
+          "title": "Elektronik fren (ECB) pompası/aktüatörü: pompa sürekli çalışır, fren-ABS-VSC uyarıları, süngerimsi pedal",
+          "years": "Prius 3 (AB geri çağırması 2013: güçlendirici pompa diyaframı, 2009-2011 üretimi); Auris hibrit benzer sistem (az veri)",
+          "severity": "yüksek",
+          "symptoms": "Kapı açılınca kısa pompa sesi normaldir; sürekli çalışma, C1256/C1391, uzayan/süngerimsi pedal anormaldir.",
+          "check": "Gösterge uyarıları, OBD fren kodları, pompa sesi; geri çağırma kaydı.",
+          "cost_tl_min": 25000,
+          "cost_tl_max": 180000,
+          "cost_tl_authorized": [
+            90000,
+            180000
+          ],
+          "cost_tl_independent": [
+            25000,
+            60000
+          ],
+          "cost_basis": "OEM aktüatör/pompa grubu ≈1.600-3.000 € → yetkili 90-180 bin; çıkma/revizyon 25-60 bin TL (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Hibrit sistem (invertör) elektrikli su pompası bobini hasarlı → pompa durur, güç kaybı",
+          "market": "AB (RDW MGP120460, 2509L)",
+          "date": "2012-11-30",
+          "scope": "Prius 3 (erken üretim)",
+          "remedy": "Pompa değişimi",
+          "units": "82.195 (AB)",
+          "applies_tr": "şasi no ile sor",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+          ]
+        },
+        {
+          "title": "Fren güçlendirici pompa diyaframı çatlar → hidroliğe gaz karışır, pedal uzar/süngerleşir",
+          "market": "AB (RDW MGP130087, 3530E)",
+          "date": "2013-06-11",
+          "scope": "Prius 3 (2009-2011 üretimi)",
+          "remedy": "Pompa kontrolü/değişimi",
+          "units": "30.810 (AB)",
+          "applies_tr": "şasi no ile sor",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+          ]
+        },
+        {
+          "title": "İnvertör IGBT voltaj dalgalanması → limp mod",
+          "market": "AB (RDW MGP140039, AGG09); ABD 14V-053",
+          "date": "2014-02-12",
+          "scope": "Prius 3 2010-2014",
+          "remedy": "Yazılım",
+          "units": "136.816 (AB)",
+          "applies_tr": "şasi no ile sor",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json",
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=TOYOTA&model=PRIUS&modelYear=2012"
+          ]
+        },
+        {
+          "title": "Perde airbag şişirici kaynağında kılcal çatlak",
+          "market": "AB (RDW MGP160255, CGG50); ABD 16V-487",
+          "date": "2016-06-28",
+          "scope": "Prius 3 2010-2012",
+          "remedy": "Koruma braketi",
+          "units": "145.970 (AB)",
+          "applies_tr": "şasi no ile sor",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json",
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=TOYOTA&model=PRIUS&modelYear=2012"
+          ]
+        },
+        {
+          "title": "Aktif karbon kutusu gövdesi çatlar → yakıt buharı sızıntısı",
+          "market": "AB (RDW MGP160256, CGG32)",
+          "date": "2016-06-29",
+          "scope": "Auris, Corolla, Prius, Prius+",
+          "remedy": "Gövde değişimi",
+          "units": "712.607 (AB)",
+          "applies_tr": "şasi no ile sor",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+          ]
+        },
+        {
+          "title": "Hibrit sistem fail-safe'e geçmeden kapanabilir → sürüşte güç kaybı",
+          "market": "AB (RDW MGP180484); ABD 18V-684",
+          "date": "2018-10-05",
+          "scope": "Prius 3 (Ekim 2008 - Kasım 2014 üretimi)",
+          "remedy": "Güç yönetim ECU yazılımı",
+          "units": "2,43 milyon (dünya)",
+          "applies_tr": "şasi no ile sor",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json",
+            "https://www.autoexpress.co.uk/toyota/104858/toyota-recalls-24-million-prius-and-auris-over-stalling-issue",
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=TOYOTA&model=PRIUS&modelYear=2012"
+          ]
+        },
+        {
+          "title": "IPM iç arızasında fail-safe devreye girmez (2018 kampanyasına girmeyenler)",
+          "market": "AB (RDW MGP200328); ABD 20V-369 (2013-2015)",
+          "date": "2020-06-24",
+          "scope": "Prius 3 geç üretim",
+          "remedy": "Güç yönetim ECU yazılımı",
+          "units": "203.629 (AB)",
+          "applies_tr": "şasi no ile sor",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json",
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=TOYOTA&model=PRIUS&modelYear=2015"
+          ]
+        }
+      ],
+      "checks": [
+        "Toyota Plaza 'Hibrit Sistem Kontrolü' raporu iste: 4 yıl / 85 bin km'ye kadar yılda bir ücretsiz, sonra ücretli (~4-5 bin TL, 2026 kullanıcı beyanı). Geçen araç 10 yaşına kadar +1 yıl / 15 bin km batarya güvencesi alır; km sınırı yok; taksi ve Toyota TR dışı ithal araçlar kapsam dışı.",
+        "OBD (ELM327 + Hybrid Assistant / Dr. Prius): en yüksek - en düşük blok voltajı farkı (ΔV) sakin sürüşte ~0,1-0,2 V normal; yük altında sürekli 0,3 V üstü = zayıf blok; 0,5 V üstü ya da P0A80 / P0A7F = batarya masrafı. Blok iç dirençleri birbirine yakın olmalı (1-2 mΩ fark); batarya sıcaklık sensörleri birbirine yakın olmalı.",
+        "Arıza kodu geçmişi: P0A80, P0A7F, P0A93 (invertör soğutma), P0401 (EGR), P0300-P0304 (tekleme), P148F (egzoz ısı eşanjörü), C1256 (fren pompası akümülatörü).",
+        "Soğuk çalıştırma: READY sessiz gelir; motor ilk dakikada ısınmak için devreye girer (normal). Şiddetli tıkırtı ya da titreme anormal.",
+        "20-60 km/s: elektrik ↔ motor geçişi sarsıntısız; enerji ekranında batarya genelde 8 çubuktan 4-6 arası; birkaç saniyede 6'dan 2'ye düşüyorsa batarya zayıf; 'Hibrit sistemi kontrol edin' uyarısı yok.",
+        "Tam gaz: motor yüksek devirde uğuldar (e-CVT, normal); güç kesilmesi, titreme, vuruntu yok.",
+        "Fren: rejeneratiften hidroliğe geçişte hafif his değişimi normal; gıcırtı, sürtme, süngerimsi pedal ya da sürekli pompa sesi anormal.",
+        "Motor dururken (READY) klima soğutmalı (elektrikli kompresör).",
+        "Kaput altı: motor ve invertör antifriz depoları dolu, pembe ve tortusuz; su pompası çevresinde kurum yok.",
+        "Arka koltuk yanındaki batarya fan ızgarası/filtresi temiz; 12V akü üretim tarihi.",
+        "Sel izi: arka koltuk altı (batarya) ve bagaj tabanında nem, pas, çamur → hibritte ağır risk.",
+        "Taksi/filo/engelli izi: ruhsat kullanım şekli, yılda 35 bin km üstü, beyaz/gri taban paket, ilk tescil tarihi; Toyota servis kayıtlarında km sürekliliği.",
+        "Geri çağırmalar: şasi no ile turkiye.toyota.com.tr/Servis/CampaignCheck.aspx ve Toyota Plaza.",
+        "3. nesil: soğuk motorda tıkırtı/titreme (EGR), antifriz eksiltme geçmişi, EGR temizliği faturası (~150 bin km).",
+        "3. nesil: READY'de invertör antifriz deposunda akış görülmeli (pompa çalışıyor); P0A93 yok.",
+        "3. nesil: fren pompası sürekli çalışmıyor; fren/ABS/VSC uyarısı yok.",
+        "Prius 3: Toyota batarya güvencesi yok (10 yaş üstü) → Hibrit Sistem Kontrolü raporu ya da bağımsız batarya testi şart."
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım",
+          "interval": "15.000 km / 1 yıl (Toyota TR hibrit)",
+          "cost_tl_authorized": [
+            13000,
+            18000
+          ],
+          "cost_tl_independent": [
+            5000,
+            9000
+          ],
+          "basis": "Şikayetvar 2026: Temmuz 2026 periyodik bakım ~15 bin TL; Ağustos 2026 2020 Corolla Hybrid 60 bin km bakımı 17.886 TL. araclo 2026: özel serviste yağ-filtre 4-7 bin TL.",
+          "sources": [
+            "https://www.sikayetvar.com/toyota/corolla-hybrid/periyodik-bakim",
+            "https://www.sikayetvar.com/toyota/c-hr-hybrid",
+            "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali"
+          ]
+        },
+        {
+          "item": "Ağır bakım (buji, filtreler, sıvı kontrolleri)",
+          "interval": "~90.000 km",
+          "cost_tl_authorized": [
+            20000,
+            30000
+          ],
+          "cost_tl_independent": [
+            9000,
+            15000
+          ],
+          "basis": "Şikayetvar: '80 bin km ağır bakım en az 23 bin TL'; araclo 2026 tahmini 15-25 bin TL; özel servis tahmin.",
+          "sources": [
+            "https://www.sikayetvar.com/toyota/bakim-ucreti",
+            "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali"
+          ]
+        },
+        {
+          "item": "Hibrit Sistem Kontrolü (batarya güvencesi uzatma)",
+          "interval": "yılda bir / 15.000 km; 4 yıl / 85 bin km'ye kadar ücretsiz",
+          "cost_tl_authorized": [
+            4000,
+            5000
+          ],
+          "cost_tl_independent": null,
+          "basis": "Toyota TR sayfası (ücretsiz sınır); Şikayetvar 2026 kullanıcı beyanları (~4 bin TL ek).",
+          "sources": [
+            "https://www.toyota.com.tr/elektrikli-araclar/hibrit-arabalar/hibrit-sistem-kontrolu",
+            "https://www.sikayetvar.com/toyota/c-hr-hybrid",
+            "https://www.sikayetvar.com/toyota/bakim-ucreti"
+          ]
+        },
+        {
+          "item": "e-CVT yağı (Toyota WS)",
+          "interval": "Toyota 'kontrol' der; 80-100 bin km'de değişim önerilir (taksi 60 bin)",
+          "cost_tl_authorized": [
+            6000,
+            10000
+          ],
+          "cost_tl_independent": [
+            3000,
+            6000
+          ],
+          "basis": "~4 L yağ + işçilik (tahmin).",
+          "sources": []
+        },
+        {
+          "item": "Motor + invertör antifrizi (SLLC)",
+          "interval": "ilk ~160.000 km / 10 yıl, sonra ~80.000 km",
+          "cost_tl_authorized": [
+            8000,
+            14000
+          ],
+          "cost_tl_independent": [
+            4000,
+            8000
+          ],
+          "basis": "tahmin",
+          "sources": []
+        },
+        {
+          "item": "Fren hidroliği",
+          "interval": "2 yılda bir",
+          "cost_tl_authorized": [
+            2500,
+            4000
+          ],
+          "cost_tl_independent": [
+            1500,
+            3000
+          ],
+          "basis": "tahmin",
+          "sources": []
+        },
+        {
+          "item": "12V AGM akü",
+          "interval": "5-8 yıl",
+          "cost_tl_authorized": [
+            6000,
+            9000
+          ],
+          "cost_tl_independent": [
+            5000,
+            8000
+          ],
+          "basis": "Şikayetvar: Toyota'da ~6 bin TL (kullanıcı beyanı); muadil tahmin.",
+          "sources": [
+            "https://www.sikayetvar.com/toyota/yetkili-servis/araba"
+          ]
+        },
+        {
+          "item": "Hibrit batarya",
+          "interval": "çoğu 250 bin km+; 10 yaşa kadar Toyota güvencesi (yıllık kontrolle)",
+          "cost_tl_authorized": [
+            110000,
+            170000
+          ],
+          "cost_tl_independent": [
+            35000,
+            70000
+          ],
+          "basis": "Yetkili: 2015-16'da Toyota TR Yaris hibrit paketi 6.111 TL (≈1.900 €) → 27.11.2026 kuruyla ≈106 bin TL; 1.8 paketleri için AB fiyatı ≈2.000-2.800 € varsayımı + 2-3 saat işçilik → 110-170 bin TL. araclo 2026: 'garanti sonrası 60-80 bin' ve '80-150 bin TL' (yetkili/özel ayrımı yok) ile tutarlı. Bağımsız yenilenmiş paket/modül değişimi OEM'in ~%30-45'i (tahmin).",
+          "sources": [
+            "https://www.toyota.com.tr/elektrikli-araclar/hibrit-arabalar/hibrit-sistem-kontrolu",
+            "https://forum.donanimhaber.com/yaris-hybrit-batarya-fiyati--106640853",
+            "https://www.araclo.com/blog/toyota-corolla-1.5-mi-1.8-hybrid-mi-2026-karsilastirma-ve-satin-alma-rehberi",
+            "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali"
+          ]
+        },
+        {
+          "item": "Triger kayışı / debriyaj / DPF",
+          "interval": "yok (zincir, e-CVT, benzinli)",
+          "cost_tl_authorized": [
+            0,
+            0
+          ],
+          "cost_tl_independent": [
+            0,
+            0
+          ],
+          "basis": "teknik",
+          "sources": []
+        },
+        {
+          "item": "Garanti ON (Toyota TR)",
+          "interval": "10 yıl / 160 bin km altı; her Toyota periyodik bakımından sonra 1 yıl / 15 bin km",
+          "cost_tl_authorized": [
+            0,
+            0
+          ],
+          "cost_tl_independent": null,
+          "basis": "Ücretsiz; ikinci sahip de yararlanır, araca bağlı ve devredilir; bakımda bulunan arıza önce müşteri tarafından giderilir; galeri üzerine kayıtlı araç ve yurt dışı ithal kapsam dışı. 160 bin km üstünde yok (Garanti Spesiyal ücretli).",
+          "sources": [
+            "https://www.toyota.com.tr/satis-sonrasi-hizmetler/toyota-garanti-sistemi/toyota-garanti-on"
+          ]
+        },
+        {
+          "item": "MTV",
+          "interval": "yıllık",
+          "cost_tl_authorized": null,
+          "cost_tl_independent": null,
+          "basis": "1.8 = 1601-1800 cc dilimi, 1.6 benzinliden yüksek; araclo 2026 tahmini: 4-6 yaş ~16,6 bin TL/yıl, 7-11 yaş daha düşük. Uygulama MTV'yi ayrıca hesaplar.",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-corolla-1.8-hybrid-neden-eskisi-kadar-tutulmuyor-2026"
+          ]
+        },
+        {
+          "item": "EGR valfi + soğutucu + emme manifoldu temizliği",
+          "interval": "~150.000 km (önleyici)",
+          "cost_tl_authorized": null,
+          "cost_tl_independent": [
+            6000,
+            12000
+          ],
+          "basis": "ABD kılavuzu ~4,5 saat işçilik; TR özel servis tahmini.",
+          "sources": [
+            "https://www.go-parts.com/garage/obd-p0404-toyota-prius-2010-2015-2zr-fxe-1",
+            "https://static.nhtsa.gov/odi/tsbs/2016/MC-10134238-9999.pdf"
+          ]
+        },
+        {
+          "item": "İnvertör soğutma pompası",
+          "interval": "arızada (150 bin km+ sık)",
+          "cost_tl_authorized": [
+            15000,
+            25000
+          ],
+          "cost_tl_independent": [
+            8000,
+            16000
+          ],
+          "basis": "tahmin",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+          ]
+        }
+      ],
+      "seller_questions": [
+        "Bakımlar Toyota'da mı yapıldı? Son bakım kaç km'de, kayıt ya da fatura var mı?",
+        "Son Hibrit Sistem Kontrolü ne zaman yapıldı, raporu var mı?",
+        "Hibrit batarya, invertör, su pompası ya da 12V akü hiç değişti mi?",
+        "'Hibrit sistemi kontrol edin' ya da fren/ABS uyarısı hiç yandı mı?",
+        "Taksi, kiralık/filo ya da engelli (ÖTV muaf) alımı mı? İlk tescil ne zaman?",
+        "Geri çağırmalar yapıldı mı? Şasi numarasını paylaşır mısınız?",
+        "Satıştan önce Toyota'da periyodik bakım ve hibrit kontrol yaptırır mısınız? (Garanti ON ve batarya güvencesi araca bağlı, alıcıya geçer.)",
+        "Antifriz eksiltiyor mu? EGR temizliği yapıldı mı, hangi km'de?"
+      ],
+      "market": {
+        "liquidity": "low",
+        "tsb_kasko_nov2026_tl": {
+          "2012": [
+            953000,
+            998000
+          ],
+          "2013": [
+            1066000,
+            1093000
+          ],
+          "2014": [
+            1139000,
+            1173000
+          ],
+          "2015": [
+            1229000,
+            1279000
+          ]
+        },
+        "tsb_kasko_dec2025_tl": {
+          "2011": [
+            797000,
+            842000
+          ]
+        },
+        "typical_ask_tl": {
+          "2012": [
+            850000,
+            1000000
+          ],
+          "2013": [
+            950000,
+            1100000
+          ],
+          "2014": [
+            1000000,
+            1170000
+          ],
+          "2015": [
+            1100000,
+            1280000
+          ]
+        },
+        "typical_ask_basis": "İlan kanıtı yok (kurumsal stokta yok); kasko × 0,9-1,0 tahmini.",
+        "corporate_asks": [],
+        "in_budget": "Kasko 0,95-1,28 M → fiyat bandında; ama 950 bin altı ilanlar radara girmez.",
+        "packages_value": "Nadir; alıcı kitlesi dar, satışı zor.",
+        "price_traps": [
+          "'PRIUS C HYBRID 1.5' (TSB 144-1418) Prius değildir: B segment, 1.5.",
+          "Plug-in (PHV) listede yok."
+        ]
+      },
+      "liquidity": "low",
+      "plan_group": "P1",
+      "verdict": "Dikkat — yalnız çok ucuz ve batarya raporu + EGR bakımı belgeliyse, uyarıyla.",
+      "disagreement": "Plan P1; önerim Dikkat. Kanıt: araçlar 11-15 yaşında ve Toyota batarya güvencesi (10 yıl) bitmiş; Toyota ABD bülteni T-SB-0027-16 2ZR-FXE EGR karbonlanmasını doğruluyor (forumlarda conta arızasıyla ilişkili); AB'de 2012-2020 arası invertör pompası, fren güçlendirici pompası, IGBT ve iki fail-safe yazılım geri çağırması; kurumsal stokta yok, satışı zor.",
+      "confidence": "yüksek (yıl/TSB/geri çağırma), orta (kronik), düşük (fiyat)",
+      "sources": [
+        "https://www.tsb.org.tr/content/InsuranceExcelFiles/202611R3.xlsx",
+        "https://www.tsb.org.tr/content/InsuranceExcelFiles/202512R6.xlsx",
+        "https://opendata.rdw.nl/resource/j9yg-7rg9.json",
+        "https://api.nhtsa.gov/recalls/recallsByVehicle?make=TOYOTA&model=PRIUS&modelYear=2012",
+        "https://api.nhtsa.gov/recalls/recallsByVehicle?make=TOYOTA&model=PRIUS&modelYear=2015",
+        "https://static.nhtsa.gov/odi/tsbs/2016/MC-10134238-9999.pdf",
+        "https://www.priuschat.com/goto/post?id=3009628",
+        "https://www.autoexpress.co.uk/toyota/104858/toyota-recalls-24-million-prius-and-auris-over-stalling-issue"
+      ]
+    },
+    {
+      "key": "toyota/prius/xw50/1.8-hybrid/2016-2018",
+      "family_key": "prius_xw50_hybrid",
+      "make": "Toyota",
+      "model": "Prius",
+      "body": "hatchback",
+      "generation": "4. nesil (XW50), Japonya üretimi",
+      "engine": "2ZR-FXE 1.8 hibrit, 122 PS sistem gücü, 4. nesil (C-HR ve Corolla 1.8 ile aynı)",
+      "gearbox": "e-CVT (planet dişli güç bölücü; debriyaj/tork konvertörü yok)",
+      "gearbox_type": "e_cvt",
+      "years": "TSB: MY2016-2018 (2019+ satırı yok).",
+      "valid_model_years": [
+        2016,
+        2017,
+        2018
+      ],
+      "fuel": "hibrit (benzin + elektrik); Otokoç gibi bazı siteler 'Benzin' yazar",
+      "hv_battery": "NiMH (AB versiyonu; orta güven)",
+      "tsb_type_codes": [
+        "144-1180",
+        "144-1236"
+      ],
+      "tsb_names": [
+        "PRIUS HYBRID 1.8 PREMIUM (2016-2018)",
+        "PRIUS HYBRID 1.8 ADVANCE (2017-2018)"
+      ],
+      "packages": "Advance, Premium.",
+      "issues": [
+        {
+          "title": "Hibrit (HV) batarya yaşlanması / zayıf blok",
+          "years": "tümü; 2026-2028'e kadar (10 yaş) Toyota batarya güvencesine girebilir",
+          "severity": "orta",
+          "symptoms": "Batarya göstergesi hızlı dolup boşalır, motor daha sık çalışır, tüketim artar; 'Hibrit sistemi kontrol edin'; P0A80 / P0A7F.",
+          "check": "Toyota Plaza Hibrit Sistem Kontrolü raporu + OBD (Hybrid Assistant / Dr. Prius) blok voltaj farkı ve iç direnç (checks).",
+          "cost_tl_min": 35000,
+          "cost_tl_max": 170000,
+          "cost_tl_authorized": [
+            110000,
+            170000
+          ],
+          "cost_tl_independent": [
+            35000,
+            70000
+          ],
+          "cost_basis": "Yetkili: 2015-16'da Toyota TR Yaris hibrit paketi 6.111 TL (≈1.900 €) → 27.11.2026 kuruyla ≈106 bin TL; 1.8 paketleri için AB fiyatı ≈2.000-2.800 € varsayımı + 2-3 saat işçilik → 110-170 bin TL. araclo 2026: 'garanti sonrası 60-80 bin' ve '80-150 bin TL' (yetkili/özel ayrımı yok) ile tutarlı. Bağımsız yenilenmiş paket/modül değişimi OEM'in ~%30-45'i (tahmin).",
+          "confidence": "orta-düşük",
+          "sources": [
+            "https://www.toyota.com.tr/elektrikli-araclar/hibrit-arabalar/hibrit-sistem-kontrolu",
+            "https://forum.donanimhaber.com/yaris-hybrit-batarya-fiyati--106640853",
+            "https://www.araclo.com/blog/toyota-corolla-1.5-mi-1.8-hybrid-mi-2026-karsilastirma-ve-satin-alma-rehberi",
+            "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali",
+            "https://www.tcmb.gov.tr/kurlar/today.xml"
+          ]
+        },
+        {
+          "title": "12V AGM akü zayıflığı: READY olmaz, takviye sonrası uyarı mesajları",
+          "years": "tümü (UK güvenilirlik anketlerinde C-HR ve Corolla'nın en sık arızası)",
+          "severity": "düşük",
+          "symptoms": "Sabah READY'ye geçmez, gösterge uyarıları, kapı kilidi/anahtar algılama sorunları.",
+          "check": "Akü üretim tarihi (5 yaş üstü = yakın masraf) ve yük testi; READY'de 10 dk bekletip uyarı var mı bak.",
+          "cost_tl_min": 5000,
+          "cost_tl_max": 9000,
+          "cost_tl_authorized": [
+            6000,
+            9000
+          ],
+          "cost_tl_independent": [
+            5000,
+            8000
+          ],
+          "cost_basis": "Şikayetvar: Toyota'da 12V değişimi ~6 bin TL (kullanıcı beyanı); muadil AGM 45-60 Ah 5-8 bin TL (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.whatcar.com/toyota/c-hr/hatchback/used-review/n892/reliability",
+            "https://whatcar.com/toyota/corolla/hatchback/used-review/n20451/reliability",
+            "https://www.araclo.com/blog/toyota-kronik-sorunlari-2020-sonrasi-modeller-gercekten-sorunsuz-mu",
+            "https://www.sikayetvar.com/toyota/yetkili-servis/araba"
+          ]
+        },
+        {
+          "title": "Batarya soğutma fanı / filtresi tıkanması (toz, evcil hayvan tüyü)",
+          "years": "tümü (E210 ve C-HR'da emiş filtresi var)",
+          "severity": "düşük",
+          "symptoms": "Fan yüksek sesli çalışır, batarya ısınır, güç kısılır; uzun vadede batarya ömrü kısalır.",
+          "check": "Arka koltuk yanındaki emiş ızgarası ve filtre temiz mi; OBD'de batarya sıcaklık sensörleri birbirine yakın mı.",
+          "cost_tl_min": 1000,
+          "cost_tl_max": 3000,
+          "cost_tl_authorized": null,
+          "cost_tl_independent": null,
+          "cost_basis": "Temizlik/filtre (tahmin). Şikayetvar 2026: bakımda 'hibrit soğutma filtresi' stokta yok şikâyeti.",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-kronik-sorunlari-2020-sonrasi-modeller-gercekten-sorunsuz-mu",
+            "https://www.sikayetvar.com/toyota/corolla-hybrid/periyodik-bakim"
+          ]
+        },
+        {
+          "title": "Fren: arka disk paslanması, kaliper sıkışması, ön balata ötmesi (rejeneratif fren yüzünden az kullanılır)",
+          "years": "tümü",
+          "severity": "düşük",
+          "symptoms": "Düşük hızda gıcırtı/sürtme, disk yüzeyinde pas halkası, fren sonrası jant ısınması.",
+          "check": "Lift: disk yüzeyi, kaliper serbestliği; test sürüşünde düşük hızda fren sesi.",
+          "cost_tl_min": 6000,
+          "cost_tl_max": 15000,
+          "cost_tl_authorized": null,
+          "cost_tl_independent": [
+            6000,
+            15000
+          ],
+          "cost_basis": "Aks başı disk+balata/kaliper tamiri, özel servis (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-corolla-1.5-mi-1.8-hybrid-mi-2026-karsilastirma-ve-satin-alma-rehberi",
+            "https://www.sikayetvar.com/toyota/corolla-hybrid/periyodik-bakim"
+          ]
+        },
+        {
+          "title": "e-CVT (planet dişli): kronik arıza bilinmiyor; tam gazda yüksek devir uğultusu normal",
+          "years": "tümü",
+          "severity": "düşük",
+          "symptoms": "Uğultu karakteristiktir; vuruntu, metalik ses, güç kesilmesi anormaldir. Aks keçesinden yağ kaçağı olabilir.",
+          "check": "Tam gaz ve kickdown denemesi; şanzıman altında yağ izi.",
+          "cost_tl_min": 3000,
+          "cost_tl_max": 10000,
+          "cost_tl_authorized": [
+            6000,
+            10000
+          ],
+          "cost_tl_independent": [
+            3000,
+            6000
+          ],
+          "cost_basis": "Yalnız yağ değişimi (Toyota WS) maliyeti (tahmin).",
+          "confidence": "orta",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-corolla-1.8-hybrid-neden-eskisi-kadar-tutulmuyor-2026",
+            "docs/research/priority_models.json"
+          ]
+        },
+        {
+          "title": "Elektrikli motor su pompası sızıntısı / arızası",
+          "years": "tümü; çoğunlukla 3. nesil ve 150 bin km üstü",
+          "severity": "düşük",
+          "symptoms": "Pompa çevresinde pembe kurum, antifriz azalması, hararet uyarısı.",
+          "check": "Kaput altında pompa çevresi ve antifriz seviyesi; servis kayıtlarında hararet arızası.",
+          "cost_tl_min": 12000,
+          "cost_tl_max": 40000,
+          "cost_tl_authorized": [
+            25000,
+            40000
+          ],
+          "cost_tl_independent": [
+            12000,
+            25000
+          ],
+          "cost_basis": "OEM pompa ≈300-450 €, muadil ≈150-250 € + 1,5-2 saat işçilik (tahmin).",
+          "confidence": "düşük (genel servis bilgisi, kaynak taranmadı)",
+          "sources": []
+        },
+        {
+          "title": "Egzoz ısı geri kazanım eşanjörü antifriz kaçağı → antifriz azalır, P148F, kalorifer zayıf",
+          "years": "4. nesil: Prius 4 2016-2019 (Toyota ABD bülteni T-SB-0135-19); C-HR/Corolla 1.8'de benzer sistem (doğrulanmadı)",
+          "severity": "orta",
+          "symptoms": "Antifriz deposu azalır, motor arıza lambası (P148F), kalorifer geç ısınır.",
+          "check": "Antifriz seviyesi, ön egzoz borusu çevresinde kaçak izi, P148F geçmişi.",
+          "cost_tl_min": 15000,
+          "cost_tl_max": 50000,
+          "cost_tl_authorized": [
+            30000,
+            50000
+          ],
+          "cost_tl_independent": [
+            15000,
+            30000
+          ],
+          "cost_basis": "Ön egzoz borusu (eşanjörlü) değişimi, 1,5 saat işçilik (tahmin).",
+          "confidence": "orta (Prius 4 için Toyota bülteni; diğerleri için çıkarım)",
+          "sources": [
+            "https://static.nhtsa.gov/odi/tsbs/2019/MC-10166037-9999.pdf"
+          ]
+        }
+      ],
+      "recalls": [
+        {
+          "title": "Yolcu airbag şişiricisinin iki parçası kaynaklanmamış olabilir",
+          "market": "AB (RDW MGP160366, CGG60)",
+          "date": "2016-09-14",
+          "scope": "Prius 4 erken üretim",
+          "remedy": "Yolcu airbag değişimi",
+          "units": "3.016 (AB)",
+          "applies_tr": "şasi no ile sor",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+          ]
+        },
+        {
+          "title": "Ayak park freni teli tekerlek tarafında çıkabilir → araç kayabilir",
+          "market": "AB (RDW MGP160410, CGG64); ABD 16V-741",
+          "date": "2016-10-12",
+          "scope": "Prius 4 (Ağustos 2015 - Ekim 2016 üretimi)",
+          "remedy": "Tele emniyet klipsi",
+          "units": "18.122 (AB)",
+          "applies_tr": "şasi no ile sor",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json",
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=TOYOTA&model=PRIUS&modelYear=2017"
+          ]
+        },
+        {
+          "title": "Airbag sensöründe iç arıza → airbag açılmayabilir",
+          "market": "AB (RDW MGP180056, LGG07)",
+          "date": "2018-03-01",
+          "scope": "Prius 4",
+          "remedy": "Sensör kontrolü/değişimi",
+          "units": "26.426 (AB)",
+          "applies_tr": "şasi no ile sor",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+          ]
+        },
+        {
+          "title": "Motor kablo demeti PCU kapağına sürtünür → kısa devre, yangın riski",
+          "market": "AB (RDW MGP180427); ABD 18V-579",
+          "date": "2018-09-05",
+          "scope": "Prius 4 2016-2018 ve C-HR Hybrid",
+          "remedy": "Demet kontrolü/koruma/değişim",
+          "units": "1,03 milyon (dünya)",
+          "applies_tr": "şasi no ile sor",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json",
+            "https://autoexpress.co.uk/car-news/104529/toyota-recalls-a-million-prius-and-c-hrs-over-fire-risk",
+            "https://api.nhtsa.gov/recalls/recallsByVehicle?make=TOYOTA&model=PRIUS&modelYear=2017"
+          ]
+        },
+        {
+          "title": "Küçük partiler: PCS fren desteği gecikmesi (1.335 araç) ve hibrit ECU yazılımı (259 araç)",
+          "market": "AB (RDW MGP210345, MGP210486)",
+          "date": "2021",
+          "scope": "Prius (sınırlı üretim aralığı)",
+          "remedy": "Yazılım",
+          "units": null,
+          "applies_tr": "şasi no ile sor",
+          "sources": [
+            "https://opendata.rdw.nl/resource/j9yg-7rg9.json"
+          ]
+        }
+      ],
+      "checks": [
+        "Toyota Plaza 'Hibrit Sistem Kontrolü' raporu iste: 4 yıl / 85 bin km'ye kadar yılda bir ücretsiz, sonra ücretli (~4-5 bin TL, 2026 kullanıcı beyanı). Geçen araç 10 yaşına kadar +1 yıl / 15 bin km batarya güvencesi alır; km sınırı yok; taksi ve Toyota TR dışı ithal araçlar kapsam dışı.",
+        "OBD (ELM327 + Hybrid Assistant / Dr. Prius): en yüksek - en düşük blok voltajı farkı (ΔV) sakin sürüşte ~0,1-0,2 V normal; yük altında sürekli 0,3 V üstü = zayıf blok; 0,5 V üstü ya da P0A80 / P0A7F = batarya masrafı. Blok iç dirençleri birbirine yakın olmalı (1-2 mΩ fark); batarya sıcaklık sensörleri birbirine yakın olmalı.",
+        "Arıza kodu geçmişi: P0A80, P0A7F, P0A93 (invertör soğutma), P0401 (EGR), P0300-P0304 (tekleme), P148F (egzoz ısı eşanjörü), C1256 (fren pompası akümülatörü).",
+        "Soğuk çalıştırma: READY sessiz gelir; motor ilk dakikada ısınmak için devreye girer (normal). Şiddetli tıkırtı ya da titreme anormal.",
+        "20-60 km/s: elektrik ↔ motor geçişi sarsıntısız; enerji ekranında batarya genelde 8 çubuktan 4-6 arası; birkaç saniyede 6'dan 2'ye düşüyorsa batarya zayıf; 'Hibrit sistemi kontrol edin' uyarısı yok.",
+        "Tam gaz: motor yüksek devirde uğuldar (e-CVT, normal); güç kesilmesi, titreme, vuruntu yok.",
+        "Fren: rejeneratiften hidroliğe geçişte hafif his değişimi normal; gıcırtı, sürtme, süngerimsi pedal ya da sürekli pompa sesi anormal.",
+        "Motor dururken (READY) klima soğutmalı (elektrikli kompresör).",
+        "Kaput altı: motor ve invertör antifriz depoları dolu, pembe ve tortusuz; su pompası çevresinde kurum yok.",
+        "Arka koltuk yanındaki batarya fan ızgarası/filtresi temiz; 12V akü üretim tarihi.",
+        "Sel izi: arka koltuk altı (batarya) ve bagaj tabanında nem, pas, çamur → hibritte ağır risk.",
+        "Taksi/filo/engelli izi: ruhsat kullanım şekli, yılda 35 bin km üstü, beyaz/gri taban paket, ilk tescil tarihi; Toyota servis kayıtlarında km sürekliliği.",
+        "Geri çağırmalar: şasi no ile turkiye.toyota.com.tr/Servis/CampaignCheck.aspx ve Toyota Plaza.",
+        "Prius 4: antifriz seviyesi ve P148F (egzoz ısı eşanjörü); el freni teli ve kablo demeti kampanyaları."
+      ],
+      "maintenance": [
+        {
+          "item": "Periyodik bakım",
+          "interval": "15.000 km / 1 yıl (Toyota TR hibrit)",
+          "cost_tl_authorized": [
+            13000,
+            18000
+          ],
+          "cost_tl_independent": [
+            5000,
+            9000
+          ],
+          "basis": "Şikayetvar 2026: Temmuz 2026 periyodik bakım ~15 bin TL; Ağustos 2026 2020 Corolla Hybrid 60 bin km bakımı 17.886 TL. araclo 2026: özel serviste yağ-filtre 4-7 bin TL.",
+          "sources": [
+            "https://www.sikayetvar.com/toyota/corolla-hybrid/periyodik-bakim",
+            "https://www.sikayetvar.com/toyota/c-hr-hybrid",
+            "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali"
+          ]
+        },
+        {
+          "item": "Ağır bakım (buji, filtreler, sıvı kontrolleri)",
+          "interval": "~90.000 km",
+          "cost_tl_authorized": [
+            20000,
+            30000
+          ],
+          "cost_tl_independent": [
+            9000,
+            15000
+          ],
+          "basis": "Şikayetvar: '80 bin km ağır bakım en az 23 bin TL'; araclo 2026 tahmini 15-25 bin TL; özel servis tahmin.",
+          "sources": [
+            "https://www.sikayetvar.com/toyota/bakim-ucreti",
+            "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali"
+          ]
+        },
+        {
+          "item": "Hibrit Sistem Kontrolü (batarya güvencesi uzatma)",
+          "interval": "yılda bir / 15.000 km; 4 yıl / 85 bin km'ye kadar ücretsiz",
+          "cost_tl_authorized": [
+            4000,
+            5000
+          ],
+          "cost_tl_independent": null,
+          "basis": "Toyota TR sayfası (ücretsiz sınır); Şikayetvar 2026 kullanıcı beyanları (~4 bin TL ek).",
+          "sources": [
+            "https://www.toyota.com.tr/elektrikli-araclar/hibrit-arabalar/hibrit-sistem-kontrolu",
+            "https://www.sikayetvar.com/toyota/c-hr-hybrid",
+            "https://www.sikayetvar.com/toyota/bakim-ucreti"
+          ]
+        },
+        {
+          "item": "e-CVT yağı (Toyota WS)",
+          "interval": "Toyota 'kontrol' der; 80-100 bin km'de değişim önerilir (taksi 60 bin)",
+          "cost_tl_authorized": [
+            6000,
+            10000
+          ],
+          "cost_tl_independent": [
+            3000,
+            6000
+          ],
+          "basis": "~4 L yağ + işçilik (tahmin).",
+          "sources": []
+        },
+        {
+          "item": "Motor + invertör antifrizi (SLLC)",
+          "interval": "ilk ~160.000 km / 10 yıl, sonra ~80.000 km",
+          "cost_tl_authorized": [
+            8000,
+            14000
+          ],
+          "cost_tl_independent": [
+            4000,
+            8000
+          ],
+          "basis": "tahmin",
+          "sources": []
+        },
+        {
+          "item": "Fren hidroliği",
+          "interval": "2 yılda bir",
+          "cost_tl_authorized": [
+            2500,
+            4000
+          ],
+          "cost_tl_independent": [
+            1500,
+            3000
+          ],
+          "basis": "tahmin",
+          "sources": []
+        },
+        {
+          "item": "12V AGM akü",
+          "interval": "5-8 yıl",
+          "cost_tl_authorized": [
+            6000,
+            9000
+          ],
+          "cost_tl_independent": [
+            5000,
+            8000
+          ],
+          "basis": "Şikayetvar: Toyota'da ~6 bin TL (kullanıcı beyanı); muadil tahmin.",
+          "sources": [
+            "https://www.sikayetvar.com/toyota/yetkili-servis/araba"
+          ]
+        },
+        {
+          "item": "Hibrit batarya",
+          "interval": "çoğu 250 bin km+; 10 yaşa kadar Toyota güvencesi (yıllık kontrolle)",
+          "cost_tl_authorized": [
+            110000,
+            170000
+          ],
+          "cost_tl_independent": [
+            35000,
+            70000
+          ],
+          "basis": "Yetkili: 2015-16'da Toyota TR Yaris hibrit paketi 6.111 TL (≈1.900 €) → 27.11.2026 kuruyla ≈106 bin TL; 1.8 paketleri için AB fiyatı ≈2.000-2.800 € varsayımı + 2-3 saat işçilik → 110-170 bin TL. araclo 2026: 'garanti sonrası 60-80 bin' ve '80-150 bin TL' (yetkili/özel ayrımı yok) ile tutarlı. Bağımsız yenilenmiş paket/modül değişimi OEM'in ~%30-45'i (tahmin).",
+          "sources": [
+            "https://www.toyota.com.tr/elektrikli-araclar/hibrit-arabalar/hibrit-sistem-kontrolu",
+            "https://forum.donanimhaber.com/yaris-hybrit-batarya-fiyati--106640853",
+            "https://www.araclo.com/blog/toyota-corolla-1.5-mi-1.8-hybrid-mi-2026-karsilastirma-ve-satin-alma-rehberi",
+            "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali"
+          ]
+        },
+        {
+          "item": "Triger kayışı / debriyaj / DPF",
+          "interval": "yok (zincir, e-CVT, benzinli)",
+          "cost_tl_authorized": [
+            0,
+            0
+          ],
+          "cost_tl_independent": [
+            0,
+            0
+          ],
+          "basis": "teknik",
+          "sources": []
+        },
+        {
+          "item": "Garanti ON (Toyota TR)",
+          "interval": "10 yıl / 160 bin km altı; her Toyota periyodik bakımından sonra 1 yıl / 15 bin km",
+          "cost_tl_authorized": [
+            0,
+            0
+          ],
+          "cost_tl_independent": null,
+          "basis": "Ücretsiz; ikinci sahip de yararlanır, araca bağlı ve devredilir; bakımda bulunan arıza önce müşteri tarafından giderilir; galeri üzerine kayıtlı araç ve yurt dışı ithal kapsam dışı. 160 bin km üstünde yok (Garanti Spesiyal ücretli).",
+          "sources": [
+            "https://www.toyota.com.tr/satis-sonrasi-hizmetler/toyota-garanti-sistemi/toyota-garanti-on"
+          ]
+        },
+        {
+          "item": "MTV",
+          "interval": "yıllık",
+          "cost_tl_authorized": null,
+          "cost_tl_independent": null,
+          "basis": "1.8 = 1601-1800 cc dilimi, 1.6 benzinliden yüksek; araclo 2026 tahmini: 4-6 yaş ~16,6 bin TL/yıl, 7-11 yaş daha düşük. Uygulama MTV'yi ayrıca hesaplar.",
+          "sources": [
+            "https://www.araclo.com/blog/toyota-corolla-1.8-hybrid-neden-eskisi-kadar-tutulmuyor-2026"
+          ]
+        }
+      ],
+      "seller_questions": [
+        "Bakımlar Toyota'da mı yapıldı? Son bakım kaç km'de, kayıt ya da fatura var mı?",
+        "Son Hibrit Sistem Kontrolü ne zaman yapıldı, raporu var mı?",
+        "Hibrit batarya, invertör, su pompası ya da 12V akü hiç değişti mi?",
+        "'Hibrit sistemi kontrol edin' ya da fren/ABS uyarısı hiç yandı mı?",
+        "Taksi, kiralık/filo ya da engelli (ÖTV muaf) alımı mı? İlk tescil ne zaman?",
+        "Geri çağırmalar yapıldı mı? Şasi numarasını paylaşır mısınız?",
+        "Satıştan önce Toyota'da periyodik bakım ve hibrit kontrol yaptırır mısınız? (Garanti ON ve batarya güvencesi araca bağlı, alıcıya geçer.)"
+      ],
+      "market": {
+        "liquidity": "low",
+        "tsb_kasko_nov2026_tl": {
+          "2016": [
+            1320000,
+            1320000
+          ],
+          "2017": [
+            1355000,
+            1377000
+          ],
+          "2018": [
+            1394000,
+            1422000
+          ]
+        },
+        "typical_ask_tl": {
+          "2016": [
+            1120000,
+            1320000
+          ],
+          "2017": [
+            1150000,
+            1380000
+          ],
+          "2018": [
+            1180000,
+            1420000
+          ]
+        },
+        "typical_ask_basis": "İlan kanıtı yok (kurumsal stokta yok); kasko × 0,85-1,0 tahmini.",
+        "corporate_asks": [],
+        "in_budget": "Fiyat bandına girebilir; ama çok nadir.",
+        "packages_value": "Nadir; tasarımı ve dar alıcı kitlesi yüzünden satışı zor.",
+        "price_traps": [
+          "'PRIUS C' ve Plug-in (PHV) bu grupta değil."
+        ]
+      },
+      "liquidity": "low",
+      "plan_group": "P1",
+      "verdict": "P1 — katılıyorum (Corolla/C-HR ile aynı sistem); satışı zor, fiyat avantajı yoksa P2 gibi değerlendir.",
+      "disagreement": "Küçük: likidite düşük. Ayrıca config/models.yaml 'bu nesil için TSB kanıtı yok' diyor; TSB Kasım 2026'da 144-1180 ve 144-1236 satırları var.",
+      "confidence": "yüksek (yıl/TSB/geri çağırma), düşük (fiyat)",
+      "sources": [
+        "https://www.tsb.org.tr/content/InsuranceExcelFiles/202611R3.xlsx",
+        "https://opendata.rdw.nl/resource/j9yg-7rg9.json",
+        "https://api.nhtsa.gov/recalls/recallsByVehicle?make=TOYOTA&model=PRIUS&modelYear=2017",
+        "https://static.nhtsa.gov/odi/tsbs/2019/MC-10166037-9999.pdf",
+        "https://autoexpress.co.uk/car-news/104529/toyota-recalls-a-million-prius-and-c-hrs-over-fire-risk"
+      ]
+    }
+  ],
+  "sources": {
+    "tsb_202611": "https://www.tsb.org.tr/content/InsuranceExcelFiles/202611R3.xlsx",
+    "tsb_202512": "https://www.tsb.org.tr/content/InsuranceExcelFiles/202512R6.xlsx",
+    "xchange": "https://www.toyota.com.tr/sitemap-cars.xml",
+    "x_cor20_239": "https://www.toyota.com.tr/ikinci-el/arac-detay.toyota-corolla-2020-sedan-otomatik-hibrit-1ac9db0c-0fac-41e5-a981-dda4b583270c",
+    "x_cor20_97": "https://www.toyota.com.tr/ikinci-el/arac-detay.toyota-corolla-2020-sedan-otomatik-hibrit-e23367c4-a62d-4c73-8410-fc3af997e9b4",
+    "x_cor20_94": "https://www.toyota.com.tr/ikinci-el/arac-detay.toyota-corolla-2020-sedan-otomatik-hibrit-45ad56a3-6150-47d0-8a2b-3eba118b0339",
+    "x_cor21_165": "https://www.toyota.com.tr/ikinci-el/arac-detay.toyota-corolla-2021-sedan-otomatik-hibrit-3e997346-425c-487b-ae02-9ea22f927466",
+    "x_cor22_47": "https://www.toyota.com.tr/ikinci-el/arac-detay.toyota-corolla-2022-sedan-otomatik-hibrit-d441977c-4440-4695-8f09-08dd95d89847",
+    "x_cor22_119": "https://www.toyota.com.tr/ikinci-el/arac-detay.toyota-corolla-2022-sedan-otomatik-hibrit-09461486-bb94-4364-832c-ad41646bb2b6",
+    "x_cor22_151": "https://www.toyota.com.tr/ikinci-el/arac-detay.toyota-corolla-2022-sedan-otomatik-hibrit-4e82e308-0309-4b93-bf65-537063d15c17",
+    "x_chr20_58": "https://www.toyota.com.tr/ikinci-el/arac-detay.toyota-c-hr-2020-4x2-otomatik-hibrit-8f513686-7844-42ab-9822-e9f8a9ea9156",
+    "x_aur17_69": "https://www.toyota.com.tr/ikinci-el/arac-detay.toyota-auris-2017-hatchback-otomatik-hibrit-2c552c47-0ab1-4dc2-91c2-093f34ab899b",
+    "otokoc_corolla": "https://www.otokocikinciel.com/ikinci-el/toyota/corolla",
+    "otokoc_chr": "https://www.otokocikinciel.com/ikinci-el/toyota/c-hr",
+    "res_priority": "docs/research/priority_models.json",
+    "res_verify_priority": "docs/research/verify_priority_models.json",
+    "res_shortlist": "docs/research/models_shortlist.json",
+    "toyota_hsk": "https://www.toyota.com.tr/elektrikli-araclar/hibrit-arabalar/hibrit-sistem-kontrolu",
+    "toyota_gon": "https://www.toyota.com.tr/satis-sonrasi-hizmetler/toyota-garanti-sistemi/toyota-garanti-on",
+    "toyota_recall_tr": "https://turkiye.toyota.com.tr/Servis/CampaignCheck.aspx",
+    "edevlet_recall": "https://www.turkiye.gov.tr/sanayi-otomotiv-gonullu-geri-cagirma-4581",
+    "rdw": "https://opendata.rdw.nl/resource/j9yg-7rg9.json",
+    "cre_chr": "https://car-recalls.eu/model/c-hr/",
+    "cre_chr2": "https://car-recalls.eu/model/c-hr/page/2/",
+    "cre_corolla": "https://car-recalls.eu/model/corolla/",
+    "cre_auris": "https://car-recalls.eu/common-problems/toyota%20/auris/",
+    "ae_24m": "https://www.autoexpress.co.uk/toyota/104858/toyota-recalls-24-million-prius-and-auris-over-stalling-issue",
+    "ae_1m": "https://autoexpress.co.uk/car-news/104529/toyota-recalls-a-million-prius-and-c-hrs-over-fire-risk",
+    "ccpc_egr": "https://www.ccpc.ie/consumers/?p=13454",
+    "nhtsa_p2012": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=TOYOTA&model=PRIUS&modelYear=2012",
+    "nhtsa_p2015": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=TOYOTA&model=PRIUS&modelYear=2015",
+    "nhtsa_p2017": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=TOYOTA&model=PRIUS&modelYear=2017",
+    "nhtsa_chv2020": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=TOYOTA&model=COROLLA%20HYBRID&modelYear=2020",
+    "tsb_egr": "https://static.nhtsa.gov/odi/tsbs/2016/MC-10134238-9999.pdf",
+    "tsb_ehr": "https://static.nhtsa.gov/odi/tsbs/2019/MC-10166037-9999.pdf",
+    "pc_hg": "https://www.priuschat.com/goto/post?id=3009628",
+    "goparts_egr": "https://www.go-parts.com/garage/obd-p0404-toyota-prius-2010-2015-2zr-fxe-1",
+    "waikato": "https://researchcommons.waikato.ac.nz/server/api/core/bitstreams/e41ff450-9ba2-4716-b251-57e30fbd50ec/content",
+    "ha_report": "https://mariuszs.github.io/hybrid/battery_report.html",
+    "sv_corolla_bakim": "https://www.sikayetvar.com/toyota/corolla-hybrid/periyodik-bakim",
+    "sv_chr": "https://www.sikayetvar.com/toyota/c-hr-hybrid",
+    "sv_yetkili": "https://www.sikayetvar.com/toyota/yetkili-servis/araba",
+    "sv_bakim_ucreti": "https://www.sikayetvar.com/toyota/bakim-ucreti",
+    "araclo_15_18": "https://www.araclo.com/blog/toyota-corolla-1.5-mi-1.8-hybrid-mi-2026-karsilastirma-ve-satin-alma-rehberi",
+    "araclo_demand": "https://www.araclo.com/blog/toyota-corolla-1.8-hybrid-neden-eskisi-kadar-tutulmuyor-2026",
+    "araclo_hibrit": "https://www.araclo.com/blog/hibrit-arac-avantajlari-ve-dezavantajlari-kimler-almali",
+    "araclo_kronik": "https://www.araclo.com/blog/toyota-kronik-sorunlari-2020-sonrasi-modeller-gercekten-sorunsuz-mu",
+    "dh_yaris_batt": "https://forum.donanimhaber.com/yaris-hybrit-batarya-fiyati--106640853",
+    "whatcar_chr": "https://www.whatcar.com/toyota/c-hr/hatchback/used-review/n892/reliability",
+    "whatcar_corolla": "https://whatcar.com/toyota/corolla/hatchback/used-review/n20451/reliability",
+    "uk_corolla_spec": "https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/220111M-Corolla-Tech-Spec.pdf",
+    "uk_chr2020": "https://mag.toyota.co.uk/2020-toyota-c-hr",
+    "tcmb": "https://www.tcmb.gov.tr/kurlar/today.xml"
+  },
+  "open_questions": [
+    "Toyota TR hibrit batarya (yeni, yetkili) güncel TL fiyatı doğrudan bulunamadı; maliyet 2015-16 Yaris fiyatı + AB fiyat varsayımı + araclo aralıklarından türetildi. Şasi no ile Toyota Plaza'dan yazılı teklif en doğru kaynak.",
+    "Türkiye'de bağımsız hibrit batarya yenileme fiyatları için doğrulanmış kaynak yok (35-70 bin TL tahmini).",
+    "AB geri çağırmalarının (özellikle C-HR 2017 yakıt deposu ve 2018 kablo demeti) Türkiye'de uygulanma durumu kamuya açık listede görülemedi; şasi no ile sorulmalı.",
+    "Egzoz ısı eşanjörü kaçağı Prius 4 için Toyota bülteniyle doğrulandı; C-HR ve Corolla 1.8'de aynı parçanın kullanıldığı doğrulanmadı.",
+    "Prius 3/4 ve Corolla HB/TS için Türkiye'de ilan fiyatı kanıtı yok (kurumsal stokta yok; pazar yerleri kullanılmadı).",
+    "Hibrit Sistem Kontrolü ücreti resmi sayfada yok; ~4-5 bin TL kullanıcı beyanıdır."
+  ]
+}

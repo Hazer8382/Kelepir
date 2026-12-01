@@ -1,0 +1,82 @@
+# Golden case (synthetic, staging 2026-11-30). Format: samples/golden/README.md
+# Beklenti anahtarları depodaki koşucunun biçimine çevrildi (entegrasyon, 30.11.2026).
+id: '205'
+title: Corolla 1.8 Hybrid Dream 2019, 180 bin km, 1.190.000 TL + normal rapor (U19 örneği)
+why: Aynı araç 1,19 M ve normal rapor (birkaç çizik, tavanda boyasız küçük dolu izleri) → ✅ (1,15 M üstü ama Corolla Hybrid
+  tavanı içinde).
+input:
+  channel: user_text
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.8-hybrid-dream-2-1300000107/detay
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  listing_title: COROLLA 1.8 HYBRID DREAM 2019 180 BİN
+  price_tl: 1190000
+  description: Sağ arka kapı ve sağ arka çamurluk boyalı, başka işlem yok. Tramer 35.000 TL. Ekspertiz raporu ektedir.
+  ekspertiz:
+    firm: Örnek Oto Ekspertiz (sentetik)
+    report_no: SNT-2611-107
+    date: '2026-11-28'
+    default_status: orijinal
+    structural_ok: true
+    parts:
+    - part: rear_right_door
+      status: boyali
+    - part: rear_right_fender
+      status: boyali
+    - part: roof
+      status: boyasiz_gocuk
+    tramer_records:
+    - amount_tl: 35000
+      year: 2024
+      note: sağ arka kapı ve çamurluk
+    comment: Birkaç çizik; tavanda boyasız küçük dolu izleri. Şasi, direkler ve podyeler orijinal.
+  make: Toyota
+  model: Corolla
+  version: 1.8 Hybrid Dream
+  model_year: 2019
+  km: 180000
+  fuel: Hibrit
+  body: Sedan
+  color: Gri
+  damage:
+    default: orijinal
+    parts:
+    - part: rear_right_door
+      status: boyali
+    - part: rear_right_fender
+      status: boyali
+    tramer_text: 35.000 TL
+    heavy_damage_text: Hayır
+market:
+  p50_tl: 1250000
+  p25_tl: 1188000
+  p75_tl: 1312000
+  p50_clean_tl: 1264000
+  n: 12
+  confidence: medium
+  k_tl: 1481372
+  source: uygulama önseli (TSB 1.481.372 × corolla hybrid 2019 @180 bin km) 1.264.000; toyota-hibrit.md tipik ilan 2019 1,20–1,45
+    M
+  calc: temiz 1.264.000; sağ arka kapı boyası piyasa normali, sağ arka çamurluk boyası −%1 → 1.250.000
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINIR
+  ai_pending: true
+  rule_row: 6
+  delivery: silent
+  price_band: alinir
+  favourite: true
+  olur: yuksek
+  must_include_reasons:
+  - severity: F1
+    part: roof
+  must_not_trigger:
+  - severity: R
+  - severity: F2
+  reject_reasons: []
+  call_questions_expected: false
+  notes: 'U19 kabul örneği: r = 1.190.000/1.250.000 − 1 = −%4,8 → ✅ bandı; 1,19 M ≤ 1,2 M tavan. Tavanda boyasız dolu izi yalnız not (U15). Tramer nominal %2,4 → A. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ALINIR (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

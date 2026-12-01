@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="same-origin">
+  <title>{% block title %}Panel{% endblock %} · Kelepir Radar</title>
+  <link rel="stylesheet" href="/static/style.css">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">🚗 Kelepir Radar</a>
+    {% block nav %}
+    <nav aria-label="Sayfalar">
+      {% for key, href, label in NAV %}
+      <a href="{{ href }}"{% if key == active %} class="active" aria-current="page"{% endif %}>{{ label }}{% if nav_counts and nav_counts.get(key) %} <span class="nav-count" aria-label="{{ nav_counts[key] }} ilan bekliyor">{{ nav_counts[key] }}</span>{% endif %}</a>
+      {% endfor %}
+    </nav>
+    {% if remote_auth %}
+    <form method="post" action="/cikis" class="logout">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <button type="submit" class="linklike">Çıkış</button>
+    </form>
+    {% endif %}
+    {% endblock %}
+  </header>
+  <main>
+    {% if flash %}<div class="flash flash-{{ flash[0] }}" role="status">{{ flash[1] }}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>Kelepir Radar · {{ 'uzaktan erişim (parolalı)' if remote_auth else 'yerel panel' }} · {{ now|dt }}</footer>
+</body>
+</html>

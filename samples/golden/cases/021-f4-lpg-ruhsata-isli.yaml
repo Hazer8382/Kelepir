@@ -1,0 +1,40 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "021"
+title: "Corolla 1.6 Vision Multidrive S 2019, 'LPG & Benzin' (plan doğrulaması)"
+why: "Planın 'LPG'li → hiç bakılmaz' örneği: yakıt alanı + metin (BRC, ruhsata işli) → F4."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.6-vision-multidrive-s-lpg-1300000021/detay"
+  listing_title: "COROLLA 1.6 VISION MULTIDRIVE S 2019 LPG'Lİ"
+  make: Toyota
+  model: Corolla
+  version: "1.6 Vision Multidrive S"
+  model_year: 2019
+  km: 171000
+  price_tl: 1060000
+  fuel: "LPG & Benzin"
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Gri
+  seller_type: private
+  city: Konya
+  district: Selçuklu
+  description: |
+    BRC sıralı LPG ruhsata işlidir, 2021'de takıldı. Hem benzin hem LPG ile sorunsuz çalışıyor.
+    Multidrive S CVT, bakımları zamanında. Sol ön kapı lokal boyalı.
+  damage:
+    default: orijinal
+    parts:
+      - {part: front_left_door, status: lokal_boyali}
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+expect:
+  stops_at: F4
+  reject_reasons:
+    - {step: F4, code_any: ["f4_lpg*"], text_any: ["lpg"]}
+  category: null
+  must_include_reasons: []
+  must_not_trigger: []
+  call_questions_expected: false
+  normalized: {lpg: present, gearbox_class: cvt}
+  notes: "Spec 5.4: yakıt 'LPG & Benzin', BRC, 'ruhsata işli' → LPG her türlüsü F4. models_shortlist 'ruhsatlı LPG kabul' dese de plan 'asla LPG' der."

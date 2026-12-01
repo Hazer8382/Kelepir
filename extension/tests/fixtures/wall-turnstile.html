@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Arama - Test</title>
+  <!-- Synthetic page with a visible Turnstile box (no real markup copied). The iframe host is
+       blocked in the test browser; only the element and its size matter. -->
+  <style>
+    .cf-turnstile iframe { width: 300px; height: 65px; border: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Bir adım kaldı</h1>
+    <p>Devam etmek için doğrulayın.</p>
+    <div class="cf-turnstile" data-sitekey="0x0000000000000000test">
+      <iframe src="https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/b/turnstile/if/ov2/av0/rcv0/0/test/light/normal" title="Doğrulama kutusu"></iframe>
+    </div>
+  </main>
+</body>
+</html>

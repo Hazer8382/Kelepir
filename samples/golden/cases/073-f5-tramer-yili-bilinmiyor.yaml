@@ -1,0 +1,59 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "073"
+title: "Megane 4 1.3 TCe EDC Touch 2021: 'Tramer 26.000 TL', yılı bilinmiyor"
+why: "Spec 6.3: hasar yılı bilinmezse en eski (model yılı) ve en yeni yıl için hesaplanır; bant aşarsa 📞 ARA 'tramer yılı / PARCA sorgusu?'."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-renault-megane-1.3-tce-touch-edc-2021-1300000073/detay"
+  listing_title: "MEGANE 1.3 TCE TOUCH EDC 2021 SAHİBİNDEN"
+  make: Renault
+  model: Megane
+  version: "1.3 TCe Touch"
+  model_year: 2021
+  km: 85000
+  price_tl: 1040000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Siyah
+  seller_type: private
+  city: Konya
+  district: Selçuklu
+  description: |
+    İkinci sahibiyim, aracı tramerli aldım; hangi yıl olduğunu bilmiyorum. Boyasız, LPG yok, bakımlı.
+  damage:
+    default: orijinal
+    tramer_text: "26.000 TL"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1320000
+  p25_tl: 1253000
+  p75_tl: 1384000
+  dealer_p50_tl: 1320000
+  n: 11
+  confidence: medium
+  k_tl: 1389791
+  source: "055 ile aynı aile ve yıl (bayi ≈1,32 M @ 85 bin km); TSB 202611R3 MEGANE SEDAN TOUCH 1.3 TCE EDC 140 FAZ2 2021 = 1.389.791"
+  calc: "bayi 1.320.000 × 0,95 (sahibinden) = 1.254.000; parça hasarı yok (tramer etkisi spec'te sayısal değil, fixture'a katılmadı) · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINIR
+  ai_pending: true
+  rule_row: 6
+  delivery: silent
+  hidden: false
+  favourite: true
+  price_band: firsat
+  firsat: false
+  first_action_any: ["Ekspertiz raporu iste"]
+  must_include_reasons:
+    - {text_any: ["tramer"], soft: true}
+  must_not_trigger:
+    - {severity: R}
+    - {severity: F2, text_any: ["tramer"]}
+    - {category: ALINMAZ}
+  reject_reasons: []
+  call_questions_expected: false
+  normalized: {price_status: nakit, lpg: none}
+  notes: 'Spec 6.3: yıl bilinmiyor → en eski yıl = model yılı 2021 (×6,5): 26.000 × 6,5 / K 1,390 M = %12,2 (F2); en yeni 2026 (×1,0): %1,9 (A). Bant aşıyor → 📞 ARA ''tramer yılı / PARCA sorgusu?''. r = 1.040.000 / 1.254.000 − 1 = −%17,1 ≤ −%8 (pay 9,1 puan), P = 1 → satır 7 📞 ARA, sesli. 2026-11-30 (kullanıcı kalibrasyonu #2/#8/#9/#11, koordinatör cevabı (1)): yılı bilinmeyen tramer güncel kaskoya oranla değerlendirilir: 26.000 / 1.390.000 = %1,9 ≤ %10 → Megane 4 favori olduğu için normal (A). U17 piyasası 1.320.000 (tipik istek): r = −%21,2 → ⭐ bandı. Rapor yok ama ilan ''boyasız'' (kaput, tavan, direkler temiz) → U18: satır 6 ✅ ⭐ FIRSAT, ilk iş ''📄 Ekspertiz raporu iste''. Yama gelene kadar YAMA (bugün F2 ''tramer yılı'' → 📞 satır 7); %10''u aşan yılsız tramer hâlâ F2 sorudur (vaka 132). U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ALINIR (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

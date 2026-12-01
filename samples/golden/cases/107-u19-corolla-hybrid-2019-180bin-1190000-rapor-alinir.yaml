@@ -1,0 +1,76 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: '107'
+title: 'U19 kabul: aynı Corolla Hybrid 2019, 1.190.000 TL + normal rapor (birkaç çizik, tavanda boyasız dolu izi) → ✅
+  ALINIR (1,15 M bütçe üstü, Corolla Hybrid tavanı içinde)'
+why: 'Favori tavanı 1.200.000: 1.190.000 pazarlıksız da bütçe içinde. Rapor tramer yılını (2024) ve civatalı parçayı
+  belgeler; tavandaki boyasız dolu izi tavan işlemi değil, yalnız not (U15).'
+input:
+  channel: user_text
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1.8-hybrid-dream-1300000107/detay
+  listing_title: SAHİBİNDEN COROLLA 1.8 HYBRID DREAM 2019 180 BİN KM RAPORLU
+  price_tl: 1190000
+  description: Sağ arka kapı ve sağ arka çamurluk boyalı. Tramer 35.000 TL. Ekspertiz raporu ektedir. Ağır hasar kaydı
+    yoktur.
+  damage:
+    default: orijinal
+    parts:
+    - {part: rear_right_door, status: boyali}
+    - {part: rear_right_fender, status: boyali}
+    tramer_text: 35.000 TL
+    heavy_damage_text: Hayır
+  ekspertiz:
+    firm: Örnek Oto Ekspertiz (sentetik)
+    report_no: SNT-2611-107
+    date: '2026-11-28'
+    default_status: orijinal
+    structural_ok: true
+    parts:
+    - {part: rear_right_door, status: boyali}
+    - {part: rear_right_fender, status: boyali}
+    - {part: roof, status: boyasiz_gocuk}
+    microns: {hood: 96, roof: 94, rear_right_door: 212, rear_right_fender: 205, front_left_fender: 99, front_right_fender: 101}
+    tramer_records:
+    - {amount_tl: 35000, year: 2024, note: sağ arka kapı ve çamurluk}
+    bolt_on_only: true
+    comment: Birkaç çizik; tavanda boyasız küçük dolu izleri. Şasi, direk ve podye orijinal.
+  make: Toyota
+  model: Corolla
+  version: 1.8 Hybrid Dream
+  model_year: 2019
+  km: 180000
+  fuel: Hibrit
+  body: Sedan
+  color: Gri
+market: {p50_tl: 1251000, p25_tl: 1188000, p75_tl: 1314000, p50_clean_tl: 1264000, n: 12, confidence: medium, k_tl: 1481372,
+  app_prior_tl: 1251000, source: Kullanıcının U19 örneği (kalibrasyon B); TSB 202611R3 COROLLA 1.8 HYBRID DREAM E-CVT
+    2019 = 1.481.372, calc: uygulama önseli 2019 Dream 180 bin km 1.264.000; boyalı sağ arka çamurluk −%1 → 1.251.000
+    (kapı boyası favori modelde düşülmez), calibration: 'uygulamanın önseliyle aynı (fark %0): kullanıcının 1,22 M →
+    📞 / 1,19 M → ✅ cevabıyla uyumlu'}
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINIR
+  ai_pending: true
+  rule_row: 6
+  hidden: false
+  price_band: alinir
+  favourite: true
+  olur: yuksek
+  offer_tl: [1145000, 1155000]
+  budget_tl: 1200000
+  maintenance_cost_tl: [30000, 50000]
+  auto_card: none
+  must_include_reasons:
+  - {severity: F1, part: roof}
+  must_not_trigger:
+  - {severity: R}
+  - {severity: F2}
+  normalized: {price_status: nakit, gearbox_class: e_cvt, tier: P1}
+  notes: 'r = 1.190.000/1.251.000 − 1 = −%4,9 → ✅. Tramer 35.000 × 1,65 (2024) / 1.481.372 = %3,9, belgeli civatalı → favoride normal (A). Tavan PDR: U15 not (F1), kapı açık değil. Bütçe tavanı 1.200.000 (U19); genel 1.150.000 olsaydı da P yüksekti ama kullanıcı özellikle Corolla tavanını istedi. Teklif 1.190.000 − 35.700 = 1.154.300 → 1.150.000. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ALINIR (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'
+  reject_reasons: []
+  call_questions_expected: false

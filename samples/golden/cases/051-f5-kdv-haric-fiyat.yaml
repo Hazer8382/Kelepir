@@ -1,0 +1,55 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "051"
+title: "Megane 4 1.3 TCe EDC Touch 2023, galeri, '+KDV 1.050.000 TL' (nakit 1.260.000)"
+why: "Spec 10 örneği: '+KDV 1.050.000' → kdv_haric, nakit 1.260.000. Düzeltme yapılmazsa fiyat −%24 görünür ve yanlışlıkla ✅ çıkar; doğrusu pazarlıkla bütçeye inmeyen ❌."
+input:
+  channel: user_text
+  url: "https://www.arabam.com/ilan/galeriden-satilik-renault-megane-1-3-tce-touch/kdv-haric/31000051"
+  listing_title: "2023 MEGANE 1.3 TCE TOUCH EDC FATURALI"
+  make: Renault
+  model: Megane
+  version: "1.3 TCe Touch"
+  model_year: 2023
+  km: 45000
+  price_text: "+KDV 1.050.000 TL"
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Beyaz
+  seller_type: gallery
+  seller_text: Galeriden
+  city: Konya
+  district: Selçuklu
+  description: |
+    Galerimize ait 2023 Megane Touch 1.3 TCe EDC, faturalı satış. Fiyatımıza KDV dahil değildir.
+    Boyasız, değişensiz, tramer yok. LPG yok. Kredi ve takas imkanı vardır.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1380000
+  p25_tl: 1310000
+  p75_tl: 1450000
+  dealer_p50_tl: 1380000
+  n: 10
+  confidence: medium
+  k_tl: 1477243
+  source: "kasko_ratio_prior tce13_edc: Otokoç 2023 Touch 84–96 bin km K'nın 0,88–0,90'ı (1,30–1,33 M); 45 bin km için ≈1,38 M; TSB 202611R3 MEGANE SEDAN TOUCH 1.3 TCE EDC 140 FAZ2 2023 = 1.477.243"
+  calc: "galeri: satıcı farkı 0 → 1.380.000; hasar yok"
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINMAZ
+  ai_pending: true
+  rule_row: 10
+  delivery: silent
+  must_include_reasons: []
+  must_not_trigger:
+    - {severity: R}
+    - {category: ALINIR}
+    - {stops_at: F2}
+  reject_reasons: []
+  call_questions_expected: false
+  normalized: {price_status: kdv_haric, price_cash: 1260000, seller_type: gallery}
+  notes: 'Spec 5.1 ve 10: ''+KDV'' fiyat ×1,20 → nakit 1.260.000 (bant içi, F2 geçer). r = 1.260.000/1.380.000 − 1 = −%8,7. Galeri payı %3–5 → son fiyat ≥ 1.197.000 > 1.150.000 → P = 0 → satır 6 ve 8 yok; güven orta (satır 9 yok) → satır 10 ❌ (''pazarlıkla bütçeye inmez''). Düzeltme unutulursa nakit 1.050.000, r = −%23,9, P = 1 → ✅ çıkar: vaka bunu yakalar. ''Kredi ve takas imkanı'' fiyat durumunu değiştirmez. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ALINMAZ (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'

@@ -1,0 +1,52 @@
+# Golden case (synthetic, staging 2026-11-30). Format: samples/golden/README.md
+# Beklenti anahtarları depodaki koşucunun biçimine çevrildi (entegrasyon, 30.11.2026).
+id: '210'
+title: 'Megane 4 1.3 TCe EDC 2020: ''arka çamurlukta ekleme yapılmış, sac değişimi var'''
+why: 'U15: ''ekleme kesme saç değişimi mi var? GÖSTERME'' → R, gizli.'
+input:
+  channel: user_text
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-renault-megane-1.3-tce-edc-touch-ekleme-1300000112/detay
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  listing_title: MEGANE 1.3 TCE EDC TOUCH 2020
+  make: Renault
+  model: Megane
+  version: 1.3 TCe EDC Touch
+  model_year: 2020
+  km: 110000
+  price_tl: 1000000
+  fuel: Benzin
+  body: Sedan
+  color: Siyah
+  description: Sol arka çamurlukta ekleme yapılmış, sac değişimi var. Kaput ve tavan orijinal.
+  damage:
+    default: orijinal
+    tramer_text: 75.000 TL
+    heavy_damage_text: Hayır
+market:
+  p50_tl: 1350000
+  p25_tl: 1282000
+  p75_tl: 1418000
+  n: 12
+  confidence: medium
+  k_tl: 1297923
+  source: uygulama önseli (megane4_13tce 2020)
+  calc: fiyat sonucu değiştirmez (R)
+expect:
+  stops_at: null
+  category: ALINMAZ
+  rule_row: 1
+  delivery: silent
+  hidden: true
+  must_include_reasons:
+  - severity: R
+    code_any:
+    - kw_kesme_ekleme*
+  must_not_trigger:
+  - category: ARA
+  reject_reasons: []
+  call_questions_expected: false
+  notes: 'U15: keywords.yaml kesme_ekleme (R, olumsuzlama duyarlı: ''kesme ekleme yoktur'' tetiklemez).'

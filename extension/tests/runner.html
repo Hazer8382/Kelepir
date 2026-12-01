@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Kelepir extension tests</title>
+  <style>
+    body { margin: 12px; font: 13px/1.4 system-ui, sans-serif; }
+    pre { white-space: pre-wrap; }
+    iframe { display: block; width: 800px; height: 600px; border: 1px solid #999; }
+  </style>
+</head>
+<body>
+  <h1>Kelepir extension tests</h1>
+  <pre id="out">running…</pre>
+  <iframe id="frame" title="fixture"></iframe>
+  <script src="boot.js"></script>
+  <script type="importmap">{"imports": {"/lib/models-whitelist.js": "/tests/models-whitelist-ref.js"}}</script>
+  <script type="module" src="runner.js"></script>
+</body>
+</html>

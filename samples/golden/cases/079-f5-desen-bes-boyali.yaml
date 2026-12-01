@@ -1,0 +1,70 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "079"
+title: "Megane 4 1.3 TCe EDC Touch 2022: 5 boyalı parça (kaput ve tavan orijinal, aynı taraf kümesi yok)"
+why: "Spec 6.1 deseni: ≥ 5 boyalı parça → F2 → 📞 ARA + 'neden boyandı?' sorusu. Tek tek her parça A; yalnız sayı desenini ölçer (yan darbe kümesi yok)."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-renault-megane-1.3-tce-touch-edc-2022-1300000079/detay"
+  listing_title: "MEGANE 1.3 TCE TOUCH EDC 2022 SAHİBİNDEN"
+  listing_date: "2026-11-30"
+  make: Renault
+  model: Megane
+  version: "1.3 TCe Touch"
+  model_year: 2022
+  km: 98000
+  price_tl: 990000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Gri
+  seller_type: private
+  city: Konya
+  district: Meram
+  description: |
+    Megane Touch 1.3 TCe EDC. Şehir içi sürtmeler yüzünden 5 parça boyandı: sol ön çamurluk, sol ön ve sol
+    arka kapı, sağ arka kapı, bagaj kapağı. Değişen yok, kaput ve tavan orijinal. Tramer 2024'te 22.000 TL.
+    LPG yok. Ekspertiz yaptırmadım.
+  damage:
+    default: orijinal
+    parts:
+      - {part: front_left_fender, status: boyali}
+      - {part: front_left_door, status: boyali}
+      - {part: rear_left_door, status: boyali}
+      - {part: rear_right_door, status: boyali}
+      - {part: trunk_lid, status: boyali}
+    tramer_text: "22.000 TL (2024)"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1207000
+  p25_tl: 1147000
+  p75_tl: 1267000
+  p50_clean_tl: 1360000
+  dealer_p50_tl: 1360000
+  n: 10
+  confidence: medium
+  k_tl: 1447701
+  source: "kasko_ratio_prior tce13_edc; 012 ile aynı 2022 Touch bayi düzeyi (≈1,39 M) 98 bin km için 1,36 M; TSB 202611R3 MEGANE SEDAN TOUCH 1.3 TCE EDC 140 FAZ2 2022 = 1.447.701"
+  calc: "bayi 1.360.000 × 0,95 (sahibinden) = 1.292.000 (temiz); 5 boyalı civatalı × −%2,25 = −%11,25 → 1.147.000 · U17 (2026-11-30): piyasa = tipik istek fiyatı, sahibinden −%5 kaldırıldı (÷0,95)"
+expect:
+  stops_at: null
+  category: ALINMAZ
+  rule_row: 1
+  delivery: silent
+  hidden: true
+  hidden_reason_any: ["boyalı"]
+  auto_card: none
+  must_include_reasons:
+    - {severity: R, code_any: ["desen_body_mostly_worked*"], text_any: ["5 boyalı"]}
+  must_not_trigger:
+    - {category: ALINIR}
+    - {category: ARA}
+  reject_reasons: []
+  call_questions_expected: false
+  normalized: {price_status: nakit, gearbox_class: dct_wet, seller_type: private}
+  notes: >-
+    Spec 6.1 desenler: 3–4 boyalı → F1, ≥ 5 boyalı → F2. Sol tarafta ön çamurluk + iki kapı var ama arka
+    çamurluk yok → aynı taraf kümesi değil (o desen 065'te). Tramer 22.000 (2024) × 1,65 / K 1,448 M = %2,5 → A.
+    r = 990.000/1.147.000 − 1 = −%13,7 ≤ −%8 (pay 5,7 puan), fiyat bütçe altında → P = 1 → satır 7 📞 ARA,
+    sahibinden + Konya + güven orta → sesli. Ekspertiz yok (docs/decisions-proposed.md K12'ye göre de 📞 ARA; sonuç değişmez).
+    2026-11-30 (U15 ek kuralı, her model): boyalı + lokal + değişen gövde parçası ≥ 5 → 'arabanın değişmeyen
+    boyanmayan yanı mı kalmış?' → R, gizli (Elenenler). Yama gelene kadar YAMA (bugün F2 → 📞 satır 7).

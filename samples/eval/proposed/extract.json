@@ -1,0 +1,1277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KelepirExtract",
+  "description": "EXTRACT: ilan ekran goruntusu, ekspertiz sayfasi ve arac fotograflarindan yalniz GORULENI oku. Her {deger, guven} alaninda gorunmeyen deger=null (gorunmuyor); enum alanlarda 'gorunmuyor'. guven her yerde 0-1 okuma guvenidir. Satici adi, telefon, IBAN, sasi/motor numarasi YAZILMAZ.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "gorseller",
+    "platform",
+    "ilan_no",
+    "baslik",
+    "fiyat_metni",
+    "aciklama",
+    "alanlar",
+    "hasar",
+    "hasar_ozeti",
+    "tramer",
+    "agir_hasar",
+    "lpg",
+    "ekspertiz",
+    "ek_bulgular",
+    "sonuc_satirlari",
+    "uyarilar"
+  ],
+  "properties": {
+    "gorseller": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "dosya",
+          "sinif",
+          "guven"
+        ],
+        "properties": {
+          "dosya": {
+            "type": "string",
+            "description": "Dosya adi"
+          },
+          "sinif": {
+            "type": "string",
+            "enum": [
+              "ilan_bilgi",
+              "boya_semasi",
+              "aciklama",
+              "ekspertiz",
+              "arac_foto",
+              "sonuc_listesi",
+              "diger"
+            ]
+          },
+          "guven": {
+            "type": "number"
+          }
+        }
+      },
+      "description": "Her dosya icin bir kayit (gorsel sinifi)"
+    },
+    "platform": {
+      "type": "object",
+      "description": "Ilanin yayinlandigi site",
+      "additionalProperties": false,
+      "required": [
+        "deger",
+        "guven"
+      ],
+      "properties": {
+        "deger": {
+          "type": "string",
+          "enum": [
+            "sahibinden",
+            "arabam",
+            "renew",
+            "toyota",
+            "otokoc",
+            "diger",
+            "gorunmuyor"
+          ]
+        },
+        "guven": {
+          "type": "number"
+        }
+      }
+    },
+    "ilan_no": {
+      "type": "object",
+      "description": "Ilan No (yalniz rakamlar)",
+      "additionalProperties": false,
+      "required": [
+        "deger",
+        "guven"
+      ],
+      "properties": {
+        "deger": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "guven": {
+          "type": "number"
+        }
+      }
+    },
+    "baslik": {
+      "type": "object",
+      "description": "Ilan basligi",
+      "additionalProperties": false,
+      "required": [
+        "deger",
+        "guven"
+      ],
+      "properties": {
+        "deger": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "guven": {
+          "type": "number"
+        }
+      }
+    },
+    "fiyat_metni": {
+      "type": "object",
+      "description": "Fiyat aynen (TL, +KDV, pesinat, kredili, takasli ibareleriyle)",
+      "additionalProperties": false,
+      "required": [
+        "deger",
+        "guven"
+      ],
+      "properties": {
+        "deger": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "guven": {
+          "type": "number"
+        }
+      }
+    },
+    "aciklama": {
+      "type": "object",
+      "description": "Aciklama metni aynen; telefon/isim/IBAN cikarilarak",
+      "additionalProperties": false,
+      "required": [
+        "deger",
+        "guven"
+      ],
+      "properties": {
+        "deger": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "guven": {
+          "type": "number"
+        }
+      }
+    },
+    "alanlar": {
+      "type": "object",
+      "description": "Ilan bilgi tablosu",
+      "additionalProperties": false,
+      "required": [
+        "marka",
+        "seri",
+        "model",
+        "motor",
+        "paket",
+        "yil",
+        "ilk_tescil_yili",
+        "km",
+        "vites",
+        "yakit",
+        "kasa_tipi",
+        "renk",
+        "kimden",
+        "sehir",
+        "ilce",
+        "agir_hasar_kayitli",
+        "tramer_metni",
+        "ilan_tarihi",
+        "plaka_uyruk",
+        "motor_gucu",
+        "motor_hacmi",
+        "cekis",
+        "garanti",
+        "takas",
+        "arac_durumu"
+      ],
+      "properties": {
+        "marka": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "deger",
+            "guven"
+          ],
+          "properties": {
+            "deger": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "guven": {
+              "type": "number"
+            }
+          }
+        },
+        "seri": {
+          "type": "object",
+          "description": "'Seri' etiketi (or. Corolla)",
+          "additionalProperties": false,
+          "required": [
+            "deger",
+            "guven"
+          ],
+          "properties": {
+            "deger": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "guven": {
+              "type": "number"
+            }
+          }
+        },
+        "model": {
+          "type": "object",
+          "description": "'Model' etiketi (or. 1.8 Hybrid Dream)",
+          "additionalProperties": false,
+          "required": [
+            "deger",
+            "guven"
+          ],
+          "properties": {
+            "deger": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "guven": {
+              "type": "number"
+            }
+          }
+        },
+        "motor": {
+          "type": "object",
+          "description": "or. 1.5 dCi, 1.0 TCe",
+          "additionalProperties": false,
+          "required": [
+            "deger",
+            "guven"
+          ],
+          "properties": {
+            "deger": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "guven": {
+              "type": "number"
+            }
+          }
+        },
+        "paket": {
+          "type": "object",
+          "description": "or. Dream, Touch, Icon",
+          "additionalProperties": false,
+          "required": [
+            "deger",
+            "guven"
+          ],
+          "properties": {
+            "deger": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "guven": {
+              "type": "number"
+            }
+          }
+        },
+        "yil": {
+          "type": "object",
+          "description": "Model yili",
+          "additionalProperties": false,
+          "required": [
+            "deger",
+            "guven"
+          ],
+          "properties": {
+            "deger": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "guven": {
+              "type": "number"
+            }
+          }
+        },
+        "ilk_tescil_yili": {
+          "type": "object",
+          "description": "yalniz acikca yaziyorsa",
+          "additionalProperties": false,
+          "required": [
+            "deger",
+            "guven"
+          ],
+          "properties": {
+            "deger": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "guven": {
+              "type": "number"
+            }
+          }
+        },
+        "km": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "deger",
+            "guven"
+          ],
+          "properties": {
+            "deger": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "guven": {
+              "type": "number"
+            }
+          }
+        },
+        "vites": {
+          "type": "object",
+          "description": "yazildigi gibi",
+          "additionalProperties": false,
+          "required": [
+            "deger",
+            "guven"
+          ],
+          "properties": {
+            "deger": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "guven": {
+              "type": "number"
+            }
+          }
+        },
+        "yakit": {
+          "type": "object",
+          "description": "yazildigi gibi",
+          "additionalProperties": false,
+          "required": [
+            "deger",
+            "guven"
+          ],
+          "properties": {
+            "deger": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "guven": {
+              "type": "number"
+            }
+          }
+        },
+        "kasa_tipi": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "deger",
+            "guven"
+          ],
+          "properties": {
+            "deger": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "guven": {
+              "type": "number"
+            }
+          }
+        },
+        "renk": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "deger",
+            "guven"
+          ],
+          "properties": {
+            "deger": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "guven": {
+              "type": "number"
+            }
+          }
+        },
+        "kimden": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "deger",
+            "guven"
+          ],
+          "properties": {
+            "deger": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "guven": {
+              "type": "number"
+            }
+          }
+        },
+        "sehir": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "deger",
+            "guven"
+          ],
+          "properties": {
+            "deger": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "guven": {
+              "type": "number"
+            }
+          }
+        },
+        "ilce": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "deger",
+            "guven"
+          ],
+          "properties": {
+            "deger": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "guven": {
+              "type": "number"
+            }
+          }
+        },
+        "agir_hasar_kayitli": {
+          "type": "object",
+          "description": "yazildigi gibi",
+          "additionalProperties": false,
+          "required": [
+            "deger",
+            "guven"
+          ],
+          "properties": {
+            "deger": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "guven": {
+              "type": "number"
+            }
+          }
+        },
+        "tramer_metni": {
+          "type": "object",
+          "description": "yazildigi gibi",
+          "additionalProperties": false,
+          "required": [
+            "deger",
+            "guven"
+          ],
+          "properties": {
+            "deger": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "guven": {
+              "type": "number"
+            }
+          }
+        },
+        "ilan_tarihi": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "deger",
+            "guven"
+          ],
+          "properties": {
+            "deger": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "guven": {
+              "type": "number"
+            }
+          }
+        },
+        "plaka_uyruk": {
+          "type": "object",
+          "description": "'Plaka / Uyruk' alani",
+          "additionalProperties": false,
+          "required": [
+            "deger",
+            "guven"
+          ],
+          "properties": {
+            "deger": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "guven": {
+              "type": "number"
+            }
+          }
+        },
+        "motor_gucu": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "deger",
+            "guven"
+          ],
+          "properties": {
+            "deger": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "guven": {
+              "type": "number"
+            }
+          }
+        },
+        "motor_hacmi": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "deger",
+            "guven"
+          ],
+          "properties": {
+            "deger": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "guven": {
+              "type": "number"
+            }
+          }
+        },
+        "cekis": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "deger",
+            "guven"
+          ],
+          "properties": {
+            "deger": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "guven": {
+              "type": "number"
+            }
+          }
+        },
+        "garanti": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "deger",
+            "guven"
+          ],
+          "properties": {
+            "deger": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "guven": {
+              "type": "number"
+            }
+          }
+        },
+        "takas": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "deger",
+            "guven"
+          ],
+          "properties": {
+            "deger": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "guven": {
+              "type": "number"
+            }
+          }
+        },
+        "arac_durumu": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "deger",
+            "guven"
+          ],
+          "properties": {
+            "deger": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "guven": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "hasar": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "parca",
+          "durum",
+          "mikron",
+          "kaynak",
+          "guven",
+          "kanit",
+          "not"
+        ],
+        "properties": {
+          "parca": {
+            "type": "string",
+            "enum": [
+              "hood",
+              "roof",
+              "glass_roof",
+              "trunk_lid",
+              "front_bumper",
+              "rear_bumper",
+              "front_left_fender",
+              "front_right_fender",
+              "rear_left_fender",
+              "rear_right_fender",
+              "front_left_door",
+              "front_right_door",
+              "rear_left_door",
+              "rear_right_door",
+              "a_pillar_left",
+              "a_pillar_right",
+              "b_pillar_left",
+              "b_pillar_right",
+              "c_pillar_left",
+              "c_pillar_right",
+              "d_pillar_left",
+              "d_pillar_right",
+              "podye_left",
+              "podye_right",
+              "chassis_front_left",
+              "chassis_front_right",
+              "chassis_rear_left",
+              "chassis_rear_right",
+              "sill_left",
+              "sill_right",
+              "front_panel",
+              "rear_panel",
+              "front_bulkhead",
+              "roof_rail_left",
+              "roof_rail_right",
+              "floor",
+              "trunk_floor",
+              "windshield",
+              "headlight_left",
+              "headlight_right"
+            ]
+          },
+          "durum": {
+            "type": "string",
+            "enum": [
+              "original",
+              "pdr",
+              "removed_refitted",
+              "local_painted",
+              "painted",
+              "putty",
+              "straightened",
+              "replaced",
+              "welded",
+              "gorunmuyor"
+            ]
+          },
+          "mikron": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Boya kalinligi (mikron), yoksa null"
+          },
+          "kaynak": {
+            "type": "string",
+            "enum": [
+              "ilan",
+              "ekspertiz",
+              "fotograf"
+            ]
+          },
+          "guven": {
+            "type": "number"
+          },
+          "kanit": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Nerede goruldu (or. boya semasi 'B', rapor s.2)"
+          },
+          "not": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Parcanin yanindaki aciklama/not aynen (or. 'HASAR MEVCUTTUR', 'Plastik', 'Islemli', 'Cizik'); yoksa null"
+          }
+        }
+      },
+      "description": "Parca bazinda boya/degisen/islem durumu"
+    },
+    "hasar_ozeti": {
+      "type": "object",
+      "description": "Ozet ifade (or. '2 degisen, 3 boyali', 'Boyasiz')",
+      "additionalProperties": false,
+      "required": [
+        "deger",
+        "guven"
+      ],
+      "properties": {
+        "deger": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "guven": {
+          "type": "number"
+        }
+      }
+    },
+    "tramer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "durum",
+        "toplam_tl",
+        "kayitlar",
+        "parca_bazli",
+        "kaynak",
+        "guven",
+        "kanit"
+      ],
+      "properties": {
+        "durum": {
+          "type": "string",
+          "enum": [
+            "var",
+            "yok",
+            "gorunmuyor"
+          ]
+        },
+        "toplam_tl": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Toplam tramer TL"
+        },
+        "kayitlar": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "tutar_tl",
+              "yil",
+              "ay"
+            ],
+            "properties": {
+              "tutar_tl": {
+                "type": "integer"
+              },
+              "yil": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "ay": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "description": "Ayri ayri hasar kayitlari (varsa yil/ay)"
+        },
+        "parca_bazli": {
+          "type": "string",
+          "enum": [
+            "sadece_sokulur_takilir",
+            "yapisal_var",
+            "gorunmuyor"
+          ]
+        },
+        "kaynak": {
+          "type": "string",
+          "enum": [
+            "ilan",
+            "ekspertiz",
+            "fotograf"
+          ]
+        },
+        "guven": {
+          "type": "number"
+        },
+        "kanit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "agir_hasar": {
+      "type": "object",
+      "description": "Agir hasar kaydi",
+      "additionalProperties": false,
+      "required": [
+        "durum",
+        "kaynak",
+        "guven",
+        "kanit"
+      ],
+      "properties": {
+        "durum": {
+          "type": "string",
+          "enum": [
+            "evet",
+            "hayir",
+            "gorunmuyor"
+          ]
+        },
+        "kaynak": {
+          "type": "string",
+          "enum": [
+            "ilan",
+            "ekspertiz",
+            "fotograf"
+          ]
+        },
+        "guven": {
+          "type": "number"
+        },
+        "kanit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "lpg": {
+      "type": "object",
+      "description": "'yok' yalniz acikca yaziyorsa; ipucu gorulmemesi 'gorunmuyor'dur",
+      "additionalProperties": false,
+      "required": [
+        "durum",
+        "ipuclari",
+        "kaynak",
+        "guven",
+        "kanit"
+      ],
+      "properties": {
+        "durum": {
+          "type": "string",
+          "enum": [
+            "var",
+            "yok",
+            "sokulmus",
+            "gorunmuyor"
+          ]
+        },
+        "ipuclari": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Gorulen LPG ipuclari"
+        },
+        "kaynak": {
+          "type": "string",
+          "enum": [
+            "ilan",
+            "ekspertiz",
+            "fotograf"
+          ]
+        },
+        "guven": {
+          "type": "number"
+        },
+        "kanit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "ekspertiz": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "var_mi",
+        "firma",
+        "rapor_no",
+        "tarih",
+        "km",
+        "kontrol_edilemeyen",
+        "notlar",
+        "guven",
+        "obd_kodlari",
+        "lastikler"
+      ],
+      "properties": {
+        "var_mi": {
+          "type": "string",
+          "enum": [
+            "evet",
+            "hayir",
+            "gorunmuyor"
+          ]
+        },
+        "firma": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rapor_no": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tarih": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "YYYY-MM-DD"
+        },
+        "km": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Raporda yazan km"
+        },
+        "kontrol_edilemeyen": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "'Kontrol edilemedi' sayisi"
+        },
+        "notlar": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Mekanik/elektrik bulgulari (motor, sanziman, alt takim)"
+        },
+        "guven": {
+          "type": "number"
+        },
+        "obd_kodlari": {
+          "type": "array",
+          "description": "OBD ariza kodlari (kod + kisa aciklama), en fazla 10, once motor/sanziman/fren/hava yastigi; yoksa bos",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kod",
+              "aciklama"
+            ],
+            "properties": {
+              "kod": {
+                "type": "string"
+              },
+              "aciklama": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "lastikler": {
+          "type": "array",
+          "description": "Lastik dis derinlikleri (konum: sol_on/sag_on/sol_arka/sag_arka)",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "konum",
+              "dis_mm",
+              "not"
+            ],
+            "properties": {
+              "konum": {
+                "type": "string",
+                "enum": [
+                  "sol_on",
+                  "sag_on",
+                  "sol_arka",
+                  "sag_arka",
+                  "yedek",
+                  "diger"
+                ]
+              },
+              "dis_mm": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "not": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "ek_bulgular": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "alan",
+          "evet_hayir",
+          "metin",
+          "kaynak",
+          "guven",
+          "kanit"
+        ],
+        "properties": {
+          "alan": {
+            "type": "string",
+            "enum": [
+              "taxi_commercial",
+              "fleet_rental",
+              "ma_plate",
+              "otv_exempt_recent",
+              "proxy_sale",
+              "full_repaint",
+              "film_ppf",
+              "flood_fire",
+              "airbag_deployed",
+              "km_rollback",
+              "mechanical",
+              "legal",
+              "scam_signal",
+              "motivated_signal"
+            ]
+          },
+          "evet_hayir": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "metin": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kaynak": {
+            "type": "string",
+            "enum": [
+              "ilan",
+              "ekspertiz",
+              "fotograf"
+            ]
+          },
+          "guven": {
+            "type": "number"
+          },
+          "kanit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "description": "Gorselde acikca gorulen diger bulgular"
+    },
+    "sonuc_satirlari": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ilan_no",
+          "baslik",
+          "seri_model",
+          "yil",
+          "km",
+          "renk",
+          "fiyat_metni",
+          "sehir",
+          "ilce",
+          "tarih",
+          "guven"
+        ],
+        "properties": {
+          "ilan_no": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "baslik": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "seri_model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "yil": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "km": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "renk": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fiyat_metni": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sehir": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ilce": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tarih": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "guven": {
+            "type": "number"
+          }
+        }
+      },
+      "description": "Arama sonuc listesi ekranindaki satirlar (yoksa bos)"
+    },
+    "uyarilar": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Okuma sorunlari (bulanik, kesik, eksik sayfa)"
+    }
+  }
+}

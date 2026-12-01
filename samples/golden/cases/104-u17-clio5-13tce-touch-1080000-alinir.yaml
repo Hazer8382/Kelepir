@@ -1,0 +1,60 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: '104'
+title: 'U17 kabul: aynı Clio 5 1.3 TCe 2020, 1.080.000 TL → ✅ ALINIR (rapor yok: ''ekspertiz raporu iste'')'
+why: 'Kullanıcının U17/U18 örneği: r = −%3,6 → ✅; rapor eksikliği engel değil (kaput, tavan, direkler ilana göre temiz),
+  ilk iş ''📄 Ekspertiz raporu iste'' (''gözü kapalı alınır'').'
+input:
+  channel: user_text
+  seller_type: private
+  seller_text: Sahibinden
+  city: Konya
+  district: Selçuklu
+  gearbox_text: Otomatik
+  url: https://www.sahibinden.com/ilan/vasita-otomobil-renault-clio-1.3-tce-touch-edc-kirmizi-1300000104/detay
+  listing_title: SAHİBİNDEN CLIO 1.3 TCE EDC TOUCH 2020 KIRMIZI 100 BİN KM
+  price_tl: 1080000
+  make: Renault
+  model: Clio
+  version: 1.3 TCe EDC Touch
+  model_year: 2020
+  km: 100000
+  fuel: Benzin
+  body: Hatchback/5
+  color: Kırmızı
+  description: Clio 5 1.3 TCe EDC Touch, kırmızı. Sadece sol ön ve sol arka kapıda lokal boya var, başka boya değişen
+    yok. Tramer yok, ağır hasar kaydı yoktur. Bakımları yetkili serviste yapıldı.
+  damage:
+    default: orijinal
+    parts:
+    - {part: front_left_door, status: lokal_boyali}
+    - {part: rear_left_door, status: lokal_boyali}
+    tramer_text: Yok
+    heavy_damage_text: Hayır
+market: {p50_tl: 1120000, p25_tl: 1064000, p75_tl: 1176000, n: 12, confidence: medium, k_tl: 1114173, app_prior_tl: 1120000,
+  source: 'Kullanıcının U17 örneği (docs/kullanici-kalibrasyon.md A): piyasa ~1,12 M; TSB 202611R3 CLIO TOUCH 1.3 TCE
+    EDC 130 2020 = 1.114.173', calc: piyasa 1.120.000 (kullanıcı); iki kapıda lokal boya favori modelde düşülmez (3 civatalı
+    parçaya kadar piyasa normali), calibration: 'uygulamanın önseli (TSB K × kasko önseli, emsalsiz) artık kullanıcının piyasasıyla
+    aynı: 1.120.000 TL (kasko_ratio_prior.yaml clio5_hb.tce13_edc 2020 1,04 → 1,005, 30.11.2026; önceki önsel 1.159.000)'}
+expect:
+  stops_at: null
+  category: ARA
+  rule_category: ALINIR
+  ai_pending: true
+  rule_row: 6
+  hidden: false
+  price_band: alinir
+  firsat: false
+  favourite: true
+  olur: yuksek
+  offer_tl: [1040000, 1050000]
+  first_action_any: [Ekspertiz raporu iste]
+  budget_tl: 1170000
+  auto_card: none
+  must_not_trigger:
+  - {severity: R}
+  - {severity: F2}
+  normalized: {price_status: nakit, gearbox_class: dct_wet, tier: P1}
+  notes: 'r = 1.080.000/1.120.000 − 1 = −%3,6 → ✅ bandı (−%8 < r ≤ −%3). K12 yerine U18: rapor yok ama kaput ve tavan şemada orijinal, direklerde işlem sözü yok → ✅ + ilk iş rapor. Teklif 1.080.000 − 32.400 = 1.047.600 → 1.045.000. U24 (30.11.2026 akşam, ''AI karar verir''): kesin kurallara takılmayan aracın kategorisini yapay zekâ verir; koşucu AI çağırmadığı için sonuç ''📞 ARA · 🤖 AI değerlendiriyor'' (ai_pending). Kuralların kendi sonucu rule_category = ALINIR (karar satırı aynı); fiyat yüzünden ❌ yok, otomatik kart AI karar verince.'
+  reject_reasons: []
+  must_include_reasons: []
+  call_questions_expected: false

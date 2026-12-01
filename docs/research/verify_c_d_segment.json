@@ -1,0 +1,137 @@
+﻿{
+    "verdicts":  [
+                     {
+                         "claim":  "1. On 2026-11-29 WebFetch got HTTP 403 from arabam.com and sahibinden.com and HTTP 402 from aracendeks.com/endeks. sigortaninsesi.com/arac/kasko-degeri/{brand}?yil={year} served the full TSB Nov-2026 kasko list (file 202611R3, transferred 25 Nov 2026; suffix \u0027OV\u0027 = automatic; Oyak-built Fluence/Clio under slug \u0027renault-oyak\u0027). otosor.com.tr/araclar/otomobil/{brand}-{model} served live dealer listings with year, km and cash price.",
+                         "verdict":  "confirmed",
+                         "evidence":  "Re-tested 2026-11-29 (confidence high). WebFetch got 403 on arabam.com/ikinci-el/otomobil/toyota-corolla, on sahibinden.com/toyota-corolla and on sahibinden.com/robots.txt, and 402 on aracendeks.com/endeks. sigortaninsesi toyota?yil=2015 and honda?yil=2016 both print \u0027Kasim 2026 listesi · dosya 202611R3 · aktarim 25 Kasim 2026 · karsilastirma: Ekim 2026 (202610R2)\u0027. renault-oyak?yil=2014 loads 17 FLUENCE rows and about 25 CLIO rows. Caveats (high): \u0027OV\u0027 marks automatics only for some brands (e.g. \u0027CIVIC SEDAN ECO ELEGANCE 1.6 (125) OV\u0027, \u0027ELANTRA 1.6 D-CVVT STYLE OV\u0027), and the page never defines it. Other brands use other tokens (MULTIDRIVE S, M/M, DSG, S TRONIC, EDC, CVT, POWERSHIFT, PWS, 6S AT, 8S AT, 7AT). Otosor shows title, year, km, gear label and a headline price, with 12 cards per page; \u0027?page=N\u0027 works and the total appears as \u0027NN Arac Listeleniyor\u0027. The headline price is NOT labelled nakit/pesin and sits beside installment offers (\u0027x 12 ay\u0027 / \u0027x 24 ay\u0027); that it is the cash price is an inference (medium). Fuel type is not shown on the cards.",
+                         "sources":  [
+                                         "https://www.arabam.com/ikinci-el/otomobil/toyota-corolla",
+                                         "https://www.sahibinden.com/toyota-corolla",
+                                         "https://www.aracendeks.com/endeks",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/toyota?yil=2015",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/honda?yil=2016",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/renault-oyak?yil=2014",
+                                         "https://www.otosor.com.tr/araclar/otomobil/toyota-corolla"
+                                     ]
+                     },
+                     {
+                         "claim":  "2. Listing data label single-clutch AMTs as \u0027Otomatik\u0027 (otosor: Auris 1.4 D-4D M/M, Civic 1.4 Sport i-Shift, Peugeot 308 1.6 HDi Auto6r, 11 of 12 Citroen C4/C4 Picasso automatics MCP/ETG6 all \u0027Otomatik\u0027); arabam also has a separate \u0027Yari Otomatik\u0027 gear type (slug \u0027skoda-octavia-1-6-tdi-istanbul-dizel-yari-otomatik-sahibinden\u0027); so parse the version string with an AMT blacklist.",
+                         "verdict":  "confirmed",
+                         "evidence":  "Reproduced on otosor 2026-11-29 (high). All of these show \u0027Otomatik\u0027: four Auris \u00271.4 D-4D ... M/M 90HP\u0027 cars (e.g. 2013, 102,000 km, 925,000 TL), several Corolla \u00271.4 D-4D ... M/M\u0027 cars, Corolla/Auris \u0027Mmt\u0027 cars, Civic \u0027Hatchback 1.4 Sport i-Shift 100HP\u0027 (2012 at 829,000 TL; 2010 at 810,000 TL) and Peugeot 308 \u00271.6 Hdi Comfort Pack Auto6r 112HP\u0027 (2011, 669,850 TL). The citroen-c4 page has 12 automatic listings: 10 \u0027Mcp\u0027/\u0027Mcp6\u0027, 1 \u0027Etg6\u0027 (a C4 Picasso) and 1 \u0027Eat6\u0027, all \u0027Otomatik\u0027. C4 Picasso cars appear under the citroen-c4 slug, while the citroen-c4-picasso slug returns no main results. The arabam \u0027Yari Otomatik\u0027 slug could NOT be re-checked: arabam returns 403 and the WebSearch budget was exhausted. arabam robots.txt only shows that a \u0027*?gear*\u0027 query parameter exists (low). The design conclusion holds: derive the gearbox from version-string tokens, not from the gear field.",
+                         "sources":  [
+                                         "https://www.otosor.com.tr/araclar/otomobil/toyota-auris",
+                                         "https://www.otosor.com.tr/araclar/otomobil/toyota-corolla?page=2",
+                                         "https://www.otosor.com.tr/araclar/otomobil/honda-civic",
+                                         "https://www.otosor.com.tr/araclar/otomobil/peugeot-308",
+                                         "https://www.otosor.com.tr/araclar/otomobil/citroen-c4",
+                                         "https://www.otosor.com.tr/araclar/otomobil/citroen-c4-picasso",
+                                         "https://www.arabam.com/robots.txt"
+                                     ]
+                     },
+                     {
+                         "claim":  "3. Toyota Corolla E170 1.6 Multidrive S is inside the band only for MY2013-2016 (asks 1,220,000 TL 2013/106k otosor; 1,175,000 2015/115k; 1,148,000-1,447,000 2016; vs 1,540,000 2017/105k and 1,585,000 2018/79k on arabam). Corolla asks run about 1.2-1.35x TSB kasko (2015 MDS kasko 905,043-964,849 TL).",
+                         "verdict":  "partially_correct",
+                         "correction":  "Confirmed parts: the otosor 2013 1.6 Advance MDS (106,000 km) asks 1,220,000 TL, and 2015 MDS kasko is 905,043-964,849 TL. Corrections: (a) Ask/kasko ratios observed run about 1.05-1.45x, not 1.2-1.35x. The 2013 car is 1.45x its kasko of 842,832. A 2017 1.6 Premium 50.yil MDS with 234,000 km asks 1,240,000 TL against kasko 1,185,578 (1.05x). (b) The band edge depends on km, not only model year. That 2017 E170 is under 1.3M, and so are several E210 cars: 2020 1.6 Vision MDS (170,084 km) at 1,285,000; 2021 1.5 Dream MDS (140,538 km) at 1,199,750; 2022 1.5 Vision MDS (102,300 km) at 1,265,000; 2019 1.8 Hybrid (188,000 km) at 1,210,000. (c) Also in band: 2014 1.6 Advance MDS (160,000 km) at 1,099,000.",
+                         "evidence":  "From the otosor Corolla pages 1-7 (78 listings, 29 Nov 2026; high) and the TSB Nov-2026 Corolla MDS kasko ranges via sigortaninsesi (high): 2013 765,211-842,832; 2016 981,122-1,069,178; 2017 1,041,504-1,198,140; 2018 1,116,126-1,272,699. The claimed arabam asks (2015 1,175,000; 2016 1,148,000-1,447,000; 2017 1,540,000; 2018 1,585,000) are unverifiable: arabam returns 403 and the search budget was exhausted. Against TSB they imply 1.07-1.48x, which also contradicts the 1.2-1.35x band. TSB names contain typos (\u0027MULDIDRIVE S\u0027, \u0027MM\u0027 vs \u0027M/M\u0027).",
+                         "sources":  [
+                                         "https://www.otosor.com.tr/araclar/otomobil/toyota-corolla",
+                                         "https://www.otosor.com.tr/araclar/otomobil/toyota-corolla?page=3",
+                                         "https://www.otosor.com.tr/araclar/otomobil/toyota-corolla?page=6",
+                                         "https://www.otosor.com.tr/araclar/otomobil/toyota-corolla?page=7",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/toyota?yil=2013",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/toyota?yil=2015",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/toyota?yil=2016",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/toyota?yil=2017",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/toyota?yil=2018"
+                                     ]
+                     },
+                     {
+                         "claim":  "4. Honda Civic FC5 1.6 CVT is mostly above the 1.15M cap: 2016 asks 1.20-1.45M, 2017 1.275-1.54M, 2018 1.42-1.55M; TSB Eco Elegance OV kasko 2016 1,111,889 and 2017 1,225,301 TL. FB7 1.6 5AT (MY2012-2016) asks about 1.0-1.25M, e.g. 2014 Eco Elegance 212k km at 1,095,000 TL.",
+                         "verdict":  "partially_correct",
+                         "correction":  "FC5 is above 1.15M in every otosor listing, but high-km cars go below the stated lower bounds. A 2017 Eco Elegance (217,000 km) asks 1,215,000 and a 2018 Elegance (177,409 km) asks 1,220,000. Other 2018 cars ask 1,419,900-1,550,000 and other 2017 cars 1,329,900. So the 2017 range is about 1.215-1.54M and 2018 about 1.22-1.55M. Kasko is confirmed: \u0027CIVIC SEDAN ECO ELEGANCE 1.6 (125) OV\u0027 is 1,111,889 (2016), 1,225,301 (2017) and 1,307,224 (2018). FB7 asks on otosor are 1,125,000-1,239,900: 2016 Elegance Facelift (152,326 km) 1,125,000; 2012 Dream (76,000 km) 1,160,000; 2015 Elegance (217,000 km) 1,239,900. This is consistent with about 1.0-1.25M.",
+                         "evidence":  "From otosor honda-civic pages 1-3 (32 listings, 29 Nov 2026; high) and TSB via sigortaninsesi (high). FB7 trims carry a \u0027(Y)\u0027 suffix in the TSB 2014 and 2016 lists, e.g. \u0027CIVIC SEDAN 1.6 125 ELEGANCE ECO OV (Y)\u0027. The non-(Y) \u0027ECO ELEGANCE 1.6 (125) OV\u0027 rows are FC5, so the claim used the right rows. Not re-verifiable here: the 2016 FC5 ask range and the 2014 FB7 car with 212,000 km at 1,095,000 (arabam 403, no search budget).",
+                         "sources":  [
+                                         "https://www.otosor.com.tr/araclar/otomobil/honda-civic",
+                                         "https://www.otosor.com.tr/araclar/otomobil/honda-civic?page=2",
+                                         "https://www.otosor.com.tr/araclar/otomobil/honda-civic?page=3",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/honda?yil=2014",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/honda?yil=2016",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/honda?yil=2017",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/honda?yil=2018"
+                                     ]
+                     },
+                     {
+                         "claim":  "5. Hyundai Elantra AD 1.6 MPI 6AT is the main in-band non-Japanese torque-converter option: 2019 asks 1,195,000-1,300,000 TL (arabam); TSB kasko Elantra 1.6 D-CVVT Style OV 881,965 / 946,979 / 1,047,915 TL for 2016/2017/2018; 2021 CN7 1.6 MPI CVT kasko 1,440,762-2,063,192 TL, out of reach.",
+                         "verdict":  "partially_correct",
+                         "correction":  "All kasko figures are right. \u0027ELANTRA 1.6 D-CVVT STYLE OV\u0027 is 881,965 (2016), 946,979 (2017) and 1,047,915 (2018). The 2019 facelift rows read \u0027ELANTRA FL 1.6 MPI ... OV\u0027 at 1,074,622-1,354,442. The 2021 \u0027ELANTRA 1.6 MPI (123) CVT ...\u0027 rows span 1,440,762-2,063,192. However, the Elantra AD is not the only in-band non-Japanese torque-converter automatic. Otosor shows PSA EAT6 (Aisin 6AT) diesels in the band: Peugeot 308 1.6 BlueHDi EAT6, 2016, 1,015,000-1,130,000; C4 Picasso 1.6 BlueHDi EAT6, 2016, 1,128,750; Peugeot 508 1.6 BlueHDi EAT6, 2015, 960,000. The older Elantra MD 1.6 D-CVVT automatic (2013, 203,000 km) asks 849,750. The Elantra \u00271.6 CRDI ... DCT\u0027 rows are a dual-clutch, not a torque converter.",
+                         "evidence":  "TSB Nov-2026 via sigortaninsesi (high). Otosor hyundai-elantra has only 4 listings, none MY2016-2019, so the claimed 2019 asks of 1,195,000-1,300,000 could not be re-verified (arabam 403; search budget exhausted). Against 2019 kasko they would be about 0.96-1.21x, which is plausible. The EAT6 cars come from the otosor peugeot-308 and citroen-c4 pages and the recommendations block (high for prices; EAT6 = Aisin torque converter is background knowledge, high). TSB anomaly: the 2017 Style OV (946,979) is lower than the manual Style (947,252).",
+                         "sources":  [
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/hyundai?yil=2016",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/hyundai?yil=2017",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/hyundai?yil=2018",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/hyundai?yil=2019",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/hyundai?yil=2021",
+                                         "https://www.otosor.com.tr/araclar/otomobil/hyundai-elantra",
+                                         "https://www.otosor.com.tr/araclar/otomobil/peugeot-308",
+                                         "https://www.otosor.com.tr/araclar/otomobil/citroen-c4"
+                                     ]
+                     },
+                     {
+                         "claim":  "6. Every in-budget VW-group automatic (Golf 7 2013-2016, Jetta 2013-2017, Octavia A7 2014-2017, Leon Mk3 2013-2016, Rapid 2014-2019, Scala 2020-2022, Audi A3 8V) uses the 7-speed dry DQ200, which Wikipedia rates for engines up to 250 Nm; 2026 Turkish service pages quote ~32,000-68,000 TL mechatronic replacement and 18,000-65,000 TL clutch set; tier B with DSG checks.",
+                         "verdict":  "partially_correct",
+                         "correction":  "Wikipedia confirms the DQ200 is a seven-speed DSG with two single-plate dry clutches, \u0027paired to engines with up to 250 N·m\u0027. TSB 2015 automatic rows for Golf, Jetta, Leon, Rapid and A3 are all 1.2/1.4 TSI (TFSI) or 1.4/1.6 TDI DQ200-class trims. The A3 rows are only 1.4 TFSI and 1.6 TDI S TRONIC. Exception inside the kasko band: TSB 2015 lists \u0027OCTAVIA RS 2.0 TDI CR 184 DSG GREEN TEC\u0027 at 1,126,237, \u0027OCTAVIA RS 2.0 TSI 220 DSG GREEN TEC\u0027 at 1,165,608 and \u0027OCTAVIA COMBI 2.0 TDI CR 184 DSG\u0027 at 1,188,032. These engines exceed 250 Nm, so they use the wet 6-speed DQ250. Golf GTI (1,822,188) and Leon Cupra (1,396,406-1,411,730) are also DQ250 but above budget. \u0027Every\u0027 should read \u0027all common 1.0-1.6 trims; Octavia RS and other 2.0 trims use the wet DQ250\u0027. The repair-cost figures could not be re-verified.",
+                         "evidence":  "Wikipedia DSG article (high). TSB Nov-2026 via sigortaninsesi (high). That the RS trims use the DQ250 is inferred from the 250 Nm DQ200 limit plus background knowledge (high). Watch the TSB token variants: DSG, DGS (typo), TIPTRONIC, TIPT., T.RONIC, S TRONIC and STRONIC. No independent check of the 32-68k / 18-65k TL repair prices was possible because the WebSearch budget was exhausted (unverifiable). The tier-B placement is a judgement call, not a fact.",
+                         "sources":  [
+                                         "https://en.wikipedia.org/wiki/Direct-shift_gearbox",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/skoda?yil=2015",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/volkswagen?yil=2015",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/seat?yil=2015",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/audi?yil=2015"
+                                     ]
+                     },
+                     {
+                         "claim":  "7. Ford Focus 3 petrol 1.6 PowerShift uses the dry Getrag 6DCT250 (DPS6) with documented defects, a 2017 US settlement and warranty extensions (US 7 yr/100k mi; Brazil 10 yr/240k km), so exclude it. Focus 4 has a 6-speed torque-converter automatic only on the 1.5 Ti-VCT and 8-speed automatics otherwise; TSB 2018-2019 kasko 989,912-1,643,096 TL.",
+                         "verdict":  "partially_correct",
+                         "correction":  "The DPS6 part is confirmed. Wikipedia says the \u00276DCT250 DPS6\u0027 is used in the Fiesta and Focus; Ford extended the US warranty to 7 years/100,000 miles depending on model year; \u0027Ford Brazil extended the warranty of the transmission to 10 years or 240.000 km\u0027; and a US settlement was tentatively approved on 25 Apr 2017. The Focus 3 article attributes the shudder to \u0027dry type clutches associated with petrol models\u0027. Three corrections: (a) \u0027PowerShift\u0027 is not one gearbox. Diesel Focus 3 trims, marked \u0027PWS\u0027 in TSB (e.g. \u0027FOCUS III MCA TITANIUM 1.5 TDCI 120 4K PWS\u0027), are in the 6DCT450 family, which Wikipedia\u0027s Getrag page lists for Focus, Kuga and Mondeo. So exclude by engine plus token, not by the word PowerShift. (b) \u00278-speed otherwise\u0027 holds only for 2018-2021. Wikipedia\u0027s Focus 4 infobox also lists a \u00277-speed Powershift DCT\u0027, and TSB 2023 has \u00271.0 MHEV EB 155 7AT\u0027 and \u00271.0 ECOBOOST 125 7AT\u0027 rows. (c) 2018-2019 Focus 4 automatic kasko runs 989,912 (\u0027TREND X 1.5 123 5 KAPI 6AT\u0027, 2018) to 1,663,718 (\u0027ST-LINE 1.5 TDCI 120 S.WAGON 8S AT\u0027, 2019); the 5-door ST-Line 8AT is 1,643,096.",
+                         "evidence":  "Wikipedia: \u0027Ford PowerShift transmission\u0027, \u0027Ford Focus (third generation)\u0027, \u0027Ford Focus (fourth generation)\u0027 (infobox: \u00276-speed automatic (1.5 Ti-VCT only)\u0027, 8F24/8F35, \u00277-speed Powershift DCT\u0027) and \u0027Getrag\u0027 (high). TSB via sigortaninsesi (high). TSB 2018 petrol rows: \u0027FOCUS III MCA ... 1.6 125 ... POWERSHIFT\u0027, 977,708-1,060,871. TSB anomalies: the 2018 Trend X 1.5 123 5K 6AT (989,912) is lower than its manual (1,030,606), and the 4-door 6S AT (1,548,548) is far above the 5-door (1,101,150). Otosor shows Focus 3 1.5 TDCi PowerShift diesels in band (2015-2018 at 845,000-1,178,750).",
+                         "sources":  [
+                                         "https://en.wikipedia.org/wiki/Ford_PowerShift_transmission",
+                                         "https://en.wikipedia.org/wiki/Ford_Focus_(third_generation)",
+                                         "https://en.wikipedia.org/wiki/Ford_Focus_(fourth_generation)",
+                                         "https://en.wikipedia.org/wiki/Getrag",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/ford?yil=2018",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/ford?yil=2019",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/ford?yil=2023",
+                                         "https://www.otosor.com.tr/araclar/otomobil/ford-focus"
+                                     ]
+                     },
+                     {
+                         "claim":  "8. Premium sedans reach the 0.9-1.3M band only at about 200k+ km and 10-14 years old (otosor: BMW 320i ED 2013 200-217k km 1,325,000-1,349,750; Mercedes C180 2011 209k km 1,439,000; Audi A3 1.6 TDI S tronic 2015 145k km 1,358,900). F30 316i/320i ED N13 has fuel-pump recalls and a 2013 timing-chain bulletin, so premium = tier C; A4 B8 multitronic = X.",
+                         "verdict":  "partially_correct",
+                         "correction":  "All three examples reproduce on otosor, but all are ABOVE 1.3M: 320i ED Techno Plus 2013 (200,000 km) 1,349,750; 320i ED Modern Line 2013 (216,850 km) 1,325,000; \u0027C 180 Blueefficiency Amg 7G-Tronic\u0027 2011 (209,000 km) 1,439,000; A3 Sedan 1.6 TDI Attraction S-Tronic 2015 (145,000 km) 1,358,900. Real in-band premium examples: 320i ED M Plus 2014 (259,000 km) 1,215,000; 320d M Sport 2012 (265,000 km) 1,129,000; C 200 d Style 2016 (230,000 km) 1,329,500 (borderline). An A3 Sedan 1.6 TDI Dynamic S-Tronic 2017 with only 170,000 km asks 1,290,000, which contradicts \u0027only 200k+ km and 10-14 years\u0027. The A3 S tronic is itself a DQ200. The N13 evidence is weaker than stated: Wikipedia\u0027s Prince-engine article mentions \u0027several cases of recalls and/or extended warranty due to failing HPFP\u0027 and \u0027a service bulletin issued in 2013 due to failing timing chains and timing chain tensioner\u0027 for the Prince family as a whole, not the N13 specifically. It lists the N13 for F30 316i and 320i ED (125 kW) for 2012-2015 only.",
+                         "evidence":  "Otosor bmw-3-serisi (79 listings), mercedes-benz-c (76 listings) and audi-a3 (57 listings), 29 Nov 2026 (high). Note the slug: \u0027mercedes-benz-c-serisi\u0027 returns zero main results while \u0027mercedes-benz-c\u0027 works. Wikipedia BMW_N13 redirects to \u0027Prince engine\u0027 (medium for N13 specificity). TSB 2015 A4 multitronic rows run 1,278,336-1,600,650 TL and include the typo \u0027MULTRONIC\u0027, so the X-tier filter must match that spelling too.",
+                         "sources":  [
+                                         "https://www.otosor.com.tr/araclar/otomobil/bmw-3-serisi",
+                                         "https://www.otosor.com.tr/araclar/otomobil/mercedes-benz-c",
+                                         "https://www.otosor.com.tr/araclar/otomobil/mercedes-benz-c-serisi",
+                                         "https://www.otosor.com.tr/araclar/otomobil/audi-a3",
+                                         "https://en.wikipedia.org/wiki/BMW_N13",
+                                         "https://www.sigortaninsesi.com/arac/kasko-degeri/audi?yil=2015"
+                                     ]
+                     }
+                 ],
+    "additional_warnings":  [
+                                "SCOPE LIMIT: the shared WebSearch budget (200 per turn) was exhausted on my first search, so every check here used direct WebFetch of primary pages. Still unverified: the arabam price points in claims 3-5, the arabam \u0027yari-otomatik\u0027 slug, the Turkish DSG repair-cost figures, and any N13-specific recall. A follow-up run with search budget should close these.",
+                                "CRITICAL CLAIM (high): https://www.arabam.com/robots.txt disallows GPTBot, bingbot, PetalBot, MJ12bot, trendictionbot and meta-externalagent site-wide (\u0027Disallow: /\u0027). For all user agents it disallows \u0027*?gear*\u0027 and \u0027?sort=*\u0027 URLs. sahibinden.com/robots.txt itself returns 403. Automated monitoring of these two sites conflicts with their robots policy, not just with their bot blocking.",
+                                "CRITICAL CLAIM (high): https://www.otosor.com.tr/robots.txt disallows only \u0027/blog?search=*\u0027 and gives ClaudeBot, GPTBot, OAI-SearchBot, Perplexity, Google-Extended and Cohere \u0027Allow: /\u0027. https://www.sigortaninsesi.com/robots.txt disallows only /git/ and /api/. Both URL patterns the plan uses are therefore permitted.",
+                                "CRITICAL CLAIM (high, Wikipedia Getrag page): the dry Getrag 6DCT250 (Ford DPS6) is also listed for the Renault Megane, Scenic and Clio, and Renault EDC moved to the wet 7DCT300 only from MY2018. If the plan excludes the Focus 1.6 PowerShift for its hardware, 6-speed Renault EDC cars need the same treatment. That covers Clio 1.5 dCi EDC 90 / 1.2 TCe EDC 120 and Megane/Fluence 1.5 dCi EDC 110 before 2018. That Fluence uses the same unit is an inference (medium). Otosor shows many Megane Sedan 1.5 dCi EDC cars in band (2017-2018, 175,000-199,000 km, 979,750-1,175,000 TL).",
+                                "CRITICAL CLAIM (high): TSB automatic markers differ by brand and include typos, so the parser needs a normalisation table. Markers seen: OV (Honda, Hyundai); MULTIDRIVE S / MULDIDRIVE S, plus M/M and MM (a Toyota AMT, not manual); DSG, DGS, TIPTRONIC, TIPT. and T.RONIC (VW group); S TRONIC / STRONIC (Audi); MULTITRONIC / MULTRONIC; EDC; CVT; POWERSHIFT and PWS (Ford); 6S AT, 6AT, 8S AT, 8AT, 7AT; DCT (Hyundai, Fiat). Other quirks seen: \u0027GRREN\u0027, \u0027(125))\u0027 and truncated names (\u0027...GRE\u0027, \u0027...GREENT\u0027).",
+                                "CRITICAL CLAIM (high): otosor scraping details. There are 12 cards per page, \u0027?page=N\u0027 works, and totals appear as \u0027NN Arac Listeleniyor\u0027. A zero-result slug still renders an \u0027Onerilen Araclar\u0027 block of unrelated cars (e.g. citroen-c4-picasso, mercedes-benz-c-serisi), and every page carries an \u0027One Cikanlar\u0027 carousel of other models. The scraper must ignore both blocks or it will ingest wrong cars. Model slugs can also merge sub-models: C4 Picasso cars appear under citroen-c4.",
+                                "CRITICAL CLAIM (high): ask/kasko ratios swing widely with km, so a fixed multiplier will mis-flag deals. Corolla E170 MDS ranges from 1.05x (2017, 234,000 km, 1,240,000 TL) to 1.45x (2013, 106,000 km, 1,220,000 TL). TSB also has internal anomalies: automatics priced below manuals (Elantra 2017 Style OV 946,979 vs manual 947,252; Focus 2018 Trend X 1.5 123 5K 6AT 989,912 vs manual 1,030,606) and 4-door vs 5-door gaps (Focus 2018 Titanium 6S AT: 4-door 1,548,548 vs 5-door 1,101,150). Use kasko as a rough anchor with robust (per-trim, km-adjusted) comparison.",
+                                "Dual-clutch traps to keep out of a \u0027torque-converter\u0027 tier. Hyundai Elantra/i30 \u00271.6 CRDI ... DCT\u0027 is Hyundai\u0027s 7-speed DCT, which I believe is dry (background knowledge, medium). Fiat Egea \u00271.6 Multijet ... Dct\u0027 is in band on otosor (2022, 121,000 km, 989,000 TL). Ford Focus 2022+ \u00277AT\u0027 rows are a 7-speed Powershift DCT. Focus 3 diesel \u0027PWS\u0027/\u0027Powershift\u0027 is the 6DCT450 family, a different risk profile from the petrol DPS6.",
+                                "Some otosor titles carry no gearbox token at all, so the parser needs an \u0027unknown\u0027 class instead of defaulting to the gear field. Example: \u0027Renault Megane 1.6 Dynamique 105HP\u0027, 2010, labelled \u0027Otomatik\u0027. Extra AMT tokens to blacklist beyond M/M, i-Shift, Auto6r, MCP and ETG6: \u0027Mmt\u0027 (Toyota, seen on otosor). From background knowledge, not checked here (medium): \u00272-Tronic\u0027 (PSA), \u0027Dualogic\u0027 (Fiat), \u0027Easytronic\u0027 (Opel), \u0027Durashift\u0027 (Ford), \u0027Quickshift\u0027 (Renault), \u0027ASG\u0027 (VW).",
+                                "Turkish sellers often mark DSG/DCT cars as \u0027Yari Otomatik\u0027 on arabam and sahibinden (background knowledge, medium). A search filtered to \u0027Otomatik\u0027 alone may miss suitable cars, while \u0027Yari Otomatik\u0027 does not reliably mean a single-clutch AMT.",
+                                "The band is not limited to old cars: otosor shows E210 Corollas (2019-2022 1.6/1.5 Multidrive S and 1.8 Hybrid) at 1,199,750-1,385,000 TL with 102,000-196,000 km. Many in-band cars across all brands have 200,000+ km, so km thresholds will drive most tier decisions.",
+                                "The N13 caution should be keyed to model year. Wikipedia lists the N13 in the F30 316i and 320i ED only for 2012-2015, yet otosor sells \u0027320i Efficientdynamics\u0027 cars from 2016 (1,549,900 TL). I did not verify which engine those later 320i ED cars use. Do not treat every \u0027320i ED\u0027 as an N13."
+                            ]
+}

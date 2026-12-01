@@ -1,0 +1,75 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "085"
+title: "Corolla 1.8 Hybrid Flame 2021, galeri: raporda ön göğüs 'düzeltme' ve taban 'kaynaklı', ilan şeması temiz"
+why: "Spec 0 ve 6.1: ön göğüs ve taban (SEDDK Ek-1 yapısal) her işlem R. İlan şeması bu parçaları göstermez; rapor gösterir."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-toyota-galeriden-corolla-1.8-hybrid-flame-2021-1300000085/detay"
+  listing_title: "GALERİDEN 2021 COROLLA 1.8 HYBRID FLAME"
+  make: Toyota
+  model: Corolla
+  version: "1.8 Hybrid Flame"
+  model_year: 2021
+  km: 96000
+  price_tl: 1150000
+  fuel: Hibrit
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Beyaz
+  seller_type: gallery
+  seller_text: Galeriden
+  city: Konya
+  district: Selçuklu
+  description: |
+    Galerimizden Corolla Hybrid Flame. Ön tampon değişti, kaporta orijinal. Ekspertiz raporu ektedir.
+  damage:
+    default: orijinal
+    parts:
+      - {part: front_bumper, status: degisen}
+    tramer_text: "47.000 TL (2023)"
+    heavy_damage_text: "Hayır"
+  ekspertiz:
+    firm: "Örnek Galeri Ekspertizi (sentetik)"
+    report_no: "SNT-2611-085"
+    date: "2026-11-25"
+    default_status: orijinal
+    structural_ok: true
+    parts:
+      - {part: front_bumper, status: degisen}
+      - {part: front_bulkhead, status: duzeltme}
+      - {part: floor, status: kaynakli}
+    microns: {hood: 99, roof: 93, trunk_lid: 97, front_left_fender: 96, front_right_fender: 101, front_left_door: 95, front_right_door: 98, rear_left_door: 94, rear_right_door: 97, rear_left_fender: 100, rear_right_fender: 96}
+    tramer_records:
+      - {amount_tl: 47000, year: 2023, note: "ön tampon, ön panel"}
+    bolt_on_only: false
+    obd: []
+    comment: "Ön göğüs sacında düzeltme, taban sacında kaynak izi tespit edildi. Kaporta panelleri orijinal."
+market:
+  p50_tl: 1340000
+  p25_tl: 1273000
+  p75_tl: 1407000
+  dealer_p50_tl: 1340000
+  n: 12
+  confidence: medium
+  k_tl: 1461271
+  source: "059 ile aynı: Corolla Hybrid Flame 2021 bayi 1,34 M; TSB 202611R3 COROLLA 1.8 HYBRID FLAME E-CVT 2021 = 1.461.271"
+  calc: "galeri: satıcı farkı 0 → 1.340.000; yapısal işlem hasar önseline girmez (karar R'den gelir)"
+expect:
+  stops_at: null
+  category: ALINMAZ
+  rule_row: 1
+  delivery: silent
+  hidden: true
+  auto_card: none
+  must_include_reasons:
+    - {severity: R, part: front_bulkhead}
+    - {severity: R, part: floor}
+  must_not_trigger:
+    - {category: ALINIR}
+    - {category: RISKLI_UCUZ}
+  reject_reasons: []
+  call_questions_expected: false
+  notes: >-
+    Spec 6.1: podye, şasi, ön göğüs, tavan rayı, taban, bagaj havuzu → her işlem R (X istisnası yok). Rapor
+    structural_ok listelenmeyen yapısal parçaları orijinal sayar; listelenen ön göğüs ve taban kendi durumunu
+    korur. İki ayrı eşleştirici: biri tutmazsa hangi parçanın kaçtığı görünür.

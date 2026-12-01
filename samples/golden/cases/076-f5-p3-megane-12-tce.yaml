@@ -1,0 +1,67 @@
+# Golden case (synthetic). Format: samples/golden/README.md
+id: "076"
+title: "Megane 4 1.2 TCe EDC Touch 2019, galeri: ⚠️ dikkat grubu (P3), r −%12 → gizli"
+why: "Kademe eşiği karar verir: P3 (Megane 1.2 TCe) için −%15 gerekir; P1/P2 aracında ✅/📞 olacak −%12 burada yetmez → round 5: gizli (Elenenler), AI'a gitmez."
+input:
+  channel: user_text
+  url: "https://www.sahibinden.com/ilan/vasita-otomobil-renault-megane-1.2-tce-touch-edc-2019-1300000076/detay"
+  listing_title: "GALERİDEN MEGANE 1.2 TCE TOUCH EDC 2019"
+  make: Renault
+  model: Megane
+  version: "1.2 TCe Touch"
+  model_year: 2019
+  km: 100000
+  price_tl: 980000
+  fuel: Benzin
+  gearbox_text: Otomatik
+  body: Sedan
+  color: Beyaz
+  seller_type: gallery
+  seller_text: Galeriden
+  city: Konya
+  district: Karatay
+  description: |
+    Galerimizden Megane 4 sedan Touch 1.2 TCe 130 hp EDC. Boyasız, tramer yok, LPG yok. Yağ tüketimi yok.
+  damage:
+    default: orijinal
+    tramer_text: "Yok"
+    heavy_damage_text: "Hayır"
+market:
+  p50_tl: 1110000
+  p25_tl: 1055000
+  p75_tl: 1165000
+  dealer_p50_tl: 1110000
+  n: 9
+  confidence: medium
+  k_tl: 1185640
+  source: "kasko_ratio_prior tce12_edc: 2018 Touch 168 bin km 0,89, 2019 Icon 125 bin km 1,00 (bayi); TSB 202611R3 MEGANE SEDAN TOUCH 1.2 TCE EDC 130 2019 = 1.185.640"
+  calc: "galeri: satıcı farkı 0 → 1.110.000 (100 bin km); hasar yok"
+expect:
+  stops_at: null
+  category: ALINMAZ
+  rule_category: ARA
+  rule_row: 8
+  delivery: silent
+  hidden: true
+  hidden_reason_any: ["fiyatı çok ucuz değil"]
+  auto_card: none
+  price_band: ara
+  favourite: false
+  must_include_reasons:
+    - {code_any: ["model_ucuz_degil"], text_any: ["%15"]}
+  must_not_trigger:
+    - {severity: R}
+    - {category: ARA}
+    - {category: ALINIR}
+  reject_reasons: []
+  call_questions_expected: false
+  normalized: {tier: P3, gearbox_class: [dct_wet, dct_dry], price_status: nakit}
+  notes: >-
+    Plan ⚠️ Dikkat: 'Megane 1.2 TCe' (models.yaml megane4_12tce, P3). r = 980.000/1.110.000 − 1 = −%11,7.
+    U17 bantlarıyla P3/P4 sınırları önce 7 puan sıkıydı (✅ −%10) ve bu araç ✅ çıkıyordu. Karar P10
+    (30.11.2026): 'yalnız çok ucuzsa' → tier_shift −0,12 (⭐ −%20, ✅ −%15, 📞 ≤ −%7) → −%11,7 📞 bandında →
+    satır 8 'ara, teklif ver'; gerekçe sıkı sınırı yazar ('ALINIR için en az piyasanın %15 altı'). Megane 1.2 TCe
+    favori değil. Round 5 (30.11.2026 akşam, koordinatör kuralı, U24 ile): P3/P4 aracı sıkı 'çok ucuz' bandına
+    (✅ −%15) girmiyorsa GİZLİ (Elenenler: 'listende olmayan/dikkat grubundaki model, fiyatı çok ucuz değil'),
+    görünür ❌ değil ve AI'a gitmez; kuralların kendi sonucu rule_category = ARA (satır 8). Bandın içindeki P3/P4
+    için karşı taraf: vaka 133.

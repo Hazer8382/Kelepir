@@ -1,0 +1,2603 @@
+{
+ "generated_by": "samples/market/calibration/backtest.py",
+ "stats": {
+  "rows": 1368,
+  "usable_snapshot": 1331,
+  "no_app_k": 0,
+  "ratio_out_of_range": 0,
+  "k_smoothed": 85,
+  "tsb_type_differs": 222,
+  "k_differs_3pct": 224,
+  "points": 1331
+ },
+ "classes": "pahalı r > +2 %; ucuz r <= eşik (P1 -8, P2 -10, P3/P4 -15 puan, uzaklıkla sıkılaşır); uygun arada",
+ "error": "p50 / ilan fiyatı - 1 (pozitif = adil değer ilanın üstünde)",
+ "overall": {
+  "mevcut_prior": {
+   "n": 1295,
+   "mape": 0.08613393341688673,
+   "median_err": 0.008294266137756967,
+   "within10": 0.6648648648648648
+  },
+  "mevcut_emsal": {
+   "n": 1295,
+   "mape": 0.08091009133704351,
+   "median_err": -0.005088033969032568,
+   "within10": 0.6864864864864865
+  },
+  "oneri_prior": {
+   "n": 1295,
+   "mape": 0.05438967088806407,
+   "median_err": 0.019289340101522834,
+   "within10": 0.8355212355212355
+  },
+  "oneri_emsal": {
+   "n": 1295,
+   "mape": 0.053502064225028886,
+   "median_err": 0.010457987738910823,
+   "within10": 0.8378378378378378
+  },
+  "oneri_eski_hasar_prior": {
+   "n": 1295,
+   "mape": 0.061075273458502645,
+   "median_err": 0.007894736842105177,
+   "within10": 0.806949806949807
+  },
+  "oneri_eski_hasar_emsal": {
+   "n": 1295,
+   "mape": 0.0626776859325814,
+   "median_err": -0.0012701383782338649,
+   "within10": 0.7969111969111969
+  }
+ },
+ "private_konsinye": {
+  "mevcut_prior": {
+   "n": 36,
+   "mape": 0.12613509746451124,
+   "median_err": -0.08687334109429568,
+   "within10": 0.5
+  },
+  "oneri_prior": {
+   "n": 36,
+   "mape": 0.08957921280227356,
+   "median_err": -0.01486037735849055,
+   "within10": 0.7222222222222222
+  },
+  "oneri_eski_hasar_prior": {
+   "n": 36,
+   "mape": 0.09270101010816822,
+   "median_err": -0.04348891095663687,
+   "within10": 0.6666666666666666
+  }
+ },
+ "per_family": {
+  "default": {
+   "label": "diğer / listede yok (default)",
+   "n": 494,
+   "n_batches": 336,
+   "years": [
+    2012,
+    2026
+   ],
+   "median_ratio": 0.9415573992082225,
+   "in_band": 70,
+   "mevcut_prior": {
+    "n": 494,
+    "mape": 0.0887272660349586,
+    "median_err": -0.001456582633053205,
+    "within10": 0.6740890688259109
+   },
+   "mevcut_emsal": {
+    "n": 494,
+    "mape": 0.08761197506083591,
+    "median_err": -0.0011829042571092074,
+    "within10": 0.6821862348178138
+   },
+   "oneri_prior": {
+    "n": 494,
+    "mape": 0.08283780058406973,
+    "median_err": 0.0374102179475867,
+    "within10": 0.6417004048582996
+   },
+   "oneri_emsal": {
+    "n": 494,
+    "mape": 0.08278263995709326,
+    "median_err": 0.037139160580660024,
+    "within10": 0.6417004048582996
+   },
+   "oneri_eski_hasar_prior": {
+    "n": 494,
+    "mape": 0.08629111328359286,
+    "median_err": 0.027878260513957587,
+    "within10": 0.6396761133603239
+   },
+   "oneri_eski_hasar_emsal": {
+    "n": 494,
+    "mape": 0.08615931691095578,
+    "median_err": 0.027878260513957587,
+    "within10": 0.6356275303643725
+   }
+  },
+  "clio5_hb.xtronic_10": {
+   "label": "Clio 5 1.0 TCe X-Tronic",
+   "n": 203,
+   "n_batches": 31,
+   "years": [
+    2020,
+    2026
+   ],
+   "median_ratio": 0.9114315478303903,
+   "in_band": 91,
+   "mevcut_prior": {
+    "n": 203,
+    "mape": 0.0847563724059304,
+    "median_err": 0.03382352941176481,
+    "within10": 0.645320197044335
+   },
+   "mevcut_emsal": {
+    "n": 203,
+    "mape": 0.06648679987187926,
+    "median_err": 0.011382113821138296,
+    "within10": 0.6896551724137931
+   },
+   "oneri_prior": {
+    "n": 203,
+    "mape": 0.03264453788582468,
+    "median_err": 0.019330855018587334,
+    "within10": 0.9950738916256158
+   },
+   "oneri_emsal": {
+    "n": 203,
+    "mape": 0.028237685567229335,
+    "median_err": 0.009166666666666767,
+    "within10": 1.0
+   },
+   "oneri_eski_hasar_prior": {
+    "n": 203,
+    "mape": 0.042503167851094655,
+    "median_err": 0.0046692607003890885,
+    "within10": 0.9507389162561576
+   },
+   "oneri_eski_hasar_emsal": {
+    "n": 203,
+    "mape": 0.041554281730237314,
+    "median_err": -0.007975625056008573,
+    "within10": 0.9507389162561576
+   }
+  },
+  "megane4_sedan.tce13_edc": {
+   "label": "Megane 4 1.3 TCe EDC",
+   "n": 125,
+   "n_batches": 22,
+   "years": [
+    2021,
+    2026
+   ],
+   "median_ratio": 0.9103145508914499,
+   "in_band": 13,
+   "mevcut_prior": {
+    "n": 125,
+    "mape": 0.11069082401707439,
+    "median_err": 0.0723466764597871,
+    "within10": 0.528
+   },
+   "mevcut_emsal": {
+    "n": 125,
+    "mape": 0.10684163053772386,
+    "median_err": 0.01632653061224487,
+    "within10": 0.56
+   },
+   "oneri_prior": {
+    "n": 125,
+    "mape": 0.03728504272464981,
+    "median_err": 0.017866478058981006,
+    "within10": 0.936
+   },
+   "oneri_emsal": {
+    "n": 125,
+    "mape": 0.03574548118102509,
+    "median_err": 0.00846153846153852,
+    "within10": 0.944
+   },
+   "oneri_eski_hasar_prior": {
+    "n": 125,
+    "mape": 0.04344927673975872,
+    "median_err": 0.0063583815028902535,
+    "within10": 0.904
+   },
+   "oneri_eski_hasar_emsal": {
+    "n": 125,
+    "mape": 0.04556205970106768,
+    "median_err": -0.004608294930875556,
+    "within10": 0.88
+   }
+  },
+  "egea.mjet16_130_dct": {
+   "label": "Egea 1.6 Multijet 130 DCT",
+   "n": 77,
+   "n_batches": 17,
+   "years": [
+    2022,
+    2025
+   ],
+   "median_ratio": 0.8835337137666583,
+   "in_band": 72,
+   "mevcut_prior": {
+    "n": 77,
+    "mape": 0.054869398626471964,
+    "median_err": -0.02693877551020407,
+    "within10": 0.7922077922077922
+   },
+   "mevcut_emsal": {
+    "n": 77,
+    "mape": 0.06733212241383467,
+    "median_err": -0.05934959349593494,
+    "within10": 0.7792207792207793
+   },
+   "oneri_prior": {
+    "n": 77,
+    "mape": 0.020966928261888167,
+    "median_err": 0.014592274678111528,
+    "within10": 1.0
+   },
+   "oneri_emsal": {
+    "n": 77,
+    "mape": 0.023290562938081426,
+    "median_err": -0.016901408450704203,
+    "within10": 1.0
+   },
+   "oneri_eski_hasar_prior": {
+    "n": 77,
+    "mape": 0.03482424084229561,
+    "median_err": -0.00666666666666671,
+    "within10": 0.935064935064935
+   },
+   "oneri_eski_hasar_emsal": {
+    "n": 77,
+    "mape": 0.052002698349143846,
+    "median_err": -0.0357142857142857,
+    "within10": 0.8701298701298701
+   }
+  },
+  "focus_4_at": {
+   "label": "Focus 4 otomatik (yeni)",
+   "n": 69,
+   "n_batches": 25,
+   "years": [
+    2018,
+    2025
+   ],
+   "median_ratio": 0.8840410589246699,
+   "in_band": 5,
+   "mevcut_prior": {
+    "n": 69,
+    "mape": 0.04674998429691311,
+    "median_err": 0.01721068249258151,
+    "within10": 0.927536231884058
+   },
+   "mevcut_emsal": {
+    "n": 69,
+    "mape": 0.04672354034769239,
+    "median_err": 0.017757009345794383,
+    "within10": 0.927536231884058
+   },
+   "oneri_prior": {
+    "n": 69,
+    "mape": 0.047430044666508256,
+    "median_err": 0.04266666666666663,
+    "within10": 0.9420289855072463
+   },
+   "oneri_emsal": {
+    "n": 69,
+    "mape": 0.047315429334738514,
+    "median_err": 0.04266666666666663,
+    "within10": 0.9420289855072463
+   },
+   "oneri_eski_hasar_prior": {
+    "n": 69,
+    "mape": 0.05311273025362532,
+    "median_err": 0.0371859296482413,
+    "within10": 0.927536231884058
+   },
+   "oneri_eski_hasar_emsal": {
+    "n": 69,
+    "mape": 0.05350101101798003,
+    "median_err": 0.0371859296482413,
+    "within10": 0.927536231884058
+   }
+  },
+  "corolla_e210_sedan.hybrid_18": {
+   "label": "Corolla 1.8 Hybrid sedan",
+   "n": 51,
+   "n_batches": 22,
+   "years": [
+    2019,
+    2026
+   ],
+   "median_ratio": 0.8906240823781167,
+   "in_band": 1,
+   "mevcut_prior": {
+    "n": 51,
+    "mape": 0.06085050817602645,
+    "median_err": -0.016149068322981353,
+    "within10": 0.7450980392156863
+   },
+   "mevcut_emsal": {
+    "n": 51,
+    "mape": 0.05860960799484879,
+    "median_err": -0.014366341713699327,
+    "within10": 0.7450980392156863
+   },
+   "oneri_prior": {
+    "n": 51,
+    "mape": 0.04039402391587897,
+    "median_err": 0.018404907975460016,
+    "within10": 0.9215686274509803
+   },
+   "oneri_emsal": {
+    "n": 51,
+    "mape": 0.04040063045528384,
+    "median_err": 0.014876033057851235,
+    "within10": 0.9215686274509803
+   },
+   "oneri_eski_hasar_prior": {
+    "n": 51,
+    "mape": 0.044297124625226024,
+    "median_err": 0.0005524861878452025,
+    "within10": 0.8627450980392157
+   },
+   "oneri_eski_hasar_emsal": {
+    "n": 51,
+    "mape": 0.04506231915977829,
+    "median_err": -0.002402402402402415,
+    "within10": 0.8627450980392157
+   }
+  },
+  "corolla_e210_sedan.mds_15": {
+   "label": "Corolla 1.5 Multidrive S",
+   "n": 46,
+   "n_batches": 23,
+   "years": [
+    2021,
+    2026
+   ],
+   "median_ratio": 0.9644836623766058,
+   "in_band": 3,
+   "mevcut_prior": {
+    "n": 46,
+    "mape": 0.07938929826539383,
+    "median_err": -0.0006178081199481045,
+    "within10": 0.6739130434782609
+   },
+   "mevcut_emsal": {
+    "n": 46,
+    "mape": 0.07029439688707897,
+    "median_err": 0.00037799923948361736,
+    "within10": 0.6739130434782609
+   },
+   "oneri_prior": {
+    "n": 46,
+    "mape": 0.03370057584883102,
+    "median_err": 0.013504579419150065,
+    "within10": 0.9782608695652174
+   },
+   "oneri_emsal": {
+    "n": 46,
+    "mape": 0.033890795428446766,
+    "median_err": 0.012541808239792895,
+    "within10": 0.9782608695652174
+   },
+   "oneri_eski_hasar_prior": {
+    "n": 46,
+    "mape": 0.03328897643031695,
+    "median_err": 0.0068618698882770834,
+    "within10": 0.9565217391304348
+   },
+   "oneri_eski_hasar_emsal": {
+    "n": 46,
+    "mape": 0.033846757059648916,
+    "median_err": 0.00455681981163647,
+    "within10": 0.9565217391304348
+   }
+  },
+  "egea_cross": {
+   "label": "Egea Cross",
+   "n": 44,
+   "n_batches": 22,
+   "years": [
+    2022,
+    2025
+   ],
+   "median_ratio": 0.9208303093240526,
+   "in_band": 25,
+   "mevcut_prior": {
+    "n": 44,
+    "mape": 0.07588335501186914,
+    "median_err": 0.05368339376576092,
+    "within10": 0.7045454545454546
+   },
+   "mevcut_emsal": {
+    "n": 44,
+    "mape": 0.06591807685364776,
+    "median_err": 0.02115882814466108,
+    "within10": 0.7727272727272727
+   },
+   "oneri_prior": {
+    "n": 44,
+    "mape": 0.044386135111508775,
+    "median_err": 0.01589340968364439,
+    "within10": 0.8636363636363636
+   },
+   "oneri_emsal": {
+    "n": 44,
+    "mape": 0.042137585244760994,
+    "median_err": -0.0066535356700538895,
+    "within10": 0.9318181818181818
+   },
+   "oneri_eski_hasar_prior": {
+    "n": 44,
+    "mape": 0.053176307569851027,
+    "median_err": -0.00830313630850904,
+    "within10": 0.8636363636363636
+   },
+   "oneri_eski_hasar_emsal": {
+    "n": 44,
+    "mape": 0.06018830346145241,
+    "median_err": -0.027849012202360635,
+    "within10": 0.8636363636363636
+   }
+  },
+  "sandero3_10tce_cvt": {
+   "label": "Sandero 3 1.0 CVT (yeni)",
+   "n": 34,
+   "n_batches": 12,
+   "years": [
+    2021,
+    2025
+   ],
+   "median_ratio": 0.9706324748043508,
+   "in_band": 17,
+   "mevcut_prior": {
+    "n": 34,
+    "mape": 0.05359100303959325,
+    "median_err": 0.01800518225315939,
+    "within10": 0.9117647058823529
+   },
+   "mevcut_emsal": {
+    "n": 34,
+    "mape": 0.04578127375380852,
+    "median_err": -0.004729990018059016,
+    "within10": 0.8529411764705882
+   },
+   "oneri_prior": {
+    "n": 34,
+    "mape": 0.04067828317609679,
+    "median_err": -0.004475688637516018,
+    "within10": 0.9411764705882353
+   },
+   "oneri_emsal": {
+    "n": 34,
+    "mape": 0.04383998762962129,
+    "median_err": -0.02128885249523904,
+    "within10": 0.9411764705882353
+   },
+   "oneri_eski_hasar_prior": {
+    "n": 34,
+    "mape": 0.04104444888586651,
+    "median_err": -0.014528863040896123,
+    "within10": 0.9411764705882353
+   },
+   "oneri_eski_hasar_emsal": {
+    "n": 34,
+    "mape": 0.04519804541068762,
+    "median_err": -0.027832552715082948,
+    "within10": 0.9411764705882353
+   }
+  },
+  "megane4_sedan.bluedci15_edc": {
+   "label": "Megane 4 1.5 Blue dCi EDC",
+   "n": 29,
+   "n_batches": 11,
+   "years": [
+    2020,
+    2025
+   ],
+   "median_ratio": 0.892055081132097,
+   "in_band": 2,
+   "mevcut_prior": {
+    "n": 29,
+    "mape": 0.1390645013603512,
+    "median_err": 0.0764912280701755,
+    "within10": 0.3103448275862069
+   },
+   "mevcut_emsal": {
+    "n": 29,
+    "mape": 0.12928072218232523,
+    "median_err": 0.04673644909660646,
+    "within10": 0.4482758620689655
+   },
+   "oneri_prior": {
+    "n": 29,
+    "mape": 0.04537094706092927,
+    "median_err": 0.016080402010050232,
+    "within10": 0.9310344827586207
+   },
+   "oneri_emsal": {
+    "n": 29,
+    "mape": 0.04287916585080226,
+    "median_err": 0.0024080457056518956,
+    "within10": 0.896551724137931
+   },
+   "oneri_eski_hasar_prior": {
+    "n": 29,
+    "mape": 0.06766927386209849,
+    "median_err": -0.019267951196746402,
+    "within10": 0.7586206896551724
+   },
+   "oneri_eski_hasar_emsal": {
+    "n": 29,
+    "mape": 0.07015573276450905,
+    "median_err": -0.02919984831247635,
+    "within10": 0.6896551724137931
+   }
+  },
+  "taliant_10tce_xtronic": {
+   "label": "Taliant 1.0 X-Tronic (yeni)",
+   "n": 25,
+   "n_batches": 10,
+   "years": [
+    2021,
+    2024
+   ],
+   "median_ratio": 0.9550235977648975,
+   "in_band": 21,
+   "mevcut_prior": {
+    "n": 25,
+    "mape": 0.07544618023566675,
+    "median_err": -0.06338797814207653,
+    "within10": 0.72
+   },
+   "mevcut_emsal": {
+    "n": 25,
+    "mape": 0.0659938212004264,
+    "median_err": -0.041530054644808745,
+    "within10": 0.8
+   },
+   "oneri_prior": {
+    "n": 25,
+    "mape": 0.04579426973802562,
+    "median_err": 0.012371134020618513,
+    "within10": 0.88
+   },
+   "oneri_emsal": {
+    "n": 25,
+    "mape": 0.04580949161363421,
+    "median_err": 0.006369426751592355,
+    "within10": 0.84
+   },
+   "oneri_eski_hasar_prior": {
+    "n": 25,
+    "mape": 0.052831396242953035,
+    "median_err": -0.0020000000000000018,
+    "within10": 0.88
+   },
+   "oneri_eski_hasar_emsal": {
+    "n": 25,
+    "mape": 0.054992953241026384,
+    "median_err": -0.010000000000000009,
+    "within10": 0.8
+   }
+  },
+  "bayon": {
+   "label": "Bayon",
+   "n": 24,
+   "n_batches": 16,
+   "years": [
+    2022,
+    2026
+   ],
+   "median_ratio": 0.9610365670686765,
+   "in_band": 6,
+   "mevcut_prior": {
+    "n": 24,
+    "mape": 0.10400642532755389,
+    "median_err": 0.016046009409926176,
+    "within10": 0.5
+   },
+   "mevcut_emsal": {
+    "n": 24,
+    "mape": 0.09025406305181731,
+    "median_err": 0.008651682645274938,
+    "within10": 0.5833333333333334
+   },
+   "oneri_prior": {
+    "n": 24,
+    "mape": 0.04132673367336415,
+    "median_err": 0.019649592909409375,
+    "within10": 1.0
+   },
+   "oneri_emsal": {
+    "n": 24,
+    "mape": 0.038548636993446156,
+    "median_err": 0.003843141296506203,
+    "within10": 1.0
+   },
+   "oneri_eski_hasar_prior": {
+    "n": 24,
+    "mape": 0.048239464185915674,
+    "median_err": 0.01340171515049604,
+    "within10": 0.9583333333333334
+   },
+   "oneri_eski_hasar_emsal": {
+    "n": 24,
+    "mape": 0.04637168895307359,
+    "median_err": -0.002190152801358203,
+    "within10": 0.9583333333333334
+   }
+  },
+  "i20_bc3_14_mpi": {
+   "label": "i20 1.4 MPI AT (yeni)",
+   "n": 24,
+   "n_batches": 18,
+   "years": [
+    2020,
+    2025
+   ],
+   "median_ratio": 0.9805830085247315,
+   "in_band": 11,
+   "mevcut_prior": {
+    "n": 24,
+    "mape": 0.09448331983735779,
+    "median_err": -0.08773522256150545,
+    "within10": 0.625
+   },
+   "mevcut_emsal": {
+    "n": 24,
+    "mape": 0.07791934256755724,
+    "median_err": -0.06461775721524565,
+    "within10": 0.6666666666666666
+   },
+   "oneri_prior": {
+    "n": 24,
+    "mape": 0.0282699546359306,
+    "median_err": 0.01713843432109685,
+    "within10": 1.0
+   },
+   "oneri_emsal": {
+    "n": 24,
+    "mape": 0.022398799787800395,
+    "median_err": -0.004095523088658126,
+    "within10": 1.0
+   },
+   "oneri_eski_hasar_prior": {
+    "n": 24,
+    "mape": 0.032585990235252126,
+    "median_err": -0.002259538463755928,
+    "within10": 1.0
+   },
+   "oneri_eski_hasar_emsal": {
+    "n": 24,
+    "mape": 0.03481720059065862,
+    "median_err": -0.01955331600832183,
+    "within10": 1.0
+   }
+  },
+  "captur_mk2": {
+   "label": "Captur 2 1.3 TCe EDC",
+   "n": 11,
+   "n_batches": 8,
+   "years": [
+    2023,
+    2026
+   ],
+   "median_ratio": 0.9910069423339667,
+   "in_band": 0,
+   "mevcut_prior": {
+    "n": 11,
+    "mape": 0.04808267023004758,
+    "median_err": 0.04583333333333339,
+    "within10": 1.0
+   },
+   "mevcut_emsal": {
+    "n": 11,
+    "mape": 0.04808267023004758,
+    "median_err": 0.04583333333333339,
+    "within10": 1.0
+   },
+   "oneri_prior": {
+    "n": 11,
+    "mape": 0.021403054904316196,
+    "median_err": 0.00709613879138371,
+    "within10": 1.0
+   },
+   "oneri_emsal": {
+    "n": 11,
+    "mape": 0.021403054904316196,
+    "median_err": 0.00709613879138371,
+    "within10": 1.0
+   },
+   "oneri_eski_hasar_prior": {
+    "n": 11,
+    "mape": 0.024942263787036515,
+    "median_err": 0.00709613879138371,
+    "within10": 1.0
+   },
+   "oneri_eski_hasar_emsal": {
+    "n": 11,
+    "mape": 0.024942263787036515,
+    "median_err": 0.00709613879138371,
+    "within10": 1.0
+   }
+  },
+  "chr_ax10.hybrid_18": {
+   "label": "C-HR 1.8 Hybrid",
+   "n": 8,
+   "n_batches": 7,
+   "years": [
+    2016,
+    2023
+   ],
+   "median_ratio": 0.9274122453793057,
+   "in_band": 0,
+   "mevcut_prior": {
+    "n": 8,
+    "mape": 0.11142715991920592,
+    "median_err": 0.10609890109890108,
+    "within10": 0.375
+   },
+   "mevcut_emsal": {
+    "n": 8,
+    "mape": 0.10551376713694606,
+    "median_err": 0.09950549450549451,
+    "within10": 0.5
+   },
+   "oneri_prior": {
+    "n": 8,
+    "mape": 0.028553808925901356,
+    "median_err": -0.0011438329374278133,
+    "within10": 1.0
+   },
+   "oneri_emsal": {
+    "n": 8,
+    "mape": 0.028679133101180948,
+    "median_err": -0.003405898357387971,
+    "within10": 1.0
+   },
+   "oneri_eski_hasar_prior": {
+    "n": 8,
+    "mape": 0.028553808925901356,
+    "median_err": -0.0011438329374278133,
+    "within10": 1.0
+   },
+   "oneri_eski_hasar_emsal": {
+    "n": 8,
+    "mape": 0.028679133101180948,
+    "median_err": -0.003405898357387971,
+    "within10": 1.0
+   }
+  },
+  "yaris_xp130": {
+   "label": "Yaris (XP130)",
+   "n": 6,
+   "n_batches": 6,
+   "years": [
+    2013,
+    2018
+   ],
+   "median_ratio": 1.4431885309219372,
+   "in_band": 5,
+   "mevcut_prior": {
+    "n": 6,
+    "mape": 0.22214374476144924,
+    "median_err": -0.2357452263083451,
+    "within10": 0.0
+   },
+   "mevcut_emsal": {
+    "n": 6,
+    "mape": 0.2039654465146116,
+    "median_err": -0.21225689533239034,
+    "within10": 0.16666666666666666
+   },
+   "oneri_prior": {
+    "n": 6,
+    "mape": 0.0425819225052401,
+    "median_err": -0.038211397475625464,
+    "within10": 1.0
+   },
+   "oneri_emsal": {
+    "n": 6,
+    "mape": 0.04249507116467196,
+    "median_err": -0.03575410021918224,
+    "within10": 1.0
+   },
+   "oneri_eski_hasar_prior": {
+    "n": 6,
+    "mape": 0.07580536923199567,
+    "median_err": -0.08614395794325219,
+    "within10": 0.5
+   },
+   "oneri_eski_hasar_emsal": {
+    "n": 6,
+    "mape": 0.07557167501330715,
+    "median_err": -0.085666858706611,
+    "within10": 0.5
+   }
+  },
+  "corolla_e210_sedan.mds_16": {
+   "label": "Corolla 1.6 Multidrive S (E210)",
+   "n": 5,
+   "n_batches": 5,
+   "years": [
+    2019,
+    2020
+   ],
+   "median_ratio": 1.2814220821278233,
+   "in_band": 0,
+   "mevcut_prior": {
+    "n": 5,
+    "mape": 0.11748216269883509,
+    "median_err": -0.1462585034013606,
+    "within10": 0.4
+   },
+   "mevcut_emsal": {
+    "n": 5,
+    "mape": 0.07228412779824016,
+    "median_err": -0.10068027210884356,
+    "within10": 0.4
+   },
+   "oneri_prior": {
+    "n": 5,
+    "mape": 0.04764603346886764,
+    "median_err": -0.02517006802721089,
+    "within10": 0.8
+   },
+   "oneri_emsal": {
+    "n": 5,
+    "mape": 0.04620568115600225,
+    "median_err": -0.006802721088435382,
+    "within10": 1.0
+   },
+   "oneri_eski_hasar_prior": {
+    "n": 5,
+    "mape": 0.04764603346886764,
+    "median_err": -0.02517006802721089,
+    "within10": 0.8
+   },
+   "oneri_eski_hasar_emsal": {
+    "n": 5,
+    "mape": 0.04620568115600225,
+    "median_err": -0.006802721088435382,
+    "within10": 1.0
+   }
+  },
+  "egea.mjet16_120_dct": {
+   "label": "Egea 1.6 Multijet 120 DCT",
+   "n": 5,
+   "n_batches": 3,
+   "years": [
+    2017,
+    2020
+   ],
+   "median_ratio": 0.9289777186060734,
+   "in_band": 2,
+   "mevcut_prior": {
+    "n": 5,
+    "mape": 0.13004991511004466,
+    "median_err": -0.08849557522123896,
+    "within10": 0.6
+   },
+   "mevcut_emsal": {
+    "n": 5,
+    "mape": 0.12063144100618092,
+    "median_err": -0.07433628318584073,
+    "within10": 0.6
+   },
+   "oneri_prior": {
+    "n": 5,
+    "mape": 0.0741589557889514,
+    "median_err": -0.02298850574712641,
+    "within10": 0.8
+   },
+   "oneri_emsal": {
+    "n": 5,
+    "mape": 0.0728795669086582,
+    "median_err": -0.02643678160919538,
+    "within10": 0.8
+   },
+   "oneri_eski_hasar_prior": {
+    "n": 5,
+    "mape": 0.09085652602509753,
+    "median_err": -0.02298850574712641,
+    "within10": 0.8
+   },
+   "oneri_eski_hasar_emsal": {
+    "n": 5,
+    "mape": 0.08957713714480434,
+    "median_err": -0.02643678160919538,
+    "within10": 0.8
+   }
+  },
+  "clio5_hb.tce13_edc": {
+   "label": "Clio 5 1.3 TCe EDC",
+   "n": 4,
+   "n_batches": 2,
+   "years": [
+    2020,
+    2020
+   ],
+   "median_ratio": 0.976060270711999,
+   "in_band": 3,
+   "mevcut_prior": {
+    "n": 4,
+    "mape": 0.16087687600569003,
+    "median_err": -0.16461615987378792,
+    "within10": 0.0
+   },
+   "mevcut_emsal": {
+    "n": 4,
+    "mape": 0.1439589200977117,
+    "median_err": -0.148478093895212,
+    "within10": 0.0
+   },
+   "oneri_prior": {
+    "n": 4,
+    "mape": 0.034038316487042836,
+    "median_err": -0.01845746835492107,
+    "within10": 1.0
+   },
+   "oneri_emsal": {
+    "n": 4,
+    "mape": 0.03745478049403572,
+    "median_err": -0.021568037646548077,
+    "within10": 1.0
+   },
+   "oneri_eski_hasar_prior": {
+    "n": 4,
+    "mape": 0.04887132556505683,
+    "median_err": -0.04433970272716525,
+    "within10": 1.0
+   },
+   "oneri_eski_hasar_emsal": {
+    "n": 4,
+    "mape": 0.05174724903150918,
+    "median_err": -0.04881606765327701,
+    "within10": 1.0
+   }
+  },
+  "corolla_e170_sedan": {
+   "label": "Corolla E170 1.6 MDS",
+   "n": 4,
+   "n_batches": 3,
+   "years": [
+    2013,
+    2015
+   ],
+   "median_ratio": 1.362483647971204,
+   "in_band": 4,
+   "mevcut_prior": {
+    "n": 4,
+    "mape": 0.224568747747586,
+    "median_err": -0.23049918166939448,
+    "within10": 0.0
+   },
+   "mevcut_emsal": {
+    "n": 4,
+    "mape": 0.22270386802444464,
+    "median_err": -0.22794599018003275,
+    "within10": 0.0
+   },
+   "oneri_prior": {
+    "n": 4,
+    "mape": 0.07398221217673612,
+    "median_err": -0.06156126229813624,
+    "within10": 0.75
+   },
+   "oneri_emsal": {
+    "n": 4,
+    "mape": 0.07730605218560274,
+    "median_err": -0.06507716197779873,
+    "within10": 0.75
+   },
+   "oneri_eski_hasar_prior": {
+    "n": 4,
+    "mape": 0.1867679813228153,
+    "median_err": -0.1976677577741408,
+    "within10": 0.25
+   },
+   "oneri_eski_hasar_emsal": {
+    "n": 4,
+    "mape": 0.18948379845723903,
+    "median_err": -0.19681669394435353,
+    "within10": 0.25
+   }
+  },
+  "auris_e180.mds_16": {
+   "label": "Auris 1.6 MDS",
+   "n": 2,
+   "n_batches": 2,
+   "years": [
+    2014,
+    2015
+   ],
+   "median_ratio": 1.3323078790440486,
+   "in_band": 2,
+   "mevcut_prior": {
+    "n": 2,
+    "mape": 0.2525883615697756,
+    "median_err": -0.2525883615697756,
+    "within10": 0.0
+   },
+   "mevcut_emsal": {
+    "n": 2,
+    "mape": 0.2425505755166934,
+    "median_err": -0.2425505755166934,
+    "within10": 0.0
+   },
+   "oneri_prior": {
+    "n": 2,
+    "mape": 0.09457829936650552,
+    "median_err": -0.09457829936650552,
+    "within10": 0.5
+   },
+   "oneri_emsal": {
+    "n": 2,
+    "mape": 0.09205979101452966,
+    "median_err": -0.09205979101452966,
+    "within10": 0.5
+   },
+   "oneri_eski_hasar_prior": {
+    "n": 2,
+    "mape": 0.17575341160961966,
+    "median_err": -0.17575341160961966,
+    "within10": 0.0
+   },
+   "oneri_eski_hasar_emsal": {
+    "n": 2,
+    "mape": 0.17374205408429966,
+    "median_err": -0.17374205408429966,
+    "within10": 0.0
+   }
+  },
+  "egea.t4_15_hybrid": {
+   "label": "Egea 1.5 Hybrid",
+   "n": 2,
+   "n_batches": 2,
+   "years": [
+    2022,
+    2024
+   ],
+   "median_ratio": 1.0218656866273417,
+   "in_band": 1,
+   "mevcut_prior": {
+    "n": 2,
+    "mape": 0.06518759844374739,
+    "median_err": -0.06518759844374739,
+    "within10": 0.5
+   },
+   "mevcut_emsal": {
+    "n": 2,
+    "mape": 0.08311546694309446,
+    "median_err": -0.08311546694309446,
+    "within10": 0.5
+   },
+   "oneri_prior": {
+    "n": 2,
+    "mape": 0.006276167526016119,
+    "median_err": 0.003893323999407672,
+    "within10": 1.0
+   },
+   "oneri_emsal": {
+    "n": 2,
+    "mape": 0.016553627441741492,
+    "median_err": -0.016553627441741492,
+    "within10": 1.0
+   },
+   "oneri_eski_hasar_prior": {
+    "n": 2,
+    "mape": 0.0039032861700838972,
+    "median_err": -0.0039032861700838972,
+    "within10": 1.0
+   },
+   "oneri_eski_hasar_emsal": {
+    "n": 2,
+    "mape": 0.024350237611233005,
+    "median_err": -0.024350237611233005,
+    "within10": 1.0
+   }
+  },
+  "auris_e180.hybrid_18": {
+   "label": "Auris 1.8 Hybrid",
+   "n": 1,
+   "n_batches": 1,
+   "years": [
+    2017,
+    2017
+   ],
+   "median_ratio": 1.2534053248014159,
+   "in_band": 0,
+   "mevcut_prior": {
+    "n": 1,
+    "mape": 0.21035429467904299,
+    "median_err": -0.21035429467904299,
+    "within10": 0.0
+   },
+   "mevcut_emsal": {
+    "n": 1,
+    "mape": 0.21035429467904299,
+    "median_err": -0.21035429467904299,
+    "within10": 0.0
+   },
+   "oneri_prior": {
+    "n": 1,
+    "mape": 0.07373512877500332,
+    "median_err": -0.07373512877500332,
+    "within10": 1.0
+   },
+   "oneri_emsal": {
+    "n": 1,
+    "mape": 0.07373512877500332,
+    "median_err": -0.07373512877500332,
+    "within10": 1.0
+   },
+   "oneri_eski_hasar_prior": {
+    "n": 1,
+    "mape": 0.07373512877500332,
+    "median_err": -0.07373512877500332,
+    "within10": 1.0
+   },
+   "oneri_eski_hasar_emsal": {
+    "n": 1,
+    "mape": 0.07373512877500332,
+    "median_err": -0.07373512877500332,
+    "within10": 1.0
+   }
+  },
+  "corolla_e210_hb_ts.hybrid_18": {
+   "label": "Corolla 1.8 Hybrid HB/TS",
+   "n": 1,
+   "n_batches": 1,
+   "years": [
+    2026,
+    2026
+   ],
+   "median_ratio": 0.8637454735991349,
+   "in_band": 0,
+   "mevcut_prior": {
+    "n": 1,
+    "mape": 0.09081632653061233,
+    "median_err": 0.09081632653061233,
+    "within10": 1.0
+   },
+   "mevcut_emsal": {
+    "n": 1,
+    "mape": 0.09081632653061233,
+    "median_err": 0.09081632653061233,
+    "within10": 1.0
+   },
+   "oneri_prior": {
+    "n": 1,
+    "mape": 0.13265306122448983,
+    "median_err": 0.13265306122448983,
+    "within10": 0.0
+   },
+   "oneri_emsal": {
+    "n": 1,
+    "mape": 0.13265306122448983,
+    "median_err": 0.13265306122448983,
+    "within10": 0.0
+   },
+   "oneri_eski_hasar_prior": {
+    "n": 1,
+    "mape": 0.13265306122448983,
+    "median_err": 0.13265306122448983,
+    "within10": 0.0
+   },
+   "oneri_eski_hasar_emsal": {
+    "n": 1,
+    "mape": 0.13265306122448983,
+    "median_err": 0.13265306122448983,
+    "within10": 0.0
+   }
+  },
+  "megane4_sedan.dci15_edc": {
+   "label": "Megane 4 1.5 dCi EDC",
+   "n": 1,
+   "n_batches": 1,
+   "years": [
+    2019,
+    2019
+   ],
+   "median_ratio": 1.0003711863785751,
+   "in_band": 1,
+   "mevcut_prior": {
+    "n": 1,
+    "mape": 0.15120630623457276,
+    "median_err": -0.15120630623457276,
+    "within10": 0.0
+   },
+   "mevcut_emsal": {
+    "n": 1,
+    "mape": 0.14244764710566127,
+    "median_err": -0.14244764710566127,
+    "within10": 0.0
+   },
+   "oneri_prior": {
+    "n": 1,
+    "mape": 0.09228441754916794,
+    "median_err": -0.09228441754916794,
+    "within10": 1.0
+   },
+   "oneri_emsal": {
+    "n": 1,
+    "mape": 0.11856039493590254,
+    "median_err": -0.11856039493590254,
+    "within10": 0.0
+   },
+   "oneri_eski_hasar_prior": {
+    "n": 1,
+    "mape": 0.15200254797356483,
+    "median_err": -0.15200254797356483,
+    "within10": 0.0
+   },
+   "oneri_eski_hasar_emsal": {
+    "n": 1,
+    "mape": 0.17668604188231551,
+    "median_err": -0.17668604188231551,
+    "within10": 0.0
+   }
+  }
+ },
+ "flips_in_band": {
+  "prior": {
+   "oneri_vs_mevcut": {
+    "matrix": {
+     "ucuz->ucuz": 1,
+     "ucuz->uygun": 2,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 1,
+     "uygun->uygun": 146,
+     "uygun->pahalı": 3,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 126,
+     "pahalı->pahalı": 84
+    },
+    "changed": 132,
+    "n": 363,
+    "before": {
+     "pahalı": 210,
+     "uygun": 150,
+     "ucuz": 3
+    },
+    "after": {
+     "pahalı": 87,
+     "uygun": 274,
+     "ucuz": 2
+    }
+   },
+   "oneri_eski_hasar_vs_mevcut": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 3,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 123,
+     "uygun->pahalı": 27,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 45,
+     "pahalı->pahalı": 165
+    },
+    "changed": 75,
+    "n": 363,
+    "before": {
+     "pahalı": 210,
+     "uygun": 150,
+     "ucuz": 3
+    },
+    "after": {
+     "pahalı": 192,
+     "uygun": 171
+    }
+   },
+   "oneri_vs_oneri_eski_hasar": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 2,
+     "uygun->uygun": 169,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 105,
+     "pahalı->pahalı": 87
+    },
+    "changed": 107,
+    "n": 363,
+    "before": {
+     "pahalı": 192,
+     "uygun": 171
+    },
+    "after": {
+     "pahalı": 87,
+     "uygun": 274,
+     "ucuz": 2
+    }
+   }
+  },
+  "emsal": {
+   "oneri_vs_mevcut": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 1,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 104,
+     "uygun->pahalı": 8,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 120,
+     "pahalı->pahalı": 130
+    },
+    "changed": 129,
+    "n": 363,
+    "before": {
+     "pahalı": 250,
+     "uygun": 112,
+     "ucuz": 1
+    },
+    "after": {
+     "pahalı": 138,
+     "uygun": 225
+    }
+   },
+   "oneri_eski_hasar_vs_mevcut": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 1,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 93,
+     "uygun->pahalı": 19,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 39,
+     "pahalı->pahalı": 211
+    },
+    "changed": 59,
+    "n": 363,
+    "before": {
+     "pahalı": 250,
+     "uygun": 112,
+     "ucuz": 1
+    },
+    "after": {
+     "pahalı": 230,
+     "uygun": 133
+    }
+   },
+   "oneri_vs_oneri_eski_hasar": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 133,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 92,
+     "pahalı->pahalı": 138
+    },
+    "changed": 92,
+    "n": 363,
+    "before": {
+     "pahalı": 230,
+     "uygun": 133
+    },
+    "after": {
+     "pahalı": 138,
+     "uygun": 225
+    }
+   }
+  }
+ },
+ "flips_in_band_by_family": {
+  "auris_e180.mds_16": {
+   "prior": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 0,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 0,
+     "pahalı->pahalı": 2
+    },
+    "changed": 0,
+    "n": 2,
+    "before": {
+     "pahalı": 2
+    },
+    "after": {
+     "pahalı": 2
+    }
+   },
+   "emsal": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 0,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 0,
+     "pahalı->pahalı": 2
+    },
+    "changed": 0,
+    "n": 2,
+    "before": {
+     "pahalı": 2
+    },
+    "after": {
+     "pahalı": 2
+    }
+   }
+  },
+  "bayon": {
+   "prior": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 0,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 4,
+     "pahalı->pahalı": 2
+    },
+    "changed": 4,
+    "n": 6,
+    "before": {
+     "pahalı": 6
+    },
+    "after": {
+     "uygun": 4,
+     "pahalı": 2
+    }
+   },
+   "emsal": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 0,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 0,
+     "pahalı->pahalı": 6
+    },
+    "changed": 0,
+    "n": 6,
+    "before": {
+     "pahalı": 6
+    },
+    "after": {
+     "pahalı": 6
+    }
+   }
+  },
+  "clio5_hb.tce13_edc": {
+   "prior": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 0,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 1,
+     "pahalı->pahalı": 2
+    },
+    "changed": 1,
+    "n": 3,
+    "before": {
+     "pahalı": 3
+    },
+    "after": {
+     "uygun": 1,
+     "pahalı": 2
+    }
+   },
+   "emsal": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 0,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 1,
+     "pahalı->pahalı": 2
+    },
+    "changed": 1,
+    "n": 3,
+    "before": {
+     "pahalı": 3
+    },
+    "after": {
+     "uygun": 1,
+     "pahalı": 2
+    }
+   }
+  },
+  "clio5_hb.xtronic_10": {
+   "prior": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 56,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 30,
+     "pahalı->pahalı": 8
+    },
+    "changed": 30,
+    "n": 94,
+    "before": {
+     "pahalı": 38,
+     "uygun": 56
+    },
+    "after": {
+     "uygun": 86,
+     "pahalı": 8
+    }
+   },
+   "emsal": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 37,
+     "uygun->pahalı": 2,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 38,
+     "pahalı->pahalı": 17
+    },
+    "changed": 40,
+    "n": 94,
+    "before": {
+     "pahalı": 55,
+     "uygun": 39
+    },
+    "after": {
+     "uygun": 75,
+     "pahalı": 19
+    }
+   }
+  },
+  "corolla_e170_sedan": {
+   "prior": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 0,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 0,
+     "pahalı->pahalı": 4
+    },
+    "changed": 0,
+    "n": 4,
+    "before": {
+     "pahalı": 4
+    },
+    "after": {
+     "pahalı": 4
+    }
+   },
+   "emsal": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 0,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 0,
+     "pahalı->pahalı": 4
+    },
+    "changed": 0,
+    "n": 4,
+    "before": {
+     "pahalı": 4
+    },
+    "after": {
+     "pahalı": 4
+    }
+   }
+  },
+  "corolla_e210_sedan.hybrid_18": {
+   "prior": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 1,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 0,
+     "pahalı->pahalı": 0
+    },
+    "changed": 0,
+    "n": 1,
+    "before": {
+     "uygun": 1
+    },
+    "after": {
+     "uygun": 1
+    }
+   },
+   "emsal": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 1,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 0,
+     "pahalı->pahalı": 0
+    },
+    "changed": 0,
+    "n": 1,
+    "before": {
+     "uygun": 1
+    },
+    "after": {
+     "uygun": 1
+    }
+   }
+  },
+  "corolla_e210_sedan.mds_15": {
+   "prior": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 1,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 2,
+     "pahalı->pahalı": 0
+    },
+    "changed": 2,
+    "n": 3,
+    "before": {
+     "pahalı": 2,
+     "uygun": 1
+    },
+    "after": {
+     "uygun": 3
+    }
+   },
+   "emsal": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 1,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 1,
+     "pahalı->pahalı": 1
+    },
+    "changed": 1,
+    "n": 3,
+    "before": {
+     "pahalı": 2,
+     "uygun": 1
+    },
+    "after": {
+     "uygun": 2,
+     "pahalı": 1
+    }
+   }
+  },
+  "default": {
+   "prior": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 1,
+     "uygun->uygun": 15,
+     "uygun->pahalı": 1,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 16,
+     "pahalı->pahalı": 40
+    },
+    "changed": 18,
+    "n": 73,
+    "before": {
+     "uygun": 17,
+     "pahalı": 56
+    },
+    "after": {
+     "uygun": 31,
+     "pahalı": 41,
+     "ucuz": 1
+    }
+   },
+   "emsal": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 16,
+     "uygun->pahalı": 1,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 17,
+     "pahalı->pahalı": 39
+    },
+    "changed": 18,
+    "n": 73,
+    "before": {
+     "uygun": 17,
+     "pahalı": 56
+    },
+    "after": {
+     "uygun": 33,
+     "pahalı": 40
+    }
+   }
+  },
+  "egea.mjet16_120_dct": {
+   "prior": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 0,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 0,
+     "pahalı->pahalı": 2
+    },
+    "changed": 0,
+    "n": 2,
+    "before": {
+     "pahalı": 2
+    },
+    "after": {
+     "pahalı": 2
+    }
+   },
+   "emsal": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 0,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 1,
+     "pahalı->pahalı": 1
+    },
+    "changed": 1,
+    "n": 2,
+    "before": {
+     "pahalı": 2
+    },
+    "after": {
+     "pahalı": 1,
+     "uygun": 1
+    }
+   }
+  },
+  "egea.mjet16_130_dct": {
+   "prior": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 32,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 36,
+     "pahalı->pahalı": 4
+    },
+    "changed": 36,
+    "n": 72,
+    "before": {
+     "pahalı": 40,
+     "uygun": 32
+    },
+    "after": {
+     "uygun": 68,
+     "pahalı": 4
+    }
+   },
+   "emsal": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 14,
+     "uygun->pahalı": 2,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 26,
+     "pahalı->pahalı": 30
+    },
+    "changed": 28,
+    "n": 72,
+    "before": {
+     "pahalı": 56,
+     "uygun": 16
+    },
+    "after": {
+     "pahalı": 32,
+     "uygun": 40
+    }
+   }
+  },
+  "egea.t4_15_hybrid": {
+   "prior": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 0,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 1,
+     "pahalı->pahalı": 0
+    },
+    "changed": 1,
+    "n": 1,
+    "before": {
+     "pahalı": 1
+    },
+    "after": {
+     "uygun": 1
+    }
+   },
+   "emsal": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 0,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 0,
+     "pahalı->pahalı": 1
+    },
+    "changed": 0,
+    "n": 1,
+    "before": {
+     "pahalı": 1
+    },
+    "after": {
+     "pahalı": 1
+    }
+   }
+  },
+  "egea_cross": {
+   "prior": {
+    "matrix": {
+     "ucuz->ucuz": 1,
+     "ucuz->uygun": 1,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 14,
+     "uygun->pahalı": 2,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 4,
+     "pahalı->pahalı": 3
+    },
+    "changed": 7,
+    "n": 25,
+    "before": {
+     "uygun": 16,
+     "pahalı": 7,
+     "ucuz": 2
+    },
+    "after": {
+     "uygun": 19,
+     "pahalı": 5,
+     "ucuz": 1
+    }
+   },
+   "emsal": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 1,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 8,
+     "uygun->pahalı": 3,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 6,
+     "pahalı->pahalı": 7
+    },
+    "changed": 10,
+    "n": 25,
+    "before": {
+     "uygun": 11,
+     "pahalı": 13,
+     "ucuz": 1
+    },
+    "after": {
+     "uygun": 15,
+     "pahalı": 10
+    }
+   }
+  },
+  "focus_4_at": {
+   "prior": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 2,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 2,
+     "pahalı->pahalı": 1
+    },
+    "changed": 2,
+    "n": 5,
+    "before": {
+     "pahalı": 3,
+     "uygun": 2
+    },
+    "after": {
+     "uygun": 4,
+     "pahalı": 1
+    }
+   },
+   "emsal": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 2,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 2,
+     "pahalı->pahalı": 1
+    },
+    "changed": 2,
+    "n": 5,
+    "before": {
+     "pahalı": 3,
+     "uygun": 2
+    },
+    "after": {
+     "uygun": 4,
+     "pahalı": 1
+    }
+   }
+  },
+  "i20_bc3_14_mpi": {
+   "prior": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 1,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 9,
+     "pahalı->pahalı": 1
+    },
+    "changed": 9,
+    "n": 11,
+    "before": {
+     "pahalı": 10,
+     "uygun": 1
+    },
+    "after": {
+     "uygun": 10,
+     "pahalı": 1
+    }
+   },
+   "emsal": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 1,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 9,
+     "pahalı->pahalı": 1
+    },
+    "changed": 9,
+    "n": 11,
+    "before": {
+     "pahalı": 10,
+     "uygun": 1
+    },
+    "after": {
+     "uygun": 10,
+     "pahalı": 1
+    }
+   }
+  },
+  "megane4_sedan.bluedci15_edc": {
+   "prior": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 0,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 2,
+     "pahalı->pahalı": 0
+    },
+    "changed": 2,
+    "n": 2,
+    "before": {
+     "pahalı": 2
+    },
+    "after": {
+     "uygun": 2
+    }
+   },
+   "emsal": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 0,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 2,
+     "pahalı->pahalı": 0
+    },
+    "changed": 2,
+    "n": 2,
+    "before": {
+     "pahalı": 2
+    },
+    "after": {
+     "uygun": 2
+    }
+   }
+  },
+  "megane4_sedan.dci15_edc": {
+   "prior": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 0,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 0,
+     "pahalı->pahalı": 1
+    },
+    "changed": 0,
+    "n": 1,
+    "before": {
+     "pahalı": 1
+    },
+    "after": {
+     "pahalı": 1
+    }
+   },
+   "emsal": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 0,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 0,
+     "pahalı->pahalı": 1
+    },
+    "changed": 0,
+    "n": 1,
+    "before": {
+     "pahalı": 1
+    },
+    "after": {
+     "pahalı": 1
+    }
+   }
+  },
+  "megane4_sedan.tce13_edc": {
+   "prior": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 1,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 5,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 6,
+     "pahalı->pahalı": 2
+    },
+    "changed": 7,
+    "n": 14,
+    "before": {
+     "pahalı": 8,
+     "uygun": 5,
+     "ucuz": 1
+    },
+    "after": {
+     "uygun": 12,
+     "pahalı": 2
+    }
+   },
+   "emsal": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 3,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 8,
+     "pahalı->pahalı": 3
+    },
+    "changed": 8,
+    "n": 14,
+    "before": {
+     "pahalı": 11,
+     "uygun": 3
+    },
+    "after": {
+     "uygun": 11,
+     "pahalı": 3
+    }
+   }
+  },
+  "sandero3_10tce_cvt": {
+   "prior": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 10,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 3,
+     "pahalı->pahalı": 4
+    },
+    "changed": 3,
+    "n": 17,
+    "before": {
+     "pahalı": 7,
+     "uygun": 10
+    },
+    "after": {
+     "uygun": 13,
+     "pahalı": 4
+    }
+   },
+   "emsal": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 10,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 3,
+     "pahalı->pahalı": 4
+    },
+    "changed": 3,
+    "n": 17,
+    "before": {
+     "pahalı": 7,
+     "uygun": 10
+    },
+    "after": {
+     "uygun": 13,
+     "pahalı": 4
+    }
+   }
+  },
+  "taliant_10tce_xtronic": {
+   "prior": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 9,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 8,
+     "pahalı->pahalı": 5
+    },
+    "changed": 8,
+    "n": 22,
+    "before": {
+     "pahalı": 13,
+     "uygun": 9
+    },
+    "after": {
+     "pahalı": 5,
+     "uygun": 17
+    }
+   },
+   "emsal": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 11,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 4,
+     "pahalı->pahalı": 7
+    },
+    "changed": 4,
+    "n": 22,
+    "before": {
+     "pahalı": 11,
+     "uygun": 11
+    },
+    "after": {
+     "pahalı": 7,
+     "uygun": 15
+    }
+   }
+  },
+  "yaris_xp130": {
+   "prior": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 0,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 2,
+     "pahalı->pahalı": 3
+    },
+    "changed": 2,
+    "n": 5,
+    "before": {
+     "pahalı": 5
+    },
+    "after": {
+     "pahalı": 3,
+     "uygun": 2
+    }
+   },
+   "emsal": {
+    "matrix": {
+     "ucuz->ucuz": 0,
+     "ucuz->uygun": 0,
+     "ucuz->pahalı": 0,
+     "uygun->ucuz": 0,
+     "uygun->uygun": 0,
+     "uygun->pahalı": 0,
+     "pahalı->ucuz": 0,
+     "pahalı->uygun": 2,
+     "pahalı->pahalı": 3
+    },
+    "changed": 2,
+    "n": 5,
+    "before": {
+     "pahalı": 5
+    },
+    "after": {
+     "pahalı": 3,
+     "uygun": 2
+    }
+   }
+  }
+ },
+ "damage_info": {
+  "known": {
+   "n": 887,
+   "mape": 0.04596840479707814,
+   "median_err": 0.015450643776824036,
+   "within10": 0.8928974069898534
+  },
+  "unknown": {
+   "n": 408,
+   "mape": 0.07269766849273203,
+   "median_err": 0.04480718987950971,
+   "within10": 0.7107843137254902
+  }
+ },
+ "renew_hidden_floor": {
+  "n": 534,
+  "median_discount": 0.002386742649125251,
+  "mean_discount": 0.007560395829131691,
+  "p75_discount": 0.012541283215945276,
+  "p90_discount": 0.018321730625395594,
+  "share_zero": 0.37265917602996257,
+  "median_discount_if_positive": 0.010752688172043001
+ },
+ "demo_corolla": {
+  "price": 1199000,
+  "k": 1499955,
+  "threshold": -0.08,
+  "web_asks_claude": [
+   1250000,
+   1360000
+  ],
+  "expected_current": {
+   "stage1": 1171000,
+   "stage2": 1123000
+  },
+  "mevcut_stage1": {
+   "p50": 1171000,
+   "p25": 1095000,
+   "p75": 1252000,
+   "r": 0.0239,
+   "class": "pahalı",
+   "p50_clean": 1176000
+  },
+  "mevcut_stage2": {
+   "p50": 1123000,
+   "p25": 1051000,
+   "p75": 1201000,
+   "r": 0.0677,
+   "class": "pahalı",
+   "p50_clean": 1176000
+  },
+  "mevcut_clean_148k": 1176000,
+  "oneri_stage1": {
+   "p50": 1279000,
+   "p25": 1220000,
+   "p75": 1341000,
+   "r": -0.0625,
+   "class": "uygun",
+   "p50_clean": 1285000
+  },
+  "oneri_stage2": {
+   "p50": 1247000,
+   "p25": 1189000,
+   "p75": 1307000,
+   "r": -0.0385,
+   "class": "uygun",
+   "p50_clean": 1285000
+  },
+  "oneri_clean_148k": 1285000,
+  "oneri_eski_hasar_stage1": {
+   "p50": 1279000,
+   "p25": 1220000,
+   "p75": 1341000,
+   "r": -0.0625,
+   "class": "uygun",
+   "p50_clean": 1285000
+  },
+  "oneri_eski_hasar_stage2": {
+   "p50": 1227000,
+   "p25": 1171000,
+   "p75": 1287000,
+   "r": -0.0228,
+   "class": "uygun",
+   "p50_clean": 1285000
+  },
+  "oneri_eski_hasar_clean_148k": 1285000
+ },
+ "cross_validation": {
+  "TÜMÜ": {
+   "n": 1331,
+   "mape_current": 0.08721585821456854,
+   "mape_proposed_oos": 0.05963272841588143,
+   "median_err_current": 0.006666666666666599,
+   "median_err_proposed_oos": 0.018023255813953476
+  },
+  "auris_e180.hybrid_18": {
+   "n": 1,
+   "mape_current": 0.21035429467904299,
+   "mape_proposed_oos": 0.23127206170741277,
+   "median_err_current": -0.21035429467904299,
+   "median_err_proposed_oos": -0.23127206170741277
+  },
+  "auris_e180.mds_16": {
+   "n": 2,
+   "mape_current": 0.2525883615697756,
+   "mape_proposed_oos": 0.15770293122565016,
+   "median_err_current": -0.2525883615697756,
+   "median_err_proposed_oos": -0.15770293122565016
+  },
+  "bayon": {
+   "n": 24,
+   "mape_current": 0.10400642532755389,
+   "mape_proposed_oos": 0.052397486579817854,
+   "median_err_current": 0.016046009409926176,
+   "median_err_proposed_oos": 0.02026970831105568
+  },
+  "captur_mk2": {
+   "n": 12,
+   "mape_current": 0.050028161996591235,
+   "mape_proposed_oos": 0.025283409258166283,
+   "median_err_current": 0.043980384412848905,
+   "median_err_proposed_oos": 0.006913919413919389
+  },
+  "chr_ax10.hybrid_18": {
+   "n": 8,
+   "mape_current": 0.11142715991920592,
+   "mape_proposed_oos": 0.050896853179982965,
+   "median_err_current": 0.10609890109890108,
+   "median_err_proposed_oos": -0.02434627896549424
+  },
+  "clio5_hb.tce13_edc": {
+   "n": 4,
+   "mape_current": 0.16087687600569003,
+   "mape_proposed_oos": 0.09482526826809876,
+   "median_err_current": -0.16461615987378792,
+   "median_err_proposed_oos": -0.09823776012342111
+  },
+  "clio5_hb.xtronic_10": {
+   "n": 206,
+   "mape_current": 0.08498586383176833,
+   "mape_proposed_oos": 0.03403528737728091,
+   "median_err_current": 0.033534136546184756,
+   "median_err_proposed_oos": 0.020400160064025674
+  },
+  "corolla_e170_sedan": {
+   "n": 4,
+   "mape_current": 0.224568747747586,
+   "mape_proposed_oos": 0.10660097057503815,
+   "median_err_current": -0.23049918166939448,
+   "median_err_proposed_oos": -0.10048281505728313
+  },
+  "corolla_e210_hb_ts.hybrid_18": {
+   "n": 1,
+   "mape_current": 0.09081632653061233,
+   "mape_proposed_oos": 0.17653061224489797,
+   "median_err_current": 0.09081632653061233,
+   "median_err_proposed_oos": 0.17653061224489797
+  },
+  "corolla_e210_sedan.hybrid_18": {
+   "n": 51,
+   "mape_current": 0.06085050817602645,
+   "mape_proposed_oos": 0.04554468651205305,
+   "median_err_current": -0.016149068322981353,
+   "median_err_proposed_oos": 0.01717791411042935
+  },
+  "corolla_e210_sedan.mds_15": {
+   "n": 47,
+   "mape_current": 0.08054959625623243,
+   "mape_proposed_oos": 0.038808351984964885,
+   "median_err_current": -0.0005685048322910946,
+   "median_err_proposed_oos": 0.010423905489923557
+  },
+  "corolla_e210_sedan.mds_16": {
+   "n": 5,
+   "mape_current": 0.11748216269883509,
+   "mape_proposed_oos": 0.0836541322491107,
+   "median_err_current": -0.1462585034013606,
+   "median_err_proposed_oos": -0.042176870748299344
+  },
+  "default": {
+   "n": 518,
+   "mape_current": 0.09130005743514814,
+   "mape_proposed_oos": 0.08671436088783009,
+   "median_err_current": -0.007595987566011264,
+   "median_err_proposed_oos": 0.034095712690093705
+  },
+  "egea.mjet16_120_dct": {
+   "n": 6,
+   "mape_current": 0.12263069445753198,
+   "mape_proposed_oos": 0.07344261676134424,
+   "median_err_current": -0.08701508320810375,
+   "median_err_proposed_oos": -0.041613264164377994
+  },
+  "egea.mjet16_130_dct": {
+   "n": 77,
+   "mape_current": 0.054869398626471964,
+   "mape_proposed_oos": 0.02227676755122419,
+   "median_err_current": -0.02693877551020407,
+   "median_err_proposed_oos": 0.013698630136986356
+  },
+  "egea.t4_15_hybrid": {
+   "n": 2,
+   "mape_current": 0.06518759844374739,
+   "mape_proposed_oos": 0.011312717922483562,
+   "median_err_current": -0.06518759844374739,
+   "median_err_proposed_oos": 0.011312717922483562
+  },
+  "egea_cross": {
+   "n": 44,
+   "mape_current": 0.07588335501186914,
+   "mape_proposed_oos": 0.04838812221558759,
+   "median_err_current": 0.05368339376576092,
+   "median_err_proposed_oos": 0.011936317412686526
+  },
+  "focus_4_at": {
+   "n": 70,
+   "mape_current": 0.04824754091222036,
+   "mape_proposed_oos": 0.052152587452252736,
+   "median_err_current": 0.01688348694165498,
+   "median_err_proposed_oos": 0.04853153382565145
+  },
+  "i20_bc3_14_mpi": {
+   "n": 26,
+   "mape_current": 0.09009207088791829,
+   "mape_proposed_oos": 0.03893322166264824,
+   "median_err_current": -0.08449340859453935,
+   "median_err_proposed_oos": 0.01525259637387788
+  },
+  "megane4_sedan.bluedci15_edc": {
+   "n": 29,
+   "mape_current": 0.1390645013603512,
+   "mape_proposed_oos": 0.05660307568828783,
+   "median_err_current": 0.0764912280701755,
+   "median_err_proposed_oos": 0.02188295165394405
+  },
+  "megane4_sedan.dci15_edc": {
+   "n": 1,
+   "mape_current": 0.15120630623457276,
+   "mape_proposed_oos": 0.21570188709292137,
+   "median_err_current": -0.15120630623457276,
+   "median_err_proposed_oos": -0.21570188709292137
+  },
+  "megane4_sedan.tce13_edc": {
+   "n": 126,
+   "mape_current": 0.11017814882646268,
+   "mape_proposed_oos": 0.03718108725784414,
+   "median_err_current": 0.07208494043983826,
+   "median_err_proposed_oos": 0.01379782178084965
+  },
+  "sandero3_10tce_cvt": {
+   "n": 34,
+   "mape_current": 0.05359100303959325,
+   "mape_proposed_oos": 0.051684313759016776,
+   "median_err_current": 0.01800518225315939,
+   "median_err_proposed_oos": -0.009576333129990844
+  },
+  "taliant_10tce_xtronic": {
+   "n": 27,
+   "mape_current": 0.07777629639705265,
+   "mape_proposed_oos": 0.059880209683941386,
+   "median_err_current": -0.06338797814207653,
+   "median_err_proposed_oos": 0.01582440020418585
+  },
+  "yaris_xp130": {
+   "n": 6,
+   "mape_current": 0.22214374476144924,
+   "mape_proposed_oos": 0.08218789216579435,
+   "median_err_current": -0.2357452263083451,
+   "median_err_proposed_oos": -0.06624522900763358
+  }
+ }
+}
