@@ -10,7 +10,7 @@
 | **Linux (Docker, sunucu)** | `curl -fsSLO https://github.com/Hazer8382/Kelepir/releases/latest/download/kelepir-kur.sh && sudo bash kelepir-kur.sh` |
 | **Tüm sürümler** | [Releases](https://github.com/Hazer8382/Kelepir/releases) |
 
-> Windows "Kişisel bilgisayarınız korundu" derse: **Ek bilgi → Yine de çalıştır** (kurulum dosyası
+> Windows "Windows kişisel bilgisayarınızı korudu" derse: **Ek bilgi → Yine de çalıştır** (kurulum dosyası
 > imzasız olduğu için çıkan standart uyarı).
 
 ## ⚠️ Başlamadan önce bil
@@ -43,9 +43,6 @@ bir analiz üretir.
 > isteğe bağlı e-posta uyarılarından gelir. Ayrıntı: [DISCLAIMER.md](DISCLAIMER.md).
 
 Yalnız Türkiye ikinci el otomobil piyasası için yazılmıştır; arayüz Türkçedir.
-
-<!-- TODO: ekran görüntüleri docs/img/ altına eklenecek (panel, ilan detayı, Elenenler, kurulum sihirbazı). -->
-_Ekran görüntüleri yakında (`docs/img/`)._
 
 ## Nasıl çalışır
 
@@ -94,9 +91,9 @@ yazar.
 
 Ayrıntılı rehber: [docs/kurulum/README-kurulum.md](docs/kurulum/README-kurulum.md).
 
-### Windows: kurulum dosyası (Setup.exe)
+### Windows: kurulum dosyası
 
-**İndir:** [Releases](https://github.com/Hazer8382/Kelepir/releases/latest) sayfasından `KelepirRadar-Setup-<sürüm>.exe`. Kurulum dosyası Python 3.12'yi kendi içinde taşır; yönetici yetkisi gerekmez.
+**İndir:** [Releases](https://github.com/Hazer8382/Kelepir/releases/latest) sayfasından `Kelepir-Kurulum-Windows.exe`. Kurulum dosyası Python 3.12'yi kendi içinde taşır; yönetici yetkisi gerekmez.
 Uygulama `%LOCALAPPDATA%\KelepirRadar` klasörüne kurulur, veri klasörünü kurulumda seçersin (varsayılan
 `Belgeler\KelepirRadar`, en az 2 GB boş yer). İlk açılışta tarayıcıda kurulum sihirbazı açılır.
 
@@ -137,7 +134,7 @@ bölüm 4.
 ## Gözcü eklentisi
 
 1. Chrome'da `chrome://extensions` → sağ üstte **Geliştirici modu** → **Paketlenmemiş öğe yükle** →
-   uygulama klasöründeki `extension` klasörünü seç (Setup.exe kurulumunda Başlat menüsündeki "Gözcü
+   uygulama klasöründeki `extension` klasörünü seç (kurulum dosyasıyla kurduysan Başlat menüsündeki "Gözcü
    eklentisi klasörü").
 2. Eklentiyi araç çubuğuna sabitle.
 3. Eklenti penceresi → **Uygulama bağlantısı**: **Uygulama adresi** (`http://127.0.0.1:8765`, sunucu
