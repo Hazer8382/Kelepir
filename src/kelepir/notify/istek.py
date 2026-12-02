@@ -10,7 +10,8 @@ capture whose header says ``Kelepir isteği: <token>`` and with ``request_result
 file. The pipeline side (matching, the verdict reply, follow-ups) lives in :mod:`kelepir.app.istek`.
 
 Token = ``r<request id>-<rev>``; ``rev`` grows with every new visit (a follow-up every
-``gozcu.request_followup_h`` hours while ``follow`` is on). ``kind_state``: ``ilk`` (the user just
+``gozcu.request_followup_h`` hours while ``follow`` is on; an unanswered follow-up token is
+re-issued after a few hours: :func:`reissue_stale_followups`). ``kind_state``: ``ilk`` (the user just
 sent it: opened ASAP, also outside the active hours) or ``takip`` (a follow-up).
 
 This module holds the table access, the request file and the Turkish texts (pure helpers).
@@ -336,6 +337,30 @@ async def bump_due_followups(db: Database, *, at: datetime | None = None) -> lis
         if refreshed is not None:
             bumped.append(refreshed)
     return bumped
+
+
+async def reissue_stale_followups(db: Database, *, older_than: timedelta,
+                                  at: datetime | None = None) -> list[GozcuRequest]:
+    """``takip`` tokens the Gözcü has not answered for ``older_than`` get a new token (rev + 1).
+
+    The extension takes each token once and keeps it in its per-site queue for at most 24 h; a
+    token dropped there (or never read: the tab waited for a verification, the Gözcü PC was off)
+    would leave the request waiting forever, and a waiting request gets no follow-up. A new token
+    is queued again by the extension (it replaces the old entry of the same listing)."""
+    at = to_tr(at or now())
+    rows = await db.fetchall(
+        f"SELECT {_COLUMNS} FROM gozcu_request WHERE follow = 1 AND waiting = 1 AND kind_state = 'takip' "
+        "AND status != 'kaldirildi' AND last_sent_at IS NOT NULL AND last_sent_at <= ? ORDER BY id",
+        (to_db(at - older_than),))
+    out: list[GozcuRequest] = []
+    for row in rows:
+        request = _from_row(row)
+        rev = request.rev + 1
+        await update_request(db, request.id, rev=rev, last_sent_token=make_token(request.id, rev), last_sent_at=at)
+        refreshed = await get_request(db, request.id)
+        if refreshed is not None:
+            out.append(refreshed)
+    return out
 
 
 async def due_open_notes(db: Database, *, minutes: int, at: datetime | None = None) -> list[GozcuRequest]:

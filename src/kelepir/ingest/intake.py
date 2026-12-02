@@ -883,6 +883,9 @@ class IntakeSession:
     notes: list[str] = field(default_factory=list)
     links: list[str] = field(default_factory=list)
     media_groups: set[str] = field(default_factory=set)
+    # A session opened by a file replying to a listing card: its material is added to that listing
+    # (RawInput.listing_id -> the pipeline's follow-up path) instead of becoming a new listing.
+    listing_id: int | None = None
 
     @property
     def has_content(self) -> bool:
@@ -912,19 +915,29 @@ class IntakeSessionManager:
         self._open: dict[str, IntakeSession] = {}
         self._ready: list[RawInput] = []
 
-    def add(self, chat_id: str, item: Path | str, *, at: datetime, media_group_id: str | None = None) -> None:
-        """Add a file path or text/link to the chat's open session (opening one if needed)."""
+    def add(self, chat_id: str, item: Path | str, *, at: datetime, media_group_id: str | None = None,
+            listing_id: int | None = None) -> None:
+        """Add a file path or text/link to the chat's open session (opening one if needed).
+
+        ``listing_id``: the item replies to that listing's card; a session for another listing (or a
+        session without one that already holds material) is closed first. Items without
+        ``listing_id`` join the open session, whatever it is for."""
         session = self._open.get(chat_id)
         same_album = media_group_id is not None and session is not None and media_group_id in session.media_groups
-        if session is not None and not same_album and (at - session.last_at).total_seconds() >= self.window_s:
+        expired = session is not None and not same_album and (at - session.last_at).total_seconds() >= self.window_s
+        other_target = (session is not None and listing_id is not None and session.listing_id != listing_id
+                        and (session.listing_id is not None or session.has_content))
+        if session is not None and (expired or other_target):
             raw = self._to_raw(session)
             if raw is not None:
                 self._ready.append(raw)
             del self._open[chat_id]
             session = None
         if session is None:
-            session = IntakeSession(chat_id=chat_id, opened_at=at, last_at=at)
+            session = IntakeSession(chat_id=chat_id, opened_at=at, last_at=at, listing_id=listing_id)
             self._open[chat_id] = session
+        elif listing_id is not None and session.listing_id is None:
+            session.listing_id = listing_id
         if isinstance(item, Path):
             if item not in session.files:
                 session.files.append(item)
@@ -977,6 +990,7 @@ class IntakeSessionManager:
             received_at=session.opened_at,
             chat_id=session.chat_id,
             note="\n".join(session.notes) or None,
+            listing_id=session.listing_id,
         )
 
 

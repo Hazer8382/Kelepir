@@ -423,7 +423,8 @@ async def test_real_backend_actions(db: Database, settings: Settings, paths: Res
         async def post(url: str, **data: str) -> httpx.Response:
             return await ac.post(url, data={"csrf": token, **data})
 
-        assert await _flash(ac, await post(f"/ilan/{lid}/takip", takip="1")) == "ok:⭐ Takibe alındı."
+        # 2026-12-01: + the Gözcü follow (a sahibinden listing) and where the news will come
+        assert (await _flash(ac, await post(f"/ilan/{lid}/takip", takip="1"))).startswith("ok:⭐ Takibe alındı.")
         assert await repo.is_tracked(db, lid)
         assert await _flash(ac, await post(f"/ilan/{lid}/arama", durum="cevap_bekleniyor")) == (
             "ok:Arama durumu: Cevap bekleniyor")

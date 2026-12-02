@@ -10,8 +10,20 @@
   <input id="link" type="url" name="link" placeholder="https://www.sahibinden.com/ilan/..." required>
   <button type="submit">👁 Gözcü'ye gönder</button>
   <p class="hint">Gözcü (kendi Chrome'un) ilanı açar ve inceler; karar burada ve Telegram'da görünür. Sunucu bu
-    sitelere hiç bağlanmaz. Takipteki ilan birkaç saatte bir yeniden açılır.</p>
+    sitelere hiç bağlanmaz. Takipteki ilan Gözcü'nün çalışma saatlerinde saatte bir yeniden açılır; satılırsa, fiyatı
+    ya da kararı değişirse burada ve Telegram'da haber verilir.</p>
 </form>
+{% endif %}
+{% if notice_history %}
+<h2>Bildirimler</h2>
+<ul class="notice-list">
+  {% for n in notice_history %}
+  <li class="{{ 'notice-read' if n.read_at else 'notice-unread' }}">{{ n.text }}{% if n.listing_id %} · <a href="/ilan/{{ n.listing_id }}">ilana bak</a>{% endif %}
+    <span class="muted">{{ n.created_at|dt }}{% if n.read_at %} · okundu{% endif %}</span></li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% if istek_enabled %}
 {% if requests %}
 <h2>Gözcü istekleri</h2>
 <div class="table-wrap">

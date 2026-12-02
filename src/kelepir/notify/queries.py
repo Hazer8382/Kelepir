@@ -633,6 +633,7 @@ VIEW_LABELS_TR: dict[str, str] = {"yeni": "Yeni", "stok": "Mevcut stok"}
 GROUP_SORT = "grup"  # the default panel order: verdict groups (VERDICT_GROUPS), each under a heading
 SORT_LABELS_TR: dict[str, str] = {
     GROUP_SORT: "Karara göre (gruplu)",
+    "olur": "Olur ihtimali",
     "son": "Son karar",
     "karar": "Karar",
     "fiyat": "Fiyat",
@@ -665,17 +666,21 @@ class VerdictGroup:
 # not in any group: they are listed on 'Elenenler'. The user's own mark (Benim kararım) wins.
 VERDICT_GROUPS: tuple[VerdictGroup, ...] = (
     VerdictGroup(key=vv.GROUP_ALINABILIR, title="Alınabilir", emoji="⭐/✅", categories=(Category.ALINIR,),
-                 by_discount=True, hint="⭐ FIRSAT ve ✅ ALINIR: piyasa değerinin en altındaki önce."),
+                 by_discount=True, hint="⭐ FIRSAT ve ✅ ALINIR: oluru iyi olan (🟢) önce; aynı olurda piyasa "
+                                        "değerinin en altındaki."),
     VerdictGroup(key=vv.GROUP_ARANACAKLAR, title="Aranacaklar", emoji="📞",
                  categories=(Category.ARA, Category.RISKLI_UCUZ), by_discount=True,
-                 hint="Ara, teklif ver: piyasa değerinin en altındaki önce (değeri bilinmeyenler sonra). "
-                      "'🤖 AI değerlendiriyor' yazanların son kararını yapay zekâ verecek."),
+                 hint="Ara, teklif ver: oluru iyi olan (🟢) önce; aynı olurda piyasa değerinin en altındaki "
+                      "(değeri bilinmeyenler sonra). '🤖 AI değerlendiriyor' yazanların son kararını yapay zekâ "
+                      "verecek."),
     VerdictGroup(key=vv.GROUP_INCELEME, title="İnceleme", emoji="🔍", categories=(), by_discount=False,
                  hint="Kafanın karıştığı ilanlar (değişen ön çamurluk, direkte/podyede lokal boya, eksik ya da "
-                      "çelişkili kaput/tavan/çamurluk/direk bilgisi): tek tıkla ✅ Alınır / 📞 Ara / ❌ Alınmaz de."),
+                      "çelişkili kaput/tavan/çamurluk/direk bilgisi): tek tıkla ✅ Alınır / 📞 Ara / ❌ Alınmaz de. "
+                      "Oluru iyi olan önce."),
     VerdictGroup(key=vv.GROUP_ALINMAZ, title="Alınmaz", emoji="❌", categories=(Category.ALINMAZ,),
-                 by_discount=False, hint="En yeni karar önce. Kesin kurala takılanlar (kaput, tavan, direk, ağır "
-                                         "hasar, LPG, şüpheli ilan …) burada değil: Elenenler."),
+                 by_discount=False, hint="Oluru iyi olan önce; aynı olurda en yeni karar. Kesin kurala takılanlar "
+                                         "(kaput, tavan, direk, ağır hasar, LPG, şüpheli ilan …) burada değil: "
+                                         "Elenenler."),
 )
 _GROUP_OF: dict[Category, VerdictGroup] = {c: g for g in VERDICT_GROUPS for c in g.categories}
 _GROUP_BY_KEY: dict[str, VerdictGroup] = {g.key: g for g in VERDICT_GROUPS}
@@ -734,6 +739,50 @@ GROUP_SQL = (
     f"WHEN e.category IN ('{Category.ARA.value}', '{Category.RISKLI_UCUZ.value}') THEN '{vv.GROUP_ARANACAKLAR}' "
     f"ELSE '{vv.GROUP_ALINMAZ}' END)"
 )
+
+
+# U19 'olur ihtimali' (verdicts.olur_of / Olur.band): the rules write scores.extra['olur'] = {score,
+# level, ...} (rules.olur, rules.verdict.EXTRA_OLUR) for every shown verdict; the AI's deep evaluation
+# goes through the same rules.decision.evaluate, so it carries the rules' score too (the AI never sets
+# it). SQL mirror of the shape the rules write: an object with 'score' (and 'level', which wins over the
+# 70/40 thresholds) or a bare number; olur_of's legacy aliases ('olur_ihtimali', 'puan', 'seviye' ...)
+# are not mirrored (nothing writes them). Tests check that both agree.
+OLUR_LEVELS: tuple[str, ...] = ("yuksek", "orta", "dusuk")  # best first
+OLUR_LABELS_TR: dict[str, str] = {"yuksek": "🟢 Oluru iyi", "orta": "🟡 Oluru orta", "dusuk": "🔴 Oluru kötü"}
+_OLUR_PATH = "$.extra.olur"  # rules.verdict.EXTRA_OLUR, the first key verdicts.olur_of reads
+
+
+def _json_int_sql(path: str) -> str:
+    """The integer of a JSON number or an all-digit text at ``path`` (verdicts._int), else NULL."""
+    value = f"json_extract(e.scores_json, '{path}')"
+    return (f"(CASE json_type(e.scores_json, '{path}') WHEN 'integer' THEN {value} "
+            f"WHEN 'real' THEN CAST(round({value}) AS INTEGER) "
+            f"WHEN 'text' THEN (CASE WHEN {value} != '' AND {value} NOT GLOB '*[^0-9]*' "
+            f"THEN CAST({value} AS INTEGER) END) END)")
+
+
+def _olur_sql() -> tuple[str, str]:
+    """(score 0-100 or NULL, band 'yuksek' | 'orta' | 'dusuk' or NULL) as SQL."""
+    raw = (f"(CASE json_type(e.scores_json, '{_OLUR_PATH}') WHEN 'object' THEN {_json_int_sql(_OLUR_PATH + '.score')} "
+           f"ELSE {_json_int_sql(_OLUR_PATH)} END)")
+    score = f"(CASE WHEN {raw} IS NOT NULL THEN MAX(0, MIN(100, {raw})) END)"
+    level_path = _OLUR_PATH + ".level"
+    folded = f"json_extract(e.scores_json, '{level_path}')"
+    for src, dst in (("Ü", "u"), ("ü", "u"), ("Ş", "s"), ("ş", "s"), (" ", "")):  # fold('Yüksek') == 'yuksek'
+        folded = f"replace({folded}, '{src}', '{dst}')"
+    level = (f"(CASE WHEN json_type(e.scores_json, '{_OLUR_PATH}') = 'object' "
+             f"AND json_type(e.scores_json, '{level_path}') = 'text' THEN lower({folded}) END)")
+    known = ", ".join(f"'{lv}'" for lv in OLUR_LEVELS)
+    band = (f"(CASE WHEN {raw} IS NULL THEN NULL WHEN {level} IN ({known}) THEN {level} "  # clamping never moves a band
+            f"WHEN {raw} >= {vv.OLUR_HIGH} THEN 'yuksek' WHEN {raw} >= {vv.OLUR_MID} THEN 'orta' "
+            "ELSE 'dusuk' END)")
+    return score, band
+
+
+OLUR_SCORE_SQL, OLUR_SQL = _olur_sql()
+# 🟢 first, then 🟡, then 🔴, an unknown olur last; the higher score first inside a band.
+_OLUR_ORDER = (f"(CASE {OLUR_SQL} " + " ".join(f"WHEN '{lv}' THEN {i}" for i, lv in enumerate(OLUR_LEVELS))
+               + f" ELSE {len(OLUR_LEVELS)} END), {OLUR_SCORE_SQL} IS NULL, {OLUR_SCORE_SQL} DESC")
 # Gözcü sites removed by the user (U20: 'sil, aklında kalmasın'): never in the panel lists.
 REMOVED_SOURCES: tuple[str, ...] = ("dod", "carvak")
 # Gözcü sites retired by U22 (only sahibinden and arabam stay in the Gözcü; their hosts stay refused,
@@ -759,18 +808,20 @@ _R = "json_extract(e.scores_json, '$.r')"
 def _group_order_sql() -> str:
     """ORDER BY of :data:`GROUP_SORT`: the panel group (:data:`VERDICT_GROUPS` order, the user's mark
     deciding when set, U21); inside a ``by_discount`` group the biggest discount (most negative r)
-    first and an unknown r after the known ones; newest verdict first otherwise and on ties."""
+    first and an unknown r after the known ones; newest verdict first otherwise and on ties. Inside
+    every group the olur ihtimali comes before that: 🟢, 🟡, 🔴, unknown (higher score first)."""
     rank = " ".join(f"WHEN '{g.key}' THEN {i}" for i, g in enumerate(VERDICT_GROUPS))
     priced = ", ".join(f"'{g.key}'" for g in VERDICT_GROUPS if g.by_discount)
     discount = f"(CASE WHEN {GROUP_SQL} IN ({priced}) THEN {_R} END)" if priced else "NULL"
-    return (f"CASE {GROUP_SQL} {rank} ELSE {len(VERDICT_GROUPS)} END, "
+    return (f"CASE {GROUP_SQL} {rank} ELSE {len(VERDICT_GROUPS)} END, {_OLUR_ORDER}, "
             f"{discount} IS NULL, {discount}, e.created_at DESC, e.id DESC")
 
 
 _ORDER_BY: dict[str, str] = {
     GROUP_SORT: _group_order_sql(),
+    "olur": f"{_OLUR_ORDER}, e.created_at DESC, e.id DESC",
     "son": "e.created_at DESC, e.id DESC",
-    "karar": f"{_CATEGORY_RANK}, {_R} IS NULL, {_R}, e.created_at DESC, e.id DESC",
+    "karar": f"{_CATEGORY_RANK}, {_OLUR_ORDER}, {_R} IS NULL, {_R}, e.created_at DESC, e.id DESC",
     "fiyat": "price IS NULL, price, e.created_at DESC, e.id DESC",
     "km": "l.km IS NULL, l.km, e.created_at DESC, e.id DESC",
     "tarih": f"{_LISTED_ON} DESC, l.first_seen DESC, l.id DESC",
@@ -792,6 +843,7 @@ class ListFilter:
     shown_only: bool = True
     evaluated_since: datetime | None = None  # latest evaluation at/after this moment
     groups: tuple[str, ...] = ()  # only these panel groups (verdicts.GROUP_KEYS)
+    olur: str = ""  # '' | an OLUR_LEVELS band (U19 olur ihtimali 🟢 / 🟡 / 🔴)
 
     @classmethod
     def parse(
@@ -803,6 +855,7 @@ class ListFilter:
         gun: int | str | None = None,
         sirala: str | None = None,
         grup: str | None = None,
+        olur: str | None = None,
     ) -> ListFilter:
         """Build a filter from the panel's query parameters; unknown values are ignored."""
         categories: tuple[Category, ...] = ()
@@ -821,7 +874,8 @@ class ListFilter:
             days = None
         sort = sirala if sirala in _ORDER_BY else GROUP_SORT
         groups = (grup,) if grup in vv.GROUP_KEYS else ()
-        return cls(categories=categories, view=view, origin=origin, days=days, sort=sort, groups=groups)
+        return cls(categories=categories, view=view, origin=origin, days=days, sort=sort, groups=groups,
+                   olur=olur if olur in OLUR_LEVELS else "")
 
     @property
     def grouped(self) -> bool:
@@ -837,6 +891,7 @@ class ListFilter:
             "kaynak": self.origin or None,
             "gun": self.days,
             "sirala": self.sort if self.sort != GROUP_SORT else None,
+            "olur": self.olur or None,
         }
         values.update(changes)
         return {k: str(v) for k, v in values.items() if v not in (None, "")}
@@ -851,10 +906,12 @@ class ListingPage:
     group_counts: dict[str, int] = field(default_factory=dict)
     # Listings per VerdictGroup key without the group and category filters (the group chips).
     chip_counts: dict[str, int] = field(default_factory=dict)
+    # Listings per olur band (OLUR_LEVELS) with every filter but the olur one (the olur chips).
+    olur_counts: dict[str, int] = field(default_factory=dict)
 
 
 def _filter_sql(flt: ListFilter, *, at: datetime, with_category: bool = True,
-                with_groups: bool = True) -> tuple[list[str], list[object]]:
+                with_groups: bool = True, with_olur: bool = True) -> tuple[list[str], list[object]]:
     clauses: list[str] = []
     params: list[object] = []
     if flt.shown_only:
@@ -863,6 +920,9 @@ def _filter_sql(flt: ListFilter, *, at: datetime, with_category: bool = True,
     if with_groups and flt.groups:
         clauses.append(f"{GROUP_SQL} IN ({_marks(flt.groups)})")
         params.extend(flt.groups)
+    if with_olur and flt.olur:
+        clauses.append(f"{OLUR_SQL} = ?")
+        params.append(flt.olur)
     if with_category and flt.categories:
         clauses.append(f"e.category IN ({_marks(flt.categories)})")
         params.extend(Category(c).value for c in flt.categories)
@@ -907,7 +967,8 @@ async def listing_page(
     """One page of a panel list: rows (latest evaluation each), the total and per-category counts
     (counts ignore the category and group filters, so every chip shows what clicking it would give),
     the listings per panel group with every filter applied (the group headings) and without the group
-    and category filters (the group chips)."""
+    and category filters (the group chips), and the listings per olur band with every filter but the
+    olur one (the olur chips)."""
     at = at or now()
     limit = max(1, min(int(limit), MAX_PAGE_SIZE))
     offset = max(0, int(offset))
@@ -922,6 +983,7 @@ async def listing_page(
     counts: dict[Category, int] = {}
     groups: dict[str, int] = {}
     chips: dict[str, int] = {}
+    olur: dict[str, int] = {}
     if with_counts:
         count_clauses, count_params = _filter_sql(flt, at=at, with_category=False, with_groups=False)
         for row in await db.fetchall(
@@ -932,8 +994,13 @@ async def listing_page(
             counts[Category(row["category"])] = int(row["n"])
         groups = await _group_count_map(db, clauses, params)
         chips = await _group_count_map(db, count_clauses, count_params)
+        olur_clauses, olur_params = _filter_sql(flt, at=at, with_olur=False)
+        found = {str(r["o"]): int(r["n"]) for r in await db.fetchall(
+            f"SELECT {OLUR_SQL} AS o, COUNT(*) AS n FROM listing l {_LATEST_EVAL_JOIN}"
+            f"{_where([*olur_clauses, f'{OLUR_SQL} IS NOT NULL'])} GROUP BY o", olur_params)}
+        olur = {level: found.get(level, 0) for level in OLUR_LEVELS}
     return ListingPage(rows=await rows_for(db, [int(r["listing_id"]) for r in rows]), total=total,
-                       counts=counts, group_counts=groups, chip_counts=chips)
+                       counts=counts, group_counts=groups, chip_counts=chips, olur_counts=olur)
 
 
 async def _group_count_map(db: Database, clauses: Sequence[str], params: Sequence[object]) -> dict[str, int]:

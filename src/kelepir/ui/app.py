@@ -5,8 +5,9 @@ Panel (latest verdicts grouped ⭐/✅ Alınabilir · 📞 Aranacaklar · ⏳ İ
 group chips, the user's own mark 'Benim kararım' deciding the group when set, the '🤖 AI
 incelemesi' state and the 'Değerlendirilemeyenler' box; decisions.md U15-U21) · İlan detayı
 (report, facts with provenance, images, 🤝 Teklif, buttons Benim kararım / Takip / Geç + reason /
-Sonuç / Yeniden analiz / Not ekle) · Yeni analiz (upload screenshots/PDF, paste text, paste link;
-corporate links fetched, marketplace links -> checklist) · Değerlendirilemeyenler (inputs that
+Sonuç / Yeniden analiz / Not ekle / Ek rapor-belge ekle) · Yeni analiz (one link + optional
+screenshots/PDF/text; corporate links fetched, sahibinden/arabam links -> a Gözcü request (U29) with
+the documents joined to the same listing; documents alone as before) · Değerlendirilemeyenler (inputs that
 could not be evaluated: link, pictures, retry / dismiss) · Aranacaklar · Takip · Durum (sources,
 inputs, Gözcü, queue, quota, last errors, Claude credential expiry) · Ayarlar (presets, sources
 on/off, e-posta/IMAP, Telegram token/chat_id with 'chat_id bul' and test) · Elenenler (hidden
@@ -53,7 +54,7 @@ from datetime import datetime
 from http import HTTPStatus
 from pathlib import Path
 from typing import Any
-from urllib.parse import parse_qsl, urlencode, urlsplit
+from urllib.parse import parse_qsl, quote, unquote, urlencode, urlsplit
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
@@ -71,12 +72,14 @@ from kelepir.core.enums import CallStatus, Category, Channel, FilterStep, Outcom
 from kelepir.core.errors import ConfigError, KelepirError, NotReadyError
 from kelepir.core.models import ProcessResult, RawInput
 from kelepir.core.timeutil import now, to_tr
+from kelepir.ingest.links import extract_links, parse_link
 from kelepir.notify.actions import GEC_REASONS, OUTCOME_LABELS
 from kelepir.notify.files import UPLOAD_SUFFIXES, safe_filename
 from kelepir.notify.istek import request_link
 from kelepir.notify import verdicts as vv
 from kelepir.notify.queries import (
     CORPORATE_ORIGINS,
+    OLUR_LABELS_TR,
     ORIGIN_LABELS_TR,
     RECENT_DAYS,
     SORT_LABELS_TR,
@@ -113,6 +116,7 @@ MAX_FORM_FIELDS = 50
 MAX_FIELD_BYTES = 512 * 1024
 MAX_FORM_BODY = 1024 * 1024  # every POST that is not an upload (small forms)
 UPLOAD_PATHS = frozenset({"/analiz"})
+UPLOAD_PATH_RE = re.compile(r"^/ilan/\d{1,12}/ek-rapor$")  # 'Ek rapor / belge ekle' on a listing
 MIN_PANEL_TOKEN_LEN = auth.MIN_TOKEN_LEN
 HEALTH_PATH = "/saglik"
 SAFE_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
@@ -297,7 +301,7 @@ def max_request_bytes(ctx: AppContext, path: str) -> int:
     """Largest accepted POST body for ``path``."""
     if path == api_gozcu.CAPTURE_PATH:  # release 1.1: Gözcü captures over HTTP (60 MB + multipart)
         return api_gozcu.MAX_REQUEST_BODY
-    if path in UPLOAD_PATHS:
+    if path in UPLOAD_PATHS or UPLOAD_PATH_RE.match(path):
         per_file, count = upload_limits(ctx)
         return per_file * count + 1024 * 1024
     return MAX_FORM_BODY
@@ -488,6 +492,8 @@ class AnalysisTask:
     error: str | None = None
     finished_at: datetime | None = None
     handle: asyncio.Task[None] | None = None
+    istek_id: int | None = None  # 'Yeni analiz' with a sahibinden/arabam link: its Gözcü request (U29)
+    listing_id: int | None = None  # 'Ek rapor / belge ekle': the listing the documents were added to
 
     @property
     def running(self) -> bool:
@@ -614,10 +620,52 @@ def _make_templates() -> Jinja2Templates:
     return Jinja2Templates(env=env)
 
 
+PANEL_FILTER_COOKIE = "panel_filtre"  # the last panel list (filter, sort, page): '/' alone reopens it
+PANEL_FILTER_MAX_AGE = 180 * 24 * 3600
+PANEL_PARAMS: tuple[str, ...] = ("kategori", "grup", "gorunum", "kaynak", "gun", "sirala", "olur", "sayfa")
+
+
 def panel_url(flt: ListFilter, **changes: Any) -> str:
-    """Link to the panel list with ``flt`` changed by ``changes`` (None drops a parameter)."""
+    """Link to the panel list with ``flt`` changed by ``changes`` (None drops a parameter). The
+    unfiltered list is '/?sayfa=1', never a bare '/': that one reopens the remembered list."""
     query = flt.query(**changes)
-    return "/" + (f"?{urlencode(query)}" if query else "")
+    return "/?" + urlencode(query or {"sayfa": "1"})
+
+
+def panel_query(params: Any) -> dict[str, str]:
+    """The canonical panel parameters (unknown values dropped, page only when > 1) of a mapping of
+    raw query parameters; empty for the default list."""
+    flt = ListFilter.parse(**{k: params.get(k) for k in PANEL_PARAMS if k != "sayfa"})
+    query = flt.query()
+    try:
+        page = int(params.get("sayfa") or 1)
+    except (TypeError, ValueError):
+        page = 1
+    if page > 1:
+        query["sayfa"] = str(min(page, 10_000))
+    return query
+
+
+_LIST_PATH_RE = re.compile(r"^/[a-z][a-z0-9_-]*(?:/[A-Za-z0-9_-]+)*$")
+
+
+def panel_back_url(referer: str | None) -> str:
+    """The list a listing page was opened from: the panel list of its same-origin Referer rebuilt
+    from the known parameters, another local list page (Aranacaklar, Elenenler, ...) as it was
+    without its flash id, else '/' (which reopens the remembered panel list)."""
+    if not referer:
+        return "/"
+    try:
+        parts = urlsplit(referer)
+    except ValueError:
+        return "/"
+    if parts.path == "/":
+        query = panel_query(dict(parse_qsl(parts.query)))
+        return "/?" + urlencode(query) if query else "/"
+    if _LIST_PATH_RE.match(parts.path) and not parts.path.startswith("/ilan/"):
+        kept = [(k, v) for k, v in parse_qsl(parts.query) if k != "f"]
+        return parts.path + (f"?{urlencode(kept)}" if kept else "")
+    return "/"
 
 
 def _without_flash(url: str) -> str:
@@ -675,6 +723,8 @@ def create_app(
     app.include_router(api_gozcu.router)  # release 1.1: Gözcü HTTP transport (own token, no CSRF)
     templates = _make_templates()
     templates.env.globals["panel_url"] = panel_url
+    templates.env.globals["panel_back_url"] = panel_back_url
+    templates.env.globals["OLUR_LABELS"] = OLUR_LABELS_TR
     app.state.templates = templates
 
     def be(request: Request) -> Any:
@@ -697,8 +747,20 @@ def create_app(
         if flash_id:
             flash = request.app.state.flashes.pop(flash_id, None)
         context.update(csrf=request.app.state.csrf_token, active=active, flash=flash, now=now(),
-                       remote_auth=remote_token(ctx) is not None, nav_counts=await nav_counts(request))
+                       remote_auth=remote_token(ctx) is not None, nav_counts=await nav_counts(request),
+                       notices=await unread_notices(request))
         return templates.TemplateResponse(request, name, context, status_code=status_code)
+
+    async def unread_notices(request: Request) -> list[Any]:
+        """2026-12-01: unread news of followed listings, shown at the top of every page (base.html)."""
+        loader = getattr(be(request), "unread_notices", None)  # optional for test backends
+        if loader is None or request.url.path.startswith((auth.LOGIN_PATH, "/kurulum")):
+            return []
+        try:
+            return list(await loader())
+        except Exception:  # informative only: every page must render anyway
+            log.warning("notices unreadable", exc_info=True)
+            return []
 
     def secure_cookie(request: Request) -> bool:
         return request.url.scheme == "https"
@@ -807,16 +869,45 @@ def create_app(
     @app.get("/", response_class=HTMLResponse)
     async def panel(request: Request, kategori: str | None = None, gorunum: str | None = None,
                     kaynak: str | None = None, gun: str | None = None, sirala: str | None = None,
-                    grup: str | None = None, sayfa: int = 1) -> HTMLResponse:
+                    grup: str | None = None, olur: str | None = None, sayfa: str | None = None) -> Response:
+        """The main list. A bare '/' (the 'Panel' link, the listing page's way back, a redirect after
+        an action) reopens the last list shown (cookie :data:`PANEL_FILTER_COOKIE`); any panel
+        parameter in the URL wins and becomes the remembered list."""
+        params = request.query_params
+        if not any(k in params for k in PANEL_PARAMS):
+            saved = request.cookies.get(PANEL_FILTER_COOKIE)
+            remembered = panel_query(dict(parse_qsl(unquote(saved)))) if saved else {}
+            if remembered:
+                target = "/?" + urlencode(remembered)
+                if params.get("f"):  # the flash message of the action that sent us here
+                    target = _with_query(target, {"f": params["f"]})
+                return RedirectResponse(target, status_code=303)
         flt = ListFilter.parse(kategori=kategori, gorunum=gorunum, kaynak=kaynak, gun=gun, sirala=sirala,
-                               grup=grup)
-        result = await be(request).panel_page(flt, page=max(1, sayfa))
+                               grup=grup, olur=olur)
+        try:
+            page = max(1, int(sayfa or 1))
+        except ValueError:
+            page = 1
+        result = await be(request).panel_page(flt, page=page)
+        page = int(getattr(result, "page", page) or 1)
         chips = getattr(result, "chip_counts", None) or {}
-        return await render(request, "panel.html", "panel", result=result, cards=result.cards, counts=result.counts,
-                      selected=flt.categories[0] if flt.categories else None, flt=flt,
-                      selected_group=flt.groups[0] if len(flt.groups) == 1 else None, chips=chips,
-                      total=sum(chips.values()) if chips else sum(result.counts.values()),
-                      unevaluated=await unevaluated_views(request))
+        response = await render(
+            request, "panel.html", "panel", result=result, cards=result.cards, counts=result.counts,
+            selected=flt.categories[0] if flt.categories else None, flt=flt,
+            selected_group=flt.groups[0] if len(flt.groups) == 1 else None, chips=chips,
+            olur_chips=getattr(result, "olur_counts", None) or {},
+            total=sum(chips.values()) if chips else sum(result.counts.values()),
+            list_url=panel_url(flt, sayfa=page if page > 1 else None),
+            filtered=bool(flt.query()), unevaluated=await unevaluated_views(request))
+        remember = flt.query(sayfa=page if page > 1 else None)
+        if remember:
+            response.set_cookie(PANEL_FILTER_COOKIE, quote(urlencode(remember), safe=""),
+                                max_age=PANEL_FILTER_MAX_AGE, path="/", httponly=True, samesite="lax",
+                                secure=secure_cookie(request))
+        elif PANEL_FILTER_COOKIE in request.cookies:
+            response.delete_cookie(PANEL_FILTER_COOKIE, path="/", httponly=True, samesite="lax",
+                                   secure=secure_cookie(request))
+        return response
 
     @app.get("/degerlendirilemeyenler", response_class=HTMLResponse)
     async def unevaluated_page(request: Request) -> HTMLResponse:
@@ -916,7 +1007,9 @@ def create_app(
         tracked = text_field(form, "takip") == "1"
 
         async def run() -> str:
-            await be(request).set_tracked(listing_id, tracked)
+            message = await be(request).set_tracked(listing_id, tracked)  # 2026-12-01: + Gözcü follow, AI
+            if isinstance(message, str) and message:
+                return message
             return "⭐ Takibe alındı." if tracked else "Takipten çıkarıldı."
 
         return await guarded(request, back_url(form, f"/ilan/{listing_id}"), run)
@@ -998,23 +1091,46 @@ def create_app(
             raise HTTPException(status_code=404, detail="Önizleme yok (dosya silinmiş ya da görsel değil).")
         return Response(content=data, media_type="image/jpeg", headers={"Cache-Control": "private, max-age=86400"})
 
+    def istek_enabled(backend_obj: Any) -> bool:
+        """U29 Gözcü requests from the panel: on when the backend offers them (as on '⭐ Takip')."""
+        return callable(getattr(backend_obj, "link_analysis", None))
+
     @app.get("/analiz", response_class=HTMLResponse)
     async def analysis_form(request: Request) -> HTMLResponse:
         per_file, count = upload_limits(ctx)
         return await render(request, "analiz.html", "analiz", tasks=request.app.state.tasks.recent(),
                       pipeline_ready=bool(getattr(be(request), "pipeline_ready", True)),
                       suffixes=", ".join(sorted(UPLOAD_SUFFIXES)), max_file_mb=per_file // (1024 * 1024),
-                      max_files=count)
+                      max_files=count, istek_enabled=istek_enabled(be(request)))
 
     @app.post("/analiz")
     async def analysis_start(request: Request) -> RedirectResponse:
+        """'Yeni analiz': one listing link (+ optional documents / text), or documents / text alone.
+        A sahibinden/arabam link goes to the Gözcü like in Telegram (U29; never fetched here) and the
+        documents join the same listing; corporate links and documents without a link are analysed
+        here as before."""
         form = await form_of(request)
         text = text_field(form, "metin") or None
-        links = [line.strip() for line in text_field(form, "linkler").splitlines() if line.strip()]
+        link_field = text_field(form, "link")
+        links = extract_links(link_field) if link_field else []
+        if link_field and not links:
+            return redirect(request, "/analiz", "Link anlaşılamadı; ilanın adresini (https://…) yapıştırın.", "error")
+        if len(links) > 1:
+            return redirect(request, "/analiz", "Tek bir ilan linki yapıştırın; başka ilanları ayrı ayrı gönderin.",
+                            "error")
+        links += [line.strip() for line in text_field(form, "linkler").splitlines() if line.strip()]  # older form
+        backend_obj = be(request)
+        gozcu = istek_enabled(backend_obj)
+        gozcu_link = next((u for u in links if request_link(u) is not None), None) if gozcu else None
+        if gozcu and gozcu_link is None and any(parse_link(u).kind == "marketplace" for u in links):
+            return redirect(request, "/analiz", "Bu bir ilan sayfası değil; ilanın kendi linkini yapıştırın.", "error")
+        if gozcu_link is not None and len(links) > 1:
+            return redirect(request, "/analiz", "sahibinden/arabam linkini tek başına gönderin (yanına belge "
+                                                "ekleyebilirsiniz).", "error")
         uploads = [f for f in form.getlist("dosyalar") if isinstance(f, UploadFile) and f.filename]
         per_file, count = upload_limits(ctx)
         try:
-            files = await _save_uploads(uploads, be(request).upload_dir(), max_bytes=per_file, max_files=count)
+            files = await _save_uploads(uploads, backend_obj.upload_dir(), max_bytes=per_file, max_files=count)
         except PanelInputError as exc:
             return redirect(request, "/analiz", str(exc), "error")
         except OSError:
@@ -1022,16 +1138,32 @@ def create_app(
             return redirect(request, "/analiz", user_error_text(OSError()), "error")
         if not (files or text or links):
             return redirect(request, "/analiz", "Dosya, metin veya link ekleyin.", "error")
-        raw = RawInput(files=files, text=text, links=links, channel=Channel.PANEL, received_at=now())
         parts = []
+        if gozcu_link is not None:
+            site = request_link(gozcu_link)
+            parts.append(f"{site.source.value if site is not None else 'ilan'} linki → Gözcü")
         if files:
             parts.append(f"{len(files)} dosya")
         if text:
             parts.append("metin")
-        if links:
+        if links and gozcu_link is None:
             parts.append(f"{len(links)} link")
-        backend_obj = be(request)
-        task = request.app.state.tasks.start(", ".join(parts), lambda: backend_obj.process_input(raw))
+        tasks: TaskRegistry = request.app.state.tasks
+        if gozcu_link is not None:
+            url = gozcu_link
+            holder: dict[str, AnalysisTask] = {}
+
+            async def run_link() -> ProcessResult:
+                out = await backend_obj.link_analysis(url, files=files, text=text)
+                if "task" in holder:
+                    holder["task"].istek_id = out.request_id
+                return out.result
+
+            task = tasks.start(" + ".join(parts), run_link)
+            holder["task"] = task  # filled before run_link's first step runs (create_task)
+            return redirect(request, f"/analiz/{task.id}")
+        raw = RawInput(files=files, text=text, links=links, channel=Channel.PANEL, received_at=now())
+        task = tasks.start(", ".join(parts), lambda: backend_obj.process_input(raw))
         return redirect(request, f"/analiz/{task.id}")
 
     @app.get("/analiz/{task_id}", response_class=HTMLResponse)
@@ -1039,13 +1171,51 @@ def create_app(
         task = request.app.state.tasks.get(task_id)
         if task is None:
             raise HTTPException(status_code=404, detail="Analiz bulunamadı (uygulama yeniden başlamış olabilir).")
+        listing_ids: list[int] = list(task.result.listing_ids) if task.result is not None else []
+        status = None
+        loader = getattr(be(request), "istek_status", None)
+        if task.istek_id is not None and callable(loader):
+            try:
+                status = await loader(task.istek_id)
+            except Exception:  # informative block: the result page must render anyway
+                log.warning("Gözcü request %s unreadable", task.istek_id, exc_info=True)
+            if status is not None and status.listing_id is not None and status.listing_id not in listing_ids:
+                listing_ids.insert(0, status.listing_id)
         cards = []
-        if task.result is not None:
-            for listing_id in task.result.listing_ids:
-                detail = await be(request).detail(listing_id)
-                if detail is not None:
-                    cards.append(detail.card)
-        return await render(request, "analiz_sonuc.html", "analiz", task=task, cards=cards)
+        for listing_id in listing_ids:
+            detail = await be(request).detail(listing_id)
+            if detail is not None:
+                cards.append(detail.card)
+        refresh = 2 if task.running else (10 if status is not None and status.open else None)
+        return await render(request, "analiz_sonuc.html", "analiz", task=task, cards=cards, istek=status,
+                            refresh=refresh)
+
+    @app.post("/ilan/{listing_id}/ek-rapor")
+    async def listing_documents(request: Request, listing_id: int) -> RedirectResponse:
+        """'Ek rapor / belge ekle': reports the user got after talking to the seller join the listing;
+        the rules re-evaluate and the AI reviews its earlier analysis with them (lane U)."""
+        form = await form_of(request)
+        back = f"/ilan/{listing_id}"
+        backend_obj = be(request)
+        if not callable(getattr(backend_obj, "add_documents", None)):
+            return redirect(request, back, "Belge ekleme bu kurulumda yok.", "error")
+        note = text_field(form, "not") or None
+        uploads = [f for f in form.getlist("dosyalar") if isinstance(f, UploadFile) and f.filename]
+        if not uploads:
+            return redirect(request, back, "En az bir dosya seçin (ekspertiz PDF'i, fotoğraf veya ekran görüntüsü). "
+                                           "Yalnız not için 'Not ekle'yi kullanın.", "error")
+        per_file, count = upload_limits(ctx)
+        try:
+            files = await _save_uploads(uploads, backend_obj.upload_dir(), max_bytes=per_file, max_files=count)
+        except PanelInputError as exc:
+            return redirect(request, back, str(exc), "error")
+        except OSError:
+            log.exception("panel upload could not be stored")
+            return redirect(request, back, user_error_text(OSError()), "error")
+        summary = f"#{listing_id} ek rapor: {len(files)} dosya" + (" + not" if note else "")
+        task = request.app.state.tasks.start(summary, lambda: backend_obj.add_documents(listing_id, files, note))
+        task.listing_id = listing_id
+        return redirect(request, f"/analiz/{task.id}")
 
     @app.get("/aranacaklar", response_class=HTMLResponse)
     async def call_list(request: Request, tumu: int = 0) -> HTMLResponse:
@@ -1066,8 +1236,21 @@ def create_app(
         requests = list(await loader()) if loader is not None else []
         shown = {v.listing.id for v in requests if getattr(v, "listing", None) is not None}
         cards = [c for c in await be(request).tracked_cards() if c.listing_id not in shown]
+        recent = getattr(be(request), "recent_notices", None)  # 2026-12-01; optional for test backends
+        history = list(await recent()) if recent is not None else []
         return await render(request, "takip.html", "takip", cards=cards, requests=requests,
-                            istek_enabled=loader is not None)
+                            istek_enabled=loader is not None, notice_history=history)
+
+    @app.post("/bildirim/{notice_id}/okundu")
+    async def notice_read(request: Request, notice_id: int) -> RedirectResponse:
+        """2026-12-01: 'Tamam' on a notice of a followed listing (CSRF like every form)."""
+        form = await form_of(request)
+        return await guarded(request, back_url(form, "/takip"), lambda: be(request).mark_notice_read(notice_id))
+
+    @app.post("/bildirim/okundu")
+    async def notices_read(request: Request) -> RedirectResponse:
+        form = await form_of(request)
+        return await guarded(request, back_url(form, "/takip"), lambda: be(request).mark_notice_read(None))
 
     @app.post("/takip/istek")
     async def istek_create(request: Request) -> RedirectResponse:

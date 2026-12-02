@@ -120,7 +120,12 @@ from kelepir.ai.providers import (
 )
 from kelepir.ai.providers import ai_enabled as provider_ai_enabled
 from kelepir.ai.research_cache import get_research, put_research, research_key
-from kelepir.ai.tasks import build_analyze_request, build_extract_request, model_knowledge
+from kelepir.ai.tasks import (
+    build_analyze_request,
+    build_extract_request,
+    model_knowledge,
+    previous_analysis_summary,
+)
 from kelepir.app import gozcu as gozcu_app
 from kelepir.app import istek as istek_app
 from kelepir.app.photos import (
@@ -221,7 +226,7 @@ from kelepir.normalize.listing import normalize_listing, raw_from_text
 from kelepir.normalize.price_status import classify_price, keeps_stored_price
 from kelepir.net.http import ForbiddenDomainError
 from kelepir.normalize.text import fold, scrub_pii
-from kelepir.notify import actions, queries, unevaluated
+from kelepir.notify import actions, istek_belgeler, queries, unevaluated
 from kelepir.notify import verdicts as vv
 from kelepir.notify.outbox import ALINMAZ_FOLLOW_UP, automatic_card, card_issues, enqueue_verdict
 from kelepir.notify.templates import build_verdict, escape_html, filtered_text
@@ -257,6 +262,9 @@ ATT_REPORT_PDF = "ekspertiz"
 # Originals / page copies written by older intake versions inside the work folder; they belong
 # under data/raw (14-day retention), never in data/analiz (safety review, finding 2 / D7).
 LEGACY_SOURCE_SUBDIR = "kaynak"
+# Material added to a stored listing later (reply, panel 'Ek rapor / belge ekle', documents sent with
+# a Gözcü link) lives in 'data/analiz/<id>/<stamp>_ek/'; ANALYZE labels it as added by the user.
+ADDED_DIR_SUFFIX = "_ek"
 RAW_LISTING_SUBDIR = "ilan"
 RAW_REPORT_SUBDIR = "kurumsal_ekspertiz"
 MAX_ROW_LINES = 8
@@ -321,6 +329,10 @@ class Material:
     files: list[Path] = field(default_factory=list)
     texts: list[str] = field(default_factory=list)
     has_report: bool = False
+    # Material the user added later ('<stamp>_ek' folders): ``added_files`` are in ``files`` too (first,
+    # so the image cap never drops them); ``added_texts`` are NOT in ``texts``.
+    added_files: list[Path] = field(default_factory=list)
+    added_texts: list[str] = field(default_factory=list)
 
 
 def _stamp() -> str:
@@ -874,6 +886,15 @@ def _inside(path: Path, root: Path) -> bool:
         return False
 
 
+def _is_added_material(path: Path, cwd: Path) -> bool:
+    """True for a file of a '<stamp>_ek' folder: material the user added to the stored listing."""
+    try:
+        parts = path.resolve().relative_to(cwd.resolve()).parts
+    except (ValueError, OSError):
+        return False
+    return len(parts) > 1 and parts[0].endswith(ADDED_DIR_SUFFIX)
+
+
 class Pipeline:
     """Implements :class:`kelepir.core.context.PipelineProtocol` (plus job handlers for the queue)."""
 
@@ -1294,8 +1315,15 @@ class Pipeline:
         except Exception:  # noqa: BLE001 - a request lookup must never lose the capture
             log.warning("Gözcü request lookup failed", exc_info=True)
             match = None
+        # Documents the user sent with the link (panel 'Yeni analiz'): attached before the AI review.
+        docs: istek_belgeler.PendingDocs | None = None
+        if match is not None and match.first:
+            try:
+                docs = await istek_belgeler.get(self.db, match.request.id)
+            except Exception:  # noqa: BLE001 - the capture itself must never be lost
+                log.warning("pending documents of request %s unreadable", match.request.id, exc_info=True)
         if match is not None:
-            notify, deep = False, match.first
+            notify, deep = False, match.first and docs is None
         else:
             notify, deep = not paused, not paused
         try:
@@ -1306,6 +1334,16 @@ class Pipeline:
             result.errors.append(user_error("Gözcü ilan sayfası işlenemedi", exc))
             await self._park_originals(prepared)
             return
+        if docs is not None and match is not None:
+            try:
+                outcome = await self._attach_request_docs(outcome, docs, result)
+                await istek_belgeler.discard(self.db, match.request.id)
+            except Exception as exc:  # noqa: BLE001 - the listing is stored; the documents stay waiting
+                log.exception("documents of request %s could not be attached", match.request.id)
+                result.errors.append(user_error("İstekle gönderilen belgeler eklenemedi", exc))
+                if outcome.job_id is None and outcome.listing is not None and outcome.evaluation is not None:
+                    job_id, created = await self._maybe_deep(outcome.listing, outcome.evaluation, user_sent=True)
+                    outcome = dataclasses.replace(outcome, job_id=job_id, job_created=created)
         self._collect(result, outcome, channel=Channel.GOZCU)
         await self._park_originals(prepared)
         try:
@@ -1891,6 +1929,9 @@ class Pipeline:
         research = await get_research(self.db, key, ttl_days=settings.claude.research_cache_ttl_days) if key else None
         material = await self._material(listing)
         notes = [scrub_pii(str(f.value)) for f in facts if f.field == FactField.NOTE.value and isinstance(f.value, str)]
+        previous = None
+        if material.added_files or material.added_texts:  # the user added documents: review the earlier analysis
+            previous = previous_analysis_summary(await repo.latest_evaluation(self.db, listing_id, stage=Stage.DEEP))
         request = build_analyze_request(
             cwd=material.cwd,
             settings=settings,
@@ -1902,6 +1943,9 @@ class Pipeline:
             notes=notes,
             research=research,
             user_sent=bool(listing.extra.get("user_sent")),
+            added_texts=material.added_texts,
+            added_files=material.added_files,
+            previous=previous,
             fewer_images=job_wants_fewer_images(job),
             knowledge=model_knowledge(self.ctx.config.models, match.family_key or listing.family_key,
                                       match.variant_key),
@@ -2325,21 +2369,7 @@ class Pipeline:
             return result
         material = bool(raw.files or raw.links)
         if material:
-            name = f"{_stamp()}_ek"
-            workdir = self.listing_dir(listing_id) / name
-            prepared = await prepare_input(raw.model_copy(update={"text": None, "note": None}), workdir=workdir,
-                                           settings=self.settings)
-            result.messages.extend(prepared.messages)
-            prepared = await asyncio.to_thread(_split_originals_sync, prepared, self.raw_listing_dir(listing_id, name))
-            await self._register_material(listing_id, prepared)
-            if prepared.report_pdfs:  # only a real ekspertiz report is report evidence (rules-spec M1)
-                await self._set_extra(listing, {"has_report": True})
-                # Read the report now (one EXTRACT per report, lane U, its own slot) so the
-                # re-evaluation below sees its findings: 'has_report' alone opens the K12 gate,
-                # and a painted hood in the report must not wait for the deep analysis.
-                report_facts = await self._followup_report_facts(prepared, result)
-                if report_facts:
-                    await repo.add_facts(self.db, listing_id, report_facts)
+            await self._add_material(listing, raw, result)
         note = "\n".join(t for t in (raw.text, raw.note) if t and t.strip())
         evaluation = await self.add_user_note(listing_id, note) if note else await self.reevaluate(
             listing_id, reason="yeni belge")
@@ -2353,6 +2383,59 @@ class Pipeline:
         if evaluation is not None:
             result.evaluations.append(evaluation)
         return result
+
+    async def _add_material(self, listing: Listing, raw: RawInput, result: ProcessResult) -> None:
+        """Files added to a stored listing ('<stamp>_ek' folder): prepared, registered as attachments
+        (originals under data/raw), ekspertiz reports read at once as report facts. No evaluation."""
+        assert listing.id is not None
+        listing_id = listing.id
+        name = f"{_stamp()}{ADDED_DIR_SUFFIX}"
+        workdir = self.listing_dir(listing_id) / name
+        prepared = await prepare_input(raw.model_copy(update={"text": None, "note": None}), workdir=workdir,
+                                       settings=self.settings)
+        result.messages.extend(prepared.messages)
+        prepared = await asyncio.to_thread(_split_originals_sync, prepared, self.raw_listing_dir(listing_id, name))
+        await self._register_material(listing_id, prepared)
+        if prepared.report_pdfs:  # only a real ekspertiz report is report evidence (rules-spec M1)
+            await self._set_extra(listing, {"has_report": True})
+            # Read the report now (one EXTRACT per report, lane U, its own slot) so the
+            # re-evaluation below sees its findings: 'has_report' alone opens the K12 gate,
+            # and a painted hood in the report must not wait for the deep analysis.
+            report_facts = await self._followup_report_facts(prepared, result)
+            if report_facts:
+                await repo.add_facts(self.db, listing_id, report_facts)
+
+    async def _attach_request_docs(self, outcome: Outcome, docs: istek_belgeler.PendingDocs,
+                                   result: ProcessResult) -> Outcome:
+        """Documents the user sent with his Gözcü link (panel 'Yeni analiz'), attached to the listing the
+        Gözcü capture produced: material + report facts + the text as a note, one re-evaluation (no card:
+        the request's answer comes from kelepir.app.istek) and then the AI review in lane U, so one AI
+        run sees the listing page and the documents together."""
+        listing = outcome.listing or await repo.get_listing(self.db, outcome.listing_id)
+        if listing is None or listing.id is None:
+            return outcome
+        files = docs.paths(self.ctx.config.paths.data_dir)
+        if files:
+            raw = RawInput(files=files, channel=Channel.PANEL, received_at=docs.at or now(), listing_id=listing.id)
+            await self._add_material(listing, raw, result)
+        elif docs.files:
+            result.messages.append("İstekle gönderilen dosyalar artık yok (saklama süresi dolmuş olabilir).")
+        note_facts: list[Fact] = []
+        if docs.text and docs.text.strip():
+            clean = scrub_pii(docs.text)  # KVKK (stored scrubbed already; a second pass is harmless)
+            note_facts = facts_from_note(clean, source=note_source(clean), engine=self.keyword_engine())
+            await repo.add_facts(self.db, listing.id, note_facts)
+        async with self._lock(listing.id):
+            carried, stale = await self._ai_state(listing.id)
+            res = await self._evaluate(listing.id, ai=carried, new_facts=note_facts)
+        if res is None:
+            return outcome
+        new_listing, evaluation = res
+        job_id, created = await self._maybe_deep(new_listing, evaluation, user_sent=True, stale=stale)
+        count = len(files) + (1 if note_facts else 0)
+        result.messages.append(f"İstekle gönderilen {count} belge/not ilana eklendi.")
+        return dataclasses.replace(outcome, listing=new_listing, evaluation=evaluation, job_id=job_id,
+                                   job_created=created)
 
     async def _process_rows(self, rows: Sequence[RawListing], raw: RawInput, result: ProcessResult) -> None:
         """Result-list screenshot rows: store as row-level comps and reply with a triage list."""
@@ -2916,10 +2999,17 @@ class Pipeline:
             path = self._resolved(att["path"])
             if not path.is_file() or not _inside(path, cwd):
                 continue
+            added = _is_added_material(path, cwd)
             if att["kind"] == ATT_IMAGE:
                 material.files.append(path)
+                if added:
+                    material.added_files.append(path)
             elif att["kind"] == ATT_TEXT:
-                material.texts.append(await asyncio.to_thread(path.read_text, "utf-8", "replace"))
+                text = await asyncio.to_thread(path.read_text, "utf-8", "replace")
+                (material.added_texts if added else material.texts).append(text)
+        if material.added_files:  # the user's later documents first: the image cap must not drop them
+            later = set(material.added_files)
+            material.files = [*material.added_files, *(p for p in material.files if p not in later)]
         if listing.source is ListingSource.RENEW and not any(a["kind"] in (ATT_REPORT_PDF, ATT_PDF)
                                                              for a in attachments):
             await self._corporate_report(listing, material)

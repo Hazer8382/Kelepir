@@ -35,7 +35,7 @@ from kelepir.core.timeutil import now, to_db, to_tr
 from kelepir.db import repo
 from kelepir.ingest.capture import CapturePage
 from kelepir.ingest.gozcu import GozcuStatus
-from kelepir.notify import istek, queries
+from kelepir.notify import istek, queries, takip
 from kelepir.notify import verdicts as vv
 from kelepir.notify.templates import (
     TELEGRAM_CAPTION_LIMIT,
@@ -53,6 +53,9 @@ AI_SKIPPED_TR = "🤖 Kesin kurala takıldığı için yapay zekâya sorulmadı.
 AI_RUNNING_TR = "🤖 Yapay zekâ değerlendiriyor; kararı buraya yanıt olarak gelecek."
 AI_CAP_TR = "🤖 Yapay zekânın saatlik sınırı ({cap}) dolu; kararı sırası gelince buraya gelecek."
 CARD_MAX = 760  # the card inside the reply; the whole reply should still fit a photo caption
+# An unanswered follow-up token is re-issued after max(3 h, 3 x the follow-up interval).
+STALE_FOLLOWUP_MIN_H = 3
+STALE_FOLLOWUP_FACTOR = 3
 
 
 @dataclass
@@ -231,10 +234,22 @@ async def after_detail(ctx: AppContext, match: Match, *, listing: Listing | None
                 await pipeline.request_user_ai(listing.id, category=evaluation.category)
             except Exception:  # noqa: BLE001 - the note still goes out
                 log.warning("AI re-run for followed listing %s failed", listing.id, exc_info=True)
-        text = istek.change_text(listing, change)
-        if text:
-            await send_note(ctx, request, text, key=f"istek:{request.id}:{request.rev}:degisim",
-                            listing_id=listing.id)
+        # 2026-12-01: the news (price / verdict change) goes to Telegram AND the panel notices, once
+        # per change (the takip watcher may have seen it first).
+        try:
+            await takip.check_listing(ctx, listing.id, at=at, baseline=before or None, request=request,
+                                      telegram_key=f"istek:{request.id}:{request.rev}:degisim")
+        except Exception:  # noqa: BLE001 - bookkeeping of the reply must still finish
+            log.warning("followed listing %s: change could not be told", listing.id, exc_info=True)
+    if match.first:
+        try:  # the reply card told the state: the watcher starts from here
+            await takip.check_listing(ctx, listing.id, at=at, notify=False)
+        except Exception:  # noqa: BLE001
+            log.warning("followed listing %s: state not recorded", listing.id, exc_info=True)
+    try:  # a car the user follows: its AI is not left in the automatic lane
+        await takip.promote_user_ai(ctx, listing.id)
+    except Exception:  # noqa: BLE001
+        log.warning("followed listing %s: AI could not be moved to the user lane", listing.id, exc_info=True)
     await refresh_file(ctx, at=at)
 
 
@@ -254,7 +269,14 @@ async def apply_results(ctx: AppContext, status: GozcuStatus, *, at: datetime | 
     for result in status.request_results:
         parsed = istek.parse_token(result.token)
         request = await istek.get_request(ctx.db, parsed[0]) if parsed is not None else None
-        if request is None or result.token != request.last_sent_token or not request.waiting:
+        if request is None:
+            continue
+        # 2026-12-01: 'gone' counts for any earlier token of the request too (a follow-up token may
+        # have been re-issued meanwhile: reissue_stale_followups); every other result only for the
+        # current token while it waits (a repeated status file changes nothing).
+        late_gone = result.result == "gone" and request.status != "kaldirildi" and parsed is not None \
+            and parsed[1] <= request.rev
+        if not late_gone and (result.token != request.last_sent_token or not request.waiting):
             continue
         when = result.at or at
         updates: dict[str, Any] = {"waiting": False, "last_result": result.result, "last_result_at": when}
@@ -265,10 +287,20 @@ async def apply_results(ctx: AppContext, status: GozcuStatus, *, at: datetime | 
                 updates["status"] = "acildi"
         elif result.result == "gone":
             updates.update(status="kaldirildi", follow=False, next_followup_at=None)
+            key = f"istek:{request.id}:{request.rev}:gone"
             if request.listing_id is not None:
+                # the listing leaves the lists (sold / removed); the user hears it in Telegram (a reply
+                # to his link) and on every panel page until he marks it read
                 await _mark_removed(ctx, request.listing_id, when)
-            await send_note(ctx, request, istek.GONE_TEXT, key=f"istek:{request.id}:{request.rev}:gone",
-                            listing_id=request.listing_id)
+                await istek.update_request(ctx.db, request.id, **updates)
+                try:
+                    await takip.check_listing(ctx, request.listing_id, at=when, baseline=request.snapshot or None,
+                                              request=request, telegram_key=key)
+                except Exception:  # noqa: BLE001
+                    log.warning("removal of listing %s could not be told", request.listing_id, exc_info=True)
+                changed += 1
+                continue
+            await send_note(ctx, request, istek.GONE_TEXT, key=key, listing_id=request.listing_id)
         else:  # failed / no_tab
             if request.listing_id is None:
                 updates["status"] = "acilamadi"
@@ -292,6 +324,8 @@ async def periodic(ctx: AppContext, *, at: datetime | None = None) -> dict[str, 
     at = to_tr(at or now())
     gozcu = ctx.config.settings.gozcu
     bumped = await istek.bump_due_followups(ctx.db, at=at)
+    stale = timedelta(hours=max(STALE_FOLLOWUP_MIN_H, STALE_FOLLOWUP_FACTOR * gozcu.request_followup_h))
+    bumped += await istek.reissue_stale_followups(ctx.db, older_than=stale, at=at)
     notes = 0
     for request in await istek.due_open_notes(ctx.db, minutes=gozcu.request_open_note_min, at=at):
         await send_note(ctx, request, istek.NOT_OPENED_TEXT, key=f"istek:{request.id}:{request.rev}:acmadi")

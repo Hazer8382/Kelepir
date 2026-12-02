@@ -145,7 +145,7 @@ def test_the_grouped_sort_is_the_default() -> None:
     assert ListFilter.parse(sirala="grup") == ListFilter()
     assert ListFilter().query() == {}  # the default sort is left out of links
     assert ListFilter.parse(sirala="son").query() == {"sirala": "son"} and not ListFilter(sort="son").grouped
-    assert list(SORT_LABELS_TR) == ["grup", "son", "karar", "fiyat", "km", "tarih"]  # first in the select
+    assert list(SORT_LABELS_TR) == ["grup", "olur", "son", "karar", "fiyat", "km", "tarih"]  # first in the menu
     assert ListFilter.parse(grup="inceleme").groups == ("inceleme",)
     assert ListFilter.parse(grup="inceleme").query() == {"grup": "inceleme"}
     assert ListFilter.parse(grup="yok").groups == ()
@@ -233,19 +233,19 @@ async def test_panel_shows_the_groups_under_headings_in_order(db: Database, sett
                                        "#aranacaklar", *(ids[k] for k in EXPECTED[3:8]),
                                        "#alinmaz", *(ids[k] for k in EXPECTED[8:]))
     assert _headings(html) == ["⭐/✅ Alınabilir · 3 ilan", "📞 Aranacaklar · 5 ilan", "❌ Alınmaz · 3 ilan"]
-    assert "En yeni karar önce." in html
+    assert "Oluru iyi olan önce; aynı olurda en yeni karar." in html
     # round 5: the two rows waiting for their page are only counted
     assert "⏳ Okunuyor: 2 ilan" in html and "Gözcü ilan sayfasını açıp okuyunca" in html
     for key in ("pending_new", "pending_old", "scam", "hood"):  # unread rows; Elenenler
         assert f'href="/ilan/{ids[key]}"' not in html, key
     middle = html.split('id="grup-aranacaklar"', 1)[1].split('id="grup-alinmaz"', 1)[0]
     assert all(f"badge-{css}" in middle for css in ("ara", "riskli")) and "badge-dolandiricilik" not in middle
-    assert '<option value="grup" selected>' in html and "Karara göre (gruplu)" in html
+    assert "Sırala: <b>Karara göre (gruplu)</b>" in html
     assert "🔍 İnceleme (0)" in html and "⭐/✅ Alınabilir (3)" in html and "Tümü (11)" in html  # group chips
     assert "İnceleniyor (" not in html
     assert _sequence(explicit) == _sequence(html)
     # any other sort: one plain table, no headings
-    assert 'class="group-head' not in flat and '<option value="son" selected>' in flat
+    assert 'class="group-head' not in flat and "Sırala: <b>Son karar</b>" in flat
     assert _sequence(flat)[0] == str(ids["no_new"]) and len(_sequence(flat)) == 11
 
 
@@ -314,7 +314,8 @@ async def test_tabs_and_filters_work_on_top_of_the_grouping(db: Database, settin
         stock = (await ac.get("/?gorunum=stok")).text
         assert _headings(stock) == ["⭐/✅ Alınabilir · 1 ilan", "📞 Aranacaklar · 1 ilan"]
         # links keep the filters and leave the default sort out
-        assert 'href="/?gorunum=stok&amp;gun=15"' in stock and "sirala=" not in stock
+        assert 'href="/?gorunum=stok&amp;gun=15"' in stock and "sirala=grup" not in stock
+        assert 'href="/?gorunum=stok"' in stock  # the sort menu's default entry
         assert "Tümü (2)" in stock and "📞 Aranacaklar (1)" in stock
         empty = (await ac.get("/?gorunum=stok&kaynak=eposta")).text
         assert "Bu süzgeçle karar yok." in empty and 'class="group-head' not in empty

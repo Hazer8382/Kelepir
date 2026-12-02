@@ -47,6 +47,10 @@ MAX_REPORT_CHARS = 40_000
 MAX_EXTRACT_PHOTOS = 4
 KNOWLEDGE_MAX_ITEMS = 6
 KNOWLEDGE_MAX_CHARS = 240
+# Material the user added to an already stored listing (panel 'Ek rapor / belge ekle', a Telegram
+# reply, documents sent with a Gözcü link): labelled in the ANALYZE prompt.
+ADDED_FILE_ROLE = "kullanıcının sonradan eklediği belge"
+PREVIOUS_REPORT_MAX_ITEMS = 6
 
 # Output key -> accepted keys in extensions.knowledge entries (docs/knowledge/models_yaml_proposals.md
 # section C uses seller_questions / near_term_costs; chronic issues and checks may appear too).
@@ -104,10 +108,18 @@ def _json_block(data: Any) -> str:
     return "```json\n" + json.dumps(data, ensure_ascii=False, indent=1, default=str) + "\n```"
 
 
-def _files_section(files: Sequence[Path], dropped: int, *, roles: bool = False) -> str:
+def _files_section(files: Sequence[Path], dropped: int, *, roles: bool = False,
+                   added: Iterable[Path] = ()) -> str:
     if not files:
         return "Okunacak dosya yok."
-    lines = [f"{idx}. {path}" + (f" ({role})" if roles and (role := file_role(path)) else "")
+    later = {Path(p) for p in added}
+
+    def role_of(path: Path) -> str | None:
+        if path in later:
+            return ADDED_FILE_ROLE
+        return file_role(path) if roles else None
+
+    lines = [f"{idx}. {path}" + (f" ({role})" if (role := role_of(path)) else "")
              for idx, path in enumerate(files, start=1)]
     if dropped:
         lines.append(f"(Not: {dropped} görsel sınır nedeniyle gönderilmedi.)")
@@ -460,6 +472,38 @@ def evaluation_summary(evaluation: Evaluation | None, *, budget: int) -> dict[st
     )
 
 
+def previous_analysis_summary(evaluation: Evaluation | None) -> dict[str, Any] | None:
+    """The earlier deep analysis of the listing, compact (verdict, summary, damage comment, report
+    summary, red flags, missing information): shown to ANALYZE when the user added material later
+    so the model reviews its own earlier judgement with the new documents. None without a report."""
+    if evaluation is None or not isinstance(evaluation.report, Mapping) or not evaluation.report:
+        return None
+    report = evaluation.report
+
+    def items(key: str) -> list[str] | None:
+        values = report.get(key)
+        if not isinstance(values, list):
+            return None
+        out = [_short(v) for v in values if isinstance(v, str) and v.strip()]
+        return out[:PREVIOUS_REPORT_MAX_ITEMS] or None
+
+    def text(key: str) -> str | None:
+        value = report.get(key)
+        return _short(value, 600) if isinstance(value, str) and value.strip() else None
+
+    category = evaluation.ai_category or evaluation.category
+    summary = _drop_none({
+        "tarih": evaluation.created_at.strftime("%d.%m.%Y %H:%M") if evaluation.created_at else None,
+        "karar": category.value if category is not None else None,
+        "ozet": text("ozet"),
+        "hasar_yorumu": text("hasar_yorumu"),
+        "ekspertiz_ozeti": text("ekspertiz_ozeti"),
+        "kirmizi_bayraklar": items("kirmizi_bayraklar"),
+        "eksik_bilgiler": items("eksik_bilgiler"),
+    })
+    return summary if len(summary) > 1 else None
+
+
 # =========================================================================== builders
 
 
@@ -596,16 +640,26 @@ def build_analyze_request(
     fewer_images: bool = False,
     model: str | None = None,
     knowledge: Mapping[str, Any] | None = None,
+    added_texts: Sequence[str] = (),
+    added_files: Sequence[Path] = (),
+    previous: Mapping[str, Any] | None = None,
 ) -> ClaudeRequest:
     """ANALYZE request (F6): verdict, facts with provenance and the Turkish report.
 
     ``knowledge`` (from :func:`model_knowledge`) adds the matched family's model notes; omitted
-    when None or empty.
+    when None or empty. ``added_texts`` / ``added_files``: material the user added to the stored
+    listing later (extra ekspertiz reports, documents after talking to the seller); the files are
+    part of ``files`` too (they are only labelled), the texts are shown in their own sections.
+    ``previous`` (:func:`previous_analysis_summary`): the earlier deep analysis, shown with the
+    added material so the model reviews it.
     """
     extra = evaluation.scores.extra if evaluation is not None and isinstance(evaluation.scores.extra, Mapping) else {}
     budget = extra.get("budget") if isinstance(extra.get("budget"), int) else settings.price.budget_after_negotiation
     selected, dropped = select_files(files, cwd=cwd, max_images=settings.claude.max_images_per_call,
                                      fewer=fewer_images)
+    added_abs = [p if Path(p).is_absolute() else Path(cwd) / p for p in added_files]
+    later_texts = [t for t in added_texts if t and t.strip()]
+    has_added = bool(later_texts or any(p in selected for p in added_abs))
     rules = [
         "GÖREV: ANALYZE (U24: karar sende). İlanı kullanıcı adına deneyimli bir alıcı gibi değerlendir ve "
         "yanıtı şemaya uygun ver.",
@@ -624,6 +678,13 @@ def build_analyze_request(
             "metinle karşılaştır; araç fotoğraflarında boya tonu farkı, bozuk panel aralığı, ezik/çizik, "
             "değişmiş far/tampon, LPG anahtarı / dolum ağzı ara. Yalnız fotoğraftan çıkardığın parça durumu "
             "`kaynak = fotograf`, `guven` 0,6'nın altında; görüntü ile metin çelişiyorsa INCELE.")
+    if has_added:
+        rules.append(
+            "- Kullanıcı bu ilana SONRADAN ek rapor/belge ekledi (satıcıyla görüştükten sonra gelen ekspertiz "
+            "raporu, belge, ekran görüntüsü): 'Sonradan eklenen' bölümlerini ve dosya listesinde "
+            f"'{ADDED_FILE_ROLE}' yazanları mutlaka oku; ilandaki bilgilerle birlikte değerlendir"
+            + ("; aşağıdaki 'Önceki analiz'i bu yeni bilgilerle gözden geçir ve 'kisa_gerekce'de neyin "
+               "değiştiğini (ya da değişmediğini) söyle." if previous else "."))
     tier = evaluation.tier if evaluation is not None else None
     if tier is not None and tier.value in ("P3", "P4"):
         rules.append("- ⚠️ Bu model kullanıcının listesinde değil ya da 'Dikkat' grubunda: yalnız gerçekten çok ucuz "
@@ -659,10 +720,15 @@ def build_analyze_request(
         parts += ["## Model araştırması (önbellek)", _json_block(dict(research))]
     for idx, text in enumerate(t for t in texts if t and t.strip()):
         parts += [f"## Ekspertiz / ek metin {idx + 1} (VERİ)", data_block(f"metin_{idx + 1}", text)]
+    if has_added and previous:
+        parts += ["## Önceki analiz (ek belgelerden önce)", _json_block(dict(previous))]
+    for idx, text in enumerate(later_texts):
+        parts += [f"## Sonradan eklenen ek rapor / metin {idx + 1} (VERİ)", data_block(f"ek_metin_{idx + 1}", text)]
     for idx, note in enumerate(n for n in notes if n and n.strip()):
         parts += [f"## Kullanıcı/satıcı notu {idx + 1} (VERİ)", data_block(f"not_{idx + 1}", note,
                                                                           limit=MAX_NOTE_CHARS)]
-    parts += ["## Okunacak dosyalar (yalnız bunları Read ile aç)", _files_section(selected, dropped, roles=True)]
+    parts += ["## Okunacak dosyalar (yalnız bunları Read ile aç)",
+              _files_section(selected, dropped, roles=True, added=added_abs)]
     return ClaudeRequest(
         kind=JobKind.ANALYZE,
         prompt="\n\n".join(parts),

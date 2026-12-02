@@ -81,7 +81,7 @@ from kelepir.core.timeutil import now
 from kelepir.db import repo
 from kelepir.ingest.intake import IntakeSessionManager
 from kelepir.ingest.links import checklist_message, extract_links, parse_link
-from kelepir.notify import actions, istek, queries
+from kelepir.notify import actions, istek, queries, takip
 from kelepir.notify.digests import evening_digest
 from kelepir.notify.files import confine, ekspertiz_filename, resolve_stored_path, safe_filename
 from kelepir.notify.outbox import DeliveryError, flush, record_sent
@@ -742,7 +742,9 @@ class TelegramBot:
             log.warning("Telegram file could not be stored: %s", type(exc).__name__)
             await self._send_replies(chat_id, [Reply("⚠️ " + failure_text("Dosya kaydedilemedi", exc), html=False)])
             return
-        replies = await self.handle_file(dest, media_group_id=message.media_group_id, caption=message.caption)
+        reply_to = message.reply_to_message.message_id if message.reply_to_message else None
+        replies = await self.handle_file(dest, media_group_id=message.media_group_id, caption=message.caption,
+                                         reply_to_message_id=reply_to)
         await self._send_replies(chat_id, replies)
 
     async def _on_callback(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -1050,10 +1052,15 @@ class TelegramBot:
 
     # ------------------------------------------------------------------ intake sessions
 
-    def _session_add(self, item: Path | str, *, at: datetime, media_group_id: str | None = None) -> str | None:
-        """Add to the chat's intake session; returns an error text if intake is unavailable."""
+    def _session_add(self, item: Path | str, *, at: datetime, media_group_id: str | None = None,
+                     listing_id: int | None = None) -> str | None:
+        """Add to the chat's intake session; returns an error text if intake is unavailable.
+        ``listing_id``: the item replies to that listing's card (its material joins that listing)."""
         try:
-            self.sessions.add(self.chat_key, item, at=at, media_group_id=media_group_id)
+            if listing_id is not None:
+                self.sessions.add(self.chat_key, item, at=at, media_group_id=media_group_id, listing_id=listing_id)
+            else:
+                self.sessions.add(self.chat_key, item, at=at, media_group_id=media_group_id)
         except NotImplementedError:
             return "⚠️ Gönderim alınamadı: alım modülü henüz hazır değil."
         return None
@@ -1186,41 +1193,48 @@ class TelegramBot:
         is opened now, the verdict replies to ``message_id``, then a follow-up every few hours).
         ``on=False`` stops it. Returns the toast and the replies."""
         at = at or now()
-        db = self.ctx.db
         if not on:
-            await repo.set_tracked(db, listing_id, False)
-            for request in await istek.requests_for_listing(db, listing_id):
-                if request.follow or request.waiting:
-                    await istek.stop_request(db, request.id)
-            await istek.write_request_file(db, self.ctx.config.paths.watch_dir, at=at)
+            await takip.unfollow_listing(self.ctx, listing_id, at=at)
             return "Takipten çıkarıldı", []
-        await repo.set_tracked(db, listing_id, True)
-        listing = await repo.get_listing(db, listing_id)
-        info = istek.request_link(listing.url) if listing is not None and listing.url else None
-        if info is None:
-            return "⭐ Takibe alındı", [Reply(
-                f"⭐ #{listing_id} takibe alındı (bu ilanı Gözcü açamıyor; yalnız Takip listesinde duracak).",
-                html=False, reply_to=message_id)]
         try:
-            request, _created = await istek.create_request(db, info, source="telegram", chat_id=self.chat_key or None,
-                                                           message_id=message_id, at=at)
-            await istek.update_request(db, request.id, listing_id=listing_id)
-            await istek.write_request_file(db, self.ctx.config.paths.watch_dir, at=at)
+            # 2026-12-01 (notify.takip): the same follow as the panel's; the watcher tells the news
+            request = await takip.follow_listing(self.ctx, listing_id, source="telegram",
+                                                 chat_id=self.chat_key or None, message_id=message_id, at=at)
         except Exception as exc:
             log.exception("follow request could not be stored")
+            await repo.set_tracked(self.ctx.db, listing_id, True)
             return "⭐ Takibe alındı", [Reply("⚠️ " + failure_text("Gözcü'ye gönderilemedi", exc), html=False,
                                                reply_to=message_id)]
+        try:  # the AI of a car the user follows runs in the user lane
+            await takip.promote_user_ai(self.ctx, listing_id)
+        except Exception:  # noqa: BLE001
+            log.warning("AI of listing %s could not be moved to the user lane", listing_id, exc_info=True)
+        if request is None:
+            return "⭐ Takibe alındı", [Reply(
+                f"⭐ #{listing_id} takibe alındı (bu ilanı Gözcü açamıyor; satılırsa, fiyatı ya da kararı değişirse "
+                "haber vereceğim).", html=False, reply_to=message_id)]
+        hours = int(self.ctx.config.settings.gozcu.request_followup_h)
+        every = "saatte bir" if hours == 1 else f"{hours} saatte bir"
         return "⭐ Takibe alındı", [Reply(
-            "⭐ Takibe alındı. Gözcü şimdi açıp bakacak, sonucu buraya yazacağım; sonra birkaç saatte bir "
+            f"⭐ Takibe alındı. Gözcü şimdi açıp bakacak, sonucu buraya yazacağım; sonra {every} "
             "kontrol edip fiyat değişirse, ilan kalkarsa ya da karar değişirse haber vereceğim.",
             html=False, reply_to=message_id)]
 
     async def handle_file(
         self, path: Path, *, media_group_id: str | None = None, caption: str | None = None,
-        at: datetime | None = None,
+        at: datetime | None = None, reply_to_message_id: int | None = None,
     ) -> list[Reply]:
+        """A file (photo, PDF …) for the chat's intake session. Replying to a listing card adds the
+        session's material to that listing (extra ekspertiz report after talking to the seller): the
+        pipeline's follow-up path attaches it, re-evaluates and queues a deep analysis in lane U."""
         at = at or now()
-        error = self._session_add(path, at=at, media_group_id=media_group_id)
+        listing_id: int | None = None
+        if reply_to_message_id is not None:
+            try:
+                listing_id = await queries.listing_for_message(self.ctx.db, reply_to_message_id, chat_id=self.chat_key)
+            except Exception:  # noqa: BLE001 - then it is a normal intake item
+                log.warning("card lookup for a file reply failed", exc_info=True)
+        error = self._session_add(path, at=at, media_group_id=media_group_id, listing_id=listing_id)
         if error:
             return [Reply(error, html=False)]
         if caption and caption.strip():
@@ -1229,6 +1243,8 @@ class TelegramBot:
             if media_group_id in self._acked_groups:
                 return []
             self._acked_groups.add(media_group_id)
+        if listing_id is not None:
+            return [self._session_prompt(f"📎 #{listing_id} ilanına eklenecek.")]
         return [self._session_prompt("📥 Alındı.")]
 
     async def add_note(self, listing_id: int, text: str) -> list[Reply]:

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "_macros.html" import card_table with context %}
 {% block title %}Analiz{% endblock %}
-{% block head %}{% if task.running %}<meta http-equiv="refresh" content="2">{% endif %}{% endblock %}
+{% block head %}{% if refresh %}<meta http-equiv="refresh" content="{{ refresh }}">{% endif %}{% endblock %}
 {% block content %}
 <h1>Analiz · {{ task.summary }}</h1>
 <p class="muted small">Başladı: {{ task.created_at|dt }}{% if task.finished_at %} · bitti: {{ task.finished_at|dt }}{% endif %}</p>
@@ -16,8 +16,25 @@
   {% if task.result.errors %}
   <div class="flash flash-error"><ul class="plain">{% for e in task.result.errors %}<li>⚠️ {{ e|clean_error }}</li>{% endfor %}</ul></div>
   {% endif %}
+  {% if istek %}
+  <section class="box istek-status">
+    <h2>👁 Gözcü isteği No {{ istek.request.id }}</h2>
+    <p>Durum: <b>{{ istek.request.status_tr }}</b>{% if istek.request.last_result_at %} <span class="muted small">· {{ istek.request.last_result_at|dt }}</span>{% endif %}</p>
+    {% if istek.open %}
+    <p class="muted small">⏳ Gözcü ilanı açıp okuyunca karar burada ve Telegram'da görünür. Sayfa kendini yeniler.</p>
+    {% endif %}
+    {% if istek.waiting_files or istek.waiting_text %}
+    <p class="small">📎 Bekleyen: {% if istek.waiting_files %}{{ istek.waiting_files }} belge{% endif %}{% if istek.waiting_files and istek.waiting_text %} + {% endif %}{% if istek.waiting_text %}not{% endif %} — Gözcü ilanı okuyunca ilana eklenip birlikte değerlendirilecek.</p>
+    {% endif %}
+    {% if istek.verdict %}<p>Karar: <b>{{ istek.verdict }}</b>{% if istek.hidden_reason %} <span class="muted">· 🚫 {{ istek.hidden_reason }}</span>{% endif %}</p>{% endif %}
+    {% if istek.listing_id %}<p><a class="button primary" href="/ilan/{{ istek.listing_id }}">İlan sayfası ve tam analiz →</a></p>{% endif %}
+    {% if istek.request.url|http_url %}<p class="small"><a href="{{ istek.request.url|http_url }}" rel="noreferrer noopener" target="_blank">🔗 İlana git</a> <span class="muted">(tarayıcınızda açılır)</span></p>{% endif %}
+  </section>
+  {% endif %}
+  {% if cards or not istek %}
   {{ card_table(cards, empty='Bu gönderimden ilan çıkmadı.', back=request.url.path) }}
+  {% endif %}
   {% if task.result.job_ids %}<p class="muted small">🔎 Derin analiz kuyruğa alındı; sonuç ilan sayfasında görünecek.</p>{% endif %}
 {% endif %}
-<p><a href="/analiz">← Yeni analiz</a></p>
+<p>{% if task.listing_id %}<a href="/ilan/{{ task.listing_id }}">← İlana dön</a> · {% endif %}<a href="/analiz">← Yeni analiz</a></p>
 {% endblock %}

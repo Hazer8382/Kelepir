@@ -129,6 +129,31 @@ footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 1r
 .chip-alinir { background: var(--ok-bg); } .chip-ara { background: var(--ara-bg); }
 .chip-riskli { background: var(--risk-bg); } .chip-alinmaz { background: var(--no-bg); }
 .chip-dolandiricilik { background: var(--scam-bg); }
+/* panel filter menus: <details> dropdowns of plain links (applied at once; the panel runs no scripts) */
+.filters .menu { position: relative; }
+.menu > summary {
+  list-style: none; display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.35rem 0.7rem;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--text); font-size: 0.9rem;
+}
+.menu > summary b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu > summary::-webkit-details-marker { display: none; }
+.menu > summary::after { content: "▾"; color: var(--muted); }
+.menu[open] > summary { border-color: var(--accent); }
+.menu-list {
+  position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; min-width: 13rem; max-width: calc(100vw - 2rem);
+  max-height: 70vh; overflow-y: auto; display: flex; flex-direction: column; padding: 0.3rem 0;
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+.menu-list a { padding: 0.4rem 0.8rem; color: var(--text); }
+.menu-list a:hover { background: var(--bg); text-decoration: none; }
+.menu-list a.active { font-weight: 700; color: var(--accent); }
+.menu-list a.active::before { content: "✓ "; }
+.menu-group { padding: 0.35rem 0.8rem 0.1rem; font-size: 0.75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; }
+.clear-filter { font-size: 0.88rem; align-self: center; }
+.chip-sep { width: 1px; align-self: stretch; background: var(--line); margin: 0 0.2rem; }
+.chip-olur-yuksek { background: var(--ok-bg); } .chip-olur-orta { background: var(--risk-bg); }
+.chip-olur-dusuk { background: var(--no-bg); }
+.back-link { margin: 0 0 0.4rem; font-size: 0.9rem; }
 .pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.8rem; margin: 1rem 0; }
 
 /* panel default list: verdict groups ('Alınabilir' / 'Aranacaklar' / 'Alınmaz'), each under a heading */
@@ -307,6 +332,12 @@ tr.me-row td { background: var(--ara-bg); }
   .filters label { min-width: 0; }
   .filters select { width: 100%; }
   .filters button { grid-column: 1 / -1; }
+  .filters .menu { min-width: 0; }
+  .filters .menu[open], .filters .clear-filter { grid-column: 1 / -1; }
+  .menu > summary { display: flex; width: 100%; min-height: var(--tap); justify-content: space-between; }
+  .menu-list { position: static; min-width: 0; max-width: none; max-height: none; margin-top: 4px; box-shadow: none; }
+  .menu-list a { min-height: 40px; display: flex; align-items: center; }
+  .chip-sep { flex-basis: 100%; height: 0; margin: 0; background: none; }
   form.inline { width: 100%; }
   form.inline select, form.inline input[type=text] { flex: 1 1 8rem; min-width: 0; }
   .actions > form { flex: 1 1 100%; }
@@ -368,3 +399,19 @@ label.choice > span { flex: 1 1 100%; padding-left: 1.6rem; }
 .wizard-status.wait { background: var(--wait-bg); color: var(--wait-fg); }
 code.copyable { user-select: all; font-size: 0.95em; }
 .wizard-nav { align-items: center; gap: 0.8rem; }
+
+/* 'Yeni analiz' optional documents area and 'Ek rapor / belge ekle' on a listing */
+fieldset.optional { border: 1px solid var(--line); border-radius: 8px; margin: 0.6rem 0; padding: 0.5rem 0.8rem 0.7rem; display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+fieldset.optional legend { font-weight: 600; padding: 0 0.3rem; }
+.docs-form { display: flex; flex-direction: column; gap: 0.35rem; margin: 0.6rem 0 1rem; max-width: 720px; }
+
+/* 2026-12-01: news of followed listings (sold / price / verdict), on every page until 'Tamam' */
+.notices { display: flex; flex-direction: column; gap: 0.35rem; margin: 0.6rem 0; }
+.notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.5rem 0.8rem; border-radius: 8px; border: 1px solid var(--line); background: var(--ara-bg); color: var(--ara-fg); }
+.notice-kaldirildi { background: var(--no-bg); color: var(--no-fg); }
+.notice-fiyat { background: var(--ok-bg); color: var(--ok-fg); }
+.notice-text { min-width: 0; overflow-wrap: anywhere; }
+.notices-all { align-self: flex-end; }
+.notice-list { padding-left: 1.2rem; }
+.notice-list li { margin: 0.2rem 0; overflow-wrap: anywhere; }
+.notice-list li.notice-unread { font-weight: 600; }

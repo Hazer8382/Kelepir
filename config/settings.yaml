@@ -263,6 +263,6 @@ gozcu:                           # Gözcü: ayrı Windows VM'deki görünür Chr
   sites: [sahibinden, arabam]    # Gözcü'nün izlediği siteler (U22: yalnız bu ikisi; Durum sayfası); varsayılan aralık eklentide 20 dk
   notify_baseline: false         # sekmenin ilk taramasındaki ilanlar sessizce değerlendirilir (yalnız panel)
   # U29: Telegram'a/panele yapıştırılan sahibinden/arabam linki -> Gözcü açar (dosyalar/gozcu/istekler.json)
-  request_followup_h: 4          # takipteki ilan bu kadar saatte bir yeniden açılır
+  request_followup_h: 1          # takipteki ilan bu kadar saatte bir yeniden açılır (Gözcü'nün çalışma saatlerinde)
   request_open_note_min: 30      # Gözcü bu kadar dakikada açmazsa bir kez "Gözcü henüz açmadı" notu
   request_reai_price_pct: 2.0    # takipte AI yalnız fiyat en az bu kadar % değişirse ya da boya/değişen değişirse yeniden sorulur

@@ -2,6 +2,8 @@
 {% from "_macros.html" import badge, verdict_badge, user_mark, ai_badge, tags, mark_buttons with context %}
 {% block title %}{{ listing.car_label }}{% endblock %}
 {% block content %}
+{#- the exact panel list this page was opened from (Referer), else '/' (the remembered list) -#}
+<p class="back-link"><a href="{{ panel_back_url(request.headers.get('referer')) }}">‹ Listeye dön</a></p>
 <div class="detail-head">
   <div class="tagline">{{ verdict_badge(card) }}{{ user_mark(card) }}{% if evaluation and evaluation.stage == 'deep' %} <span class="tag">🔎 derin analiz</span>{% endif %}{{ tags(card) }}{% if card.call_status %} <span class="tag">📞 {{ card.call_status.label_tr }}</span>{% endif %}</div>
   <h1>{{ listing.car_label }}</h1>
@@ -88,6 +90,20 @@
   <label for="metin">Not ekle (satıcıyla konuştuktan sonra, ör. "kaput orijinal, tramer 2023 12 bin, LPG yok")</label>
   <textarea id="metin" name="metin" rows="2" required></textarea>
   <button type="submit">💬 Not ekle ve yeniden değerlendir</button>
+</form>
+
+<form method="post" action="/ilan/{{ listing.id }}/ek-rapor" enctype="multipart/form-data" class="docs-form">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <fieldset class="optional">
+    <legend>📎 Ek rapor / belge ekle</legend>
+    <p class="muted small">Satıcıyla görüştükten sonra gelen ekspertiz raporu, tramer dökümü, fotoğraf veya ekran görüntüsü:
+      ilana eklenir, kurallar yeniden hesaplanır ve yapay zekâ önceki analizini bu belgelerle yeniden gözden geçirir.</p>
+    <label for="ek-dosyalar">Dosyalar (PDF, görsel; birden çok seçebilirsiniz)</label>
+    <input id="ek-dosyalar" type="file" name="dosyalar" multiple required accept="image/*,.pdf,.txt,.html,.htm">
+    <label for="ek-not">Kısa not (isteğe bağlı)</label>
+    <input id="ek-not" type="text" name="not" maxlength="1000" placeholder="ör. satıcı gönderdi, rapor 2 hafta önce çekilmiş">
+    <button type="submit">📎 Ekle ve yeniden incele</button>
+  </fieldset>
 </form>
 
 <h2>Fiyat ve km karşılaştırması</h2>

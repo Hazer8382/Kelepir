@@ -52,6 +52,7 @@ from kelepir.core.timeutil import from_db, now, to_db, to_tr, tr_tz
 from kelepir.db import repo
 from kelepir.inbox.imap_client import marketplace_silence_hours, silence_alert_due
 from kelepir.notify import actions
+from kelepir.notify import takip as takip_app
 from kelepir.notify.digests import evening_digest, hourly_bundle, morning_digest
 from kelepir.ops.backup import list_backups, nightly_backup, prune_retention
 from kelepir.ops.health import claude_login_hint, collect_health, get_registry, healthchecks_tick
@@ -341,6 +342,13 @@ async def istek_job(ctx: AppContext, *, at: datetime | None = None) -> dict[str,
     return await istek_app.periodic(ctx, at=at)
 
 
+async def takip_job(ctx: AppContext, *, at: datetime | None = None) -> dict[str, int]:
+    """⭐ Takip (2026-12-01): every tracked sahibinden/arabam listing followed by the Gözcü, news of
+    followed listings (sold/removed, price, verdict) to Telegram + panel notices, and the AI of the
+    user's own cars (✅ Alınır, followed) in the user lane (``kelepir.app.takip.periodic``)."""
+    return await takip_app.periodic(ctx, at=at)
+
+
 async def stale_jobs_job(ctx: AppContext) -> int | None:
     """Put 'running' jobs whose lease expired back to pending (a killed CLI or a crashed worker);
     jobs this process runs refresh their lease every 30 s, so they are never taken."""
@@ -445,6 +453,9 @@ def build_scheduler(ctx: AppContext) -> AsyncIOScheduler:
                       next_run_time=start + timedelta(minutes=DETAIL_QUEUE_CHECK_MIN))
     scheduler.add_job(_wrap("istek", istek_job, ctx), IntervalTrigger(minutes=ISTEK_CHECK_MIN, timezone=tz),
                       id="gozcu_requests", next_run_time=start + timedelta(seconds=20))
+    # 2026-12-01: also ~30 s after the start (catch-up of follows / news / the user's AI backlog)
+    scheduler.add_job(_wrap("takip", takip_job, ctx), IntervalTrigger(minutes=takip_app.CHECK_INTERVAL_MIN, timezone=tz),
+                      id="takip_watch", next_run_time=start + timedelta(seconds=30))
     return scheduler
 
 

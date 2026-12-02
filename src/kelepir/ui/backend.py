@@ -35,7 +35,7 @@ from kelepir.core.models import Evaluation, Fact, Listing, Observation, ProcessR
 from kelepir.core.timeutil import from_db, now
 from kelepir.db import repo
 from kelepir.net.http import is_forbidden_host
-from kelepir.notify import actions, istek, queries, unevaluated
+from kelepir.notify import actions, istek, istek_belgeler, notice, queries, takip, unevaluated
 from kelepir.notify import verdicts as vv
 from kelepir.notify.files import confine, is_image, resolve_stored_path
 from kelepir.notify.templates import (
@@ -77,6 +77,36 @@ class IstekView:
     verdict: str | None = None
     hidden_reason: str | None = None
     prices: list[tuple[datetime, int]] = field(default_factory=list)
+
+
+@dataclass
+class LinkAnalysis:
+    """'Yeni analiz' with a sahibinden/arabam link: the Gözcü request it created (U29) and what
+    happened to the documents sent with it (attached to the stored listing, or waiting for the
+    Gözcü's capture)."""
+
+    request_id: int
+    created: bool
+    listing_id: int | None = None
+    waiting_files: int = 0
+    result: ProcessResult = field(default_factory=ProcessResult)
+
+
+@dataclass
+class IstekStatus:
+    """Live state of one Gözcü request for the 'Yeni analiz' result page."""
+
+    request: istek.GozcuRequest
+    listing_id: int | None = None
+    verdict: str | None = None
+    hidden_reason: str | None = None
+    waiting_files: int = 0  # documents sent with the link, waiting for the Gözcü's capture
+    waiting_text: bool = False
+
+    @property
+    def open(self) -> bool:
+        """Still waiting for the Gözcü (the result page keeps refreshing)."""
+        return self.request.waiting and self.request.status not in ("kaldirildi",)
 
 
 @dataclass
@@ -266,6 +296,7 @@ class PanelPage:
     group_counts: dict[str, int] = field(default_factory=dict)  # listings per verdict group key, all pages
     chip_counts: dict[str, int] = field(default_factory=dict)  # per group without the group/category filter
     pending: int = 0  # round 5: '⏳ Okunuyor: N' - rows waiting for their page, counted, never listed
+    olur_counts: dict[str, int] = field(default_factory=dict)  # per olur band without the olur filter
 
     @property
     def groups(self) -> list[CardGroup]:
@@ -600,7 +631,8 @@ class PanelBackend:
             pending = 0
         return PanelPage(cards=await self._cards(result.rows), counts=result.counts, total=result.total,
                          page=page, pages=pages, offset=(page - 1) * page_size,
-                         group_counts=result.group_counts, chip_counts=result.chip_counts, pending=pending)
+                         group_counts=result.group_counts, chip_counts=result.chip_counts, pending=pending,
+                         olur_counts=result.olur_counts)
 
     async def call_cards(self, *, include_eliminated: bool = False) -> list[VerdictCard]:
         rows = await queries.call_list_rows(self.ctx.db, include_eliminated=include_eliminated, limit=100)
@@ -641,8 +673,92 @@ class PanelBackend:
         request = await istek.stop_request(self.ctx.db, request_id)
         if request is None:
             raise ValueError("unknown request")
+        if request.listing_id is not None:
+            # like Telegram /birak: the listing leaves ⭐ Takip too (else the follow sync re-follows it)
+            await takip.unfollow_listing(self.ctx, request.listing_id)
         await istek.write_request_file(self.ctx.db, self.ctx.config.paths.watch_dir)
         return f"Takip bırakıldı: No {request.id}."
+
+    async def link_analysis(self, url: str, *, files: Sequence[Path] = (), text: str | None = None) -> LinkAnalysis:
+        """'Yeni analiz' with a sahibinden/arabam link (U29, like the Telegram flow): a Gözcü request
+        (the URL string is only parsed; the server never opens it). Documents / text sent with it join
+        the same listing: attached at once when the listing is already stored (rules re-evaluated; the
+        AI review waits for the Gözcü's fresh read so one AI run sees everything), otherwise kept with
+        the request until the Gözcü's capture creates the listing (:mod:`kelepir.notify.istek_belgeler`,
+        attached by the pipeline before its AI review)."""
+        info = istek.request_link(url)
+        if info is None:
+            raise ValueError("not a Gözcü link")
+        db = self.ctx.db
+        request, created = await istek.create_request(db, info, source="panel")
+        await istek.write_request_file(db, self.ctx.config.paths.watch_dir)
+        result = ProcessResult(messages=[
+            f"👁 Gözcü'ye gönderildi (No {request.id}): Gözcü ilanı kendi Chrome'unda açıp okuyunca karar burada "
+            "ve Telegram'da görünür." if created else f"👁 No {request.id} yeniden Gözcü'ye gönderildi."])
+        known = request.listing_id
+        if known is None and info.listing_id:
+            found = await repo.find_listing(db, info.source.value, info.listing_id)
+            known = found.id if found is not None else None
+        out = LinkAnalysis(request_id=request.id, created=created, listing_id=known, result=result)
+        note = text.strip() if text and text.strip() else None
+        if not (files or note):
+            if known is not None:
+                result.listing_ids.append(known)
+            return out
+        if known is not None and self.ctx.pipeline is not None:
+            raw = RawInput(files=list(files), note=note, listing_id=known, channel=Channel.PANEL, received_at=now())
+            attached = await self.ctx.pipeline.process_input(raw, deep=False)
+            result.messages.extend(attached.messages)
+            result.errors.extend(attached.errors)
+            result.evaluations.extend(attached.evaluations)
+            result.messages.append(f"📎 Belgeler kayıtlı ilana (#{known}) eklendi; yapay zekâ, Gözcü sayfayı okuyunca "
+                                   "ilanla birlikte hepsine bakacak.")
+            result.listing_ids.append(known)
+            return out
+        docs = await istek_belgeler.store(db, request.id, files, note, data_dir=self.ctx.config.paths.data_dir)
+        out.waiting_files = len(docs.files)
+        parts = [f"{len(docs.files)} belge"] if docs.files else []
+        if docs.text:
+            parts.append("not")
+        result.messages.append(f"📎 {' ve '.join(parts)} bu istekle saklandı; Gözcü ilanı açınca ilana eklenip "
+                               "birlikte değerlendirilecek.")
+        if known is not None:
+            result.listing_ids.append(known)
+        return out
+
+    async def istek_status(self, request_id: int) -> IstekStatus | None:
+        """Live state of a Gözcü request ('Yeni analiz' result page)."""
+        db = self.ctx.db
+        request = await istek.get_request(db, request_id)
+        if request is None:
+            return None
+        listing, evaluation = await istek.listing_of(db, request)
+        if listing is None and request.listing_no:  # a stored listing the Gözcü has not re-read yet
+            listing = await repo.find_listing(db, request.site, request.listing_no)
+            if listing is not None and listing.id is not None:
+                evaluation = await repo.latest_evaluation(db, listing.id)
+        reason = None
+        if listing is not None and evaluation is not None:
+            reason = istek.hidden_reason_text(listing, evaluation)
+        docs = await istek_belgeler.get(db, request_id)
+        return IstekStatus(
+            request=request,
+            listing_id=listing.id if listing is not None else None,
+            verdict=istek.verdict_key(evaluation) if evaluation is not None else None,
+            hidden_reason=vv.clean_reason(reason) if reason else None,
+            waiting_files=len(docs.files) if docs is not None else 0,
+            waiting_text=bool(docs is not None and docs.text),
+        )
+
+    async def add_documents(self, listing_id: int, files: Sequence[Path], note: str | None = None) -> ProcessResult:
+        """'Ek rapor / belge ekle' on a listing: the files become its attachments (ekspertiz PDFs read
+        as report facts, KVKK-scrubbed), the note a user note; the rules re-evaluate and a deep AI
+        analysis is queued in lane U with the new documents and the earlier analysis."""
+        if await repo.get_listing(self.ctx.db, listing_id) is None:
+            raise NotReadyError("İlan bulunamadı.")
+        clean = note.strip() if note and note.strip() else None
+        raw = RawInput(files=list(files), note=clean, listing_id=listing_id, channel=Channel.PANEL, received_at=now())
+        return await self._pipeline().process_input(raw)
 
     async def rejected_cards(self, *, days: int = 7) -> tuple[list[VerdictCard], dict[FilterStep, int]]:
         since = now() - timedelta(days=days)
@@ -655,8 +771,9 @@ class PanelBackend:
         return await self._cards(await queries.inceleme_rows(self.ctx.db))
 
     async def nav_counts(self) -> dict[str, int]:
-        """Count chips of the navigation: '🔍 İnceleme' waiting for the user (U25)."""
-        return {"inceleme": await queries.inceleme_count(self.ctx.db)}
+        """Count chips of the navigation: '🔍 İnceleme' waiting for the user (U25), unread news of
+        followed listings on '⭐ Takip'."""
+        return {"inceleme": await queries.inceleme_count(self.ctx.db), "takip": await notice.unread_count(self.ctx.db)}
 
     async def hidden_cards(self, *, days: int = 7) -> list[VerdictCard]:
         """'Elenenler' part 1 (U15): verdicts hidden from the main lists (hard-rule failures, 🚨)."""
@@ -707,8 +824,14 @@ class PanelBackend:
         return RawInput(files=files, links=links, channel=Channel.PANEL, received_at=now())
 
     async def set_user_verdict(self, listing_id: int, verdict: str | None) -> str:
-        """'Benim kararım: Alınır / Ara / Alınmaz' (U21); None removes the mark."""
-        return await actions.set_user_verdict(self.ctx.db, listing_id, verdict)
+        """'Benim kararım: Alınır / Ara / Alınmaz' (U21); None removes the mark. 2026-12-01: a car the
+        user marks ✅ Alınır gets its AI analysis in the user lane (not behind the automatic queue)."""
+        message = await actions.set_user_verdict(self.ctx.db, listing_id, verdict)
+        if (verdict or "").strip().lower() == "alinir":
+            ai = await self._user_ai(listing_id)
+            if ai:
+                message += f" {ai}"
+        return message
 
     async def detail(self, listing_id: int) -> ListingDetail | None:
         rows = await queries.rows_for(self.ctx.db, [listing_id])
@@ -866,8 +989,46 @@ class PanelBackend:
     async def process_input(self, raw: RawInput) -> ProcessResult:
         return await self._pipeline().process_input(raw)
 
-    async def set_tracked(self, listing_id: int, tracked: bool) -> None:
-        await repo.set_tracked(self.ctx.db, listing_id, tracked)
+    async def set_tracked(self, listing_id: int, tracked: bool) -> str:
+        """'⭐ Takibe al' / 'Takipten çıkar' (2026-12-01: like the Telegram button, a sahibinden/arabam
+        listing goes to the Gözcü, which re-opens it every ``gozcu.request_followup_h`` hours; the AI
+        of a followed car runs in the user lane). Returns the Turkish confirmation."""
+        if not tracked:
+            await takip.unfollow_listing(self.ctx, listing_id)
+            return "Takipten çıkarıldı."
+        if await repo.get_listing(self.ctx.db, listing_id) is None:
+            raise ValueError(f"listing {listing_id} not found")
+        request = await takip.follow_listing(self.ctx, listing_id, source="panel")
+        ai = await self._user_ai(listing_id)
+        hours = int(self.settings.gozcu.request_followup_h)
+        every = "saatte bir" if hours == 1 else f"{hours} saatte bir"
+        text = (f"⭐ Takibe alındı. Gözcü şimdi açıp bakacak, sonra {every} kontrol edecek; satılırsa, fiyatı ya da "
+                "kararı değişirse burada ve Telegram'da haber veririm." if request is not None else
+                "⭐ Takibe alındı. Satılırsa, fiyatı ya da kararı değişirse burada ve Telegram'da haber veririm.")
+        return text + (f" {ai}" if ai else "")
+
+    async def _user_ai(self, listing_id: int) -> str | None:
+        """The AI of the user's own car runs in the user lane (never fails the action)."""
+        try:
+            done = await takip.promote_user_ai(self.ctx, listing_id)
+        except Exception:  # noqa: BLE001
+            log.warning("AI of listing %s could not be moved to the user lane", listing_id, exc_info=True)
+            return None
+        if done is None:
+            return None
+        return "🤖 Yapay zekâ analizi öne alındı." if done == "promoted" else "🤖 Yapay zekâ analizi kuyruğa alındı."
+
+    # ------------------------------------------------------------------ notices (2026-12-01)
+
+    async def unread_notices(self) -> list[notice.Notice]:
+        return await notice.unread_notices(self.ctx.db)
+
+    async def recent_notices(self) -> list[notice.Notice]:
+        return await notice.recent_notices(self.ctx.db)
+
+    async def mark_notice_read(self, notice_id: int | None) -> str:
+        count = await notice.mark_read(self.ctx.db, notice_id)
+        return "Bildirim okundu." if notice_id is not None else f"{count} bildirim okundu."
 
     async def skip(self, listing_id: int, reason: str, note: str | None = None) -> str:
         return await actions.skip_listing(self.ctx.db, listing_id, reason, note)

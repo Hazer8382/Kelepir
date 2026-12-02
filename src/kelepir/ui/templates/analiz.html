@@ -7,17 +7,30 @@
 {% endif %}
 <form method="post" action="/analiz" enctype="multipart/form-data" class="stack">
   <input type="hidden" name="csrf" value="{{ csrf }}">
-  <label for="dosyalar">Ekran görüntüleri / PDF (birden çok seçebilirsiniz)</label>
-  <input id="dosyalar" type="file" name="dosyalar" multiple accept="image/*,.pdf,.txt,.json,.html,.htm">
-  <p class="muted small">Desteklenen: {{ suffixes }} · en çok {{ max_files or 30 }} dosya, dosya başına en çok {{ max_file_mb or 40 }} MB. Uzun (kaydırmalı) ekran görüntüleri otomatik bölünür.</p>
-
-  <label for="metin">İlan metni (kopyala-yapıştır)</label>
-  <textarea id="metin" name="metin" rows="8" placeholder="İlan başlığı, bilgi tablosu, açıklama…"></textarea>
-
-  <label for="linkler">Linkler (her satıra bir link)</label>
-  <textarea id="linkler" name="linkler" rows="3" placeholder="https://…"></textarea>
+  <label for="link">İlan linki</label>
+  <input id="link" type="text" inputmode="url" autocomplete="off" name="link" placeholder="https://www.sahibinden.com/ilan/… · arabam · Renew · Toyota …">
+  {% if istek_enabled %}
+  <p class="muted small">Yalnız link yeter. sahibinden / arabam linkini <b>Gözcü</b> (kendi Chrome'un) açıp okur; karar
+    burada ve Telegram'da görünür. Sunucu bu sitelere hiç bağlanmaz. Renew / Toyota / Otokoç linkleri doğrudan okunur.</p>
+  {% else %}
   <p class="muted small">Renew / Toyota / Otokoç linkleri otomatik okunur. sahibinden ve arabam linkleri <b>açılmaz</b>:
-    yalnız ilan numarası okunur; bilgi tablosu, boya/değişen şeması, açıklama ve ekspertizi ekran görüntüsü veya PDF olarak ekleyin.</p>
+    yalnız ilan numarası okunur; bilgi tablosu, boya/değişen şeması, açıklama ve ekspertizi aşağıya ekran görüntüsü
+    veya PDF olarak ekleyin.</p>
+  {% endif %}
+
+  <fieldset class="optional">
+    <legend>İsteğe bağlı: ekspertiz, fotoğraf, ekran görüntüsü</legend>
+    <p class="muted small">Linkle birlikte eklenen belgeler aynı ilana bağlanır ve birlikte değerlendirilir. Link
+      olmadan da gönderebilirsiniz (ekran görüntüleri / PDF / metin).</p>
+    <label for="dosyalar">Dosyalar (birden çok seçebilirsiniz)</label>
+    <input id="dosyalar" type="file" name="dosyalar" multiple accept="image/*,.pdf,.txt,.json,.html,.htm">
+    <p class="muted small">Desteklenen: {{ suffixes }} · en çok {{ max_files or 30 }} dosya, dosya başına en çok {{ max_file_mb or 40 }} MB. Uzun (kaydırmalı) ekran görüntüleri otomatik bölünür.</p>
+
+    <label for="metin">Metin (kopyala-yapıştır)</label>
+    <textarea id="metin" name="metin" rows="6" placeholder="İlan metni ya da satıcının söyledikleri (kaput orijinal, tramer 12 bin…)"></textarea>
+    <p class="muted small">Link yoksa ilan metni olarak okunur; linkle birlikte gönderilirse ilana not olarak eklenir.
+      Telefon numarası gibi kişisel bilgiler kaydedilmez.</p>
+  </fieldset>
 
   <button type="submit" class="primary">🔍 Analiz et</button>
 </form>

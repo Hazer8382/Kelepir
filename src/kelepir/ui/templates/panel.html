@@ -23,39 +23,45 @@
 {% if flt.view == 'stok' %}<p class="muted small">Kurumsal kaynakların (Renew, Toyota, Otokoç, Ford, Otoshops, Intercity, Nissan) şu an satıştaki stoğu: ilk taramada bulunan ilanlar sessizce değerlendirilir, bildirim gelmez.</p>
 {% elif flt.view == 'yeni' %}<p class="muted small">İlk taramadan sonra gelen ilanlar: yeni kurumsal ilanlar, Gözcü, e-posta uyarıları, eklenti ve kendi gönderdiklerin.</p>{% endif %}
 
-<form method="get" action="/" class="filters" aria-label="Süzgeç ve sıralama">
-  {% if flt.view %}<input type="hidden" name="gorunum" value="{{ flt.view }}">{% endif %}
-  {% if selected %}<input type="hidden" name="kategori" value="{{ selected.value }}">{% endif %}
-  {% if selected_group %}<input type="hidden" name="grup" value="{{ selected_group }}">{% endif %}
-  <label>Kaynak
-    <select name="kaynak">
-      <option value="">Tüm kaynaklar</option>
-      <optgroup label="Kurumsal">
-        {% for key in CORPORATE_ORIGINS %}<option value="{{ key }}"{% if flt.origin == key %} selected{% endif %}>{{ ORIGIN_LABELS[key] }}</option>{% endfor %}
-      </optgroup>
-      <optgroup label="Diğer">
-        {% for key in ('kullanici', 'eklenti', 'eposta') %}<option value="{{ key }}"{% if flt.origin == key %} selected{% endif %}>{{ ORIGIN_LABELS[key] }}</option>{% endfor %}
-      </optgroup>
-    </select>
-  </label>
-  <label>Dönem
-    <select name="gun">
-      <option value="">Tümü</option>
-      {% for n in (3, 7, 15, 30) %}<option value="{{ n }}"{% if flt.days == n %} selected{% endif %}>Son {{ n }} gün</option>{% endfor %}
-    </select>
-  </label>
-  <label>Sırala
-    <select name="sirala">
-      {% for key, label in SORT_LABELS.items() %}<option value="{{ key }}"{% if flt.sort == key %} selected{% endif %}>{{ label }}</option>{% endfor %}
-    </select>
-  </label>
-  <button type="submit">Uygula</button>
-</form>
+{#- Each choice is a plain link: it applies at once (the panel runs no scripts) and keeps every other filter. -#}
+{% macro menu_item(href, label, active) -%}
+<a href="{{ href }}"{% if active %} class="active" aria-current="true"{% endif %}>{{ label }}</a>
+{%- endmacro %}
+<div class="filters" role="group" aria-label="Süzgeç ve sıralama">
+  <details class="menu menu-kaynak">
+    <summary>Kaynak: <b>{{ ORIGIN_LABELS[flt.origin] if flt.origin else 'Tümü' }}</b></summary>
+    <div class="menu-list">
+      {{ menu_item(panel_url(flt, kaynak=None, sayfa=None), 'Tüm kaynaklar', not flt.origin) }}
+      <span class="menu-group">Kurumsal</span>
+      {% for key in CORPORATE_ORIGINS %}{{ menu_item(panel_url(flt, kaynak=key, sayfa=None), ORIGIN_LABELS[key], flt.origin == key) }}{% endfor %}
+      <span class="menu-group">Diğer</span>
+      {% for key in ('kullanici', 'eklenti', 'eposta') %}{{ menu_item(panel_url(flt, kaynak=key, sayfa=None), ORIGIN_LABELS[key], flt.origin == key) }}{% endfor %}
+    </div>
+  </details>
+  <details class="menu menu-gun">
+    <summary>Dönem: <b>{{ ('Son %d gün' % flt.days) if flt.days else 'Tümü' }}</b></summary>
+    <div class="menu-list">
+      {{ menu_item(panel_url(flt, gun=None, sayfa=None), 'Tümü', not flt.days) }}
+      {% for n in (3, 7, 15, 30) %}{{ menu_item(panel_url(flt, gun=n, sayfa=None), 'Son %d gün' % n, flt.days == n) }}{% endfor %}
+    </div>
+  </details>
+  <details class="menu menu-sirala">
+    <summary>Sırala: <b>{{ SORT_LABELS[flt.sort] }}</b></summary>
+    <div class="menu-list">
+      {% for key, label in SORT_LABELS.items() %}{{ menu_item(panel_url(flt, sirala=None if key == 'grup' else key, sayfa=None), label, flt.sort == key) }}{% endfor %}
+    </div>
+  </details>
+  {% if filtered %}<a class="clear-filter" href="{{ panel_url(flt, kategori=None, grup=None, gorunum=None, kaynak=None, gun=None, sirala=None, olur=None, sayfa=None) }}">✖ Süzgeci temizle</a>{% endif %}
+</div>
 
-<div class="chips">
+<div class="chips" aria-label="Karar grupları ve olur ihtimali">
   <a class="chip{% if not selected and not selected_group %} active{% endif %}" href="{{ panel_url(flt, kategori=None, grup=None, sayfa=None) }}">Tümü ({{ total }})</a>
   {% for g in VERDICT_GROUPS %}
-  <a class="chip chip-{{ g.key }}{% if selected_group == g.key %} active{% endif %}" href="{{ panel_url(flt, kategori=None, grup=g.key, sayfa=None) }}">{{ g.heading }} ({{ chips.get(g.key, 0) }})</a>
+  <a class="chip chip-{{ g.key }}{% if selected_group == g.key %} active{% endif %}" href="{{ panel_url(flt, kategori=None, grup=None if selected_group == g.key else g.key, sayfa=None) }}"{% if selected_group == g.key %} aria-current="true" title="Tekrar tıklayınca süzgeç kalkar"{% endif %}>{{ g.heading }} ({{ chips.get(g.key, 0) }})</a>
+  {% endfor %}
+  <span class="chip-sep" aria-hidden="true"></span>
+  {% for key, label in OLUR_LABELS.items() %}
+  <a class="chip chip-olur chip-olur-{{ key }}{% if flt.olur == key %} active{% endif %}" href="{{ panel_url(flt, olur=None if flt.olur == key else key, sayfa=None) }}"{% if flt.olur == key %} aria-current="true" title="Tekrar tıklayınca süzgeç kalkar"{% endif %}>{{ label }} ({{ olur_chips.get(key, 0) }})</a>
   {% endfor %}
 </div>
 {% if result.pending %}<p class="muted small pending-line">⏳ Okunuyor: {{ result.pending }} ilan — yalnız arama satırı biliniyor; Gözcü ilan sayfasını açıp okuyunca karar verilir (okunmayan ilan listede gösterilmez).</p>{% endif %}
@@ -66,12 +72,12 @@
 <section class="verdict-group" aria-labelledby="grup-{{ g.key }}">
   <h2 class="group-head group-{{ g.key }}" id="grup-{{ g.key }}">{{ g.heading }}{% if g.continued %} <span class="group-cont">(devamı)</span>{% endif %}{% if g.total is not none %} <span class="group-count">· {{ g.total }} ilan</span>{% endif %}</h2>
   {% if g.hint %}<p class="muted small group-hint">{{ g.hint }}</p>{% endif %}
-  {{ card_table(g.cards, back=request.url.path ~ ('?' ~ request.url.query if request.url.query else '')) }}
+  {{ card_table(g.cards, back=list_url) }}
 </section>
 {% endfor %}
 </div>
 {% else %}
-{{ card_table(cards, empty='Bu süzgeçle karar yok. Yeni analiz sayfasından ilan gönderebilir ya da süzgeci gevşetebilirsiniz.', back=request.url.path ~ ('?' ~ request.url.query if request.url.query else '')) }}
+{{ card_table(cards, empty='Bu süzgeçle karar yok. Yeni analiz sayfasından ilan gönderebilir ya da süzgeci gevşetebilirsiniz.', back=list_url) }}
 {% endif %}
 
 {% if result.pages > 1 %}
@@ -81,5 +87,5 @@
   {% if result.page < result.pages %}<a class="button" href="{{ panel_url(flt, sayfa=result.page + 1) }}">Sonraki ›</a>{% endif %}
 </nav>
 {% endif %}
-<p class="muted small">Filtre 1–4'te elenen ve kesin kurala takılan ilanlar (kaput, tavan, direk, ağır hasar, LPG, şüpheli ilan …) burada görünmez: <a href="/elenenler">Elenenler</a>.</p>
+<p class="muted small">Filtre 1–4'te elenen ve kesin kurala takılan ilanlar (kaput, tavan, direk, ağır hasar, LPG, şüpheli ilan …) burada görünmez: <a href="/elenenler">Elenenler</a>. Seçtiğiniz süzgeç ve sıralama hatırlanır; "Panel"e dönünce aynı liste açılır.</p>
 {% endblock %}

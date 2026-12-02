@@ -569,7 +569,8 @@ class GozcuSection(ConfigModel):
     sites: list[str] = Field(default_factory=lambda: list(GOZCU_SITES))
     notify_baseline: bool = False
     # U29: listings the user asked about (a sahibinden/arabam link in Telegram or the panel)
-    request_followup_h: int = Field(default=4, ge=1, le=72)  # re-open a followed listing this often
+    # re-open a followed listing this often (2026-12-01, user: "takip ettiğim her ilanı saatte bir tara")
+    request_followup_h: int = Field(default=1, ge=1, le=72)
     request_open_note_min: int = Field(default=30, ge=5, le=1440)  # one 'Gözcü henüz açmadı' note
     request_reai_price_pct: float = Field(default=2.0, ge=0.0, le=50.0)  # AI again only after this price move
 

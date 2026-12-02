@@ -86,7 +86,8 @@ async def test_panel_tabs_filters_thumbnails_and_money(db: Database, settings: S
     ctx = make_ctx(db, settings, paths)
     async with _client(ctx) as ac:
         page = (await ac.get("/")).text
-        assert "Mevcut stok" in page and "Son 15 gün" in page and 'name="kaynak"' in page and 'name="sirala"' in page
+        assert "Mevcut stok" in page and "Son 15 gün" in page and "Kaynak: <b>Tümü</b>" in page
+        assert "Sırala: <b>Karara göre (gruplu)</b>" in page
         assert "1.150.000 TL" in page and "1.090.000 TL" in page and "1150000" not in page
         assert f'src="/ek/{photo_id}/kucuk"' in page and f"/ek/{gone_id}/kucuk" not in page  # missing file: no img
         assert page.count('class="thumb thumb-empty"') == 3
@@ -98,7 +99,8 @@ async def test_panel_tabs_filters_thumbnails_and_money(db: Database, settings: S
         assert "Tümü (2)" in stock_page
         new_page = (await ac.get("/?gorunum=yeni&kaynak=eposta")).text
         assert f'href="/ilan/{mail}"' in new_page and f'href="/ilan/{new}"' not in new_page
-        assert '<option value="eposta" selected>' in new_page
+        assert "Kaynak: <b>E-posta uyarıları</b>" in new_page
+        assert '<a href="/?gorunum=yeni&amp;kaynak=eposta" class="active" aria-current="true">' in new_page
         sorted_page = (await ac.get("/?sirala=fiyat")).text
         assert sorted_page.index(f'href="/ilan/{new}"') < sorted_page.index(f'href="/ilan/{stock}"') \
             < sorted_page.index(f'href="/ilan/{mail}"')
@@ -128,7 +130,8 @@ async def test_panel_paging(db: Database, settings: Settings, paths: ResolvedPat
         assert "Sayfa 3 / 3" in last and "Sonraki" not in last
         on_first, on_last = set(re.findall(r'href="/ilan/(\d+)"', first)), set(re.findall(r'href="/ilan/(\d+)"', last))
         assert len(on_first) == 2 and len(on_last) == 1 and not on_first & on_last  # pages never overlap
-        assert (await ac.get("/?sayfa=abc")).status_code == 422
+        garbled = await ac.get("/?sirala=fiyat&sayfa=abc")  # a broken page number: the first page
+        assert garbled.status_code == 200 and "Sayfa 1 / 3" in garbled.text
         past = (await ac.get("/?sirala=fiyat&sayfa=9")).text  # an old link past the end: the last page
         assert "Sayfa 3 / 3" in past and set(re.findall(r'href="/ilan/(\d+)"', past)) == on_last
     assert len(ids) == 5

@@ -170,7 +170,8 @@ async def test_token_capture_is_matched_tracked_and_answered(gctx: AppContext, c
     assert done is not None and done.listing_id == listing.id and done.status == "degerlendirildi"
     assert not done.waiting and done.last_result == "ok" and done.next_followup_at is not None
     assert done.snapshot["price"] == 990_000
-    assert timedelta(hours=3, minutes=59) < done.next_followup_at - now() <= timedelta(hours=4, minutes=1)
+    # 2026-12-01: followed listings are re-opened every hour (gozcu.request_followup_h 1)
+    assert timedelta(minutes=59) < done.next_followup_at - now() <= timedelta(hours=1, minutes=1)
     # 2026-12-01: the AI runs, so the answer waits for the AI card (one message per link) ...
     assert istek.pending_card_of(done) is not None and await _outbox(gctx) == []
     # ... and goes out as the rules' card when the AI has not answered in time
