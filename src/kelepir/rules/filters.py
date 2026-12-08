@@ -51,6 +51,7 @@ from kelepir.core.timeutil import now
 from kelepir.normalize.generation import brand_reason
 from kelepir.normalize.price_status import MIN_ASKING_PRICE_TL, WEAK_PRICE_SOURCES, price_source_text
 from kelepir.rules._text import contains_phrase, same_name
+from kelepir.rules.focus import focus_member, focus_reject
 from kelepir.rules.labels import tl_text
 
 # --------------------------------------------------------------------------- helpers
@@ -680,6 +681,21 @@ def check_f4(
 # --------------------------------------------------------------------------- F1-F4
 
 
+# U33 show_all: the first three steps of run_filters (F1 model list, F1 year range, F2 price band).
+_SHOW_ALL_NOTE_STEPS = 3
+SHOW_ALL_NOTE_PREFIX = "tümü gösteriliyor"
+
+
+def _as_notes(result: FilterResult) -> FilterResult:
+    """A failed F1/year/F2 step as a pass with its reasons as F1 notes (U33 show_all); a model-list
+    reject is judged as P4 (the strictest shown tier)."""
+    notes = [r.model_copy(update={"severity": Severity.F1, "message": f"{r.message} ({SHOW_ALL_NOTE_PREFIX})"})
+             for r in result.reasons]
+    tier = Tier.P4 if result.tier is Tier.X else result.tier
+    return FilterResult.ok(tier=tier, flags=dedupe_reasons([*result.flags, *notes]),
+                           questions=list(result.questions))
+
+
 def _price_source(listing: Listing) -> str | None:
     value = listing.extra.get("price_source") if isinstance(listing.extra, dict) else None
     return value if isinstance(value, str) else None
@@ -695,11 +711,23 @@ def run_filters(
     rules: RulesFile,
     catalog: ModelsFile | None = None,
     current_year: int | None = None,
+    show_all: bool = False,
 ) -> FilterResult:
     """Run F1-F4 in order; stop at the first failure. Flags/questions of passed steps are kept.
 
     Pass ``catalog`` (config/models.yaml) to enable the rules-side X-list safety net in F1.
+    ``show_all`` (decisions.md U33, a source whose every listing is shown): the model list, the
+    year range (F1) and the price band (F2) never reject; their reasons become F1 notes and an
+    excluded model is judged with the strictest shown tier (P4). F3/F4 still fail (the caller
+    shows such a car as a visible ❌ with the reason).
+    ``settings.focus.only`` (decisions.md U34): a listing outside the focus families fails F1 first
+    ("yalnız Corolla Hybrid aranıyor"), also with ``show_all`` (never a note); a listing the user sent
+    himself (a link he asks about) is judged as usual.
     """
+    user_sent = bool(isinstance(listing.extra, dict) and listing.extra.get("user_sent"))
+    if settings.focus.only_active and not user_sent and not focus_member(listing, match, settings, catalog, facts):
+        return FilterResult.fail(FilterStep.F1, [focus_reject(settings)],
+                                 tier=match.tier if match is not None else None)
     flags: list[Reason] = []
     questions: list[Question] = []
     tier: Tier | None = None
@@ -711,8 +739,10 @@ def run_filters(
                          automatic_only=settings.filters.automatic_only),
         lambda: check_f4(listing, facts, keyword_hits, rules, current_year=current_year),
     )
-    for step in steps:
+    for index, step in enumerate(steps):
         result = step()
+        if show_all and not result.passed and index < _SHOW_ALL_NOTE_STEPS:
+            result = _as_notes(result)
         if result.tier is not None:
             tier = result.tier
         flags.extend(result.flags)

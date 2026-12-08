@@ -1629,6 +1629,9 @@ class TelegramBot:
         if kind == "r":
             if self.ctx.pipeline is None:
                 return CallbackOutcome(toast="İşlem hattı hazır değil")
+            enabled = getattr(self.ctx.pipeline, "ai_enabled", None)
+            if callable(enabled) and not enabled():  # U34: ai.provider none
+                return CallbackOutcome(toast="🤖 Yapay zekâ kapalı: karar kurallara göre")
             job_id = await self.ctx.pipeline.request_deep(listing_id, lane=JobLane.U)
             return CallbackOutcome(toast="🔁 Derin analiz kuyruğa alındı" if job_id else "Zaten kuyrukta / yapılamadı")
         if kind == "e":

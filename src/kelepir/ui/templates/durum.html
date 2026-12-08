@@ -72,6 +72,7 @@
   <section class="box">
     <h3>Claude</h3>
     <ul class="plain small">
+      {% if snap.claude.ai_off %}<li><b>Yapay zekâ kapalı</b> (ai.provider: none): kararları kurallar veriyor; kuyruktaki {{ snap.claude.waiting_jobs }} iş çalıştırılmaz, yapay zekâ açılınca sırayla çalışır.</li>{% endif %}
       <li>Program: {% if snap.claude.binary_found is none %}kontrol edilmedi{% elif snap.claude.binary_found %}bulundu ({{ snap.claude.binary_name }}){% else %}<b>bulunamadı</b> — VS Code'da Claude Code eklentisini kurun ya da claude.binary yolunu girin{% endif %}</li>
       {% if snap.claude.cli_version %}<li>Sürüm: {{ snap.claude.cli_version }}{% if snap.claude.cli_tested is sameas false %} <span class="muted">(bu sürüm henüz denenmedi)</span>{% endif %}</li>{% endif %}
       <li>Bugün: {{ snap.claude.runs_today }} çağrı · otomatik iş {{ snap.claude.auto_jobs_today }}/{{ snap.claude.auto_cap }}</li>
@@ -84,6 +85,7 @@
   </section>
   <section class="box">
     <h3>Kuyruk</h3>
+    {% if snap.claude.ai_off %}<p class="small muted">Yapay zekâ kapalı: bekleyen işler alınmaz (iptal edilmedi).</p>{% endif %}
     {% if snap.queue %}
     <ul class="plain small">
       {% for lane, states in snap.queue.items() %}

@@ -5,7 +5,10 @@
  * listing page; 1.3.2: the names of its two screenshots and the options of the damage-section
  * finder. No chrome.* calls, so the worker, the popup and the tests share it.
  */
-import { DAMAGE_PARTS, DAMAGE_SECTION_SOURCE, DAMAGE_STATUSES, GOZCU, GOZCU_SITES, REPORT_LINK_SOURCE } from './constants.js';
+import {
+  DAMAGE_PARTS, DAMAGE_SECTION_SOURCE, DAMAGE_STATUSES, DETAIL_TAB_DAMAGE_SOURCE, DETAIL_TAB_DENY_SOURCE, DETAIL_TAB_SOURCE, GOZCU,
+  GOZCU_SITES, REPORT_IMAGE_DENY_SOURCE, REPORT_IMAGE_SOURCE, REPORT_IMAGE_TEXT_SOURCE, REPORT_LINK_SOURCE,
+} from './constants.js';
 import { classifyWall, gozcuSiteOf, siteByTag } from './gozcu-core.js';
 import { MODEL_WHITELIST } from './models-whitelist.js';
 
@@ -13,11 +16,56 @@ import { MODEL_WHITELIST } from './models-whitelist.js';
 export const DETAIL_HEADER = 'Gözcü detay: evet';
 
 /**
- * The two screenshots of a listing page the Gözcü opened (1.3.2), named in the app's photo range
+ * The screenshots of a listing page the Gözcü opened (1.3.2 top / damage, 1.6 the ekspertiz part when
+ * it is not on the damage screenshot already), named in the app's photo range
  * (`foto-<1-3 digits>.<ext>`, src/kelepir/ingest/capture.py _PHOTO_RE) so the app takes them as photos
  * without a change; 91-99 are reserved for page screenshots (gallery photos are foto-01 ... foto-15).
  */
-export const SHOT_FILES = Object.freeze({ top: 'foto-91.jpg', damage: 'foto-92.jpg' });
+export const SHOT_FILES = Object.freeze({ top: 'foto-91.jpg', damage: 'foto-92.jpg', ekspertiz: 'foto-93.jpg' });
+
+/**
+ * 1.6: pictures of the listing's own ekspertiz report the page shows or links (PageExtract.reportImages),
+ * downloaded like the photos into the reserved range after the screenshots (the extension follows the
+ * response's MIME type). The app gives foto-92 ... foto-96 to the AI first.
+ */
+export const REPORT_IMAGE_STEMS = Object.freeze(['foto-94', 'foto-95', 'foto-96']);
+
+/**
+ * 1.6: options of the injected openSections 'list' (page-sections.js): which of the listing page's
+ * tabs are opened.
+ * @param {number} maxControls
+ * @returns {import('./page-sections.js').SectionTabOptions}
+ */
+export function tabListOptions(maxControls) {
+  return {
+    action: 'list', tabPattern: DETAIL_TAB_SOURCE, damagePattern: DETAIL_TAB_DAMAGE_SOURCE, denyPattern: DETAIL_TAB_DENY_SOURCE,
+    maxControls,
+  };
+}
+
+/**
+ * 1.6: the opened tabs' texts worth keeping in sayfa.txt ("AÇILAN SEKMELER"): not empty, not already
+ * in the page text or a hidden section the readers kept, within the per-tab and total caps.
+ * @param {Array<{label: string, text: string}>} opened
+ * @param {{text?: string, hidden?: string[]}} page
+ * @param {{perTab: number, total: number}} caps
+ * @returns {Array<{label: string, text: string}>}
+ */
+export function keptTabTexts(opened, page, { perTab, total }) {
+  const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim().toLocaleLowerCase('tr');
+  const known = [norm(page.text), ...(page.hidden || []).map(norm)];
+  const out = [];
+  let budget = total;
+  for (const { label, text } of opened || []) {
+    const t = String(text || '').trim().slice(0, perTab);
+    const key = norm(t);
+    if (!key || budget <= 0 || known.some((k) => k.includes(key))) continue;
+    out.push({ label: String(label || ''), text: t.slice(0, budget) });
+    budget -= Math.min(t.length, budget);
+    known.push(key);
+  }
+  return out;
+}
 
 /**
  * Options of the injected focusSection for the damage section (page-scripts.js): the readers' own
@@ -34,6 +82,23 @@ export function sectionOptions() {
     maxTitleChars: 80,
     maxBoxRatio: 0.9,
     topMarginRatio: 0.12,
+  };
+}
+
+/**
+ * 1.6: options of the injected focusSection for the listing's ekspertiz part (a report picture, an
+ * embedded report viewer, an "Ekspertiz Raporu" title), photographed as foto-93 when the damage
+ * screenshot does not show it already.
+ * @returns {import('./page-scripts.js').SectionOptions}
+ */
+export function reportSectionOptions() {
+  return {
+    ...sectionOptions(),
+    action: 'report',
+    reportTitlePattern: '(?:^|[^a-zçğıöşü])e[kx]s?pertiz(?:\\W*(?:rapor|bilgi|sonu[cç]|detay|belge)|\\s*$)',
+    reportImagePattern: REPORT_IMAGE_SOURCE,
+    reportImageText: REPORT_IMAGE_TEXT_SOURCE,
+    reportImageDeny: REPORT_IMAGE_DENY_SOURCE,
   };
 }
 

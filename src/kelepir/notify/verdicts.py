@@ -107,6 +107,15 @@ AI_PENDING_LINE = "🤖 AI değerlendiriyor"
 AI_OUTAGE_LINE = "🤖 AI şu an yapılamıyor; karar bekliyor"
 # Groups whose listings are call candidates (Aranacaklar page, /bugun, /aranacaklar, /stok).
 CALL_GROUPS: tuple[str, ...] = (GROUP_ALINABILIR, GROUP_ARANACAKLAR)
+# U33 (listing.extra, written by the pipeline from sources.<name>.makes / show_all): 'show_all' = a
+# listing of a source whose every listing is shown (a hidden verdict is a visible ❌ with its reason);
+# 'out_of_scope' = a stored listing of a make the source no longer watches (never in a list).
+SHOW_ALL_KEY = "show_all"
+OUT_OF_SCOPE_KEY = "out_of_scope"
+# U34: 'focus' = a listing of the focus families while settings.focus.notify_all is on (the pipeline
+# writes it at each evaluation): shown and announced exactly like a 'show_all' listing.
+FOCUS_KEY = "focus"
+SHOW_ALL_NOTE = "kaynağın tüm ilanları gösteriliyor"
 
 _TRUE_TEXTS = frozenset({"evet", "true", "1", "yes"})
 _DISTANCE_RE = re.compile(r"\s*;?\s*uzakl[ıi]k\s*\+?\s*[\d.,]+\s*puan\s*;?", re.IGNORECASE)
@@ -371,17 +380,36 @@ def user_hidden_reason(listing: Listing | None) -> str | None:
     return USER_REJECT_REASON if user_verdict(listing) == "alinmaz" else None
 
 
+def shown_all(listing: Listing | None) -> bool:
+    """U33: every listing of its source is shown (``listing.extra['show_all']``); U34: also every
+    listing of the focus families (``listing.extra['focus']``)."""
+    return listing is not None and (_true(listing.extra.get(SHOW_ALL_KEY)) or focused(listing))
+
+
+def focused(listing: Listing | None) -> bool:
+    """U34: a listing of the focus families, every one shown and announced (``listing.extra['focus']``)."""
+    return listing is not None and _true(listing.extra.get(FOCUS_KEY))
+
+
+def out_of_scope(listing: Listing | None) -> bool:
+    """U33: a stored listing of a make its source no longer watches (``listing.extra['out_of_scope']``)."""
+    return listing is not None and _true(listing.extra.get(OUT_OF_SCOPE_KEY))
+
+
 def group_key(listing: Listing | None, evaluation: Evaluation | None) -> str | None:
     """Panel group of a listing (:data:`GROUP_KEYS`); None = not in the main lists (filtered at F1-F4,
     hidden by U15 without a mark of the user, or the user's own ❌: 'Elenenler', U25). The user's mark
-    always wins (U21/U25), also over the AI and over re-evaluations."""
+    always wins (U21/U25), also over the AI and over re-evaluations. U33: a listing out of its
+    source's scope is in no list; a hidden verdict of a ``show_all`` listing is a visible ❌."""
+    if out_of_scope(listing):
+        return None
     mark = user_verdict(listing)
     if mark:
         return USER_VERDICT_GROUPS[mark]
     if evaluation is None or evaluation.category is None:
         return None
     if is_hidden(evaluation):
-        return None
+        return GROUP_ALINMAZ if shown_all(listing) else None
     if is_pending(evaluation):
         return None  # round 5: never listed before its page is read; only counted ('⏳ Okunuyor')
     if is_inceleme(evaluation):

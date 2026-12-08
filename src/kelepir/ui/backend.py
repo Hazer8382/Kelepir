@@ -151,8 +151,20 @@ class VerdictCard:
 
     @property
     def hidden_reason(self) -> str | None:
-        """Why it is on 'Elenenler': the user's own ❌ (U25 'Senin kararın'), else the hidden verdict."""
+        """Why it is on 'Elenenler': the user's own ❌ (U25 'Senin kararın'), else the hidden verdict
+        (U33: for a show_all listing the reason of its visible ❌)."""
         return vv.user_hidden_reason(self.listing) or vv.hidden_reason(self.evaluation)
+
+    @property
+    def shown_all(self) -> bool:
+        """U33: every listing of its source is shown (a hard-rule verdict is a visible ❌); U34: also a
+        listing of the focus families."""
+        return vv.shown_all(self.listing)
+
+    @property
+    def focused(self) -> bool:
+        """U34: a listing of the focus families (every one shown and announced)."""
+        return vv.focused(self.listing)
 
     @property
     def summary_line(self) -> str | None:
@@ -763,6 +775,7 @@ class PanelBackend:
     async def rejected_cards(self, *, days: int = 7) -> tuple[list[VerdictCard], dict[FilterStep, int]]:
         since = now() - timedelta(days=days)
         rows = await queries.latest_rows(self.ctx.db, filtered_only=True, since=since, limit=300)
+        rows = [r for r in rows if not vv.out_of_scope(r.listing)]  # U33: a make the source no longer watches
         counts = await queries.filter_counts(self.ctx.db, since=since)
         return await self._cards(rows), counts
 
@@ -1043,8 +1056,8 @@ class PanelBackend:
         pipeline = self._pipeline()
         enabled = getattr(pipeline, "ai_enabled", None)
         if callable(enabled) and not enabled():
-            return ("Yapay zekâ kapalı (Ayarlar → Arama profili → Yapay zekâ): derin analiz yapılmaz, karar kurallara "
-                    "göre verilir.")
+            return ("Yapay zekâ kapalı (Ayarlar → Arama profili → Yapay zekâ ya da settings.yaml ai.provider): derin "
+                    "analiz yapılmaz, karar kurallara göre verilir.")
         job_id = await pipeline.request_deep(listing_id, lane=JobLane.U)
         if job_id is None:
             return "Derin analiz kuyruğa alınamadı (zaten kuyrukta olabilir)."

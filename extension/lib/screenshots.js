@@ -75,6 +75,28 @@ export async function isBlankShot(dataUrl, { size = 96, share = 0.995, spread = 
 }
 
 /**
+ * 1.6: wait (at most `maxMs`, checking every 200 ms) until no picture in view is still loading, so the
+ * Gözcü's first screenshot does not show an empty gallery. A page script that fails only ends the wait.
+ * @param {typeof chrome} api
+ * @param {number} tabId
+ * @param {number} maxMs
+ * @returns {Promise<number>} pictures still loading when the wait ended
+ */
+export async function waitForPictures(api, tabId, maxMs) {
+  const until = Date.now() + Math.max(0, maxMs);
+  let pending = 0;
+  for (;;) {
+    try {
+      pending = Number((await runInTab(api, tabId, pageScroll, [{ action: 'pending' }]))?.pending) || 0;
+    } catch {
+      return 0;
+    }
+    if (!pending || Date.now() >= until) return pending;
+    await sleep(Math.min(200, until - Date.now()));
+  }
+}
+
+/**
  * Page identity for "is it still the same page": the URL without its #fragment (galleries and
  * section links change only the fragment).
  * @param {string|undefined} url

@@ -689,11 +689,12 @@ tramer_from_items, merge_damage, part_from_text, PartMark
 class B2elSource(CorporateSource)   # follow_redirects = False; a hop only to an allowed URL, MAX_REDIRECTS = 3
 BOLGE_PARTS: dict[int, Part]        # 13 regions; status_label_from_image, part_from_image, ld_price, ld_km
 # sources/ford2el.py: Ford2ElSource · sources/otoshops.py: OtoshopsSource
-# sources/intercity.py: IntercitySource(settings, *, price_min, price_max, ...)   # JSON API, F2 band
+# sources/intercity.py: IntercitySource(settings, *, price_min, price_max, max_pages, makes=None, ...)   # JSON API, F2 band; U33 makes: brand search, whole stock
 # sources/nissan_nic.py: NissanNicSource             # one list page, cookie-less
 # sources/registry.py
 SOURCE_CLASSES: dict[ListingSource, type[CorporateSource]]; SOURCE_NAMES: tuple[str, ...]   # the 7 sources
 def build_source(name, settings, **kwargs) -> CorporateSource; def enabled_sources(settings, **kwargs) -> list[CorporateSource]
+def source_scope(settings, source, make) -> tuple[bool, bool]   # U33 (in_scope, show_all); scoped_source_names(settings)
 ```
 
 - `CorporateSource` gained `disallowed_paths`, `extra_document_hosts`, `complete_discovery`,
@@ -704,6 +705,22 @@ def build_source(name, settings, **kwargs) -> CorporateSource; def enabled_sourc
 - Renew: `RenewSource(..., sort="priceasc", price_ceiling=<price.band_max>)` (registry default);
   `renew.parse_money`, `eksper_damage`, `mask_vin`, `is_commercial`. Intercity gets
   `price_min/price_max` from `settings.price` (registry default).
+- U33: with `sources.intercity.makes` set, Intercity reads every page of each make's brand search
+  (`marka=<slug>`, cap 25, no price band) and keeps only those makes; `CorporateSource` gained
+  `empty_discovery_ok` (an empty complete read is valid) and `in_discovery_scope(url)` (removal
+  detection only among those URLs). `sources.intercity.show_all`: the pipeline marks listings
+  `extra.show_all` / `extra.out_of_scope`; `verdicts.group_key` and `queries.GROUP_SQL` show a
+  hidden (hard-rule) show-all listing as ❌ ALINMAZ and drop out-of-scope ones everywhere.
+- U34: `Settings.ai` (`AiSection`: `provider` None|none|claude_cli|anthropic|openai|gemini, `model`;
+  `providers.ai_choice` lets `none` win over the profile) and `Settings.focus` (`FocusSection`:
+  `families` globs, `label`, `only`, `notify_all`; `matches(key)`, `only_active`, `notify_active`).
+  `rules.focus.focus_member(listing, match, settings, catalog, facts)` / `focus_reject(settings)`;
+  `run_filters` rejects outside the focus first (`f1_odak`). `JobRunner(..., ai_enabled=callable)`
+  claims nothing while it is False. `Pipeline.ai_off_sweep(limit=300)`. The pipeline writes
+  `listing.extra.focus` (`verdicts.FOCUS_KEY`, `verdicts.focused`; `shown_all` and
+  `queries.SHOW_ALL_SQL` include it); `enqueue_verdict(..., focus=)` and takip news carry
+  `outbox.FOCUS_PAYLOAD_KEY` (rings inside the quiet hours). `source_scope` returns show_all False
+  while `focus.only` is set. `gozcu_whitelist.whitelist_data / list_entries(..., only=, open_end=)`.
 - intake: `PreparedInput.page_damage`, `.raw_dir`; `prepare_input(raw, *, workdir, settings,
   raw_dir=None)`; `apply_page_damage(listing, prepared)` (the page's `HASAR ŞEMASI` replaces EXTRACT's
   listing-sourced readings of the same parts); `decode_text(data, *, truncated=False)` (UTF-16/32 BOM,

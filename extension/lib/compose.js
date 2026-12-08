@@ -6,12 +6,17 @@ import {
   CAPTURE_SCHEMA,
   DAMAGE_PARTS,
   DAMAGE_STATUSES,
+  DAMAGE_TEXT_PARTS,
+  DAMAGE_TEXT_STATUSES,
   HIDDEN_KEYWORDS_SOURCE,
   LIMITS,
   LIST_COLUMNS_LINE,
   LIST_MARKER,
   PAGE_KIND,
   PDF_PATH_SOURCE,
+  REPORT_IMAGE_DENY_SOURCE,
+  REPORT_IMAGE_SOURCE,
+  REPORT_IMAGE_TEXT_SOURCE,
   REPORT_LINK_SOURCE,
 } from './constants.js';
 import { textDataUrl } from './encode.js';
@@ -38,7 +43,37 @@ export function extractOptions(limits = LIMITS) {
     maxFields: limits.maxFieldPairs,
     damageParts: { ...DAMAGE_PARTS },
     damageStatuses: DAMAGE_STATUSES.map(([source, label]) => [source, label]),
+    // 1.6: pictures of the listing's ekspertiz report (PageExtract.reportImages)
+    reportImagePattern: REPORT_IMAGE_SOURCE,
+    reportImageText: REPORT_IMAGE_TEXT_SOURCE,
+    reportImageDeny: REPORT_IMAGE_DENY_SOURCE,
+    maxReportImages: 3,
   };
+}
+
+/**
+ * 1.6: options of the injected readDamage (page-damage.js).
+ * @returns {import('./page-damage.js').DamageOptions}
+ */
+export function damageOptions() {
+  return {
+    parts: DAMAGE_TEXT_PARTS.map(([label, variants]) => [label, [...variants]]),
+    statuses: DAMAGE_TEXT_STATUSES.map(([label, variants]) => [label, [...variants]]),
+    maxRowChars: 80,
+    maxMarkerPx: 40,
+  };
+}
+
+/**
+ * 1.6: the damage lines of a page: the diagram classes extractPage read (sahibinden) when there are
+ * any, else the lines of readDamage (arabam's colour legend, part rows, grouped lists).
+ * @param {string[]|undefined} fromClasses   PageExtract.damage
+ * @param {import('./page-damage.js').DamageReading|null|undefined} reading
+ * @returns {string[]}
+ */
+export function pickDamage(fromClasses, reading) {
+  if (Array.isArray(fromClasses) && fromClasses.length) return fromClasses;
+  return reading && Array.isArray(reading.lines) ? reading.lines.filter((l) => typeof l === 'string') : [];
 }
 
 /**
@@ -124,6 +159,13 @@ export function buildPageText({
     lines.push('', LIST_MARKER, LIST_COLUMNS_LINE, ...(rows || []).map(formatRow));
     return `${lines.join('\n')}\n`;
   }
+  if (page.opened?.length) {
+    // 1.6: the text each opened tab brought onto the page (Gözcü listing pages), "[<tab label>]" per tab.
+    lines.push('', '--- AÇILAN SEKMELER ---');
+    for (const { label, text } of page.opened) {
+      lines.push(`[${oneLine(label).replace(/[[\]]/g, '').slice(0, 80) || 'sekme'}]`, scrubPhones(text).replace(/\n{3,}/g, '\n\n').trim());
+    }
+  }
   if (page.hidden?.length) {
     lines.push('', '--- GİZLİ BÖLÜMLER ---');
     page.hidden.forEach((text, i) => lines.push(`[${i + 1}]`, scrubPhones(text)));
@@ -143,7 +185,9 @@ export function buildPageText({
  * @property {'text'|'screenshot'|'photo'|'pdf'|'data'} kind  ('data': the Gözcü's rows.json / gozcu-durum.json)
  * @property {number} bytes  size reported by chrome.downloads (0 if unknown)
  * @property {string} [url]  source URL (photos and PDFs)
- * @property {'top'|'damage'} [screenshot]  1.3.2: a Gözcü page screenshot saved as a photo (foto-91 / foto-92)
+ * @property {'top'|'damage'|'ekspertiz'} [screenshot]  1.3.2: a Gözcü page screenshot saved as a photo (foto-91 /
+ *   foto-92); 1.6 'ekspertiz': the listing's ekspertiz part (foto-93)
+ * @property {boolean} [report_image]  1.6: a picture of the listing's ekspertiz report (Gözcü, foto-94 ... foto-96)
  */
 
 /**

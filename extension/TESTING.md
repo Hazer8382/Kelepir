@@ -150,7 +150,7 @@ Uygulama açık, Ayarlar / kurulum sihirbazında eşleşme kodu üretilmiş (`da
 - `.\.venv\Scripts\python.exe -B extension\tools\run_browser_tests.py` → izin kümesi denetimi (`PASS
   manifest: ...`: 5 API izni; site erişimi yalnız isteğe bağlı: iki Gözcü sitesi ve 1.3.3'ten beri ekran
   görüntüsü için `<all_urls>`), model listesinin güncelliği (`PASS whitelist: ...`, `make_whitelist.py --check`) ve
-  `104 passed, 0 failed` (headless Chrome, sahte chrome.* API: alarms, sekme yenileme ve sekmede sayfa açma
+  `113 passed, 0 failed` (headless Chrome, sahte chrome.* API: alarms, sekme yenileme ve sekmede sayfa açma
   (`tabs.update`), olayları, isteğe bağlı izinler dahil). Örnek sayfalar `tests/fixtures/`: ilan sayfaları,
   12 resimli galeri, 20 satırlı sahibinden benzeri sonuç tablosu, arabam benzeri kart listesi; Gözcü için
   Cloudflare (EN/TR), Turnstile, reCAPTCHA, hCaptcha, giriş, erişim engeli ve HTTP hata sayfaları, boş
@@ -191,7 +191,18 @@ Uygulama açık, Ayarlar / kurulum sihirbazında eşleşme kodu üretilmiş (`da
   HTTP 500 → aynı dosyalar İndirilenler'e, `meta.json` en son ve `errors`'ta neden; izinsiz kayıtlı bağlantı
   hiçbir şeyi değiştirmez; Gözcü ilk taraması, durum dosyası ve ilan sayfası uygulamaya gider, istekler
   uygulamadan okunur (eklenti klasöründeki dosya okunmaz), ping saatleri Gözcü'ye geçer (durum `settings`),
-  uygulama kapalıyken hiçbir şey unutulmaz ve durum dosyası İndirilenler'e düşer.
+  uygulama kapalıyken hiçbir şey unutulmaz ve durum dosyası İndirilenler'e düşer. 1.6 (örnek sayfa
+  `listing-arabam-detail.html`: tıklanınca dolan Açıklama ve "Boya, Değişen ve Tramer" sekmeleri, parça durumu
+  yalnız renkle gösterilen SVG şema + renk açıklaması, akordeon, ekspertiz resmi ve PDF'i, ekspertiz reklamı,
+  başlığı "EKSPERTİZLİ" olan galeri; basılmaması gereken telefon/mesaj düğmeleri ve başka sayfaya giden
+  bağlantılar): `readDamage` renk eşleştirmesi (13 parça) ve metin satırı, öznitelik, gruplu liste, durum
+  sütunlu tablo okumaları, bölüm adı sınıfı ("boya-degisen-item") durum sayılmaz, 3 parçadan azı yok;
+  `openSections` listesi (açık sekmeye basılmaz, hasar sekmesi en son, başka sayfa bağlantısı yalnız
+  listelenir, telefon/paylaş/sorgula/yaptır asla), tıklama sonrası yeni metin; rapor resmi ve PDF'in bulunması,
+  `focusSection` `report`; Gözcü ilan sayfası: tıklanan sekmeler, `AÇILAN SEKMELER`, `HASAR ŞEMASI`,
+  `foto-92` / `foto-93` / `foto-94` (`report_image`) / `ekspertiz-1.pdf`, başka sayfa açılmaz; sahibinden
+  benzeri sayfada hasar sekmesi tıklanıp `foto-92` alınır; elle gönderimde kullanıcının açtığı hasar sekmesi
+  renkten okunur (tıklama yok).
 - `.\.venv\Scripts\python.exe -B extension\tools\run_real_browser_check.py` → `OK` (34 kontrol; izlenen sekmenin
   önüne başka bir sekme açılır, Gözcü onu ekran görüntüsü için öne getirir ve öyle bırakır)
   (eklenti gerçek Edge'e yüklenir: açılır pencere, fotoğraf ve Gözcü ayarları, tıklamadan erişemediği,

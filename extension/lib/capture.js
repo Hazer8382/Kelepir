@@ -11,7 +11,9 @@
  */
 import { activeAppLink } from './app-link.js';
 import { DEFAULT_SUBFOLDER, LIMITS, PAGE_KIND } from './constants.js';
-import { buildMeta, buildPageText, extractOptions, metaDataUrl, planReportLinks } from './compose.js';
+import {
+  buildMeta, buildPageText, damageOptions, extractOptions, metaDataUrl, pickDamage, planReportLinks,
+} from './compose.js';
 import { downloadErrorText, looksLikePdf, nameByMime } from './downloads.js';
 import { fitTextDataUrl } from './encode.js';
 import { decidePageKind, listOptions, needsRowScan } from './list-rows.js';
@@ -19,6 +21,7 @@ import {
   istanbulIso, joinPath, listingIdFromUrl, makeCaptureId, normalizeSubfolder, pickPageUrl, siteTag,
 } from './naming.js';
 import { extractListRows } from './page-list.js';
+import { readDamage } from './page-damage.js';
 import { extractPhotos } from './page-photos.js';
 import { extractPage } from './page-scripts.js';
 import { looksLikeImage, photoCountOf, photoExtFromMime, photoOptions, planPhotos } from './photos.js';
@@ -240,7 +243,7 @@ export async function savePhotos(api, sink, save, photos, limits, { files, error
  * @param {typeof LIMITS} limits
  * @param {{files: import('./compose.js').CaptureFile[], errors: string[], reportLinks: string[]}} out  appended
  */
-async function savePdfs(sink, save, urls, limits, { files, errors, reportLinks }) {
+export async function savePdfs(sink, save, urls, limits, { files, errors, reportLinks }) {
   for (const [i, url] of urls.entries()) {
     const name = `ekspertiz-${i + 1}.pdf`;
     const r = await save(name, url, limits.pdfDownloadTimeoutMs);
@@ -310,6 +313,11 @@ export async function runCapture(request, ctx) {
     ? await readMore(api, tab.id, extractPhotos, [photoOptions(limits)], page, 'fotoğraf', errors)
     : null;
   const photos = planPhotos(found?.candidates || [], { max: wantPhotos ? options.photoCount : 0 });
+  // 1.6: per-part damage from the page itself when the diagram has no sahibinden classes (arabam).
+  if (!isList && !(page.damage || []).length) {
+    const reading = await readMore(api, tab.id, readDamage, [damageOptions()], page, 'hasar şeması', errors);
+    page.damage = pickDamage(page.damage, reading);
+  }
 
   const windowId = request.windowId ?? tab.windowId;
   const shots = await takeScreenshots(api, {

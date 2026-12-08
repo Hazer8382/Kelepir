@@ -24,19 +24,28 @@ phone number, ``motor_no``, ``satici_telefonu``, ``satici_adi`` / ``satici_adres
 ``sasi_no`` keeps only its last 3 characters and the plate only its normalised form. The photo file
 names start with the plate (research note); the plate is stored anyway (de-duplication), so the
 user's request for photos (2026-11-30) adds no new personal data -- the photos show the car only.
+
+U33 (2026-12-02, ``sources.intercity.makes``): with makes set the price band is not sent; for each
+make the search ``?marka=<slug>&siralama=fiyat-artan&sayfa=N`` is read up to ``total_page`` (at most
+:data:`MAX_PAGES_ALL`). The slug is the ``url`` value of the site's own ``/api/filter/`` brand list
+('toyota', 'land-rover'; checked live 2026-12-02: ``marka=toyota`` -> 4 rows, ``marka=TOYOTA`` -> 0).
+Rows of other makes are dropped client-side too (never stored). Every page of every make read =
+a complete view of those makes, so a car that disappears from it was sold/removed
+(:attr:`IntercitySource.discovery_complete`, :meth:`IntercitySource.in_discovery_scope`).
+``yakit_turu`` 'Bel' / 'Del' (filter list: benzin-elektrik / dizel-elektrik) map to hybrid labels.
 """
 
 from __future__ import annotations
 
 import json
 import re
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from typing import Any
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
 import httpx
 
-from kelepir.config.settings import CorporateSourceSection
+from kelepir.config.settings import CorporateSourceSection, make_key
 from kelepir.core.enums import FactField, FactSource, ListingSource
 from kelepir.core.hashing import short_hash
 from kelepir.core.models import Fact, RawListing, TramerInfo, canonical_json
@@ -64,15 +73,20 @@ SOURCE_LABEL = "Intercity 2.El"
 BASE_URL = "https://intercity2.com"
 SEARCH_PATH = "/api/search/"
 DETAIL_API_PATH = "/api/detail/"
+FILTER_PATH = "/api/filter/"  # the site's brand list (U33: checked only when a make's search is empty)
 PHOTO_BASE = f"{BASE_URL}/arac-resimleri/"
 _PHOTO_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]*\.(?:jpe?g|png|webp)$", re.IGNORECASE)
 DEFAULT_PRICE_MIN = 500_000  # settings.price.band_min (the registry passes the live band)
 DEFAULT_PRICE_MAX = 2_000_000
 MAX_PAGES = 6  # 15 rows per page; the band held 27 cars (2 pages) on 2026-11-29
+# U33: the whole stock of the chosen makes (the full stock was 246 cars = 17 pages on 2026-12-02).
+MAX_PAGES_ALL = 25
 SORT = "fiyat-artan"  # 'akilli' mixes showcase cars into page 1 (research caveat)
 _HOSTS = ("intercity2.com", "www.intercity2.com")
-_LISTING_PATH = re.compile(r"^/arac/(?P<no>\d+)(?:/[^/?#]*)?/?$")
-_SEARCH_KEYS = frozenset({"fiyatMin", "fiyatMax", "siralama", "sayfa"})
+_LISTING_PATH = re.compile(r"^/arac/(?P<no>\d+)(?:/(?P<slug>[^/?#]*))?/?$")
+_SEARCH_KEYS = frozenset({"fiyatMin", "fiyatMax", "marka", "siralama", "sayfa"})
+# yakit_turu codes of the site's filter list (2026-12-02): 'Bel' benzin-elektrik, 'Del' dizel-elektrik.
+_FUEL_CODES: dict[str, str] = {"bel": "Hibrit (Benzin)", "del": "Hibrit (Dizel)"}
 _PARTS = ("on_tampon", "kaput", "tavan", "bagaj", "arka_tampon", "sol_on_camurluk", "sag_on_camurluk",
           "sol_arka_camurluk", "sag_arka_camurluk", "sol_on_kapi", "sag_on_kapi", "sol_arka_kapi", "sag_arka_kapi")
 # Status codes -> the site's own labels (from the detail page JS, docs/research/more_sources.json).
@@ -216,7 +230,7 @@ def to_raw_listing(data: Mapping[str, Any], url: str | None = None) -> RawListin
     raw_gearbox = clean(data.get("sanziman"))
     gearbox = gearbox_label(raw_gearbox, version)
     raw_fuel = clean(data.get("yakit_turu"))
-    fuel = fuel_label(raw_fuel)
+    fuel = fuel_label(_FUEL_CODES.get(fold(raw_fuel).strip(), raw_fuel) if raw_fuel else None)
     note_text = clean_note(data.get("ek_bilgiler"))
     tramer, tramer_notes = parse_tramer_text(str(data.get("ek_bilgiler") or ""))
     facts: list[Fact] = [Fact(field=FactField.FLEET_RENTAL.value, value=True, source=FactSource.CORPORATE_JSON,
@@ -269,28 +283,69 @@ def parse_json(text: str) -> Any:
         return None
 
 
+def make_slug(make: str | None) -> str:
+    """The site's brand slug ('Toyota' -> 'toyota', 'Land Rover' -> 'land-rover'), as ``listing_slug``."""
+    return re.sub(r"[^a-z0-9]+", "-", fold(make or "")).strip("-")
+
+
 class IntercitySource(CorporateSource):
-    """intercity2.com: in-band JSON search (2 requests today) + JSON detail per new/changed car."""
+    """intercity2.com: JSON search (the F2 band, or with ``makes`` the whole stock of those makes) +
+    JSON detail per new/changed car."""
 
     name = ListingSource.INTERCITY
     allowed_domains = ("intercity2.com",)
     photo_hosts = ("intercity2.com",)  # '/arac-resimleri/...' (pages: API only; robots.txt has no rules)
-    complete_discovery = False  # a filtered view: leaving the band is not 'sold'
+    complete_discovery = False  # the price band: a filtered view, leaving the band is not 'sold'
 
     def __init__(self, settings: CorporateSourceSection, *, price_min: int = DEFAULT_PRICE_MIN,
-                 price_max: int = DEFAULT_PRICE_MAX, max_pages: int = MAX_PAGES, **kwargs: Any) -> None:
+                 price_max: int = DEFAULT_PRICE_MAX, max_pages: int = MAX_PAGES,
+                 makes: Sequence[str] | None = None, max_pages_all: int = MAX_PAGES_ALL, **kwargs: Any) -> None:
         super().__init__(settings, **kwargs)
         self.price_min = price_min
         self.price_max = price_max
         self.max_pages = max(1, max_pages)
+        self.max_pages_all = max(1, max_pages_all)
+        chosen = makes if makes is not None else getattr(settings, "makes", None) or ()
+        # U33: makes with a usable slug, one per slug ('toyota' = 'TOYOTA'), in the given order
+        unique: dict[str, str] = {}
+        for make in (clean(x) for x in chosen):
+            if make and make_slug(make):
+                unique.setdefault(make_slug(make), make)
+        self.makes: list[str] = list(unique.values())
         self._rows: dict[str, dict[str, Any]] = {}
+        self._complete = False
 
     # ------------------------------------------------------------------ URLs
 
-    def search_url(self, page: int) -> str:
+    def search_url(self, page: int, make: str | None = None) -> str:
+        """The price-band search, or (``make``) every car of that make (U33: no price band)."""
         base = self.settings.sitemap_url.split("?", 1)[0] or f"{BASE_URL}{SEARCH_PATH}"
-        query = urlencode({"fiyatMin": self.price_min, "fiyatMax": self.price_max, "siralama": SORT, "sayfa": page})
+        if make:
+            query = urlencode({"marka": make_slug(make), "siralama": SORT, "sayfa": page})
+        else:
+            query = urlencode({"fiyatMin": self.price_min, "fiyatMax": self.price_max, "siralama": SORT,
+                               "sayfa": page})
         return f"{base}?{query}"
+
+    def wants_row(self, row: Mapping[str, Any]) -> bool:
+        """With ``makes`` only rows of those makes (other makes are never stored)."""
+        if not self.makes:
+            return True
+        return make_key(clean(row.get("marka"))) in {make_key(m) for m in self.makes}
+
+    @property
+    def discovery_complete(self) -> bool:
+        """U33: every page of every chosen make was read (the price band is never complete)."""
+        return bool(self.makes) and self._complete
+
+    def in_discovery_scope(self, url: str) -> bool:
+        """With ``makes``: a listing URL whose slug starts with a chosen make ('/arac/1/toyota-...');
+        only those can be 'removed' from the complete view (other makes stored earlier stay as they are)."""
+        if not self.makes:
+            return True
+        match = _LISTING_PATH.match(urlsplit(url).path)
+        slug = (match.group("slug") or "") if match else ""
+        return any(slug == s or slug.startswith(s + "-") for s in (make_slug(m) for m in self.makes))
 
     def detail_api_url(self, no: str) -> str:
         return f"{BASE_URL}{DETAIL_API_PATH}?{urlencode({'no': no})}"
@@ -310,6 +365,8 @@ class IntercitySource(CorporateSource):
             return bool(query) and {key for key, _ in query} <= _SEARCH_KEYS
         if parts.path == DETAIL_API_PATH:
             return len(query) == 1 and query[0][0] == "no" and query[0][1].isdigit()
+        if parts.path == FILTER_PATH:
+            return not query and bool(self.makes)  # U33 only, without parameters
         return False
 
     # ------------------------------------------------------------------ requests
@@ -321,27 +378,72 @@ class IntercitySource(CorporateSource):
         return data
 
     async def discover(self, client: httpx.AsyncClient) -> list[SitemapEntry]:
-        """Read every page of the price-filtered search (cheapest first)."""
+        """Read every page of the price-filtered search (cheapest first); with ``makes`` every page
+        of each make's search instead (U33)."""
         self._rows = {}
+        self._complete = False
         entries: list[SitemapEntry] = []
+        if not self.makes:
+            await self._read_search(client, None, self.max_pages, entries)
+            return entries
+        complete = True
+        empty: list[str] = []
+        for make in self.makes:
+            before = len(entries)
+            complete = await self._read_search(client, make, self.max_pages_all, entries) and complete
+            if len(entries) == before:
+                empty.append(make)
+        if empty:
+            # No car of a chosen make: believed only when the site's own brand list agrees (a renamed
+            # parameter must not make every stored car look sold).
+            listed = await self._brand_counts(client)
+            wrong = [m for m in empty if listed.get(make_slug(m), 0) > 0]
+            if wrong:
+                raise SourceError(f"{self.name.value}: '{', '.join(wrong)}' araması boş geldi ama sitenin marka "
+                                  "listesinde araç var (site değişmiş olabilir); kayıtlar korunuyor")
+        self._complete = complete
+        return entries
+
+    @property
+    def empty_discovery_ok(self) -> bool:
+        """U33: no car of the chosen makes is a valid (complete) answer once the brand list agreed."""
+        return self.discovery_complete
+
+    async def _brand_counts(self, client: httpx.AsyncClient) -> dict[str, int]:
+        """{brand slug: cars} from ``/api/filter/`` (the site's own brand list)."""
+        data = await self._get_json(client, f"{BASE_URL}{FILTER_PATH}")
+        rows = data.get("results") if isinstance(data, Mapping) else None
+        if not isinstance(rows, list):
+            raise SourceError(f"{self.name.value}: marka listesi okunamadı (site değişmiş olabilir)")
+        counts: dict[str, int] = {}
+        for row in rows:
+            if isinstance(row, Mapping) and row.get("tip") == "marka":
+                slug = clean(row.get("url")) or make_slug(clean(row.get("deger")))
+                if slug:
+                    counts[slug] = parse_tl(row.get("sayi")) or 0
+        return counts
+
+    async def _read_search(self, client: httpx.AsyncClient, make: str | None, max_pages: int,
+                           entries: list[SitemapEntry]) -> bool:
+        """Pages of one search into ``entries``; True when the last page was reached (not the cap)."""
         page, total = 1, 1
-        while page <= min(total, self.max_pages):
-            data = await self._get_json(client, self.search_url(page))
+        while page <= min(total, max_pages):
+            data = await self._get_json(client, self.search_url(page, make))
             rows = data.get("results") if isinstance(data, Mapping) else None
             if not isinstance(rows, list):
                 raise SourceError(f"{self.name.value}: arama yanıtında 'results' yok (site değişmiş olabilir)")
             total = parse_tl(data.get("total_page")) or 1
             for row in rows:
-                if not isinstance(row, Mapping) or not clean(row.get("no")):
+                if not isinstance(row, Mapping) or not clean(row.get("no")) or not self.wants_row(row):
                     continue
                 url = listing_url(row)
                 if url not in self._rows:
                     self._rows[url] = dict(row)
                     entries.append(SitemapEntry(url=url, fingerprint=row_fingerprint(row)))
             if not rows:
-                break
+                return True
             page += 1
-        return entries
+        return page > total
 
     def parse_detail(self, html: str, url: str) -> RawListing | None:
         """Detail JSON text (``/api/detail/``) -> RawListing; list-row fields fill gaps."""

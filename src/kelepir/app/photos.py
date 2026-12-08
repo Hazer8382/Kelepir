@@ -49,6 +49,10 @@ MAX_ANALYZE_PHOTOS = 6
 PAGE_SHOT_MIN_INDEX = 91  # foto-91 ... foto-99: page screenshots, not gallery photos (extension gozcu-plan.js)
 TOP_SHOT_INDEX = 91  # meta.json files[].screenshot "top": title, price box, info table
 DAMAGE_SHOT_INDEX = 92  # meta.json files[].screenshot "damage": the damage section
+# extension 1.6: foto-93 the ekspertiz part of the page (screenshot "ekspertiz"), foto-94 ... foto-96
+# pictures of the listing's own ekspertiz report the page showed or linked (files[].report_image).
+EKSPERTIZ_SHOT_INDEX = 93
+REPORT_IMAGE_INDICES = (94, 95, 96)
 MAX_LISTING_PHOTOS = 16
 FULL_MAX_SIDE = 1280
 THUMB_MAX_SIDE = 480
@@ -134,11 +138,20 @@ def is_page_screenshot(path: Path | str) -> bool:
 
 
 def page_shot_order(path: Path | str) -> tuple[int, int]:
-    """Sort key of page screenshots for the AI: the damage section first, then the page top, then
-    any other reserved number."""
+    """Sort key of page screenshots for the AI: the damage section first, then (extension 1.6) the
+    ekspertiz part and the listing's own ekspertiz report pictures, then the page top, then any other
+    reserved number."""
     match = _PAGE_SHOT_RE.search(Path(path).stem)
     number = int(match.group(1)) if match else 999
-    return (0 if number == DAMAGE_SHOT_INDEX else 1 if number == TOP_SHOT_INDEX else 2), number
+    if number == DAMAGE_SHOT_INDEX:
+        tier = 0
+    elif number == EKSPERTIZ_SHOT_INDEX or number in REPORT_IMAGE_INDICES:
+        tier = 1
+    elif number == TOP_SHOT_INDEX:
+        tier = 2
+    else:
+        tier = 3
+    return tier, number
 
 
 def _to_rgb(image: Image.Image) -> Image.Image:

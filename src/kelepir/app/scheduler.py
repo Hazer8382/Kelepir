@@ -57,7 +57,7 @@ from kelepir.notify.digests import evening_digest, hourly_bundle, morning_digest
 from kelepir.ops.backup import list_backups, nightly_backup, prune_retention
 from kelepir.ops.health import claude_login_hint, collect_health, get_registry, healthchecks_tick
 from kelepir.sources.base import run_source
-from kelepir.sources.registry import SOURCE_NAMES, build_source
+from kelepir.sources.registry import SOURCE_NAMES, build_source, scoped_source_names
 from kelepir.valuation import tsb as tsb_mod
 
 log = logging.getLogger(__name__)
@@ -167,6 +167,14 @@ async def source_job(ctx: AppContext, name: str) -> dict[str, Any] | None:
         removed = await mark_removed(name, gone)
     if result.listed_listing_ids:  # still listed: keeps them in the comps window and the stock
         await repo.touch_listings_seen(ctx.db, result.listed_listing_ids)
+    if name in scoped_source_names(ctx.config.settings):
+        # U33: stored listings follow sources.<name>.makes / show_all; a show-all source's sales and
+        # price changes are told right after its run (not only at the next 5-minute Takip check)
+        apply_scope = getattr(pipeline, "apply_source_scope", None)
+        if apply_scope is not None:
+            await _safe("source_scope", apply_scope(source=name))
+        if getattr(section, "show_all", False):
+            await _safe("takip_after_source", takip_app.check_all(ctx))
     log.info("source %s: %d listed, %d fetched, %d listings%s%s", name, result.discovered, result.fetched,
              delivered, " (baseline)" if result.baseline else "",
              f", {len(removed)} removed" if removed else "")
@@ -184,6 +192,12 @@ async def stock_job(ctx: AppContext) -> dict[str, Any] | None:
     if evaluate_stock is None:
         return None
     paused = await actions.is_paused(ctx.db)
+    apply_scope = getattr(pipeline, "apply_source_scope", None)
+    if apply_scope is not None:  # U33: also right after a start / a settings change (cheap when nothing changed)
+        await _safe("source_scope", apply_scope())
+    ai_off_sweep = getattr(pipeline, "ai_off_sweep", None)
+    if ai_off_sweep is not None:  # U34: AI switched off: no '🤖 AI değerlendiriyor' left behind
+        await _safe("ai_off_sweep", ai_off_sweep())
     summary = await evaluate_stock(photos=not paused)
     queued: list[int] = []
     missing = getattr(pipeline, "queue_missing_photos", None)

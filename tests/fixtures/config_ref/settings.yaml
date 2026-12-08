@@ -63,6 +63,10 @@ notifications:
   evening_digest_time: "21:30"
   windows_toast: false
 
+ai:                              # U34 (8.12.2026): yapay zekâ anahtarı (profil ai.provider'ından önce gelir)
+  provider: none                 # none = yapay zekâ kapalı: kararı kurallar verir, kuyruktaki işler çalıştırılmaz; boş = profil / claude_cli
+  model: null
+
 claude:
   binary: auto                   # auto = en yeni VS Code eklentisindeki claude.exe; ya da tam yol
   model: opus
@@ -104,7 +108,7 @@ claude:
     - tr.wikipedia.org           # nesil / motor bilgisi
     - en.wikipedia.org
   research_cache_ttl_days: 7
-  max_images_per_call: 12
+  max_images_per_call: 14       # 1.6: hasar/ekspertiz görüntüleri + 6 ilan fotoğrafı
   api_fallback_enabled: false    # yalnız kullanıcının açık onayıyla
 
 telegram:
@@ -161,13 +165,16 @@ sources:
     max_details_per_run: 20
     delay_s: 2.5
     baseline_first_run: true
-  intercity:                     # Intercity 2.El: JSON arama (fiyat bandı price.band_min/max'tan)
-    enabled: false               # U22: kapalı
+  intercity:                     # Intercity 2.El: JSON arama (makes boşsa fiyat bandı price.band_min/max'tan)
+    enabled: false               # U22: kapalı (2.12.2026 sunucuda panelden yeniden açıldı)
     sitemap_url: https://intercity2.com/api/search/
-    interval_min: 180            # 3 saatte bir
+    interval_min: 15             # U33: 15 dakikada bir (zamanlayıcının en kısası); yalnız Toyota = 1 arama isteği
     max_details_per_run: 10
     delay_s: 3
     baseline_first_run: true
+    makes: [Toyota]              # U33: yalnız bu markalar (fiyat bandı yok, tüm stok); boş liste = tüm markalar, bant içi
+    show_all: true               # U33: hepsini göster: model listesi/fiyat bandı elemez, kesin kural ❌ + sebep,
+                                 # her yeni ilan Telegram (sesli) + panel bildirimi; satılınca / fiyatı değişince haber
   nissan_nic:                    # Nissan İkinci El, Konya (Çelik): tek liste sayfası, çerezsiz
     enabled: false               # U22: kapalı
     sitemap_url: https://ikinciel.nissan.com.tr/ikinci-el/konya
@@ -266,3 +273,10 @@ gozcu:                           # Gözcü: ayrı Windows VM'deki görünür Chr
   request_followup_h: 1          # takipteki ilan bu kadar saatte bir yeniden açılır (Gözcü'nün çalışma saatlerinde)
   request_open_note_min: 30      # Gözcü bu kadar dakikada açmazsa bir kez "Gözcü henüz açmadı" notu
   request_reai_price_pct: 2.0    # takipte AI yalnız fiyat en az bu kadar % değişirse ya da boya/değişen değişirse yeniden sorulur
+
+focus:                           # U34 (8.12.2026): "İlanlarda yalnız Corolla Hybrid ara, HER Corolla Hybrid'i Telegram'a gönder"
+  families: ["corolla*hybrid*"]  # models.yaml aile anahtarları ya da kalıp (bugün: corolla_e210_sedan_hybrid, corolla_e210_hb_ts_hybrid)
+  label: Corolla Hybrid          # sebep ve mesajlardaki adı ("yalnız Corolla Hybrid aranıyor")
+  only: true                     # dışındaki her ilan F1'de elenir; Gözcü yalnız bu ailelerin sayfalarını açar (Intercity show_all askıda)
+  notify_all: true               # her YENİ ilan (kesin kural ❌ dahil, sebebiyle) tek sesli Telegram kartı + panel bildirimi;
+                                 # fiyat bandı/model listesi elemez (not olur); satılınca / fiyatı değişince haber; sessiz saatlerde de sesli

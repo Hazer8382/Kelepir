@@ -1,0 +1,93 @@
+{
+  "_note": "SYNTHETIC (U33 tests): Intercity search of one make, shaped like /api/search/?marka=toyota (2026-12-02: 4 Toyotas). Two pages; page 1 also carries a Fiat row (the client must drop it). Plates/VINs/engine numbers/staff/addresses are fake.",
+  "pages": {
+    "1": {
+      "count": 5,
+      "per_page": 3,
+      "current_page": 1,
+      "total_page": 2,
+      "data_source": "DATABASE",
+      "redis_key": "test",
+      "results": [
+        {
+          "mts": "1", "no": "700101", "arac_no": "690101", "plaka": "34TST901", "motor_no": "TESTMOTOR000901",
+          "sasi_no": "TESTVINXXXXXX0901", "marka_kodu": "160", "marka": "TOYOTA", "model_kodu": "2001",
+          "model": "COROLLA HYBRID 1.8 DREAM E-CVT FL", "model_filtre": "COROLLA", "model_yili": "2023",
+          "yakit_turu": "Bel", "sanziman": "Otomatik", "renk": "BEYAZ", "renk_filtre": "BEYAZ", "km": "61250",
+          "motor_hacmi": "1798", "motor_gucu": "90", "bolge": "Ankara",
+          "ek_bilgiler": "HASAR KAYDI: YOK\n\nSATIŞ DEPARTMANI İLETİŞİM\nTEST PERSONEL : 0555 000 11 22",
+          "donemlik_mtv_tutari": "4100", "kasko_degeri": "1450000", "tahmini_satis_fiyati": "1350000",
+          "tahmini_satis_para_kodu": "TL", "fiyat_filtre": "1350000", "resim": "34TST901_on_test_original.jpg",
+          "internet_satisi_vitrin": "HAYIR", "satici_adi": "INTERCITY2", "satici_adresi": "Örnek Mah. Test Cad. No:1, ANKARA",
+          "satici_telefonu": "0555 000 1122 - ", "arac_lokasyonu": "INTERCITY2 SHOWROOM"
+        },
+        {
+          "mts": "1", "no": "700102", "arac_no": "690102", "plaka": "34TST902", "motor_no": "TESTMOTOR000902",
+          "sasi_no": "TESTVINXXXXXX0902", "marka_kodu": "160", "marka": "TOYOTA", "model_kodu": "2001",
+          "model": "COROLLA HYBRID 1.8 DREAM E-CVT FL", "model_filtre": "COROLLA", "model_yili": "2023",
+          "yakit_turu": "Bel", "sanziman": "Otomatik", "renk": "GRİ", "renk_filtre": "GRİ", "km": "48700",
+          "motor_hacmi": "1798", "motor_gucu": "90", "bolge": "İstanbul",
+          "ek_bilgiler": "HASAR KAYDI: 12.450 TL\n\nSATIŞ DEPARTMANI İLETİŞİM\nTEST PERSONEL : 0555 000 11 22",
+          "donemlik_mtv_tutari": "4100", "kasko_degeri": "1480000", "tahmini_satis_fiyati": "1430000",
+          "tahmini_satis_para_kodu": "TL", "fiyat_filtre": "1430000", "resim": "34TST902_on_test_original.jpg",
+          "internet_satisi_vitrin": "HAYIR", "satici_adi": "INTERCITY2", "satici_adresi": "Örnek Mah. Test Cad. No:1, ANKARA",
+          "satici_telefonu": "0555 000 1122 - ", "arac_lokasyonu": "INTERCITY2 SHOWROOM"
+        },
+        {
+          "mts": "1", "no": "700199", "arac_no": "690199", "plaka": "34TST999", "motor_no": "TESTMOTOR000999",
+          "sasi_no": "TESTVINXXXXXX0999", "marka_kodu": "100", "marka": "FIAT", "model_kodu": "1294",
+          "model": "EGEA SEDAN EASY 1.3 M.JET 95 E6D", "model_filtre": "EGEA", "model_yili": "2023",
+          "yakit_turu": "Dizel", "sanziman": "Düz", "renk": "BEYAZ", "renk_filtre": "BEYAZ", "km": "81795",
+          "motor_hacmi": "1248", "motor_gucu": "70", "bolge": "Bursa",
+          "ek_bilgiler": "HASAR KAYDI: YOK", "donemlik_mtv_tutari": "3160", "kasko_degeri": "999673",
+          "tahmini_satis_fiyati": "970000", "tahmini_satis_para_kodu": "TL", "fiyat_filtre": "970000",
+          "resim": "34TST999_on_test_original.jpg", "internet_satisi_vitrin": "HAYIR", "satici_adi": "INTERCITY2",
+          "satici_adresi": "Örnek Mah. Test Cad. No:1, BURSA", "satici_telefonu": "0555 000 1122 - ",
+          "arac_lokasyonu": "INTERCITY2 SHOWROOM"
+        }
+      ]
+    },
+    "2": {
+      "count": 5,
+      "per_page": 3,
+      "current_page": 2,
+      "total_page": 2,
+      "data_source": "DATABASE",
+      "redis_key": "test",
+      "results": [
+        {
+          "mts": "1", "no": "700103", "arac_no": "690103", "plaka": "34TST903", "motor_no": "TESTMOTOR000903",
+          "sasi_no": "TESTVINXXXXXX0903", "marka_kodu": "160", "marka": "TOYOTA", "model_kodu": "2001",
+          "model": "COROLLA HYBRID 1.8 DREAM E-CVT FL", "model_filtre": "COROLLA", "model_yili": "2023",
+          "yakit_turu": "Bel", "sanziman": "Otomatik", "renk": "SİYAH", "renk_filtre": "SİYAH", "km": "39900",
+          "motor_hacmi": "1798", "motor_gucu": "90", "bolge": "İzmir",
+          "ek_bilgiler": "HASAR KAYDI: YOK\n\nSATIŞ DEPARTMANI İLETİŞİM\nTEST PERSONEL : 0555 000 11 22",
+          "donemlik_mtv_tutari": "4100", "kasko_degeri": "1500000", "tahmini_satis_fiyati": "1510000",
+          "tahmini_satis_para_kodu": "TL", "fiyat_filtre": "1510000", "resim": "34TST903_on_test_original.jpg",
+          "internet_satisi_vitrin": "HAYIR", "satici_adi": "INTERCITY2", "satici_adresi": "Örnek Mah. Test Cad. No:1, ANKARA",
+          "satici_telefonu": "0555 000 1122 - ", "arac_lokasyonu": "INTERCITY2 SHOWROOM"
+        },
+        {
+          "mts": "1", "no": "700104", "arac_no": "690104", "plaka": "34TST904", "motor_no": "TESTMOTOR000904",
+          "sasi_no": "TESTVINXXXXXX0904", "marka_kodu": "160", "marka": "TOYOTA", "model_kodu": "2050",
+          "model": "CAMRY 3.5 V6 XSE ZIRHLI", "model_filtre": "CAMRY", "model_yili": "2015",
+          "yakit_turu": "Benzin", "sanziman": "Otomatik", "renk": "SİYAH", "renk_filtre": "SİYAH", "km": "152000",
+          "motor_hacmi": "3456", "motor_gucu": "204", "bolge": "Ankara",
+          "ek_bilgiler": "HASAR KAYDI: YOK\nZIRHLI ARAÇ\n\nSATIŞ DEPARTMANI İLETİŞİM\nTEST PERSONEL : 0555 000 11 22",
+          "donemlik_mtv_tutari": "52000", "kasko_degeri": "9800000", "tahmini_satis_fiyati": "9500000",
+          "tahmini_satis_para_kodu": "TL", "fiyat_filtre": "9500000", "resim": "34TST904_on_test_original.jpg",
+          "internet_satisi_vitrin": "HAYIR", "satici_adi": "INTERCITY2", "satici_adresi": "Örnek Mah. Test Cad. No:1, ANKARA",
+          "satici_telefonu": "0555 000 1122 - ", "arac_lokasyonu": "INTERCITY2 SHOWROOM"
+        }
+      ]
+    }
+  },
+  "filter": {
+    "results": [
+      {"tip": "marka", "deger": "FIAT", "url": "fiat", "sayi": "61"},
+      {"tip": "marka", "deger": "TOYOTA", "url": "toyota", "sayi": "4"},
+      {"tip": "marka", "deger": "LAND ROVER", "url": "land-rover", "sayi": "2"},
+      {"tip": "yakit_turu", "deger": "Bel", "url": "benzin-elektrik", "sayi": "9"}
+    ]
+  }
+}

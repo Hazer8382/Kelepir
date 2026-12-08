@@ -63,8 +63,13 @@ def test_file_roles() -> None:
     assert file_role("foto-03.jpg") == "araç fotoğrafı" and file_role("ekran-01.jpg") == "sayfa ekran görüntüsü"
     assert file_role("rapor_s1.png") is None
     assert is_page_screenshot("03_foto-91.jpg") and not is_page_screenshot("foto-07.jpg")
-    shots = sorted(["foto-93.jpg", "foto-91.jpg", "foto-92.jpg"], key=page_shot_order)
-    assert shots == ["foto-92.jpg", "foto-91.jpg", "foto-93.jpg"]  # damage section, page top, the rest
+    shots = sorted(["foto-97.jpg", "foto-91.jpg", "foto-92.jpg"], key=page_shot_order)
+    assert shots == ["foto-92.jpg", "foto-91.jpg", "foto-97.jpg"]  # damage section, page top, the rest
+    # extension 1.6: the ekspertiz part (93) and the listing's report pictures (94-96) right after the damage section
+    shots = sorted(["foto-91.jpg", "foto-95.png", "foto-93.jpg", "foto-94.jpg", "foto-92.jpg"], key=page_shot_order)
+    assert shots == ["foto-92.jpg", "foto-93.jpg", "foto-94.jpg", "foto-95.png", "foto-91.jpg"]
+    assert file_role("foto-93.jpg") == "sayfa görüntüsü: ekspertiz bölümü"
+    assert file_role("04_foto-94.png") == file_role("foto-96.jpg") == "ilanın ekspertiz raporu resmi"
 
 
 async def test_page_screenshots_and_gallery_photos_are_analyze_material(mctx: AppContext, tmp_path: Path) -> None:

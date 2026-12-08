@@ -15,7 +15,9 @@ Two producers share this module:
 - the app serves the list of the *running* configuration at ``GET /api/gozcu/whitelist``
   (:func:`whitelist_for_config`): the catalog with the user's profile applied (favourites, ``makes``
   allowlist, ``show_risky``), the effective price band, km limits and model years. Without a profile
-  and without DB overrides both give the same data.
+  and without DB overrides both give the same data. U34: with ``focus.only`` the served list holds only
+  the focus families (``focus.notify_all``: no price band, no upper model year); the baked list stays
+  the full catalog list (the extension's fallback).
 
 Keywords are folded exactly like ``extension/lib/gozcu-plan.js`` foldWords (Turkish lower case, ASCII
 letters and digits, one space between tokens) and match on token boundaries only, never as raw
@@ -40,7 +42,7 @@ import hashlib
 import json
 import re
 import unicodedata
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -197,9 +199,13 @@ def list_entries(
     *,
     makes: Iterable[str] = (),
     year_range: Sequence[int | None] = (None, None),
+    only: Callable[[str], bool] | None = None,
+    open_end: bool = False,
 ) -> list[dict[str, Any]]:
     """One entry per family on the user's list (P1/P2 or favourite), in catalog order. ``makes``: the
-    profile's make allowlist (empty = every make); ``year_range``: the model-year filter."""
+    profile's make allowlist (empty = every make); ``year_range``: the model-year filter. ``only``
+    (U34 ``focus.only``): exactly the families it accepts (any tier but X); ``open_end`` (U34
+    ``focus.notify_all``): no upper model year (a newer facelift of a focus model is opened too)."""
     favs = set(favourites)
     kms = kms or {}
     allowed = {fold_words(m) for m in makes if fold_words(m)}
@@ -207,11 +213,19 @@ def list_entries(
     for family in data.get("families") or []:
         key = str(family.get("key") or "")
         tier = tier_of(family)
-        if not key or str(family.get("tier") or "") == "X" or (tier not in LIST_TIERS and key not in favs):
+        if not key or str(family.get("tier") or "") == "X":
             continue  # an X family (U23 1.0 engines) is never listed, not even as a favourite
+        if only is not None:
+            if not only(key):
+                continue  # U34: the Gözcü opens only the focus families' pages
+        elif tier not in LIST_TIERS and key not in favs:
+            continue
         if allowed and fold_words(family.get("make")) not in allowed:
             continue  # a make outside the profile's allowlist is hidden by the rules anyway
-        years = clip_years(years_of(family), year_range)
+        family_years = years_of(family)
+        if open_end:
+            family_years = [family_years[0], None]
+        years = clip_years(family_years, year_range)
         if years is None:
             continue
         words = minimal([family.get("model"), *(family.get("model_aliases") or [])])
@@ -311,16 +325,20 @@ def whitelist_data(
     makes: Iterable[str] = (),
     year_range: Sequence[int | None] = (None, None),
     source: str = SOURCE_FILES,
+    only: Callable[[str], bool] | None = None,
+    open_end: bool = False,
 ) -> tuple[dict[str, Any], list[str]]:
     """The whitelist (what models-whitelist.js exports as ``DATA``) and the favourite keys the catalog
-    does not know (skipped). ``favourites`` None = :func:`favourite_keys` of the catalog."""
+    does not know (skipped). ``favourites`` None = :func:`favourite_keys` of the catalog. ``only`` /
+    ``open_end``: the U34 focus (:func:`list_entries`)."""
     if favourites is None:
         fav_list, fav_origin = favourite_keys(data)
     else:
         fav_list, fav_origin = list(favourites), origin or ORIGIN_PROFILE
     known = {str(f.get("key")) for f in data.get("families") or []}
     missing = [k for k in fav_list if k not in known]
-    entries = list_entries(data, fav_list, km_limits(data, calibration), makes=makes, year_range=year_range)
+    entries = list_entries(data, fav_list, km_limits(data, calibration), makes=makes, year_range=year_range,
+                           only=only, open_end=open_end)
     exclude = exclusions(data, entries)
     # An engine word that contains an exclusion word can never match (the row is excluded first).
     banned = [w for item in exclude for w in item["words"]]
@@ -367,6 +385,13 @@ def whitelist_for_config(config: Any) -> dict[str, Any]:
     band = price_band(settings.price.band_min, settings.price.band_max)
     filters = getattr(settings, "filters", None)
     year_range = (getattr(filters, "year_min", None), getattr(filters, "year_max", None))
+    # U34 focus.only: only the focus families' pages are opened; with notify_all every one of them is
+    # shown whatever its price or (newer) model year, so no price band and no upper year either
+    focus = getattr(settings, "focus", None)
+    only = focus.matches if focus is not None and focus.only_active else None
+    open_end = bool(only is not None and focus is not None and focus.notify_active)
+    if open_end:
+        band = None
     extensions = data.get("extensions") or {}
     stored = extensions.get(PROFILE_EXT_KEY)
     if isinstance(stored, Mapping):  # a profile is applied: its favourites (even none) and makes
@@ -378,10 +403,11 @@ def whitelist_for_config(config: Any) -> dict[str, Any]:
         makes = [str(m) for m in stored.get("makes") or []]
         result, _missing = whitelist_data(
             data, band=band, calibration=calibration, favourites=favourites, origin=ORIGIN_PROFILE,
-            makes=makes, year_range=year_range, source=SOURCE_PROFILE,
+            makes=makes, year_range=year_range, source=SOURCE_PROFILE, only=only, open_end=open_end,
         )
         return result
-    result, _missing = whitelist_data(data, band=band, calibration=calibration, year_range=year_range)
+    result, _missing = whitelist_data(data, band=band, calibration=calibration, year_range=year_range,
+                                      only=only, open_end=open_end)
     return result
 
 

@@ -232,6 +232,49 @@ def test_marker_lines_inside_later_sections_stay_content() -> None:
     assert page is not None and page.damage_lines == DAMAGE_LINES  # no reordering by page content
 
 
+ARABAM_DAMAGE = [  # extension 1.6 page-damage.js readDamage on arabam's colour diagram
+    "Ön Tampon: Orijinal", "Motor Kaputu: Değişmiş", "Tavan: Belirtilmemiş", "Sağ Ön Çamurluk: Orijinal",
+    "Sağ Ön Kapı: Orijinal", "Sağ Arka Kapı: Orijinal", "Sağ Arka Çamurluk: Orijinal", "Sol Ön Çamurluk: Lokal boyalı",
+    "Sol Ön Kapı: Orijinal", "Sol Arka Kapı: Orijinal", "Sol Arka Çamurluk: Orijinal", "Bagaj Kapağı: Orijinal",
+    "Arka Tampon: Orijinal",
+]
+
+
+def test_opened_tabs_section_of_a_gozcu_detail_page() -> None:
+    """Extension 1.6: AÇILAN SEKMELER after the page text ("[label]" + the text each opened tab brought);
+    the description reaches EXTRACT / ANALYZE and the text parser; a phone placeholder line is no label."""
+    tabs = [
+        "--- AÇILAN SEKMELER ---",
+        "[Açıklama]",
+        "Aracımız 2024 model, bakımları yetkili serviste yapıldı.",
+        "Kaput değişti, sol ön çamurlukta lokal boya var; tramer kaydı yok.",
+        "[telefon silindi]",
+        "[Boş sekme]",
+        "[Boya, Değişen ve Tramer]",
+        "Orijinal -", "Lokal boyalı -", "Motor Kaputu",
+        "",
+    ]
+    text = page_text(damage=ARABAM_DAMAGE).replace("\n--- GİZLİ BÖLÜMLER ---", "\n" + "\n".join(tabs) + "--- GİZLİ BÖLÜMLER ---")
+    page = parse_page_text(text)
+    assert page is not None
+    assert page.tabs == [
+        ("Açıklama", "Aracımız 2024 model, bakımları yetkili serviste yapıldı.\n"
+                     "Kaput değişti, sol ön çamurlukta lokal boya var; tramer kaydı yok.\n[telefon silindi]"),
+        ("Boya, Değişen ve Tramer", "Orijinal -\nLokal boyalı -\nMotor Kaputu"),
+    ]
+    assert "Kaput değişti" not in page.body and page.hidden == ["Boya, Değişen ve Hasar Bilgisi Sağ Ön Kapı Boyalı"]
+    damage = {d.part: d.status for d in page.damage}
+    assert damage[Part.HOOD] is PartStatus.REPLACED and damage[Part.FRONT_LEFT_FENDER] is PartStatus.LOCAL_PAINTED
+    assert Part.ROOF not in damage  # "Belirtilmemiş" stays unknown
+    analysis = page.analysis_text()
+    assert analysis.index(MARK_DAMAGE) < analysis.index("--- AÇILAN SEKMELER ---") < analysis.index(MARK_PAGE)
+    assert "[Açıklama]\nAracımız 2024 model" in analysis
+    assert "Kaput değişti" in page.parser_text()
+    # an older sayfa.txt without the section: nothing changes
+    plain = parse_page_text(page_text())
+    assert plain is not None and plain.tabs == []
+
+
 def test_analysis_text_puts_structured_sections_first() -> None:
     page = parse_page_text(page_text(body_extra=" " + "x" * 50_000))
     assert page is not None

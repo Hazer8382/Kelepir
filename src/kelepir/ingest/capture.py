@@ -341,13 +341,19 @@ def capture_raw_input(
 
 MARK_PAGE = "--- SAYFA METNİ ---"
 MARK_LIST = "--- LİSTE SATIRLARI ---"
+# extension 1.6: the text each section tab the Gözcü opened brought onto a listing page ("[Açıklama]",
+# "[Boya, Değişen ve Tramer]" ... then that text); an older server reads it as page text.
+MARK_TABS = "--- AÇILAN SEKMELER ---"
 MARK_HIDDEN = "--- GİZLİ BÖLÜMLER ---"
 MARK_DAMAGE = "--- HASAR ŞEMASI (sayfa kodundan) ---"
 MARK_FIELDS = "--- ALANLAR ---"
 MARK_LINKS = "--- RAPOR BAĞLANTILARI ---"
 # Sections after the page text, in the order the extension writes them (compose.js buildPageText;
 # a result page has only LİSTE SATIRLARI).
-_SECTION_ORDER = (MARK_PAGE, MARK_LIST, MARK_HIDDEN, MARK_DAMAGE, MARK_FIELDS, MARK_LINKS)
+_SECTION_ORDER = (MARK_PAGE, MARK_LIST, MARK_TABS, MARK_HIDDEN, MARK_DAMAGE, MARK_FIELDS, MARK_LINKS)
+# A tab's label line in AÇILAN SEKMELER; the extension's phone placeholder is never one.
+_TAB_LABEL = re.compile(r"\[([^\[\]]{1,80})\]")
+_PHONE_PLACEHOLDER = "[telefon silindi]"
 
 # Diagram labels (extension/lib/constants.js DAMAGE_PARTS) -> Part, compared folded.
 _DIAGRAM_PARTS: dict[str, Part] = {
@@ -420,6 +426,7 @@ class CapturePage:
     fields: list[tuple[str, str]] = field(default_factory=list)
     report_links: list[str] = field(default_factory=list)
     list_lines: list[str] = field(default_factory=list)  # raw LİSTE SATIRLARI lines (result pages)
+    tabs: list[tuple[str, str]] = field(default_factory=list)  # AÇILAN SEKMELER: (tab label, its text)
 
     @property
     def kind(self) -> str:
@@ -552,6 +559,10 @@ class CapturePage:
             lines += ["", MARK_HIDDEN]
             for index, block in enumerate(self.hidden, start=1):
                 lines += [f"[{index}]", block]
+        if self.tabs:  # the description and the damage tab as the page showed them after a click
+            lines += ["", MARK_TABS]
+            for label, block in self.tabs:
+                lines += [f"[{label}]", block]
         if self.body.strip():
             lines += ["", MARK_PAGE, self.body.strip()]
         return "\n".join(lines).strip()
@@ -562,6 +573,8 @@ class CapturePage:
         lines += [f"{k}: {v}" for k, v in self.public_fields]
         if self.body.strip():
             lines += ["", self.body.strip()]
+        for _label, block in self.tabs:
+            lines += ["", block]
         for block in self.hidden:
             lines += ["", block]
         return "\n".join(lines).strip()
@@ -627,6 +640,7 @@ def parse_page_text(text: str | None) -> CapturePage | None:
             block.append(line)
     if block and "\n".join(block).strip():
         hidden.append("\n".join(block).strip())
+    tabs = _tab_blocks(sections[MARK_TABS])
     pairs: list[tuple[str, str]] = []
     for line in sections[MARK_FIELDS]:
         label, sep, value = line.partition(":")
@@ -637,7 +651,31 @@ def parse_page_text(text: str | None) -> CapturePage | None:
     list_lines = [ln.strip() for ln in sections[MARK_LIST] if ln.strip().lower().startswith("http")]
     body = "\n".join(ln for ln in sections[MARK_PAGE] if not ln.startswith("[... metin kısaltıldı]"))
     return CapturePage(header=header, body=body.strip(), hidden=[h for h in hidden if h],
-                       damage_lines=damage_lines, fields=pairs, report_links=links, list_lines=list_lines)
+                       damage_lines=damage_lines, fields=pairs, report_links=links, list_lines=list_lines, tabs=tabs)
+
+
+def _tab_blocks(lines: Sequence[str]) -> list[tuple[str, str]]:
+    """AÇILAN SEKMELER lines -> (tab label, text) pairs; text before the first label and empty tabs
+    are dropped."""
+    tabs: list[tuple[str, str]] = []
+    label: str | None = None
+    block: list[str] = []
+
+    def flush() -> None:
+        text = "\n".join(block).strip()
+        if label and text:
+            tabs.append((label, text))
+
+    for line in lines:
+        stripped = line.strip()
+        match = _TAB_LABEL.fullmatch(stripped)
+        if match and stripped.lower() != _PHONE_PLACEHOLDER:
+            flush()
+            label, block = match.group(1).strip(), []
+        elif label is not None:
+            block.append(line)
+    flush()
+    return tabs
 
 
 def parse_damage_lines(lines: Iterable[str]) -> list[DamagePart]:

@@ -348,7 +348,10 @@ def test_registry_uses_the_price_band(settings: Settings) -> None:
     source = build_source("intercity", settings)
     assert isinstance(source, IntercitySource)
     assert (source.price_min, source.price_max) == (settings.price.band_min, settings.price.band_max)
-    assert source.settings.interval_min == 180 and source.settings.max_details_per_run == 10  # research: 3 h
+    # research: 3 h; U33 (Toyota only, show all): every 15 min
+    assert source.settings.interval_min == 15 and source.settings.max_details_per_run == 10
+    assert source.makes == ["Toyota"] and source.settings.show_all is True
+    assert "marka=toyota" in source.search_url(1, "Toyota") and "fiyatMin" not in source.search_url(1, "Toyota")
     settings.price.band_min = 900_000
     assert "fiyatMin=900000" in build_source(ListingSource.INTERCITY, settings).search_url(1)
     assert "intercity2.com" in settings.http.corporate_domains

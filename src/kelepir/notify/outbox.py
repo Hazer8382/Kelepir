@@ -98,6 +98,10 @@ STATE_ALINMAZ_HELD = "notify.alinmaz_held"
 GROUP_MAX_ITEMS = 20
 # Text items that may ring inside quiet hours: the morning digest (dedupe key of app.scheduler).
 LOUD_IN_QUIET_PREFIXES: tuple[str, ...] = ("digest:morning:",)
+# U34 (decisions.md): payload flag of a focus listing's message (its announcement card, its sale / price
+# news) while settings.focus.notify_all is on: rings at once, inside the quiet hours too (only the
+# silent mode mutes it); never counted in the daily loud budget.
+FOCUS_PAYLOAD_KEY = "focus"
 UNEXPECTED_DELIVERY_TR = "beklenmeyen gönderim hatası (ayrıntılar günlük dosyasında)"
 
 
@@ -294,8 +298,16 @@ async def enqueue_verdict(
     listing: Listing | None = None,
     evaluation: Evaluation | None = None,
     facts: FactSheet | None = None,
+    show_all: bool = False,
+    focus: bool = False,
 ) -> tuple[int, bool]:
     """Queue the simple card of a verdict (U13; dedupe on listing, category, price and stage).
+
+    ``show_all`` (decisions.md U33): the announcement of a new listing of a show-all source (Intercity
+    Toyota): a loud card whatever the verdict - ❌ too, with its reason line - outside the minimal-mode
+    one-card rule and the daily loud budget (quiet hours and the silent mode still mute it).
+    ``focus`` (U34, with ``show_all``): the announcement of a new focus listing (Corolla Hybrid): the
+    same card, ringing inside the quiet hours too (:data:`FOCUS_PAYLOAD_KEY`).
 
     ``listing``/``facts`` default to the stored listing and its merged facts; ``evaluation``
     (optional) gives the scam signals of a 🚨 card and whether the listing is row-level. ``photo``
@@ -316,7 +328,7 @@ async def enqueue_verdict(
         evaluation = None  # built from another evaluation: no FIRSAT / offer / favourite from it
     firsat = vv.is_firsat(evaluation)
     follow_up = False
-    if verdict.category is Category.ALINMAZ and not user_sent:
+    if verdict.category is Category.ALINMAZ and not user_sent and not show_all:
         earlier = None
         if ALINMAZ_FOLLOW_UP and listing_id is not None:
             earlier = await queries.last_message_id(db, listing_id, chat_id=chat_id)
@@ -326,7 +338,7 @@ async def enqueue_verdict(
     key = dedupe_key(listing_id or 0, verdict.category, verdict.price_cash, verdict.stage)
     if firsat:
         key += ":firsat"
-    if settings.telegram.minimal and not user_sent and listing_id is not None:
+    if settings.telegram.minimal and not user_sent and not show_all and listing_id is not None:
         existing = await repo.outbox_get(db, key)
         if existing is None:  # the same card again is the plain dedupe below
             last = await queries.last_verdict_card(db, listing_id)
@@ -356,6 +368,7 @@ async def enqueue_verdict(
         max_len=min(settings.telegram.caption_max, TELEGRAM_CAPTION_LIMIT) - extra_len,
         row_level=evaluation.scores.row_level if evaluation is not None else None,
         evaluation=evaluation,
+        reason_line=show_all,
     )
     if request is not None:
         card = "\n".join([istek.REPLY_HEADER_HTML, card, *([istek.FOLLOW_LINE_HTML] if request.follow else [])])
@@ -367,7 +380,7 @@ async def enqueue_verdict(
     payload: dict[str, Any] = {
         "category": verdict.category.value,
         "stage": verdict.stage.value,
-        "delivery": card_delivery(verdict).value,
+        "delivery": Delivery.LOUD.value if show_all else card_delivery(verdict).value,
         "headline": verdict.headline,  # grouped/bundled lists, digests and logs
         "card": card,
         "caption": card,
@@ -381,6 +394,10 @@ async def enqueue_verdict(
         "user_sent": user_sent,
         "reply": follow_up,
     }
+    if show_all:
+        payload["show_all"] = True  # U33: rings outside the daily loud budget
+        if focus:
+            payload[FOCUS_PAYLOAD_KEY] = True  # U34: ... and inside the quiet hours
     if request is not None:
         payload["reply_to_message_id"] = request.message_id
         if request.chat_id:
@@ -520,9 +537,14 @@ async def _held_alinmaz(db: Database) -> tuple[datetime | None, set[int]]:
 
 def _wants_sound(item: OutboxItem, *, quiet: bool, silent_mode: bool, budget: _LoudBudget) -> bool:
     """Sound decision (D5): silent mode mutes all; during quiet hours only ✅ ALINIR (and the 07:45
-    morning digest, the message meant to start the day) ring; texts follow their own flag."""
+    morning digest, the message meant to start the day) ring; texts follow their own flag. U34: a focus
+    listing's message (:data:`FOCUS_PAYLOAD_KEY`) rings inside the quiet hours too."""
     if silent_mode:
         return False
+    if item.payload.get(FOCUS_PAYLOAD_KEY):
+        if item.kind != VERDICT_KIND:
+            return not bool(item.payload.get("silent", True))
+        return item.payload.get("delivery") == Delivery.LOUD.value
     if item.kind != VERDICT_KIND:
         if quiet and not item.dedupe_key.startswith(LOUD_IN_QUIET_PREFIXES):
             return False  # e.g. a 03:00 operational alert arrives without sound
@@ -531,6 +553,8 @@ def _wants_sound(item: OutboxItem, *, quiet: bool, silent_mode: bool, budget: _L
         return False
     if item.payload.get("category") == Category.ALINIR.value:
         return True
+    if item.payload.get("show_all"):
+        return not quiet  # U33: every new show-all listing rings (not counted in the loud budget)
     return not quiet and budget.available
 
 
@@ -641,7 +665,7 @@ async def _flush(
             break
         if ok:
             sent += 1
-            if loud and item.kind == VERDICT_KIND:
+            if loud and item.kind == VERDICT_KIND and not item.payload.get("show_all"):
                 budget.used += 1
             if _is_alinmaz_silent(item):
                 recent.append(at)

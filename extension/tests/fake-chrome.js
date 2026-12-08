@@ -363,7 +363,8 @@ export function createFakeChrome(options) {
         if (state.scriptError) throw new Error(state.scriptError);
         if (!tabMap.has(target.tabId)) throw new Error(`No tab with id: ${target.tabId}.`);
         const source = `(${func.toString()})(...${JSON.stringify(args || [])})`;
-        let result = frame.contentWindow.eval(source);
+        // Chrome waits for a function that returns a promise (1.6: page-sections.js openSections).
+        let result = await frame.contentWindow.eval(source);
         result = JSON.parse(JSON.stringify(result ?? null));
         if (result && typeof result === 'object' && typeof result.href === 'string') {
           const override = options.hrefOverride;

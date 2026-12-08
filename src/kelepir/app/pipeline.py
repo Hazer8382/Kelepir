@@ -184,6 +184,7 @@ from kelepir.core.models import (
     Evaluation,
     EvaluationContext,
     Fact,
+    FilterResult,
     Job,
     Listing,
     NormalizedListing,
@@ -226,17 +227,26 @@ from kelepir.normalize.listing import normalize_listing, raw_from_text
 from kelepir.normalize.price_status import classify_price, keeps_stored_price
 from kelepir.net.http import ForbiddenDomainError
 from kelepir.normalize.text import fold, scrub_pii
-from kelepir.notify import actions, istek_belgeler, queries, unevaluated
+from kelepir.notify import actions, istek_belgeler, notice, queries, unevaluated
 from kelepir.notify import verdicts as vv
 from kelepir.notify.outbox import ALINMAZ_FOLLOW_UP, automatic_card, card_issues, enqueue_verdict
-from kelepir.notify.templates import build_verdict, escape_html, filtered_text
+from kelepir.notify.templates import (
+    build_verdict,
+    card_price_text,
+    card_title,
+    card_year_km_text,
+    escape_html,
+    filtered_text,
+    main_reason,
+)
 from kelepir.rules import verdict as rv
 from kelepir.rules.decision import evaluate
 from kelepir.rules.filters import fuel_has_lpg, run_filters
+from kelepir.rules.focus import focus_member
 from kelepir.rules.verdict import EXTRA_HIDDEN, EXTRA_HIDDEN_REASON
 from kelepir.sources.base import link_source_url
 from kelepir.sources.blocking import SourceBlockedError, blocked_until, record_block
-from kelepir.sources.registry import build_source
+from kelepir.sources.registry import build_source, scoped_source_names, source_scope
 from kelepir.valuation import tsb as tsb_mod
 from kelepir.valuation.distance import distance_km
 from kelepir.valuation.fair_value import fair_value_for_listing
@@ -282,6 +292,10 @@ CURRENT_STOCK_KEY = "current_stock"
 CARD_KEY = "card"
 # Minimal mode (U14): why an automatic 📞 ARA / ⚠️ RİSKLİ AMA UCUZ got no card (outbox.firsat_issues).
 CARD_SKIP_KEY = "card_skip"
+# U33: this verdict is the announcement of a new show-all listing (one loud card whatever it says).
+SHOW_ALL_CARD_KEY = "show_all_card"
+# U34: listings re-evaluated per call of Pipeline.ai_off_sweep (the stock job repeats it).
+AI_OFF_SWEEP_BATCH = 300
 # Gözcü rows.json ``detail_queued`` (extension 1.3) on a row-level listing: True = the row waits in the
 # Gözcü's queue for its listing page (a 'Gözcü detay' capture), so it is ⏳ İnceleniyor; False = no page
 # is coming (not queued, or the wait is over), the rules give a visible row-level verdict (decision row
@@ -479,6 +493,44 @@ def blocked_link_text(link: LinkInfo, until: datetime) -> str:
     return (f"{link.url}: {link.source.value} sitesi bot doğrulaması gösterdiği için "
             f"{to_tr(until):%d.%m %H:%M} sonrasına kadar istek gönderilmiyor; ilanın ekran görüntülerini "
             "veya metnini gönderin.")
+
+
+def scope_flags(settings: Any, source: ListingSource, make: str | None, *, user_sent: bool) -> dict[str, Any]:
+    """U33 ``listing.extra`` flags of a listing of a source with scope settings (Intercity
+    ``makes`` / ``show_all``): ``show_all`` True for an in-scope listing of a show-all source,
+    ``out_of_scope`` True for a make the source no longer watches (a listing the user sent himself
+    stays visible). None deletes a stale flag (json_patch); other sources: no flags at all."""
+    if source.value not in scoped_source_names(settings):
+        return {}
+    in_scope, show = source_scope(settings, source, make)
+    return {vv.SHOW_ALL_KEY: True if show else None,
+            vv.OUT_OF_SCOPE_KEY: True if not in_scope and not user_sent else None}
+
+
+SHOW_ALL_NOTICE_PREFIX = "hepsi"  # notice dedupe keys of U33 show-all listings ('hepsi:<id>:yeni')
+
+
+def show_all_verdict_text(evaluation: Evaluation) -> str:
+    """'❌ ALINMAZ — kesin kural: kaput değişen' / '📞 ARA · 🤖 AI değerlendiriyor' (plain text)."""
+    label = vv.display_label(evaluation)
+    why = vv.hidden_reason(evaluation)
+    if why is None and evaluation.category is Category.ALINMAZ:
+        why = main_reason(evaluation)
+    if why:
+        return f"{label} — {vv.clean_reason(why)}"
+    line = vv.summary_line(evaluation)
+    return f"{label} · {line}" if line else label
+
+
+def show_all_notice_text(listing: Listing, evaluation: Evaluation, *, focus_label: str | None = None) -> str:
+    """U33 panel notice of a new show-all listing: '🆕 Yeni Intercity ilanı: Toyota Corolla … · 2023 ·
+    154.644 km · 1.350.000 TL · ❌ ALINMAZ — …' (plain text; the template escapes it). U34 a focus
+    listing (``focus_label``): '🆕 Yeni Corolla Hybrid ilanı (Sahibinden): …'."""
+    origin = queries.ORIGIN_LABELS_TR.get(listing.source.value, listing.source.value)
+    parts = [card_title(listing, max_len=60), card_year_km_text(listing), card_price_text(listing.price),
+             show_all_verdict_text(evaluation)]
+    head = f"🆕 Yeni {focus_label} ilanı ({origin}): " if focus_label else f"🆕 Yeni {origin} ilanı: "
+    return head + " · ".join(p for p in parts if p)
 
 
 def is_current_stock(evaluation: Evaluation | None) -> bool:
@@ -1679,6 +1731,50 @@ class Pipeline:
             log.info("%s", summary.message())
         return summary
 
+    async def apply_source_scope(self, *, source: str | None = None) -> dict[str, int]:
+        """U33: the ``show_all`` / ``out_of_scope`` flags of stored listings follow the settings
+        (``sources.<name>.makes`` / ``show_all``; e.g. Intercity listings of other makes stored before
+        the setting leave every list, without deleting them). A listing whose ``show_all`` changed is
+        re-evaluated quietly (its F1/F2 are notes now, or filters again) and, as usual, queued for
+        the AI. Cheap: one query per source; only changed listings are loaded. Returns counts."""
+        settings = self.settings
+        changed = reevaluated = 0
+        for name in scoped_source_names(settings):
+            if source is not None and name != source:
+                continue
+            rows = await self.db.fetchall(
+                "SELECT id, make, json_extract(extra_json, '$.user_sent') AS user_sent, "
+                f"json_extract(extra_json, '$.{vv.SHOW_ALL_KEY}') AS show_all, "
+                f"json_extract(extra_json, '$.{vv.OUT_OF_SCOPE_KEY}') AS out_of_scope FROM listing WHERE source = ?",
+                (name,))
+            for row in rows:
+                flags = scope_flags(settings, ListingSource(name), row["make"], user_sent=bool(row["user_sent"]))
+                current = {vv.SHOW_ALL_KEY: True if row["show_all"] in (1, True, "1", "true") else None,
+                           vv.OUT_OF_SCOPE_KEY: True if row["out_of_scope"] in (1, True, "1", "true") else None}
+                if current == flags:
+                    continue
+                listing_id = int(row["id"])
+                listing = await repo.get_listing(self.db, listing_id)
+                if listing is None:
+                    continue
+                await self._set_extra(listing, flags)
+                changed += 1
+                if current[vv.SHOW_ALL_KEY] == flags[vv.SHOW_ALL_KEY] \
+                        or await repo.latest_evaluation(self.db, listing_id) is None:
+                    continue
+                try:
+                    async with self._lock(listing_id):
+                        res = await self._evaluate(listing_id, quiet=True)
+                    if res is not None:
+                        reevaluated += 1
+                        if not await actions.is_paused(self.db):
+                            await self._maybe_deep(res[0], res[1], user_sent=False)
+                except Exception:  # noqa: BLE001 - one listing must not stop the others
+                    log.exception("listing %s could not be re-evaluated after a scope change", listing_id)
+        if changed:
+            log.info("source scope (U33): %d listing(s) re-flagged, %d re-evaluated", changed, reevaluated)
+        return {"changed": changed, "reevaluated": reevaluated}
+
     async def mark_removed_urls(self, source: str, urls: Sequence[str]) -> list[int]:
         """Listings whose detail URL left the source's inventory (sitemap removal, 404/410): their
         ``extra.removed_at`` is set so the panel can leave them out of the current stock; seeing
@@ -2068,6 +2164,34 @@ class Pipeline:
                 changed.append(listing_id)
         if changed:
             log.info("AI outage: %d rule-clear listing(s) shown as ✅ meanwhile", len(changed))
+        return changed
+
+    async def ai_off_sweep(self, *, limit: int = AI_OFF_SWEEP_BATCH) -> list[int]:
+        """U34: while the AI is switched off (``ai.provider: none``), listings still waiting for an AI
+        decision ('📞 ARA · 🤖 AI değerlendiriyor', made while it was on) get the rules' own verdict
+        ('🤖 yapay zekâ kapalı: karar kurallara göre'), silently: no Telegram card, no job. At most
+        ``limit`` per call (the stock job calls it at the start and then periodically). Returns their ids."""
+        if self.ai_enabled():
+            return []
+        rows = await self.db.fetchall(
+            "SELECT l.id AS id FROM listing l JOIN evaluation e ON e.id = (SELECT e2.id FROM evaluation e2 "
+            "WHERE e2.listing_id = l.id ORDER BY e2.created_at DESC, e2.id DESC LIMIT 1) "
+            "WHERE lower(COALESCE(json_extract(e.scores_json, '$.extra.ai_pending'), '')) IN ('1', 'true') "
+            "ORDER BY l.id DESC LIMIT ?", (int(limit),))
+        changed: list[int] = []
+        for row in rows:
+            listing_id = int(row["id"])
+            try:
+                async with self._lock(listing_id):
+                    carried, _stale = await self._ai_state(listing_id)
+                    res = await self._evaluate(listing_id, ai=carried, silent=True, skip_unchanged=True)
+            except Exception:  # noqa: BLE001 - one broken listing must not stop the others
+                log.exception("AI off: listing %s could not be re-evaluated", listing_id)
+                continue
+            if res is not None:
+                changed.append(listing_id)
+        if changed:
+            log.info("AI off: %d listing(s) waiting for the AI got the rules' own verdict", len(changed))
         return changed
 
     # ------------------------------------------------------------------ internals: inputs
@@ -2548,6 +2672,10 @@ class Pipeline:
         if price is not None and price.raw is None and price.cash is None:
             price = None
         stored = await repo.find_listing(self.db, norm.listing.source.value, norm.listing.source_listing_id)
+        # U33: a make the source no longer watches / a source whose every listing is shown
+        extra.update(scope_flags(cfg.settings, norm.listing.source, norm.listing.make or (
+            stored.make if stored is not None else None),
+            user_sent=user_sent or bool(stored is not None and stored.extra.get("user_sent"))))
         if stored is not None and keeps_stored_price(price, extra.get("price_source"), stored.price,
                                                      stored.extra.get("price_source")):
             # Round 5: a weaker reading (a free-text amount, an unclear price) never replaces the
@@ -2601,8 +2729,10 @@ class Pipeline:
         stay under data/raw until the 14-day retention removes them (KVKK, spec 1.6/9). Paths are
         stored relative to the data folder (portable to the server). The photos of an extension
         capture are analysis material too (round 5: the AI looks at them - visible damage, paint tone,
-        LPG cues): a Gözcü detail capture's page screenshots first (foto-92 damage section, then
-        foto-91 page top with the price box), then the page screenshots of a manual capture, then up
+        LPG cues): a Gözcü detail capture's page screenshots first (foto-92 damage section, extension
+        1.6 foto-93 ekspertiz part and foto-94...96 the listing's own ekspertiz report pictures, then
+        foto-91 page top with the price box: :func:`page_shot_order`), then the page screenshots of a
+        manual capture, then up
         to :data:`MAX_ANALYZE_PHOTOS` gallery photos; ANALYZE takes them in this order up to the CLI's
         image limit (``claude.max_images_per_call``)."""
         photos = capture_photo_paths(prepared)
@@ -2784,8 +2914,18 @@ class Pipeline:
         basis_extra: dict[str, Any] = {"ai_basis": dict(ai_basis)} if ai_basis is not None else {}
         if quiet:
             basis_extra[CURRENT_STOCK_KEY] = True
+        # U34: a listing of the focus families is shown and announced like a show-all one (flag kept
+        # in listing.extra for the panel / the watcher); outside the focus ``focus.only`` rejects it at F1
+        in_focus = focus_member(listing, match, settings, cfg.models, sheet)
+        focus_flag = True if in_focus and settings.focus.notify_active else None
+        if (listing.extra.get(vv.FOCUS_KEY) or None) != focus_flag:
+            await self._set_extra(listing, {vv.FOCUS_KEY: focus_flag})
+            listing = listing.model_copy(update={"extra": {**listing.extra, vv.FOCUS_KEY: focus_flag}})
+        # U33: F1/F2 are notes, a hard-rule reject is a visible ❌ (never for a listing outside the focus)
+        show_all = vv.shown_all(listing) and (in_focus or not settings.focus.only_active)
+        user_sent = bool(listing.extra.get("user_sent"))
         fr = run_filters(listing, sheet, match, hits, settings=settings, rules=cfg.rules, catalog=cfg.models,
-                         current_year=as_of.year)
+                         current_year=as_of.year, show_all=show_all)
         if not fr.passed:
             # F1-F4 reject: hidden (U15, Elenenler with its reason), like rules.decision.evaluate
             hidden_reason = fr.reasons[0].message if fr.reasons else "filtre"
@@ -2804,6 +2944,23 @@ class Pipeline:
                 scores=Scores(extra={**hidden, **basis_extra}),
                 created_at=as_of,
             )
+            if show_all:
+                # U33: the F3/F4 reject of a show-all listing is a visible ❌ ALINMAZ with its reason
+                # (still hidden for the AI and every other rule: hard_rule_reject, decision row 1). A
+                # categorised evaluation cannot carry a failed filter result (core.models), so the
+                # reject reasons stay as the filter's flags, the step in ``filter_failed_step``.
+                extra = {**hidden, **basis_extra, "hard_rule_reject": True, "decision_row": 1,
+                         "rule_category": Category.ALINMAZ.value,
+                         "filter_failed_step": fr.failed_step.value if fr.failed_step is not None else None}
+                first = await self._show_all_card_extra(listing, quiet=quiet or silent, user_sent=user_sent)
+                extra.update(first or {CARD_KEY: "none"})
+                kept = FilterResult.ok(tier=fr.tier, flags=[*fr.reasons, *fr.flags], questions=list(fr.questions))
+                evaluation = Evaluation(
+                    listing_id=listing_id, stage=stage, category=Category.ALINMAZ, tier=fr.tier, rule_row=1,
+                    filter_result=kept, reasons=list(fr.reasons), questions=list(fr.questions),
+                    ai_category=ai.category if ai else None, report=ai.report if ai else None,
+                    facts=list(new_facts), scores=Scores(extra=extra), created_at=as_of,
+                    delivery=Delivery.LOUD if first else Delivery.SILENT)
             return listing, await self._save_evaluation(listing_id, evaluation, skip_unchanged=skip_unchanged)
 
         badge_flags, questions = availability_notes(listing)
@@ -2851,10 +3008,15 @@ class Pipeline:
                               catalog=cfg.models)
         extra = {**evaluation.scores.extra, **basis_extra}
         # Telegram card (U13, minimal mode U14 with the policy of U15-U21); a quiet 'Mevcut stok'
-        # verdict and a silent re-evaluation have none.
-        user_sent = bool(listing.extra.get("user_sent"))
+        # verdict and a silent re-evaluation have none. U33: the first verdict of a show-all listing
+        # is a loud card whatever it says.
+        # (U34: not while the listing page is awaited - the announcement comes with its page)
+        first = await self._show_all_card_extra(listing, quiet=quiet or silent, user_sent=user_sent) \
+            if show_all and not vv.is_pending(evaluation) else {}
         card = None if quiet or silent else card_policy(evaluation, user_sent=user_sent, settings=settings)
-        extra = {**extra, CARD_KEY: card.value if card is not None else "none"}
+        if first:
+            card = Delivery.LOUD
+        extra = {**extra, **first, CARD_KEY: card.value if card is not None else "none"}
         if silent and not quiet:
             extra[CARD_SKIP_KEY] = [SILENT_REEVALUATION_TR]
         elif card is None and not quiet and not user_sent and evaluation.category is not None \
@@ -2875,6 +3037,32 @@ class Pipeline:
         }
         evaluation = evaluation.model_copy(update=update)
         return listing, await self._save_evaluation(listing_id, evaluation, skip_unchanged=skip_unchanged)
+
+    async def _show_all_card_extra(self, listing: Listing, *, quiet: bool, user_sent: bool) -> dict[str, Any]:
+        """U33: ``{show_all_card: True, card: 'loud'}`` for the first verdict of a show-all listing
+        that is not quiet stock and was never a card (the user wants every new one announced, ❌ too);
+        else ``{}``. A listing the user sent follows its own card rule."""
+        if quiet or user_sent or listing.id is None or listing.extra.get("baseline"):
+            return {}
+        if await queries.last_verdict_card(self.db, listing.id) is not None:
+            return {}
+        previous = await repo.latest_evaluation(self.db, listing.id)
+        if previous is not None and (previous.scores.extra.get(SHOW_ALL_CARD_KEY) or had_card(previous)):
+            return {}  # its first verdict was the announcement already (Telegram may have been off)
+        if vv.focused(listing) and listing.extra.get(vv.SHOW_ALL_KEY) is not True \
+                and await self._read_before(listing.id):
+            return {}  # U34: a focus listing known before the focus was set is not new (no flood)
+        return {SHOW_ALL_CARD_KEY: True, CARD_KEY: Delivery.LOUD.value}
+
+    async def _read_before(self, listing_id: int) -> bool:
+        """U34: the listing already has an evaluation made from more than a result row (its page or a
+        corporate detail; not a ⏳ row waiting for its page): it is not a new listing any more."""
+        value = await self.db.fetchval(
+            "SELECT 1 FROM evaluation WHERE listing_id = ? "
+            "AND lower(COALESCE(json_extract(scores_json, '$.row_level'), '')) NOT IN ('1', 'true') "
+            "AND lower(COALESCE(json_extract(scores_json, '$.extra.pending_detail'), '')) NOT IN ('1', 'true') "
+            "LIMIT 1", (listing_id,))
+        return value is not None
 
     async def _save_evaluation(self, listing_id: int, evaluation: Evaluation, *, skip_unchanged: bool) -> Evaluation:
         """Store an evaluation (with its id); with ``skip_unchanged`` the newest stored one is returned
@@ -3075,7 +3263,11 @@ class Pipeline:
         baseline listings and 'Mevcut stok' evaluations are silent unless the user sent them (M3);
         the card policy of decisions.md U13 / U14 decides the rest (:func:`card_policy`; the outbox
         keeps one automatic card per listing in minimal mode). The first verdict of a listing
-        carries its main photo (spec 8: photo + caption)."""
+        carries its main photo (spec 8: photo + caption). U33/U34: the announcement of a new show-all /
+        focus listing also leaves its panel notice (even with Telegram off)."""
+        announce = bool(evaluation.scores.extra.get(SHOW_ALL_CARD_KEY))
+        if announce:
+            await self._announce_show_all(listing, evaluation)
         if not self._will_publish(listing, evaluation, previous):
             return False
         try:
@@ -3083,12 +3275,28 @@ class Pipeline:
                                     previous=previous if previous is not None and previous.id != evaluation.id else None)
             photo = await self._verdict_photo(listing, evaluation, previous)
             await enqueue_verdict(self.db, verdict, chat_id=telegram_chat_id(self.ctx), settings=self.settings,
-                                  photo=photo, listing=listing, evaluation=evaluation)
+                                  photo=photo, listing=listing, evaluation=evaluation, show_all=announce,
+                                  focus=announce and vv.focused(listing) and self.settings.focus.notify_active)
         except Exception:  # noqa: BLE001 - a notification problem must not lose the evaluation
             log.exception("verdict could not be queued for listing %s", listing.id)
             return False
         self._spawn(flush_outbox(self.ctx))
         return True
+
+    async def _announce_show_all(self, listing: Listing, evaluation: Evaluation) -> bool:
+        """U33: the panel notice of a new show-all listing (the Telegram card is :meth:`_publish`);
+        once per listing. Returns whether a notice was created."""
+        if listing.id is None:
+            return False
+        label = self.settings.focus.label if vv.focused(listing) else None
+        try:
+            _id, created = await notice.add_notice(
+                self.db, kind=notice.KIND_NEW, text=show_all_notice_text(listing, evaluation, focus_label=label),
+                listing_id=listing.id, key=f"{SHOW_ALL_NOTICE_PREFIX}:{listing.id}:yeni")
+        except Exception:  # noqa: BLE001 - a notice problem must not lose the evaluation
+            log.exception("notice of new listing %s could not be stored", listing.id)
+            return False
+        return created
 
     def _will_publish(self, listing: Listing, evaluation: Evaluation, previous: Evaluation | None = None) -> bool:
         """Whether :meth:`_publish` would queue this evaluation for Telegram: a shown verdict with a
@@ -3101,6 +3309,8 @@ class Pipeline:
             return False
         if not user_sent and vv.user_verdict(listing) is not None:
             return False  # U25: the user already decided this car ('Benim kararım'); his decision wins
+        if evaluation.scores.extra.get(SHOW_ALL_CARD_KEY):
+            return True  # U33: a new show-all listing is announced whatever its verdict
         shown_before = had_card(previous) and (previous is None or previous.id != evaluation.id)
         return card_policy(evaluation, user_sent=user_sent, settings=self.settings,
                            shown_before=shown_before) is not None

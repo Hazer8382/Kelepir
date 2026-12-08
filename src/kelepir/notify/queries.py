@@ -630,6 +630,8 @@ ORIGIN_LABELS_TR: dict[str, str] = {
     "eposta": "E-posta uyarıları",
 }
 VIEW_LABELS_TR: dict[str, str] = {"yeni": "Yeni", "stok": "Mevcut stok"}
+# The owner's own tab (2026-12-04): every Corolla hybrid family (E210 sedan/HB/TS, older E170/E180).
+COROLLA_HYBRID_SQL = "(lower(COALESCE(l.family_key, '')) LIKE 'corolla%hybrid%')"
 GROUP_SORT = "grup"  # the default panel order: verdict groups (VERDICT_GROUPS), each under a heading
 SORT_LABELS_TR: dict[str, str] = {
     GROUP_SORT: "Karara göre (gruplu)",
@@ -728,11 +730,18 @@ PENDING_SQL = (f"({_sql_true('$.extra.pending_detail')} OR ({_sql_true('$.row_le
                "AND COALESCE(json_type(e.scores_json, '$.extra.pending_detail'), '') = 'false')))")
 USER_MARK_SQL = f"json_extract(l.extra_json, '$.{vv.USER_VERDICT_KEY}')"
 INCELEME_SQL = "(COALESCE(json_type(e.scores_json, '$.extra.inceleme'), '') = 'object')"
+# U33 (verdicts.shown_all / verdicts.out_of_scope): flags the pipeline writes into listing.extra.
+# U34: a focus listing (verdicts.focused) is shown like a show_all one
+SHOW_ALL_SQL = (f"({_sql_true(f'$.{vv.SHOW_ALL_KEY}', 'l.extra_json')} "
+                f"OR {_sql_true(f'$.{vv.FOCUS_KEY}', 'l.extra_json')})")
+OUT_OF_SCOPE_SQL = _sql_true(f"$.{vv.OUT_OF_SCOPE_KEY}", "l.extra_json")
 GROUP_SQL = (
-    f"(CASE WHEN {USER_MARK_SQL} = 'alinir' THEN '{vv.GROUP_ALINABILIR}' "
+    f"(CASE WHEN {OUT_OF_SCOPE_SQL} THEN NULL "
+    f"WHEN {USER_MARK_SQL} = 'alinir' THEN '{vv.GROUP_ALINABILIR}' "
     f"WHEN {USER_MARK_SQL} = 'ara' THEN '{vv.GROUP_ARANACAKLAR}' "
     f"WHEN {USER_MARK_SQL} = 'alinmaz' THEN NULL "
-    f"WHEN e.category IS NULL OR {HIDDEN_SQL} THEN NULL "
+    "WHEN e.category IS NULL THEN NULL "
+    f"WHEN {HIDDEN_SQL} THEN (CASE WHEN {SHOW_ALL_SQL} THEN '{vv.GROUP_ALINMAZ}' END) "
     f"WHEN {PENDING_SQL} THEN NULL "
     f"WHEN {INCELEME_SQL} THEN '{vv.GROUP_INCELEME}' "
     f"WHEN e.category = '{Category.ALINIR.value}' THEN '{vv.GROUP_ALINABILIR}' "
@@ -788,7 +797,9 @@ REMOVED_SOURCES: tuple[str, ...] = ("dod", "carvak")
 # Gözcü sites retired by U22 (only sahibinden and arabam stay in the Gözcü; their hosts stay refused,
 # so the CLAUDE.md hard rule still names them): their stored rows never show either.
 RETIRED_SOURCES: tuple[str, ...] = ("borusannext", "spoticar")
-_REMOVED_SQL = "l.source NOT IN (" + ", ".join(f"'{s}'" for s in (*REMOVED_SOURCES, *RETIRED_SOURCES)) + ")"
+# ... nor do listings of a make their source no longer watches (U33, ``out_of_scope``).
+_REMOVED_SQL = ("l.source NOT IN (" + ", ".join(f"'{s}'" for s in (*REMOVED_SOURCES, *RETIRED_SOURCES)) + ")"
+                f" AND NOT {OUT_OF_SCOPE_SQL}")
 
 _BASELINE = "COALESCE(json_extract(l.extra_json, '$.baseline'), 0)"
 # Corporate stock: a baseline listing or a quiet 'Mevcut stok' evaluation (pipeline
@@ -930,6 +941,8 @@ def _filter_sql(flt: ListFilter, *, at: datetime, with_category: bool = True,
         clauses.append(f"{_STOCK} AND NOT {_GONE}")
     elif flt.view == "yeni":
         clauses.append(f"NOT {_STOCK}")
+    elif flt.view == "corolla":
+        clauses.append(COROLLA_HYBRID_SQL)
     if flt.origin in CORPORATE_ORIGINS:
         clauses.append("l.source = ?")
         params.append(flt.origin)
@@ -1035,8 +1048,8 @@ async def pending_count(db: Database, *, at: datetime | None = None) -> int:
 
 
 # 'Elenenler' part 1: hidden verdicts (U15) the user did not take back, and every listing the user
-# marked ❌ himself (U25 'Senin kararın').
-_ELENEN_SQL = (f"(({HIDDEN_SQL} AND {USER_MARK_SQL} IS NULL) OR {USER_MARK_SQL} = 'alinmaz')")
+# marked ❌ himself (U25 'Senin kararın'). U33: a show_all listing's hidden verdict is a visible ❌ instead.
+_ELENEN_SQL = (f"(({HIDDEN_SQL} AND NOT {SHOW_ALL_SQL} AND {USER_MARK_SQL} IS NULL) OR {USER_MARK_SQL} = 'alinmaz')")
 
 
 async def hidden_rows(db: Database, *, since: datetime, limit: int = 300) -> list[ListingRow]:
@@ -1063,7 +1076,8 @@ async def hidden_count(db: Database, *, since: datetime, until: datetime | None 
         params.append(to_db(until))
     return int(await db.fetchval(
         f"SELECT COUNT(*) FROM listing l {_LATEST_EVAL_JOIN} WHERE e.category IS NOT NULL AND {HIDDEN_SQL} "
-        f"AND {USER_MARK_SQL} IS NULL AND {_REMOVED_SQL} AND e.created_at >= ?{extra}", params, 0) or 0)
+        f"AND NOT {SHOW_ALL_SQL} AND {USER_MARK_SQL} IS NULL AND {_REMOVED_SQL} AND e.created_at >= ?{extra}",
+        params, 0) or 0)
 
 
 async def inceleme_rows(db: Database, *, limit: int = 200, at: datetime | None = None) -> list[ListingRow]:

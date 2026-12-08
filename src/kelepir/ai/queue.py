@@ -284,7 +284,9 @@ class JobRunner:
     Workers: ``max(1, max_concurrent - 1)`` for lane U and one for lane A, sharing a semaphore
     of ``settings.claude.max_concurrent`` (2 by default: one per lane). Optional: ``on_alert``
     (kind, Turkish text) for Telegram/panel alerts, ``probe`` (default: claude test call in
-    ``probe_workdir``), ``clock`` (tests), ``poll_interval_s``, ``stop_grace_s``.
+    ``probe_workdir``), ``clock`` (tests), ``poll_interval_s``, ``stop_grace_s``, ``ai_enabled``
+    (decisions.md U34: while it returns False no job is claimed and nothing is probed; the queued jobs
+    stay pending - not failed - and run once the AI is switched on again).
     """
 
     def __init__(
@@ -301,12 +303,15 @@ class JobRunner:
         stop_grace_s: float = 10.0,
         lease_interval_s: float = repo.JOB_LEASE_REFRESH_S,
         on_failed: FailedHandler | None = None,
+        ai_enabled: Callable[[], bool] | None = None,
     ) -> None:
         self.db = db
         self.settings = settings
         self.handlers = dict(handlers)
         self.on_alert = on_alert
         self.on_failed = on_failed
+        # U34: read before every claim; False (ai.provider: none) = no job is taken, the queued ones wait
+        self.ai_enabled = ai_enabled
         self.poll_interval_s = poll_interval_s
         self.stop_grace_s = stop_grace_s
         self.lease_interval_s = lease_interval_s
@@ -461,7 +466,19 @@ class JobRunner:
         )
         return found is not None
 
+    def _ai_off(self) -> bool:
+        """U34: the AI is switched off (``ai.provider: none``): every lane stays closed, no probe."""
+        if self.ai_enabled is None:
+            return False
+        try:
+            return not self.ai_enabled()
+        except Exception:  # noqa: BLE001 - an unreadable switch must not stop the queue
+            logger.warning("AI switch unreadable; queue runs", exc_info=True)
+            return False
+
     async def _gates_open(self, lane: JobLane) -> bool:
+        if self._ai_off():
+            return False
         at = self._clock()
         paused = await paused_state(self.db)
         if paused is not None:

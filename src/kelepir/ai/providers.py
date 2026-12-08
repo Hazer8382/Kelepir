@@ -1195,9 +1195,14 @@ def _load_profile(ctx: Any) -> Any:
 
 
 def ai_choice(ctx: Any) -> AiChoice:
-    """``profile.ai`` -> ``settings.ai`` (if a settings section exists) -> ``claude_cli``. Unknown
-    provider names fall back to the default with a warning."""
-    for source, obj in (("profile", _load_profile(ctx)), ("settings", _settings_of(ctx))):
+    """``profile.ai`` -> ``settings.ai`` (settings.yaml / DB override) -> ``claude_cli``. Unknown
+    provider names fall back to the default with a warning. U34: ``settings.ai.provider: none`` is the
+    off switch and wins over the profile (the owner has no profile; a DB override turns it off too)."""
+    settings = _settings_of(ctx)
+    section = _ai_section(settings) if settings is not None else None
+    if section is not None and section[0] == PROVIDER_NONE:
+        return AiChoice(provider=PROVIDER_NONE, model=None, source="settings")
+    for source, obj in (("profile", _load_profile(ctx)), ("settings", settings)):
         if obj is None:
             continue
         section = _ai_section(obj)

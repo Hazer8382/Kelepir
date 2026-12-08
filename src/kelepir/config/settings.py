@@ -7,7 +7,9 @@ rejected (catches YAML typos). Thresholds in settings.yaml are percentage points
 
 from __future__ import annotations
 
+import fnmatch
 import re
+import unicodedata
 from datetime import time
 from pathlib import Path
 from typing import Any, ClassVar, Literal, Self
@@ -239,7 +241,8 @@ class ClaudeSection(ConfigModel):
         ]
     )
     research_cache_ttl_days: int = 7
-    max_images_per_call: int = 12
+    # extension 1.6: room for the Gözcü's damage / ekspertiz images (foto-91...96) and 6 gallery photos
+    max_images_per_call: int = 14
     api_fallback_enabled: bool = False
 
     @field_validator("webfetch_allow")
@@ -330,6 +333,30 @@ class CorporateSourceSection(ConfigModel):
     baseline_first_run: bool = True
 
 
+def make_key(value: str | None) -> str:
+    """'Toyota' / 'TOYOTA' / ' toyota ' -> 'toyota' (also 'İ'/'ı' -> 'i', accents dropped)."""
+    text = unicodedata.normalize("NFKD", (value or "").replace("İ", "I").replace("ı", "i"))
+    return " ".join("".join(c for c in text if not unicodedata.combining(c)).casefold().split())
+
+
+class IntercitySection(CorporateSourceSection):
+    """Intercity 2.El (decisions.md U33). ``makes``: read the whole stock of these makes only (the
+    site's ``marka`` search parameter, no price band); other makes are never stored or shown. Empty =
+    every make inside the F2 price band (the behaviour before U33). ``show_all``: every listing of
+    the source (of ``makes`` when set) is shown and announced: the model list (F1) and the price band
+    (F2) become notes, a hard-rule verdict is a visible ❌ with its reason, every new listing is a
+    Telegram card + panel notice, a sale / price change is told like a ⭐ Takip listing."""
+
+    makes: list[str] = Field(default_factory=list)
+    show_all: bool = False
+
+    def make_allowed(self, make: str | None) -> bool:
+        """True when ``makes`` is empty or holds ``make`` (case/diacritic-insensitive)."""
+        if not self.makes:
+            return True
+        return make_key(make) in {make_key(m) for m in self.makes if make_key(m)}
+
+
 class ImapSection(ConfigModel):
     enabled: bool = False
     host: str = "imap.gmail.com"
@@ -382,8 +409,8 @@ class SourcesSection(ConfigModel):
             sitemap_url="https://www.otoshops.com/sitemap-araclar.xml", interval_min=240
         )
     )
-    intercity: CorporateSourceSection = Field(
-        default_factory=lambda: CorporateSourceSection(
+    intercity: IntercitySection = Field(
+        default_factory=lambda: IntercitySection(
             sitemap_url="https://intercity2.com/api/search/", interval_min=180, max_details_per_run=10, delay_s=3.0
         )
     )
@@ -603,6 +630,80 @@ class GozcuSection(ConfigModel):
         return True if start == end else in_window(t, start, end)
 
 
+class AiSection(ConfigModel):
+    """The AI switch of settings.yaml / a DB override (decisions.md U34). ``provider`` None = not set
+    here (the profile's ``ai.provider``, else ``claude_cli``); ``none`` switches the AI off and wins
+    over the profile: no ANALYZE / EXTRACT / MODEL_RESEARCH call, the verdicts are the rules' own
+    ('yapay zekâ kapalı'), queued AI jobs wait unclaimed. ``model``: the provider's model (optional)."""
+
+    provider: Literal["none", "claude_cli", "anthropic", "openai", "gemini"] | None = None
+    model: str | None = None
+
+    @field_validator("provider", mode="before")
+    @classmethod
+    def _provider(cls, value: Any) -> Any:
+        if value is None:
+            return None
+        text = str(value).strip().lower()
+        return text or None
+
+    @property
+    def off(self) -> bool:
+        """``provider: none``: the AI is switched off."""
+        return self.provider == "none"
+
+
+def _family_key_text(value: str | None) -> str:
+    return str(value or "").strip().lower()
+
+
+class FocusSection(ConfigModel):
+    """Focus families (decisions.md U34, the owner: "only Corolla Hybrid, every one to Telegram").
+
+    ``families``: models.yaml family keys or glob patterns (``corolla*hybrid*``; case-insensitive);
+    empty = no focus (everything below is off). ``label``: the Turkish name in reasons and messages.
+    ``only``: F1 rejects every listing outside the focus ("yalnız <label> aranıyor"), the Gözcü's model
+    list holds only the focus families (a source's ``show_all`` then applies only through the focus).
+    ``notify_all``: every focus listing is shown like a U33 show-all listing (F1/F2 are notes, a
+    hard-rule reject is a visible ❌ with its reason) and every NEW one (not baseline stock) is one
+    loud Telegram card + panel notice whatever its verdict; its sale / price changes are told. These
+    focus messages ring inside the quiet hours too (the silent mode still mutes them)."""
+
+    families: list[str] = Field(default_factory=list)
+    label: str = "seçili model"
+    only: bool = False
+    notify_all: bool = False
+
+    @field_validator("families")
+    @classmethod
+    def _patterns(cls, values: list[str]) -> list[str]:
+        out: list[str] = []
+        for raw in values:
+            text = _family_key_text(raw)
+            if text and text not in out:
+                out.append(text)
+        return out
+
+    @property
+    def active(self) -> bool:
+        return bool(self.families)
+
+    @property
+    def only_active(self) -> bool:
+        """F1 rejects listings outside the focus (and the Gözcü list holds only its families)."""
+        return self.active and self.only
+
+    @property
+    def notify_active(self) -> bool:
+        """Every focus listing is shown and announced (U34)."""
+        return self.active and self.notify_all
+
+    def matches(self, family_key: str | None) -> bool:
+        """Whether a models.yaml family key is a focus family (exact key or glob pattern)."""
+        key = _family_key_text(family_key)
+        return bool(key) and any(fnmatch.fnmatchcase(key, pattern) for pattern in self.families)
+
+
 class FiltersSection(ConfigModel):
     """Release 1.1 profile filters (``kelepir.config.profile``; decision U31). The defaults are
     today's behaviour: only real automatics pass F3 and no model-year range is applied."""
@@ -638,6 +739,8 @@ class Settings(ConfigModel):
     ops: OpsSection = Field(default_factory=OpsSection)
     gozcu: GozcuSection = Field(default_factory=GozcuSection)
     filters: FiltersSection = Field(default_factory=FiltersSection)
+    ai: AiSection = Field(default_factory=AiSection)  # U34: 'provider: none' = rules only
+    focus: FocusSection = Field(default_factory=FocusSection)  # U34: focus families (default: none)
 
 
 class ResolvedPaths(ConfigModel):

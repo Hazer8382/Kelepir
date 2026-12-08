@@ -26,7 +26,7 @@ from typing import Any, Literal
 import httpx
 from pydantic import Field
 
-from kelepir.ai import claude_cli
+from kelepir.ai import claude_cli, providers
 from kelepir.core.context import AppContext
 from kelepir.core.enums import JobLane, JobState
 from kelepir.core.models import KModel, loads
@@ -167,6 +167,8 @@ class ClaudeStatus(KModel):
     last_run_ok: bool | None = None
     last_message: str | None = None  # Turkish message of the last failed run
     last_denials: int = 0  # permission denials of the last run (WebFetch/Read refused)
+    ai_off: bool = False  # U34: ai.provider none - the queue claims no job, verdicts are the rules' own
+    waiting_jobs: int = 0  # pending/parked AI jobs (they wait while the AI is off)
 
 
 class StatusSnapshot(KModel):
@@ -400,6 +402,8 @@ async def status_snapshot(ctx: AppContext) -> StatusSnapshot:
         last_run_ok=last_info.get("ok") if isinstance(last_info.get("ok"), bool) else None,
         last_message=str(last_info["message"])[:300] if last_info.get("message") else None,
         last_denials=int(last_info.get("denials") or 0) if isinstance(last_info.get("denials"), int) else 0,
+        ai_off=not providers.ai_enabled(ctx),
+        waiting_jobs=await repo.count_jobs(db, states=[JobState.PENDING, JobState.PARKED]),
     )
 
     sources: list[SourceStatus] = []
@@ -548,11 +552,18 @@ def _snapshot_items(snap: StatusSnapshot, ctx: AppContext, at: datetime) -> list
         items.append(HealthItem(name="Kuyruk", status="warn",
                                 detail=f"son 24 saatte {snap.failed_jobs_24h} iş başarısız",
                                 action="Durum sayfasındaki son hatalara bakın"))
+    elif snap.claude.ai_off:
+        items.append(HealthItem(name="Kuyruk", status="ok",
+                                detail=f"yapay zekâ kapalı: bekleyen {snap.claude.waiting_jobs} iş çalıştırılmaz"))
     else:
         items.append(HealthItem(name="Kuyruk", status="ok", detail=f"bekleyen {pending}, çalışan {running}"))
 
     claude = snap.claude
-    if claude.binary_found is False:
+    if claude.ai_off:
+        # U34: no AI call is made, so a missing claude program or an expired login is not a problem
+        items.append(HealthItem(name="Yapay zekâ", status="ok",
+                                detail="kapalı (ai.provider: none): kararları kurallar veriyor"))
+    elif claude.binary_found is False:
         items.append(HealthItem(
             name="Claude programı", status="error",
             detail="claude programı bulunamadı: ekran görüntüsü okuma ve derin analiz çalışmaz",

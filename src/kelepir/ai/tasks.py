@@ -128,9 +128,17 @@ def _files_section(files: Sequence[Path], dropped: int, *, roles: bool = False,
 
 # Extension capture file names (extension/FORMAT.md; app.photos): 'ekran-NN' page screenshots of a
 # manual capture, 'foto-NN' the car's gallery photos, 'foto-91' / 'foto-92' the Gözcü's screenshots of
-# the page top (price box) and of the damage section (1.3.2). The intake may prefix '<NN>_'.
+# the page top (price box) and of the damage section (1.3.2), 1.6 'foto-93' of the ekspertiz part and
+# 'foto-94'...'foto-96' the listing's own ekspertiz report pictures. The intake may prefix '<NN>_'.
 _FILE_ROLE_RE = re.compile(r"(?:^|[_\s-])(foto|ekran)-(\d{1,3})(?:-\d+)?$", re.IGNORECASE)
-_PAGE_SHOT_ROLES = {91: "sayfa görüntüsü: sayfanın üstü, fiyat kutusu", 92: "sayfa görüntüsü: hasar bölümü"}
+_PAGE_SHOT_ROLES = {
+    91: "sayfa görüntüsü: sayfanın üstü, fiyat kutusu",
+    92: "sayfa görüntüsü: hasar bölümü",
+    93: "sayfa görüntüsü: ekspertiz bölümü",
+    94: "ilanın ekspertiz raporu resmi",
+    95: "ilanın ekspertiz raporu resmi",
+    96: "ilanın ekspertiz raporu resmi",
+}
 
 
 def file_role(path: Path | str) -> str | None:

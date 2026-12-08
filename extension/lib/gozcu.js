@@ -15,7 +15,7 @@
  * first row seen before. New rows of the user's model list (lib/models-whitelist.js, gozcu-plan.js)
  * wait in a per-site queue and are opened in the watched tab one by one, like a person following
  * the link: wall check, then page text, hidden damage sections, damage diagram, fields, up to 6
- * photos and report links with the manual capture's readers (no PDF download), a "Gözcü detay: evet"
+ * photos and report links with the manual capture's readers (1.6: its own report PDFs downloaded), a "Gözcü detay: evet"
  * capture, and back to the saved search at the end. At most 3 listing pages per refresh, 8 per site
  * per hour, 20 s between two pages. 1.3.2: two screenshots of each listing page in that capture
  * (the top of the page; the damage section, scrolled into view) as foto-91 / foto-92, and a
@@ -38,9 +38,17 @@
  * A wall on any page stops that tab (its alarm is cleared) and is reported in a status capture
  * (`<stamp>_gozcu-durum`); the user solves it by hand and restarts the watch with one click.
  *
- * Fixed timing, no randomness; nothing in a page is clicked (no "telefonu göster") or typed, and a
- * page is scrolled only to bring its damage section into view for a screenshot; no hidden or
- * headless operation and no work-around of any check.
+ * 1.6 (user request 2026-12-03, after a replaced hood on an arabam listing was shown only as a colour
+ * in its damage diagram): a listing page's own section tabs are opened with a click before it is read
+ * (description, "Boya, Değişen ve Tramer", ekspertiz; page-sections.js), the per-part damage is read
+ * from the page itself when the diagram has no sahibinden classes (page-damage.js: the part rows, the
+ * colour legend), the description is kept as text, the damage / ekspertiz part is photographed
+ * (foto-92, foto-93) and the listing's own ekspertiz report is saved when the page links or shows one
+ * (ekspertiz-N.pdf, report pictures foto-94 ... foto-96). The photos stay as before (foto-01 ... 06).
+ *
+ * Fixed timing, no randomness; nothing in a page is typed and nothing but the listing's own section
+ * tabs is clicked (never "telefonu göster", a message, an offer or a link to another page); a page is
+ * scrolled for its screenshots; no hidden or headless operation and no work-around of any check.
  */
 import {
   APP_LINK, DEFAULT_SUBFOLDER, GOZCU, GOZCU_SITES, GOZCU_STATES, LIMITS, PAGE_KIND, SCREENSHOT_ORIGINS, WALL_PATTERNS,
@@ -48,8 +56,8 @@ import {
 import {
   activeAppLink, fetchAppRequests, loadAppWhitelist, pingApp, pingWhitelistRev, saveAppStatus, syncAppWhitelist,
 } from './app-link.js';
-import { savePhotos } from './capture.js';
-import { buildMeta, buildPageText, extractOptions, metaDataUrl } from './compose.js';
+import { savePdfs, savePhotos } from './capture.js';
+import { buildMeta, buildPageText, damageOptions, extractOptions, metaDataUrl, pickDamage, planReportLinks } from './compose.js';
 import { downloadErrorText, nameByMime } from './downloads.js';
 import { fitTextDataUrl, textDataUrl } from './encode.js';
 import {
@@ -58,9 +66,9 @@ import {
   pruneHits, searchKey, seenToken, siteByTag, siteInterval, staggerPlan, stateLabel, tabIdFromAlarm, updateDecision, urlSignals,
 } from './gozcu-core.js';
 import {
-  DETAIL_HEADER, REQUEST_HEADER, SHOT_FILES, detailBudget, freshRequests, isFirstRequest, mergeQueue, morePagesPossible, pageUrl,
-  pageVerdict, parseRequests, pruneHandled, pruneVisits, queueItems, requestBudget, requestItem, requestResult, sameListing,
-  sectionOptions, seenIds, uniqueRows,
+  DETAIL_HEADER, REPORT_IMAGE_STEMS, REQUEST_HEADER, SHOT_FILES, detailBudget, freshRequests, isFirstRequest, keptTabTexts, mergeQueue,
+  morePagesPossible, pageUrl, pageVerdict, parseRequests, pruneHandled, pruneVisits, queueItems, reportSectionOptions, requestBudget,
+  requestItem, requestResult, sameListing, sectionOptions, seenIds, tabListOptions, uniqueRows,
 } from './gozcu-plan.js';
 import { decidePageKind, gozcuListOptions, rowUrl } from './list-rows.js';
 import { createLock, withKeepAlive } from './lock.js';
@@ -68,11 +76,13 @@ import { MODEL_WHITELIST } from './models-whitelist.js';
 import { istanbulIso, joinPath, listingIdFromUrl, makeCaptureId, normalizeSubfolder, pickPageUrl } from './naming.js';
 import { extractListRows } from './page-list.js';
 import { extractPhotos } from './page-photos.js';
+import { readDamage } from './page-damage.js';
 import { extractPage, focusSection } from './page-scripts.js';
+import { openSections } from './page-sections.js';
 import { detectWall } from './page-wall.js';
 import { looksLikeImage, photoExtFromMime, photoOptions, planPhotos } from './photos.js';
 import { MESSAGES } from './restricted.js';
-import { isBlankShot, takeScreenshots } from './screenshots.js';
+import { isBlankShot, takeScreenshots, waitForPictures } from './screenshots.js';
 import { scrubPhones } from './scrub.js';
 import { createSink } from './sink.js';
 import {
@@ -660,9 +670,10 @@ export function createGozcu(api, hooks = {}) {
   }
 
   /**
-   * One listing page: open it in the tab, wall check, read it with the manual capture's readers
-   * (page text, hidden sections, damage diagram, fields, report links, photos), take its two
-   * screenshots (1.3.2), write the capture. Nothing on the page is clicked.
+   * One listing page: open it in the tab, wall check, 1.6 open its section tabs (openTabs), read it
+   * with the manual capture's readers (page text, hidden sections, damage diagram, fields, report
+   * links, photos) plus readDamage, take its screenshots (1.3.2 top and damage section, 1.6 the
+   * ekspertiz part), write the capture. Only the page's own section tabs are clicked.
    * @param {import('./gozcu-core.js').Watch[]} watches
    * @param {import('./gozcu-core.js').Watch} w
    * 1.4: a request for a short / share link (`item.any`) takes whatever listing page of the site the
@@ -702,6 +713,27 @@ export function createGozcu(api, hooks = {}) {
     if (!page || typeof page.href !== 'string' || !isItem(page.href)) return 'gone';
     const errors = (page.errors || []).map((e) => `Sayfa okuma: ${e}`);
     if (!loadedOk) errors.push('Sayfa yüklenmesi beklenenden uzun sürdü');
+    // 1.6: then the page's own tabs (description, damage, ekspertiz) are opened, like a reader does; the
+    // page text read above stays the page as it loaded, each tab adds what its click brought.
+    const opened = item.noTabs ? { sections: [], damage: null, moved: false } : await openTabs(w.tabId, tab.url, errors);
+    if (opened.moved) {
+      // A click led to another page after all: the listing is read again later, without its tabs.
+      item.noTabs = true;
+      return 'retry';
+    }
+    // Per-part damage from the page itself when the diagram has no sahibinden classes (arabam's colours).
+    if (!(page.damage || []).length) {
+      let best = opened.damage;
+      try {
+        const reading = await runInTab(api, w.tabId, readDamage, [damageOptions()]);
+        for (const e of reading?.errors || []) errors.push(`Sayfa okuma: ${e}`);
+        if (reading && (reading.lines || []).length >= (best?.lines || []).length) best = reading;
+      } catch (err) {
+        errors.push(`Sayfa okuma: hasar şeması: ${errorText(err)}`);
+      }
+      page.damage = pickDamage(page.damage, best);
+    }
+    page.opened = keptTabTexts(opened.sections, page, { perTab: L.tabTextMax, total: L.tabTextTotal });
     let photos = [];
     if (L.detailPhotos > 0) {
       try {
@@ -725,6 +757,61 @@ export function createGozcu(api, hooks = {}) {
     }
     info.landed = capture.listingId || null;
     return 'ok';
+  }
+
+  /**
+   * 1.6 (user request 2026-12-03): open the listing page's own section tabs one by one with a click,
+   * like a person reading the page (page-sections.js openSections: description, damage, ekspertiz,
+   * vehicle information; never phone / message / offer controls or links to other pages), each one
+   * after the previous one's content has settled, damage tabs last. The text each click brought onto
+   * the page is kept; after a damage tab the per-part damage is read while it is on screen.
+   * @param {number} tabId
+   * @param {string} tabUrl   the listing's address (a click that leads elsewhere stops it: `moved`)
+   * @param {string[]} errors appended (Turkish)
+   * @returns {Promise<{sections: Array<{label: string, text: string}>,
+   *   damage: import('./page-damage.js').DamageReading|null, moved: boolean}>}
+   */
+  async function openTabs(tabId, tabUrl, errors) {
+    const out = { sections: [], damage: null, moved: false };
+    if (!L.detailTabs) return out;
+    const samePage = (href) => String(href || '').split('#')[0] === String(tabUrl || '').split('#')[0];
+    let list;
+    try {
+      list = await runInTab(api, tabId, openSections, [tabListOptions(L.maxTabClicks)]);
+    } catch (err) {
+      errors.push(`Sayfa okuma: sekmeler: ${errorText(err)}`);
+      return out;
+    }
+    if (!list || !samePage(list.href)) return out;
+    for (const control of list.controls || []) {
+      if (control.open) continue;
+      let res;
+      try {
+        res = await runInTab(api, tabId, openSections, [{
+          action: 'open', index: control.index, settleMs: L.tabSettleMs, waitMs: L.tabWaitMs, maxChars: L.tabTextMax,
+        }]);
+      } catch (err) {
+        errors.push(`Sayfa okuma: sekme "${control.label}": ${errorText(err)}`);
+        continue;
+      }
+      const tab = await getTab(tabId);
+      if (!res || !samePage(res.href) || !tab || !samePage(tab.url)) {
+        errors.push(`Sayfa okuma: sekme "${control.label}" başka bir sayfaya götürdü`);
+        out.moved = true;
+        return out;
+      }
+      for (const e of res.errors || []) errors.push(`Sayfa okuma: sekme "${control.label}": ${e}`);
+      if (res.text) out.sections.push({ label: control.label, text: res.text });
+      if (control.damage) {
+        try {
+          const reading = await runInTab(api, tabId, readDamage, [damageOptions()]);
+          if (reading && (reading.lines || []).length > (out.damage?.lines || []).length) out.damage = reading;
+        } catch {
+          // read again after the last tab (visitListing)
+        }
+      }
+    }
+    return out;
   }
 
   /**
@@ -770,7 +857,9 @@ export function createGozcu(api, hooks = {}) {
    * @param {string} tabUrl   the tab's URL when the page was read (lib/screenshots.js stops on another page)
    * @param {string} pageHref location.href of the page that was read
    * @param {string[]} errors appended (Turkish)
-   * @returns {Promise<Array<{name: string, part: 'top'|'damage', url: string}>>}  JPEG data URLs
+   * 1.6: then the listing's ekspertiz part the same way (focusSection 'report': a report picture or
+   * viewer, an ekspertiz title) as foto-93, when the last screenshot does not show it already.
+   * @returns {Promise<Array<{name: string, part: 'top'|'damage'|'ekspertiz', url: string}>>}  JPEG data URLs
    */
   async function pageShots(tabId, tabUrl, pageHref, errors) {
     const shots = [];
@@ -829,12 +918,22 @@ export function createGozcu(api, hooks = {}) {
     if (!top) return shots;
     if (front.moved) await sleep(L.shotFrontMs);
     else if (top.moved) await sleep(L.shotSettleMs);
+    // 1.6: the gallery at the top has loaded (the first screenshot showed it blank before).
+    if (L.imageWaitMs > 0) await waitForPictures(api, tabId, L.imageWaitMs);
     // No first screenshot (no permission, not in front, blank): no scrolling for the second either.
     if (!(await shoot('top'))) return shots;
     const section = await focus(sectionOptions(), 'hasar bölümü');
-    if (!section || !section.found || section.inView || !section.moved) return shots;
-    await sleep(L.shotSettleMs);
-    await shoot('damage');
+    if (section && section.found && !section.inView && section.moved) {
+      await sleep(L.shotSettleMs);
+      await shoot('damage');
+    }
+    // 1.6: the ekspertiz part (a report picture or viewer, an "Ekspertiz Raporu" title), unless the
+    // last screenshot (taken where the page is now) shows it already.
+    const report = L.detailReportShot ? await focus(reportSectionOptions(), 'ekspertiz bölümü') : null;
+    if (report && report.found && !report.inView && report.moved) {
+      await sleep(L.shotSettleMs);
+      await shoot('ekspertiz');
+    }
     return shots;
   }
 
@@ -975,10 +1074,12 @@ export function createGozcu(api, hooks = {}) {
 
   /**
    * A listing page the Gözcü opened (1.3) as an "ilan" capture in the manual capture's folder format,
-   * marked "Gözcü detay: evet": sayfa.txt (page text, hidden sections, damage diagram, fields, report
-   * links), foto-01..06 (kind photo, extension from the MIME type), 1.3.2 the page screenshots
-   * foto-91.jpg / foto-92.jpg (kind photo, `screenshot` top / damage), meta.json LAST. Report PDFs are
-   * listed as links only (report_links), never downloaded.
+   * marked "Gözcü detay: evet": sayfa.txt (page text, 1.6 opened tabs, hidden sections, damage
+   * diagram, fields, report links), foto-01..06 (kind photo, extension from the MIME type), 1.3.2 the
+   * page screenshots foto-91.jpg / foto-92.jpg (kind photo, `screenshot` top / damage; 1.6 foto-93.jpg
+   * `ekspertiz`), 1.6 the listing's own ekspertiz report: PDFs the page links (ekspertiz-N.pdf, at
+   * most detailPdfs; before 1.6 links only) and report pictures (foto-94 ... foto-96, `report_image`),
+   * meta.json LAST. Other report links stay links (report_links).
    * @param {{w: import('./gozcu-core.js').Watch, item: import('./gozcu-plan.js').QueueItem,
    *   page: import('./page-scripts.js').PageExtract, photos: Array<{url: string, ext: string}>,
    *   shots?: Array<{name: string, part: string, url: string}>, errors: string[]}} args
@@ -992,7 +1093,9 @@ export function createGozcu(api, hooks = {}) {
     const captureId = makeCaptureId({ date, site: w.site, listingId, maxChars: LIMITS.captureIdMaxChars });
     const sink = await sinkFor(captureId);
     const files = [];
-    const reportLinks = (page.links || []).map((l) => l && l.url).filter((u) => typeof u === 'string' && u);
+    // 1.6: the report PDFs the page links are downloaded (at most detailPdfs); the rest stay links.
+    const reports = planReportLinks(page.links || [], { pdfs: L.detailPdfs > 0, maxPdf: L.detailPdfs });
+    const reportLinks = reports.links.filter((u) => typeof u === 'string' && u);
     const save = sink.save;
 
     const text = buildPageText({
@@ -1017,6 +1120,8 @@ export function createGozcu(api, hooks = {}) {
       if (r.ok) files.push({ name: r.name, kind: 'photo', bytes: r.bytes, screenshot: shot.part });
       else errors.push(`${shot.name} kaydedilemedi: ${downloadErrorText(r.error)}`);
     }
+    await saveReportImages(sink, save, page.reportImages || [], { files, errors });
+    await savePdfs(sink, save, reports.download, { pdfDownloadTimeoutMs: L.pdfTimeoutMs }, { files, errors, reportLinks });
 
     const version = api.runtime.getManifest().version;
     const metaFile = await sink.finish(({ errors: extra, drop }) => metaDataUrl(buildMeta({
@@ -1026,6 +1131,44 @@ export function createGozcu(api, hooks = {}) {
     eraseHistory(sink.ids);
     if (!metaFile.ok) return { ok: false, message: `meta.json kaydedilemedi: ${downloadErrorText(metaFile.error)}` };
     return { ok: true, captureId, listingId };
+  }
+
+  /**
+   * 1.6: pictures of the listing's own ekspertiz report (PageExtract.reportImages: an <img> or a link
+   * the page itself names as the report) as foto-94 ... foto-96 (kind photo, `report_image`; the
+   * extension follows the response's MIME type), one after another. An answer that is no picture is
+   * deleted; problems are warnings.
+   * @param {ReturnType<typeof createSink>} sink
+   * @param {Function} save
+   * @param {Array<{url: string, text: string}>} images
+   * @param {{files: Object[], errors: string[]}} out  appended
+   */
+  async function saveReportImages(sink, save, images, { files, errors }) {
+    const list = images.filter((x) => x && typeof x.url === 'string').slice(0, Math.min(L.detailReportImages, REPORT_IMAGE_STEMS.length));
+    if (!list.length) return;
+    const extOf = (url) => (url.split(/[?#]/)[0].match(/\.(jpe?g|png|webp|gif|avif)$/i)?.[0] || '.jpg').toLowerCase();
+    const slots = new Map(list.map((x, i) => [x.url, { stem: REPORT_IMAGE_STEMS[i], ext: extOf(x.url) }]));
+    const stopNaming = nameByMime(api, (item) => {
+      const slot = slots.get(item.url);
+      return slot ? joinPath(sink.folder, `${slot.stem}${photoExtFromMime(item.mime) || slot.ext}`) : null;
+    });
+    try {
+      for (const [i, image] of list.entries()) {
+        const { stem, ext } = slots.get(image.url);
+        if (i > 0) await sleep(L.thumbStartGapMs);
+        const r = await save(`${stem}${ext}`, image.url, L.thumbTimeoutMs, { rename: (mime) => `${stem}${photoExtFromMime(mime) || ext}` });
+        if (r.ok && looksLikeImage(r)) {
+          files.push({ name: r.name, kind: 'photo', bytes: r.bytes, url: image.url, report_image: true });
+        } else if (r.ok) {
+          await sink.discard(r);
+          errors.push(`${stem}: ekspertiz resmi değil (${r.mime || 'bilinmeyen tür'}), silindi`);
+        } else {
+          errors.push(`${stem} (ekspertiz resmi) indirilemedi: ${downloadErrorText(r.error)}`);
+        }
+      }
+    } finally {
+      stopNaming();
+    }
   }
 
   /**

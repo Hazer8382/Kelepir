@@ -17,6 +17,10 @@
  * @property {string} linkPattern      RegExp source (case-insensitive) for report links
  * @property {string} pdfPathPattern   RegExp source tested on a URL path ("looks like a PDF")
  * @property {number} maxLinks         max report-link candidates
+ * @property {string} [reportImagePattern]  1.6: RegExp source (case-insensitive): a picture of the ekspertiz report
+ * @property {string} [reportImageText]     1.6: RegExp source (case-insensitive): a text naming the report itself
+ * @property {string} [reportImageDeny]     1.6: RegExp source: adverts, icons (never such a picture)
+ * @property {number} [maxReportImages]     1.6: such pictures at most
  * @property {number} maxJsonLdChars   cap for raw JSON-LD text
  * @property {number} maxJsonLdBlocks  max JSON-LD blocks
  * @property {number} maxFields        max label/value pairs
@@ -46,6 +50,7 @@
  * @property {unknown[]} jsonLd          parsed JSON-LD blocks ({unparsed: "..."} when invalid)
  * @property {Object<string,string>} og  og:* meta values (first occurrence wins)
  * @property {ReportLinkCandidate[]} links
+ * @property {Array<{url: string, text: string}>} reportImages  1.6: pictures of the listing's ekspertiz report
  * @property {Array<[string,string]>} fields  label/value pairs (dt/dd, li strong+value, 2-cell rows)
  * @property {string[]} damage           "Motor Kaputu: Boyalı" lines from diagram classes
  * @property {string[]} errors           non-fatal problems while reading
@@ -69,6 +74,7 @@ export function extractPage(opts) {
     jsonLd: [],
     og: {},
     links: [],
+    reportImages: [],
     fields: [],
     damage: [],
     errors: [],
@@ -304,6 +310,57 @@ export function extractPage(opts) {
       .map(({ order, ...rest }) => rest);
   });
 
+  step('reportImages', () => {
+    // 1.6: pictures of the listing's own ekspertiz report: an <img> (in the main content, shown or in a
+    // closed tab) or a link to a picture file whose own words say so; a picture inside a link to a
+    // larger picture file is taken from that link. The file name may say "ekspertiz"; a text (alt,
+    // title, caption, link text) must name the report itself (reportImageText). Adverts, icons never.
+    if (!opts.reportImagePattern) return;
+    const fileRe = new RegExp(opts.reportImagePattern, 'i');
+    const textRe = new RegExp(opts.reportImageText || '$^', 'i');
+    const denyRe = new RegExp(opts.reportImageDeny || '$^', 'i');
+    const PICTURE = /\.(?:jpe?g|png|webp|gif|avif)$/i;
+    const fold = (s) => String(s || '').toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const fileName = (raw) => String(raw || '').split(/[?#]/)[0].split('/').pop() || '';
+    const outside = (el) => Boolean(el.closest('nav, aside, dialog, [role="navigation"], [role="complementary"], [role="dialog"]'))
+      || Boolean(el.closest('header, footer, [role="banner"], [role="contentinfo"]')
+        && !el.closest('main, article, section, [role="main"]'));
+    const found = new Map();
+    const take = (raw, words, files) => {
+      if (found.size >= (Number(opts.maxReportImages) || 3)) return;
+      let u;
+      try {
+        u = new URL(raw, document.baseURI);
+      } catch {
+        return;
+      }
+      if (u.protocol !== 'http:' && u.protocol !== 'https:') return;
+      u.hash = '';
+      const said = `${words} ${fold(words)}`;
+      const named = textRe.test(said) || fileRe.test(`${files} ${fold(files)}`);
+      if (!named || denyRe.test(`${said} ${files}`) || u.href.length > 2000 || found.has(u.href)) return;
+      found.set(u.href, { url: u.href, text: collapse(words).slice(0, 120) });
+    };
+    for (const img of document.querySelectorAll('img')) {
+      if (outside(img)) continue;
+      const src = img.currentSrc || img.getAttribute('src') || img.getAttribute('data-src') || '';
+      if (!src || /^data:/i.test(src)) continue;
+      const link = img.closest('a[href]');
+      const href = link ? String(link.getAttribute('href') || '') : '';
+      const big = href && PICTURE.test(href.split(/[?#]/)[0]) ? href : '';
+      const caption = img.closest('figure')?.querySelector('figcaption')?.textContent || '';
+      const words = [img.getAttribute('alt'), img.getAttribute('title'), img.getAttribute('aria-label'), caption,
+        link ? link.textContent : ''].filter(Boolean).join(' ');
+      take(big || src, words, `${fileName(src)} ${big ? fileName(big) : ''}`);
+    }
+    for (const a of document.querySelectorAll('a[href]')) {
+      const href = String(a.getAttribute('href') || '');
+      if (outside(a) || !PICTURE.test(href.split(/[?#]/)[0])) continue;
+      take(href, `${a.textContent} ${a.getAttribute('title') || ''}`, fileName(href));
+    }
+    out.reportImages = [...found.values()];
+  });
+
   step('fields', () => {
     const seen = new Set();
     const add = (k, v) => {
@@ -358,11 +415,16 @@ export function extractPage(opts) {
 
 /**
  * @typedef {Object} SectionOptions
- * @property {'top'|'damage'} action
+ * @property {'top'|'damage'|'report'} action   1.6 'report': the listing's ekspertiz part (report viewer,
+ *   report picture, ekspertiz title) instead of the damage section
  * @property {Object<string,string>} [damageParts]       diagram part class -> label (as ExtractOptions)
  * @property {Array<[string,string]>} [damageStatuses]   [status class RegExp source, label]
  * @property {string} [titlePattern]   RegExp source tested on an element's short text in Turkish lower case
  * @property {string} [reportPattern]  RegExp source (case-insensitive) of an embedded report's URL / title
+ * @property {string} [reportTitlePattern]  1.6 'report': RegExp source of an ekspertiz title (Turkish lower case)
+ * @property {string} [reportImagePattern]  1.6 'report': RegExp source of a report picture's file name
+ * @property {string} [reportImageText]     1.6 'report': RegExp source of a report picture's alt / title
+ * @property {string} [reportImageDeny]     1.6 'report': adverts, icons
  * @property {number} [maxTitleChars]  longer texts are no title
  * @property {number} [maxBoxRatio]    the section grows to the largest container up to this share of the viewport
  * @property {number} [topMarginRatio] room left above a section scrolled to the top (sticky page headers)
@@ -386,7 +448,10 @@ export function extractPage(opts) {
  * ("Boya, Değişen ve Ekspertiz Bilgisi", "Boyalı Parçalar" ...), else an embedded ekspertiz report.
  * Only visible elements of the main content count: a closed tab or accordion stays closed, nothing
  * is clicked, focused or typed, tab and link labels are never targets. A section that is already
- * fully visible is left where it is (the first screenshot shows it).
+ * fully visible is left where it is (the first screenshot shows it). 1.6: the Gözcü opens the page's
+ * damage tab before (page-sections.js), and the section page-damage.js readDamage read comes first.
+ * 1.6 `report`: the same for the listing's ekspertiz part: a report picture, else an embedded report
+ * viewer, else an ekspertiz title.
  * @param {SectionOptions} cmd
  * @returns {SectionResult}
  */
@@ -428,11 +493,19 @@ export function focusSection(cmd) {
     const SKIP = new Set(['script', 'style', 'noscript', 'template', 'svg', 'math', 'head', 'title', 'iframe', 'object', 'embed']);
 
     let anchor = null;
+    const forReport = cmd.action === 'report';
+    // 0. 1.6: the damage section page-damage.js readDamage read (its parts / colour legend), when shown.
+    const known = forReport ? null : globalThis.__kelepirDamageBox;
+    if (known && known.isConnected && !outsideContent(known) && visible(known, true)) {
+      anchor = known;
+      out.kind = 'diagram';
+      out.label = 'hasar şeması';
+    }
     // 1. The paint diagram: elements whose classes name a part and a status (13 parts on sahibinden).
     const parts = cmd.damageParts || {};
     const statuses = (cmd.damageStatuses || []).map(([source]) => new RegExp(source, 'i'));
     const pieces = [];
-    for (const el of document.querySelectorAll('[class]')) {
+    for (const el of forReport ? [] : document.querySelectorAll('[class]')) {
       if (el.classList.length < 2) continue;
       let part = false;
       let status = false;
@@ -442,7 +515,7 @@ export function focusSection(cmd) {
       }
       if (part && status && !outsideContent(el) && visible(el, false)) pieces.push(el);
     }
-    if (pieces.length >= 3) {
+    if (!anchor && pieces.length >= 3) {
       let lca = pieces[0].parentElement;
       for (const p of pieces) while (lca && !lca.contains(p)) lca = lca.parentElement;
       if (lca && lca !== document.body && lca !== document.documentElement) {
@@ -451,9 +524,10 @@ export function focusSection(cmd) {
         out.label = `${pieces.length} parça`;
       }
     }
-    // 2. A damage title: the innermost visible element whose short text is one.
-    if (!anchor && document.body) {
-      const title = new RegExp(cmd.titlePattern || '$^');
+    /** The innermost visible element whose short text matches `source` (Turkish lower case). */
+    const findTitle = (source) => {
+      if (!document.body) return;
+      const title = new RegExp(source || '$^');
       const max = Number(cmd.maxTitleChars) || 80;
       for (const el of document.body.querySelectorAll('*')) {
         if (SKIP.has(el.localName) || String(el.textContent || '').length > max * 4) continue;
@@ -464,6 +538,24 @@ export function focusSection(cmd) {
         anchor = el;
         out.kind = 'title';
         out.label = text;
+        return;
+      }
+    };
+    // 2. A damage title ("Boya, Değişen ve Ekspertiz Bilgisi", "Boyalı Parçalar" ...).
+    if (!anchor && !forReport) findTitle(cmd.titlePattern);
+    // 1.6 'report': a picture of the ekspertiz report shown on the page.
+    if (!anchor && forReport && cmd.reportImagePattern) {
+      const fileRe = new RegExp(cmd.reportImagePattern, 'i');
+      const textRe = new RegExp(cmd.reportImageText || '$^', 'i');
+      const denyRe = new RegExp(cmd.reportImageDeny || '$^', 'i');
+      for (const img of document.querySelectorAll('img')) {
+        const file = String(img.currentSrc || img.getAttribute('src') || '').split(/[?#]/)[0].split('/').pop() || '';
+        const words = `${img.getAttribute('alt') || ''} ${img.getAttribute('title') || ''}`;
+        if (!(textRe.test(words) || fileRe.test(file)) || denyRe.test(`${words} ${file}`)) continue;
+        if (outsideContent(img) || !visible(img, true) || img.getBoundingClientRect().width < 120) continue;
+        anchor = img;
+        out.kind = 'report';
+        out.label = collapse(img.getAttribute('alt') || file).slice(0, 80);
         break;
       }
     }
@@ -479,7 +571,8 @@ export function focusSection(cmd) {
         break;
       }
     }
-    if (!anchor) return out;
+    // 1.6 'report': at last an ekspertiz title ("Ekspertiz Raporu", "Ekspertiz Sonucu"; its content follows it).
+    if (!anchor && forReport) findTitle(cmd.reportTitlePattern);    if (!anchor) return out;
     out.found = true;
 
     // The section: the largest container around it that still fits the viewport (title, legend,
@@ -513,8 +606,9 @@ export function focusSection(cmd) {
 /**
  * Scroll helper for full-page screenshots. Picks the page's scroller once (the document, or
  * the largest scrollable element on app-shell pages) and remembers it in the isolated world.
- * @param {{action: 'measure'|'scroll'|'restore', x?: number, y?: number}} cmd
- * @returns {{x: number, y: number, viewport: number, height: number}}
+ * @param {{action: 'measure'|'scroll'|'restore'|'pending', x?: number, y?: number}} cmd
+ * @returns {{x: number, y: number, viewport: number, height: number, pending?: number}}  pending (1.6,
+ *   action 'pending'): pictures in view still loading
  */
 export function pageScroll(cmd) {
   const KEY = '__kelepirScroller';
@@ -541,6 +635,19 @@ export function pageScroll(cmd) {
     globalThis[KEY] = el;
   }
   const isDoc = el === doc;
+  if (cmd.action === 'pending') {
+    // 1.6: pictures in view that are still loading (the full-page screenshots wait for them a little).
+    const vh = window.innerHeight || doc.clientHeight || 0;
+    const vw = window.innerWidth || doc.clientWidth || 0;
+    let pending = 0;
+    for (const img of document.images) {
+      if (img.complete) continue;
+      const r = img.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < vh && r.right > 0 && r.left < vw && r.width > 0 && r.height > 0) pending += 1;
+    }
+    return { x: isDoc ? window.scrollX : el.scrollLeft, y: isDoc ? window.scrollY : el.scrollTop,
+      viewport: isDoc ? window.innerHeight : el.clientHeight, height: el.scrollHeight, pending };
+  }
   if (cmd.action === 'scroll' || cmd.action === 'restore') {
     const top = Math.max(0, Number(cmd.y) || 0);
     const left = cmd.action === 'restore' ? Math.max(0, Number(cmd.x) || 0) : (isDoc ? window.scrollX : el.scrollLeft);

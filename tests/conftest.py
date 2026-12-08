@@ -16,8 +16,9 @@ from pathlib import Path
 
 import pytest
 
+from kelepir.config import loader as _loader
 from kelepir.config.loader import load_settings, resolve_paths
-from kelepir.config.settings import ResolvedPaths, Settings
+from kelepir.config.settings import AiSection, FocusSection, ResolvedPaths, Settings
 from kelepir.db.connection import Database
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -25,6 +26,24 @@ CONFIG_DIR = REPO_ROOT / "tests" / "fixtures" / "config_ref"  # reference profil
 # Module-level loads (load_settings() at import time) read the reference profile too.
 os.environ["KELEPIR_CONFIG_DIR"] = str(CONFIG_DIR)
 FIXTURES_DIR = Path(__file__).resolve().parent / "fixtures"
+
+# decisions.md U34: the owner's config/settings.yaml switches the AI off (``ai.provider: none``) and
+# narrows the search to his focus families (``focus``). The suite tests the general behaviour, so
+# every Settings read from a settings.yaml gets these two sections with their neutral defaults; the
+# U34 tests set them explicitly (``Settings.model_copy``) and test_config_u34 reads the file itself.
+# KELEPIR_TEST_OWNER_SETTINGS=1 loads the file as it is.
+OWNER_ONLY_ENV = "KELEPIR_TEST_OWNER_SETTINGS"
+_original_load_file = _loader._load_file
+
+
+def _load_file_neutral(model_cls, filename, path, cfg_dir):  # type: ignore[no-untyped-def]
+    model = _original_load_file(model_cls, filename, path, cfg_dir)
+    if isinstance(model, Settings) and os.environ.get(OWNER_ONLY_ENV) != "1":
+        model = model.model_copy(update={"ai": AiSection(), "focus": FocusSection()})
+    return model
+
+
+_loader._load_file = _load_file_neutral
 
 
 def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:

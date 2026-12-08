@@ -470,6 +470,17 @@ class CorporateSource(ABC):
         """True when the last :meth:`discover` listed the whole inventory (removals are reliable)."""
         return bool(self.complete_discovery)
 
+    @property
+    def empty_discovery_ok(self) -> bool:
+        """True when an empty :meth:`discover` result is a real answer (no car at all, e.g. Intercity
+        with ``makes`` after the site's brand list agreed); default: empty = site changed (error)."""
+        return False
+
+    def in_discovery_scope(self, url: str) -> bool:
+        """Whether a known URL belongs to what :meth:`discover` lists (only those can be 'removed').
+        Default: every URL; Intercity with ``makes`` (U33): URLs of those makes only."""
+        return True
+
     # ------------------------------------------------------------------ hooks
 
     @abstractmethod
@@ -946,7 +957,7 @@ async def run_source(source: CorporateSource, *, db: Database, client: httpx.Asy
         if previous_ts is not None:
             await db.execute("UPDATE source_url SET last_seen = ? WHERE source = ? AND last_seen = ?",
                              (run_ts, name.value, previous_ts))
-    elif not entries:
+    elif not entries and not source.empty_discovery_ok:
         # Never a valid state for these inventories: keep records, do not complete the baseline
         # (an empty baseline would make the next run alert on the whole stock).
         message = f"{name.value}: liste boş geldi (site değişmiş olabilir), kayıtlar korunuyor"
@@ -962,7 +973,8 @@ async def run_source(source: CorporateSource, *, db: Database, client: httpx.Asy
             # Rows seen since the last complete listing and missing now left the inventory.
             floor = run_state.complete_at or previous_ts
             result.removed = sorted(url for url, row in known.items()
-                                    if url not in seen_urls and row["last_seen"] >= floor)
+                                    if url not in seen_urls and row["last_seen"] >= floor
+                                    and source.in_discovery_scope(url))
             if run_state.complete_at:
                 result.returned = sorted(
                     url for url in seen_urls

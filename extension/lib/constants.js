@@ -177,6 +177,72 @@ export const DAMAGE_STATUSES = Object.freeze([
 export const DAMAGE_SECTION_SOURCE =
   '(?:^|[^a-zçğıöşü])(?:boya\\W*(?:ve\\W*)?de[gğ][iı][sş]en|de[gğ][iı][sş]en\\W*(?:ve\\W*)?boya|(?:lokal\\W*)?(?:boyal[iı]|de[gğ][iı][sş]en)\\W*par[cç]a|hasar\\W*(?:bilgi|durum|ve\\W*boya)|e[kx]s?pertiz\\W*(?:rapor|bilgi|sonu[cç]))';
 
+/**
+ * 1.6: per-part damage read from the page itself when the diagram does not carry sahibinden's
+ * classes (arabam's "Boya, Değişen ve Tramer" section: a car diagram coloured per part, a colour
+ * legend "Orijinal / Lokal boyalı / Boyalı / Değişmiş / Belirtilmemiş" and the 13 part names; the
+ * research names those labels, docs/research/arabam_and_others.json). Comparison forms are folded
+ * (Turkish lower case, ASCII, one space): [label written to HASAR ŞEMASI, folded variants]. The
+ * labels are DAMAGE_PARTS' (src/kelepir/ingest/capture.py _DIAGRAM_PARTS knows them and "Arka Kaput").
+ */
+export const DAMAGE_TEXT_PARTS = Object.freeze([
+  ['Ön Tampon', ['on tampon', 'front bumper']],
+  ['Motor Kaputu', ['motor kaputu', 'motor kaput', 'kaput', 'on kaput', 'front hood', 'hood', 'bonnet']],
+  ['Tavan', ['tavan', 'roof']],
+  ['Sağ Ön Çamurluk', ['sag on camurluk', 'on sag camurluk', 'front right mudguard', 'front right fender', 'right front fender']],
+  ['Sağ Ön Kapı', ['sag on kapi', 'on sag kapi', 'front right door', 'right front door']],
+  ['Sağ Arka Kapı', ['sag arka kapi', 'arka sag kapi', 'rear right door', 'right rear door']],
+  ['Sağ Arka Çamurluk', ['sag arka camurluk', 'arka sag camurluk', 'rear right mudguard', 'rear right fender', 'right rear fender']],
+  ['Sol Ön Çamurluk', ['sol on camurluk', 'on sol camurluk', 'front left mudguard', 'front left fender', 'left front fender']],
+  ['Sol Ön Kapı', ['sol on kapi', 'on sol kapi', 'front left door', 'left front door']],
+  ['Sol Arka Kapı', ['sol arka kapi', 'arka sol kapi', 'rear left door', 'left rear door']],
+  ['Sol Arka Çamurluk', ['sol arka camurluk', 'arka sol camurluk', 'rear left mudguard', 'rear left fender', 'left rear fender']],
+  ['Bagaj Kapağı', ['bagaj kapagi', 'bagaj kapak', 'arka kaput', 'bagaj', 'rear hood', 'trunk', 'tailgate']],
+  ['Arka Tampon', ['arka tampon', 'rear bumper']],
+]);
+
+/**
+ * 1.6: status labels of the damage section (folded variants), most severe last. "Belirtilmemiş" is
+ * written as it is (the app keeps such a part unknown). A word in a class name / data attribute
+ * counts as well ("part changed", "is-painted", "status-orijinal").
+ */
+export const DAMAGE_TEXT_STATUSES = Object.freeze([
+  ['Belirtilmemiş', ['belirtilmemis', 'belirtilmedi', 'not specified', 'unspecified', 'notspecified', 'bilinmiyor']],
+  ['Orijinal', ['orijinal', 'original', 'orjinal', 'orginal']],
+  ['Lokal boyalı', ['lokal boyali', 'lokal boyanmis', 'lokal boya', 'local painted', 'locally painted', 'local paint', 'lokal', 'local']],
+  ['Boyalı', ['boyali', 'boyanmis', 'boyanan', 'painted', 'paint']],
+  ['Değişmiş', ['degismis', 'degisen', 'degisti', 'degistirilmis', 'changed', 'replaced']],
+]);
+
+/**
+ * 1.6: tabs / accordions of a listing page the Gözcü opens like a person reading it (user request
+ * 2026-12-03: "arabam'da da sekmelere bak"): a visible control of the main content whose short label
+ * names one of these sections (tested on the folded label). Controls that lead to another page, and
+ * every label of DETAIL_TAB_DENY_SOURCE (phone, message, favourites, offers, damage-history purchase,
+ * similar listings, ...), are never clicked.
+ */
+export const DETAIL_TAB_SOURCE =
+  '(?:^| )(?:aciklama|boya|degisen|degisim|tramer|hasar|e[kx]s?pertiz|eksper|arac bilgi|ilan bilgi|ilan detay|ozellik|donanim|teknik'
+  // a shortened description's own "read on" control (a link of that name to another page is never clicked)
+  + '|devamini (?:oku|goster|gor)|tamamini (?:oku|goster|gor))';
+
+/**
+ * 1.6: a picture of the listing's own ekspertiz report (user request 2026-12-03: "ekspertiz raporu
+ * resmi varsa onu al"): an <img> or a link to a picture whose file name says ekspertiz, or whose
+ * alt / title / caption / link text names the report itself ("Ekspertiz raporu", "ekspertiz
+ * sonucu"; a listing title "... EKSPERTİZLİ" in every gallery picture's alt does not count).
+ * Case-insensitive, on the plain and the folded text; never an advert for an ekspertiz service.
+ */
+export const REPORT_IMAGE_SOURCE = 'e[kx]s?pertiz|expertise|eksper[\\W_]*rapor|hasar[\\W_]*rapor|inspection[\\W_]*report';
+export const REPORT_IMAGE_TEXT_SOURCE =
+  'e[kx]s?pertiz\\W*(?:rapor|belge|sonu[cç]|formu)|expertise\\W*report|hasar\\W*rapor|inspection\\W*report';
+export const REPORT_IMAGE_DENY_SOURCE =
+  'kampanya|banner|reklam|yapt[iı]r|randevu|logo|ikon|icon|sorgu|paket|indirim|promo|avatar|sprite|placeholder|teklif';
+/** The damage tabs among them: opened last, so their content stays on screen for the reader and the screenshot. */
+export const DETAIL_TAB_DAMAGE_SOURCE = '(?:^| )(?:boya|degis|tramer|hasar|e[kx]s?pert|eksper)';
+export const DETAIL_TAB_DENY_SOURCE =
+  '(?:^| )(?:telefon|numara|ara(?= |$)|arayin|mesaj|whatsapp|sms(?= |$)|favori|takip et|paylas|sikayet|bildir|teklif|kredi|sigorta|kasko|giris|uye ol|uyelik|kayit ol|harita|konum|yol tarifi|takas|rezerv|satin al|hemen al|odeme|kampanya|sorgu|yaptir|randevu|satici|galeri|magaza|diger ilan|benzer|karsilastir|yazdir|indir|video|fotograf|resim|rapor al)';
+
 /** Replacement for scrubbed phone numbers. */
 export const PHONE_PLACEHOLDER = '[telefon silindi]';
 
@@ -191,8 +257,10 @@ export const LIST_COLUMNS_LINE = '# url | başlık | fiyat | yıl | km | renk | 
  * Gözcü numbers and names. The user's own visible Chrome reloads the user's own filtered search
  * tab at a fixed interval and, since 1.3, opens new listings of the user's model list in that same
  * tab one by one, like a person following a link (decisions.md U12, U20). Every wait is a fixed
- * number: nothing here randomises timing, and nothing in a page is clicked or typed (1.3.2: a listing
- * page is scrolled only to bring its damage section into view for a screenshot).
+ * number: nothing here randomises timing, and nothing in a page is typed (1.3.2: a listing page is
+ * scrolled for its screenshots; 1.6: the listing page's own section tabs - description, damage,
+ * ekspertiz - are clicked like a reader would, never a phone / message / offer control or a link to
+ * another page).
  */
 export const GOZCU = Object.freeze({
   /**
@@ -263,6 +331,29 @@ export const GOZCU = Object.freeze({
    */
   blankShare: 0.995,
   blankSpread: 16,
+  // 1.6 (user request 2026-12-03): the listing page's own tabs, its damage / ekspertiz part.
+  /** Open the page's section tabs / accordions (Açıklama, Boya-Değişen-Tramer, Ekspertiz, ...) before reading. */
+  detailTabs: true,
+  /** Section tabs opened per listing page at most. */
+  maxTabClicks: 8,
+  /** After a click: at least this long, then until the page text stops changing (at most tabWaitMs). */
+  tabSettleMs: 800,
+  tabWaitMs: 4_000,
+  /** Text kept per opened tab, and for all of them together (sayfa.txt "AÇILAN SEKMELER"). */
+  tabTextMax: 20_000,
+  tabTextTotal: 60_000,
+  /** A screenshot of the listing's ekspertiz part (foto-93) when the damage screenshot does not show it. */
+  detailReportShot: true,
+  /** Before the first screenshot: wait at most this long for the pictures in view that are still loading. */
+  imageWaitMs: 2_500,
+  /**
+   * The listing's own ekspertiz report: PDFs (ekspertiz-N.pdf) and report pictures (foto-94 ...
+   * foto-96: gozcu-plan.js REPORT_IMAGE_STEMS) the page links or shows, at most this many each (0: links only, as
+   * before 1.6).
+   */
+  detailPdfs: 2,
+  detailReportImages: 3,
+  pdfTimeoutMs: 60_000,
   /** A new version in the extension folder is loaded only when an earlier check saw it at least this long ago. */
   updateSettleMs: 60_000,
   /** The same new version is not reloaded a second time within this time (never a reload loop). */

@@ -1,5 +1,8 @@
 """Panel notices: important news about followed listings (2026-12-01). Owner: NOTIFY.
 
+U33 (2026-12-02): also every new listing of a source whose listings are all shown (Intercity Toyota,
+``KIND_NEW``) and its sale / price changes (:mod:`kelepir.notify.takip`).
+
 A followed listing that was sold / removed, whose price or verdict changed, is told to the user in
 Telegram (loud) AND on the web: a row of ``notice`` (migration ``003_notice.sql``) stays at the top
 of every panel page (``base.html``) and in '⭐ Takip' until the user marks it read ("Tamam").
@@ -21,7 +24,9 @@ KIND_REMOVED = "kaldirildi"
 KIND_PRICE = "fiyat"
 KIND_VERDICT = "karar"
 KIND_INFO = "bilgi"
-KIND_ICONS: dict[str, str] = {KIND_REMOVED: "🚫", KIND_PRICE: "💰", KIND_VERDICT: "🔁", KIND_INFO: "ℹ️"}
+KIND_NEW = "yeni"  # U33: a new listing of a source whose every listing is shown (Intercity Toyota)
+KIND_ICONS: dict[str, str] = {KIND_REMOVED: "🚫", KIND_PRICE: "💰", KIND_VERDICT: "🔁", KIND_INFO: "ℹ️",
+                              KIND_NEW: "🆕"}
 MAX_SHOWN = 20  # unread notices listed on a page (the count says how many there are)
 
 

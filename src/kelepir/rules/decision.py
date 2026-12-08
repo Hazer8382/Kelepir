@@ -1944,7 +1944,7 @@ def _u24_verdict(
         text = _tier_hide_text(i, a.bands, minimum)
         return U24Verdict(Category.ALINMAZ, Delivery.SILENT, [_reason("model_ucuz_degil", text)], [],
                           AUTHORITY_RULES, hidden_reason=text)
-    if decision.row == 5 or km_hard_limit(i):
+    if (decision.row == 5 and not ctx.ai_disabled) or km_hard_limit(i):
         return U24Verdict(decision.category, decision.delivery, rule_reasons, rule_questions, AUTHORITY_RULES)
     cash_question = [QUESTION_CASH] if decision.row == 2 else []  # U24: a non-cash price is asked, never ❌
     questions = dedupe_questions([*cash_question, *decision.questions, *a.issues.questions])
@@ -1985,9 +1985,13 @@ def _u24_verdict(
         return U24Verdict(ai_category, delivery, reasons, dedupe_questions([*_ai_questions(details), *questions]),
                           AUTHORITY_AI, ai=ai, ai_category=ai_category)
     if ctx.ai_disabled:
-        # Release 1.1 'ai.provider: none': no AI will decide, so the rules' own verdict is shown (the
-        # pre-U24 decision table: price/budget rows may be ❌), labelled 'yapay zekâ kapalı'.
+        # 'ai.provider: none': no AI will decide, so the rules decide. U24 still holds (2026-12-08, owner):
+        # only a hard rule (hidden above) is ❌; a soft ❌ of the old decision table (price, budget, non-cash
+        # price, page not read) becomes 📞 ARA with the rules' findings as information.
         lead = _reason("yz_kapali", f"{AI_DISABLED_TEXT}: karar kurallara göre")
+        if decision.category is Category.ALINMAZ:
+            return U24Verdict(Category.ARA, Delivery.SILENT, dedupe_reasons([lead, *facts]), questions,
+                              AUTHORITY_RULES)
         return U24Verdict(decision.category, decision.delivery, dedupe_reasons([lead, *rule_reasons]),
                           rule_questions, AUTHORITY_RULES)
     if ctx.ai_outage and decision.row == 6 and decision.category is Category.ALINIR:

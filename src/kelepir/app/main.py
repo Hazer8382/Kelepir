@@ -152,7 +152,9 @@ def build_job_runner(ctx: AppContext) -> JobRunner:
 
     return JobRunner(ctx.db, ctx.config.settings, handlers, on_alert=alert, probe=probe,
                      probe_workdir=paths.analiz_dir / "_test",
-                     on_failed=getattr(pipeline, "handle_job_failed", None))
+                     on_failed=getattr(pipeline, "handle_job_failed", None),
+                     # U34: ai.provider none (settings.yaml / DB override / profile) = no job is claimed
+                     ai_enabled=lambda: providers.ai_enabled(ctx))
 
 
 async def run_jobs_now(ctx: AppContext, job_ids: Sequence[int]) -> list[Job | None]:

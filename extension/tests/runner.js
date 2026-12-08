@@ -9,7 +9,7 @@ import {
   normalizeToken, originPattern, pingApp, pingHours, pingWhitelistRev, postCapture, saveAppLink, syncAppWhitelist,
 } from '../lib/app-link.js';
 import { CaptureError, normalizeOptions, runCapture } from '../lib/capture.js';
-import { buildPageText, extractOptions, isPdfCandidate, metaDataUrl, planReportLinks } from '../lib/compose.js';
+import { buildPageText, damageOptions, extractOptions, isPdfCandidate, metaDataUrl, planReportLinks } from '../lib/compose.js';
 import {
   APP_LINK, DEFAULT_SUBFOLDER, GOZCU, GOZCU_SITES, LIMITS, LIST_COLUMNS_LINE, LIST_MARKER, PHONE_PLACEHOLDER, SCREENSHOT_ORIGINS,
   WALL_MESSAGES, WALL_PATTERNS,
@@ -27,7 +27,7 @@ import {
 import {
   DETAIL_HEADER, MAX_ROW_KM, REQUEST_HEADER, SHOT_FILES, detailBudget, detailCheck, foldWords, freshRequests, isFirstRequest, matchModel,
   mergeQueue, morePagesPossible, normalizeWhitelist, pageUrl, pageVerdict, parseRequests, pruneHandled, pruneVisits, queueItems, queueOrder, requestBudget,
-  requestItem, requestResult, rowKm, rowText, sameListing, sectionOptions, seenIds,
+  reportSectionOptions, requestItem, requestResult, rowKm, rowText, sameListing, sectionOptions, seenIds, tabListOptions,
 } from '../lib/gozcu-plan.js';
 import { MODEL_WHITELIST } from '../lib/models-whitelist.js';
 import {
@@ -38,9 +38,11 @@ import {
   basename, captureStamp, istanbulIso, listingIdFromUrl, makeCaptureId, normalizeSubfolder, pickPageUrl,
   sanitizeSegment, siteTag,
 } from '../lib/naming.js';
+import { readDamage } from '../lib/page-damage.js';
 import { extractListRows } from '../lib/page-list.js';
 import { extractPhotos } from '../lib/page-photos.js';
 import { extractPage, focusSection, pageScroll } from '../lib/page-scripts.js';
+import { openSections } from '../lib/page-sections.js';
 import { detectWall } from '../lib/page-wall.js';
 import {
   looksLikeImage, photoCountOf, photoExtFromMime, photoExtFromUrl, photoKey, photoOptions, planPhotos,
@@ -145,8 +147,9 @@ const listLines = (text) => {
 /** A row without its url/key, for comparisons. */
 const rowFields = ({ url, key, ...rest }) => rest;
 
-async function captureFixture({ fixture, url, options, fake = {}, limits, scrollTo = 0 }) {
+async function captureFixture({ fixture, url, options, fake = {}, limits, scrollTo = 0, prepare = null }) {
   await loadFixture(fixture);
+  if (prepare) await prepare(frame.contentDocument);
   if (scrollTo) frame.contentWindow.scrollTo(0, scrollTo);
   const f = createFakeChrome({ frame, tabUrl: url, hrefOverride: url, ...fake });
   const progress = [];
@@ -403,9 +406,9 @@ test('compose: meta.json drops a huge JSON-LD to stay under the limit', () => {
   eq(back.errors, ['json_ld çok büyük, atlandı']);
 });
 
-test('manifest: version 1.5.1, five permissions, host access only optional: the two Gözcü sites (U22) and <all_urls> (screenshots; 1.5 the app origin lies inside it)', async () => {
+test('manifest: version 1.6.0, five permissions, host access only optional: the two Gözcü sites (U22) and <all_urls> (screenshots; 1.5 the app origin lies inside it)', async () => {
   const manifest = await (await fetch('../manifest.json', { cache: 'no-store' })).json();
-  eq(manifest.version, '1.5.1');
+  eq(manifest.version, '1.6.0');
   eq(manifest.permissions, ['activeTab', 'scripting', 'downloads', 'storage', 'alarms']);
   const two = ['https://*.sahibinden.com/*', 'https://*.arabam.com/*'];
   eq(manifest.optional_host_permissions, [...two, ...SCREENSHOT_ORIGINS]);
@@ -812,7 +815,7 @@ test('capture: arabam-like page, one visible screenshot, PDFs off', async () => 
   eq(result.captureId, '20261129-213005_arabam_45794833');
   eq(state.captures.length, 1);
   // Visible mode must not scroll the page; a known detail URL is not scanned for result rows.
-  eq(state.scriptFuncs, ['extractPage', 'extractPhotos']);
+  eq(state.scriptFuncs, ['extractPage', 'extractPhotos', 'readDamage'], '1.6: a page without damage classes is read for its damage diagram');
   eq(fileNames(state), ['sayfa.txt', 'ekran-01.jpg', 'meta.json']);
   const text = decodeDataUrl(state.downloads[0].url);
   assert(text.includes('Kullanıcı notu: -'), 'empty note line');
@@ -832,7 +835,7 @@ test('capture: listing with a gallery saves foto-01..08 (kind photo, type from t
   });
   const id = '20261129-213005_sahibinden_1310352887';
   eq([result.captureId, result.pageKind, result.pageUrl, result.rows], [id, 'ilan', SAHIBINDEN_URL, 0]);
-  eq(state.scriptFuncs, ['extractPage', 'extractPhotos']);
+  eq(state.scriptFuncs, ['extractPage', 'extractPhotos', 'readDamage'], '1.6: a page without damage classes is read for its damage diagram');
   const photos = Array.from({ length: LIMITS.defaultPhotoCount }, (_, i) => `foto-${String(i + 1).padStart(2, '0')}`);
   // Requested names come from the URL (foto-04's URL ends in .jpg) ...
   eq(fileNames(state), ['sayfa.txt', 'ekran-01.jpg', ...photos.map((p, i) => `${p}${i === 3 ? '.jpg' : '.png'}`), 'meta.json']);
@@ -879,7 +882,7 @@ test('capture: photo count setting, photos off, and a photo answer that is not a
   for (const options of [{ photos: false }, { photoCount: 0 }]) {
     const none = await captureFixture({ fixture: 'listing-gallery.html', url: GALLERY_URL, options: { fullPage: false, pdfs: false, ...options } });
     eq(fileNames(none.state), ['sayfa.txt', 'ekran-01.jpg', 'meta.json'], JSON.stringify(options));
-    eq(none.state.scriptFuncs, ['extractPage'], 'photos must not even be looked for');
+    eq(none.state.scriptFuncs, ['extractPage', 'readDamage'], 'photos must not even be looked for');
   }
   const html = await captureFixture({
     fixture: 'listing-gallery.html', url: GALLERY_URL, options: { fullPage: false, pdfs: false, photoCount: 2 },
@@ -1175,7 +1178,13 @@ const ARABAM_ORIGIN = 'https://*.arabam.com/*';
 const FAST = Object.freeze({
   settleMs: 5, rowRetryMs: 20, rowAttempts: 2, loadTimeoutMs: 5000, thumbStartGapMs: 0, dataTimeoutMs: 5000,
   thumbTimeoutMs: 5000, minManualGapMs: 0, visitGapMs: 0, shotSettleMs: 5, shotFrontMs: 5,
+  // 1.6 (tabs, the ekspertiz screenshot, report PDFs / pictures) is off in the tests of 1.3-1.5; its own
+  // tests below switch it on (ON_16).
+  detailTabs: false, detailReportShot: false, detailPdfs: 0, detailReportImages: 0, imageWaitMs: 0, tabSettleMs: 20, tabWaitMs: 300,
+  pdfTimeoutMs: 5000,
 });
+/** 1.6 switched on (as GOZCU), with short waits. */
+const ON_16 = Object.freeze({ detailTabs: true, detailReportShot: true, detailPdfs: 2, detailReportImages: 3, imageWaitMs: 50 });
 /** A model list without models: the Gözcü opens no listing page (tests of the list reading alone). */
 const NO_MODELS = Object.freeze({ entries: [], exclude: [], priceBand: null });
 /** Istanbul wall-clock time on 2026-11-30 (Turkey is UTC+3). */
@@ -2416,7 +2425,7 @@ test('gozcu detail (1.3.2): screenshots of the top and of the damage section (fo
   // The app's photo pattern (src/kelepir/ingest/capture.py _PHOTO_RE): the names are photos, "foto-ss-01" would not be.
   const appPhoto = /^foto-(\d{1,3})(?: \(\d+\))?\.(?:jpe?g|png|webp|gif|avif|bmp|heic|heif)$/i;
   eq([SHOT_FILES, Object.values(SHOT_FILES).every((n) => appPhoto.test(n)), appPhoto.test('foto-ss-01.jpg')],
-    [{ top: 'foto-91.jpg', damage: 'foto-92.jpg' }, true, false]);
+    [{ top: 'foto-91.jpg', damage: 'foto-92.jpg', ekspertiz: 'foto-93.jpg' }, true, false]);
   eq([fx.tab.url, (await loadWatches(fx.api))[0].state], [SAHIBINDEN_GOZCU_URL, 'izleniyor']);
 });
 
@@ -3015,6 +3024,25 @@ const appList = (list, rev) => ({ format: 'kelepir-whitelist/1', rev, whitelist:
 const REV_A = 'aaaaaaaaaaaaaaa1';
 const REV_B = 'bbbbbbbbbbbbbbb2';
 
+test('U34: a focus list (only the Corolla Hybrid families, no price band, open upper year) is accepted and opens only those rows', () => {
+  const focus = JSON.parse(JSON.stringify({
+    ...MODEL_WHITELIST,
+    priceBand: null,
+    entries: MODEL_WHITELIST.entries.filter((e) => /^corolla.*hybrid/.test(e.family)).map((e) => ({ ...e, years: [2019, null] })),
+  }));
+  eq(focus.entries.map((e) => e.family), ['corolla_e210_sedan_hybrid', 'corolla_e210_hb_ts_hybrid']);
+  const list = normalizeWhitelist(focus);
+  assert(list !== null, 'the app list (kelepir.config.gozcu_whitelist, focus.only + notify_all) is refused');
+  eq([list.priceBand, list.entries.map((e) => e.years)], [null, [[2019, null], [2019, null]]]);
+  const url = 'https://www.sahibinden.com/ilan/vasita-otomobil-toyota-corolla-1-8-hybrid-1310352801/detay';
+  const hybrid = { key: '1310352801', url, title: 'Toyota Corolla 1.8 Hybrid Flame X-Pack', price: '2.450.000 TL', year: '2024', km: '12.000' };
+  eq([detailCheck(hybrid, list).ok, detailCheck(hybrid, list).match?.family], [true, 'corolla_e210_sedan_hybrid']);
+  const clio = { key: '1310352802', url: url.replace('toyota-corolla-1-8-hybrid', 'renault-clio-1-3-tce'),
+    title: 'Renault Clio 1.3 TCe EDC Touch', price: '1.000.000 TL', year: '2021' };
+  eq(detailCheck(clio, list).why, 'model');
+  eq(detailCheck({ ...hybrid, year: '2017' }, list).why, 'model');  // before the first Corolla hybrid year
+});
+
 test('app link (1.5.1): the model list from the app is checked, cached per app address and fetched again only for a new rev', async () => {
   const copy = JSON.parse(JSON.stringify(MODEL_WHITELIST));
   eq(normalizeWhitelist(copy), copy, 'the built-in list passes unchanged');
@@ -3101,6 +3129,209 @@ test('gozcu (1.5.1): without the app link, or with an app that sends no list, th
   eq([(await loadQueue(f.api, 'sahibinden')).length, app.calls.length], [9, calls], 'no link: the built-in list, nothing asked');
 });
 
+// ---------------------------------------------------------------- 1.6: section tabs, damage from the DOM, ekspertiz
+
+/** The 13 parts of listing-arabam-detail.html as its colours say (Tavan white = "Belirtilmemiş"). */
+const ARABAM_DAMAGE = ['Ön Tampon: Orijinal', 'Motor Kaputu: Değişmiş', 'Tavan: Belirtilmemiş', 'Sağ Ön Çamurluk: Orijinal',
+  'Sağ Ön Kapı: Orijinal', 'Sağ Arka Kapı: Orijinal', 'Sağ Arka Çamurluk: Orijinal', 'Sol Ön Çamurluk: Lokal boyalı',
+  'Sol Ön Kapı: Orijinal', 'Sol Arka Kapı: Orijinal', 'Sol Arka Çamurluk: Orijinal', 'Bagaj Kapağı: Orijinal', 'Arka Tampon: Orijinal'];
+const ARABAM_FILE = (name) => `${location.origin}/tests/fixtures/files/gallery/arabam/${name}`;
+
+test('readDamage (1.6): the colour of each part matched with the colour legend (arabam-like); rows, attributes, grouped lists and status tables; section names are no state', async () => {
+  const closed = await runOnFixture('listing-arabam-detail.html', readDamage, [damageOptions()]);
+  eq([closed.lines, closed.legend, closed.errors], [[], 0, []], 'the damage tab is closed: nothing to read');
+  const doc = frame.contentDocument;
+  doc.querySelector('li[data-pane="p-paint"]').click();
+  await waitFor(() => doc.querySelector('#p-paint svg'));
+  const open = await runOnFrame(readDamage, [damageOptions()]);
+  eq(open.lines, ARABAM_DAMAGE);
+  eq([open.counts, open.legend, open.errors], [{ text: 0, attr: 0, colour: 13 }, 5, []]);
+
+  const variant = async (html) => {
+    doc.querySelector('main').innerHTML = html;
+    const r = await runOnFrame(readDamage, [damageOptions()]);
+    eq(r.errors, []);
+    return [r.lines, r.counts];
+  };
+  // the part's own row says it
+  eq(await variant(`<h2>Ekspertiz</h2><table>
+      <tr><td>Motor Kaputu</td><td>Değişmiş</td></tr><tr><td>Tavan</td><td>Orijinal</td></tr>
+      <tr><td>Sol Ön Kapı</td><td>Lokal Boyalı</td></tr><tr><td>Arka Tampon</td><td>Boyalı</td></tr></table>`),
+  [['Motor Kaputu: Değişmiş', 'Tavan: Orijinal', 'Sol Ön Kapı: Lokal boyalı', 'Arka Tampon: Boyalı'], { text: 4, attr: 0, colour: 0 }]);
+  // classes, data-* and aria-label of the label, its row or a marker; "boya-degisen-item" names the section, not a state
+  const box = 'style="display:inline-block;width:10px;height:10px"';
+  eq(await variant(`<ul>
+      <li class="part-row"><span>Ön Tampon</span> <i class="status-painted" ${box}></i></li>
+      <li data-status="degisen"><span>Motor Kaputu</span></li>
+      <li><span>Tavan</span> <i class="icon icon-orijinal" ${box}></i></li>
+      <li><span aria-label="Sağ Ön Kapı: Lokal boyalı">Sağ Ön Kapı</span></li>
+      <li class="boya-degisen-item"><span>Arka Tampon</span></li></ul>`),
+  [['Ön Tampon: Boyalı', 'Motor Kaputu: Değişmiş', 'Tavan: Orijinal', 'Sağ Ön Kapı: Lokal boyalı'], { text: 0, attr: 4, colour: 0 }]);
+  // grouped lists
+  eq(await variant(`<p>Boyalı: Sağ ön çamurluk, Tavan</p>
+      <div><h4>Değişen Parçalar</h4> <span>Motor Kaputu</span> <span>Bagaj Kapağı</span>
+        <h4>Lokal Boyalı Parçalar</h4> <span>Sol Arka Kapı</span></div>`),
+  [['Motor Kaputu: Değişmiş', 'Tavan: Boyalı', 'Sağ Ön Çamurluk: Boyalı', 'Sol Arka Kapı: Lokal boyalı', 'Bagaj Kapağı: Değişmiş'],
+    { text: 5, attr: 0, colour: 0 }]);
+  // one column per status, the marked cell (a sign or a ticked box)
+  eq(await variant(`<table><tr><th>Parça</th><th>Orijinal</th><th>Lokal Boyalı</th><th>Boyalı</th><th>Değişmiş</th></tr>
+      <tr><td>Ön Tampon</td><td>✓</td><td></td><td></td><td></td></tr>
+      <tr><td>Motor Kaputu</td><td></td><td></td><td></td><td>✓</td></tr>
+      <tr><td>Tavan</td><td><input type="checkbox" checked></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="checkbox"></td></tr>
+      <tr><td>Sağ Ön Kapı</td><td></td><td>X</td><td></td><td></td></tr></table>`),
+  [['Ön Tampon: Orijinal', 'Motor Kaputu: Değişmiş', 'Tavan: Orijinal', 'Sağ Ön Kapı: Lokal boyalı'], { text: 4, attr: 0, colour: 0 }]);
+  // part names in a section named "boya-degisen": no state at all
+  eq(await variant(['Ön Tampon', 'Motor Kaputu', 'Tavan', 'Arka Tampon'].map((n) => `<div class="boya-degisen-item"><span>${n}</span></div>`).join('')),
+    [[], { text: 0, attr: 0, colour: 0 }]);
+  // fewer than 3 parts read: nothing
+  eq((await variant('<p>Motor Kaputu: Değişmiş</p><p>Tavan: Orijinal</p>'))[0], []);
+});
+
+test('openSections (1.6): the page\'s own tabs and accordions are listed (damage last, open ones not clicked), links to other pages only listed; a click waits for the content and returns the new text', async () => {
+  const list = await runOnFixture('listing-arabam-detail.html', openSections, [tabListOptions(8)]);
+  eq(list.errors, []);
+  eq(list.controls.map((c) => [c.index, c.label, c.damage, c.open, c.kind]), [
+    [0, 'İlan Bilgileri', false, true, 'clickable'], [1, 'Açıklama', false, false, 'clickable'],
+    [2, 'Donanım Bilgileri', false, false, 'button'], [3, 'Boya, Değişen ve Tramer', true, false, 'clickable'],
+  ]);
+  eq(list.subpages.map((s) => s.label), ['Ekspertiz raporu (PDF)', 'Ekspertiz Raporu'], 'links to other pages are never clicked');
+  const doc = frame.contentDocument;
+  const clicks = [];
+  doc.addEventListener('click', (e) => clicks.push(e.target.textContent.trim()), true);
+  const open = (index) => runOnFrame(openSections, [{ action: 'open', index, settleMs: 20, waitMs: 2000, maxChars: 20000 }]);
+  const desc = await open(1);
+  eq([desc.clicked, desc.changed, desc.label, desc.errors], [true, true, 'Açıklama', []]);
+  for (const s of ['Aracımız 2024 model, 38.500 km, bakımları yetkili serviste yapıldı.', 'Kaput değişti, sol ön çamurlukta lokal boya var; tramer kaydı yok.']) {
+    assert(desc.text.includes(s), `description lacks: ${s}\n${desc.text}`);
+  }
+  assert(!desc.text.includes('Kilometre'), 'the closed info pane is no new text');
+  eq((await open(2)).text, 'Klima, hız sabitleyici, park sensörü.');
+  const paint = await open(3);
+  assert(paint.text.includes('Motor Kaputu') && paint.text.includes('Lokal boyalı -'), paint.text);
+  eq(clicks, ['Açıklama', 'Donanım Bilgileri', 'Boya, Değişen ve Tramer']);
+  eq(doc.getElementById('phone-out').textContent, '', 'no phone / message button clicked');
+  // phone, message, damage-history and sharing controls are never listed, whatever section they name
+  doc.querySelector('main').insertAdjacentHTML('beforeend', '<button>Tramer sorgula</button><button>Açıklamayı paylaş</button>'
+    + '<button>Telefon numarasını göster</button><button>Ekspertiz yaptır</button>');
+  const again = await runOnFrame(openSections, [tabListOptions(8)]);
+  eq(again.controls.map((c) => [c.label, c.open]), [['İlan Bilgileri', false], ['Açıklama', false], ['Donanım Bilgileri', true],
+    ['Boya, Değişen ve Tramer', true]]);
+});
+
+test('ekspertiz (1.6): the report picture and PDF of the listing are found (not the gallery\'s "EKSPERTİZLİ" title, not an advert); focusSection brings the ekspertiz part into view', async () => {
+  const page = await runOnFixture('listing-arabam-detail.html', extractPage, [extractOptions()]);
+  eq(page.reportImages, [{ url: ARABAM_FILE('ekspertiz-46053797-buyuk.jpg'), text: 'Ekspertiz raporu' }]);
+  eq(planReportLinks(page.links, { pdfs: true, maxPdf: 2 }).download, [ARABAM_FILE('ekspertiz-46053797.pdf')]);
+  const brief = (r) => [r.found, r.kind, r.label, r.inView, r.moved, r.errors];
+  eq(brief(await runOnFrame(focusSection, [reportSectionOptions()])), [true, 'report', 'Ekspertiz raporu', false, true, []]);
+  const img = frame.contentDocument.querySelector('#eks img').getBoundingClientRect();
+  assert(img.top >= 0 && img.bottom <= frame.contentWindow.innerHeight, `report picture at ${img.top}..${img.bottom}`);
+  eq(brief(await runOnFrame(focusSection, [reportSectionOptions()])).slice(0, 4), [true, 'report', 'Ekspertiz raporu', true], 'shown: no second shot');
+  // without the picture: its title
+  frame.contentDocument.querySelectorAll('#eks img').forEach((x) => x.remove());
+  await runOnFrame(focusSection, [{ action: 'top' }]);
+  eq(brief(await runOnFrame(focusSection, [reportSectionOptions()])).slice(0, 3), [true, 'title', 'Ekspertiz Raporu']);
+  // the sahibinden-like page has no ekspertiz part on show
+  eq(brief(await runOnFixture('listing-sahibinden-like.html', focusSection, [reportSectionOptions()])).slice(0, 2), [false, '']);
+});
+
+test('gozcu detail (1.6): the listing page\'s tabs are opened (description as text, damage tab last), the damage read from its colours, screenshots of the damage and the ekspertiz part, the report picture and PDF saved; nothing else clicked or opened', async () => {
+  const clicks = [];
+  const fx = await gozcuSetup({
+    whitelist: MODEL_WHITELIST, limits: { ...ON_16 },
+    fake: {
+      navigateFixture: openListings('listing-arabam-detail.html'),
+      afterReload: (f, n) => (n === 1 ? addNewRows(f.contentDocument, ['1310352893']) : undefined),
+      afterNavigate: (f, url, n) => {
+        if (/\/ilan\//.test(url)) f.contentDocument.addEventListener('click', (e) => clicks.push([n, e.target.textContent.trim()]), true);
+      },
+    },
+  });
+  await fx.gozcu.start(7, 3);
+  const before = captureFolders(fx.state).length;
+  const captures = fx.state.captures.length;
+  await fx.gozcu.refreshNow(7);
+  assert(fx.state.navigations.every((n) => /\/ilan\/vasita-otomobil-[\w-]+-\d+\/detay$/.test(n.url) || n.url === SAHIBINDEN_GOZCU_URL),
+    `only listing pages and the search: ${fx.state.navigations.map((n) => n.url)}`);
+  eq(clicks.filter(([n]) => n === 1).map(([, label]) => label), ['Açıklama', 'Donanım Bilgileri', 'Boya, Değişen ve Tramer']);
+  eq(clicks.filter(([, label]) => !['Açıklama', 'Donanım Bilgileri', 'Boya, Değişen ve Tramer'].includes(label)), [], 'nothing else');
+  const pageCaptures = fx.state.captures.slice(captures, captures + 3);
+  eq(pageCaptures.map((c) => c.scrollY > 0), [false, true, true], 'the top, the damage tab, the ekspertiz part');
+
+  const detail = captureFolders(fx.state).slice(before).find((f) => /_sahibinden_1310352893$/.test(f.folder));
+  eq(detail.files.map((f) => f.name), ['sayfa.txt', ...[1, 2, 3, 4, 5, 6].map((n) => `foto-0${n}.jpg`),
+    'foto-91.jpg', 'foto-92.jpg', 'foto-93.jpg', 'foto-94.jpg', 'ekspertiz-1.pdf', 'meta.json']);
+  const meta = JSON.parse(fileText(detail.files.at(-1)));
+  eq(meta.files.slice(7).map((f) => [f.name, f.kind, f.screenshot, f.report_image, f.url]), [
+    ['foto-91.jpg', 'photo', 'top', undefined, undefined], ['foto-92.jpg', 'photo', 'damage', undefined, undefined],
+    ['foto-93.jpg', 'photo', 'ekspertiz', undefined, undefined],
+    ['foto-94.jpg', 'photo', undefined, true, ARABAM_FILE('ekspertiz-46053797-buyuk.jpg')],
+    ['ekspertiz-1.pdf', 'pdf', undefined, undefined, ARABAM_FILE('ekspertiz-46053797.pdf')],
+  ]);
+  assert(!meta.report_links.includes(ARABAM_FILE('ekspertiz-46053797.pdf')), 'the saved PDF is no link');
+  eq(meta.errors, []);
+  const text = fileText(detail.files[0]);
+  for (const s of ['--- AÇILAN SEKMELER ---', '[Açıklama]', 'Kaput değişti, sol ön çamurlukta lokal boya var; tramer kaydı yok.',
+    '[Donanım Bilgileri]', 'Klima, hız sabitleyici, park sensörü.', '--- HASAR ŞEMASI (sayfa kodundan) ---', ...ARABAM_DAMAGE,
+    PHONE_PLACEHOLDER]) {
+    assert(text.includes(s), `sayfa.txt lacks: ${s}`);
+  }
+  for (const s of ['444 55 66', 'TELEFON-GOSTERILDI']) assert(!text.includes(s), `sayfa.txt has: ${s}`);
+  const order = ['--- SAYFA METNİ ---', '--- AÇILAN SEKMELER ---', '--- HASAR ŞEMASI (sayfa kodundan) ---'].map((m) => text.indexOf(m));
+  eq([...order].sort((a, b) => a - b), order, 'sections in the FORMAT.md order');
+  eq([fx.tab.url, (await loadWatches(fx.api))[0].state], [SAHIBINDEN_GOZCU_URL, 'izleniyor']);
+});
+
+test('gozcu detail (1.6): on a sahibinden-like page the damage tab is opened with a click and photographed (foto-92); the class diagram stays the HASAR ŞEMASI source', async () => {
+  const clicks = [];
+  const fx = await gozcuSetup({
+    whitelist: MODEL_WHITELIST, limits: { ...ON_16 },
+    fake: {
+      navigateFixture: openListings(),
+      afterReload: (f, n) => (n === 1 ? addNewRows(f.contentDocument, ['1310352893']) : undefined),
+      afterNavigate: (f, url) => {
+        if (!/\/ilan\//.test(url)) return;
+        const doc = f.contentDocument;
+        doc.addEventListener('click', (e) => clicks.push(e.target.textContent.trim()), true);
+        // the page's tab buttons: the damage one shows its panel (below the fold)
+        const panel = doc.getElementById('damage-tab');
+        const gap = doc.createElement('div');
+        gap.style.height = '1500px';
+        panel.before(gap);
+        doc.querySelectorAll('.tabs button')[1].addEventListener('click', () => { panel.style.display = 'block'; });
+      },
+    },
+  });
+  await fx.gozcu.start(7, 3);
+  const before = captureFolders(fx.state).length;
+  await fx.gozcu.refreshNow(7);
+  eq(clicks.slice(0, 2), ['İlan Detayları', 'Boya, Değişen ve Ekspertiz Bilgisi']);
+  assert(!clicks.includes('Telefonu göster'), 'phone clicked');
+  const detail = captureFolders(fx.state).slice(before).find((f) => /_sahibinden_1310352893$/.test(f.folder));
+  eq(detail.files.map((f) => f.name).filter((n) => /^foto-9/.test(n)), ['foto-91.jpg', 'foto-92.jpg']);
+  const text = fileText(detail.files[0]);
+  for (const s of ['--- HASAR ŞEMASI (sayfa kodundan) ---', 'Sağ Arka Kapı: Lokal boyalı', 'Arka Tampon: Boyalı']) assert(text.includes(s), s);
+});
+test('capture (1.6): a manual capture of an arabam-like page whose damage tab the user opened writes its colours as HASAR ŞEMASI; nothing is clicked', async () => {
+  const options = { fullPage: false, pdfs: false, photos: false };
+  const shut = await captureFixture({ fixture: 'listing-arabam-detail.html', url: ARABAM_URL, options });
+  eq(shut.state.scriptFuncs, ['extractPage', 'readDamage']);
+  assert(!decodeDataUrl(shut.state.downloads[0].url).includes('--- HASAR ŞEMASI'), 'the closed tab gives nothing');
+  const clicks = [];
+  const { state } = await captureFixture({
+    fixture: 'listing-arabam-detail.html', url: ARABAM_URL, options,
+    prepare: async (doc) => {
+      doc.querySelector('li[data-pane="p-paint"]').click();
+      await waitFor(() => doc.querySelector('#p-paint svg'));
+      doc.addEventListener('click', (e) => clicks.push(e.target.textContent), true);
+    },
+  });
+  const text = decodeDataUrl(state.downloads[0].url);
+  const lines = text.split('\n');
+  const at = lines.indexOf('--- HASAR ŞEMASI (sayfa kodundan) ---');
+  eq(lines.slice(at + 1, at + 14), ARABAM_DAMAGE);
+  eq(clicks, []);
+});
 test('lock: jobs run one at a time in order, a failing job does not block the next', async () => {
   const lock = createLock();
   const log = [];

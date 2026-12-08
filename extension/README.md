@@ -34,7 +34,7 @@ bağlantısı** eklenmiştir: adres ve eşleşme kodu girildiğinde gönderimler
 
 Eklenti sayfaları kendiliğinden açmaz ve gezinmez: yalnızca açık olan sayfayı kaydeder.
 
-### Gözcü modu (1.2 / 1.3 / 1.3.2 / 1.3.3)
+### Gözcü modu (1.2 / 1.3 / 1.3.2 / 1.3.3 / 1.6)
 Ayrı bir Windows sanal makinedeki Chrome'da kullanılır (adımlar: `docs/kurulum/07-gozcu.md`).
 1. sahibinden ya da arabam'da filtreli aramanızı açın: en yeni ilanlar önce, giriş yapmadan. (Gözcü
    yalnızca bu iki sitede çalışır.) İzlenen aramalar aynı pencerede olabilir.
@@ -53,7 +53,8 @@ Ayrı bir Windows sanal makinedeki Chrome'da kullanılır (adımlar: `docs/kurul
    modelin sınırını aşan ilan açılmaz) yeni bir ilan çıktığında ilanı aynı
    sekmede açıp okur: açıklama, boya/değişen bölümü, hasar şeması, bilgiler, en çok 6 fotoğraf,
    ekspertiz bağlantısı. Bir yenilemede en çok 3 ilan; site başına saatte en çok 8; iki sayfa arasında en
-   az 20 sn. Hiçbir düğmeye basmaz ("telefonu göster" dahil). Kalan ilanlar sırada bekler ve sonraki
+   az 20 sn. "Telefonu göster" gibi düğmelere hiç basmaz (1.6: yalnızca sayfanın kendi bölüm sekmelerini açar,
+   aşağıya bakın). Kalan ilanlar sırada bekler ve sonraki
    yenilemelerde okunur. Ardından aramaya döner.
    1.3.2: her ilan sayfasının ekran görüntüsünü alır: sayfanın üst kısmı (başlık, fiyat, ana fotoğraf,
    bilgiler) ve sayfada görünüyorsa boya/değişen (hasar) bölümü. Sayfayı yalnızca bu bölüme kaydırır,
@@ -64,6 +65,16 @@ Ayrı bir Windows sanal makinedeki Chrome'da kullanılır (adımlar: `docs/kurul
    ya da eklenti yeniden başladığında düşer). Tek renkli (boş) görüntüler — küçültülmüş pencere, kilitli ekran —
    kaydedilmez. Görüntü alınamazsa ilan yine okunur, yalnızca ekran görüntüsü olmaz (`meta.json` dosyasında "Ekran
    görüntüsü alınamadı" ve nedeni yazar).
+   1.6: ilan sayfasındaki **sayfanın kendi sekmelerini** bir okuyucu gibi tek tek tıklayarak açar (Açıklama,
+   "Boya, Değişen ve Tramer", Ekspertiz, Araç/İlan bilgileri, Donanım; kısaltılmış açıklamada "Devamını oku"),
+   en çok 8 sekme, hasar sekmesi en son. Her tıklamadan sonra içerik yerleşene kadar bekler (en az 0,8 sn, en çok
+   4 sn). Açılan sekmelerdeki metin `sayfa.txt` dosyasında `AÇILAN SEKMELER` bölümüne yazılır (açıklama metin olarak
+   alınır). Telefon, mesaj, WhatsApp, favori, paylaş, teklif, kredi/sigorta, hasar sorgulama, "ekspertiz yaptır",
+   satıcı/galeri, benzer ilanlar gibi düğmelere ve başka sayfaya giden bağlantılara **asla** basmaz. Hasar
+   şemasında parçaların durumu yalnızca renkle gösteriliyorsa (arabam) renk açıklamasıyla eşleştirip
+   `HASAR ŞEMASI` bölümüne yazar. Hasar bölümünün ve (görünüyorsa) ekspertiz bölümünün ekran görüntüsünü alır
+   (`foto-92`, `foto-93`); ilanın kendi ekspertiz raporu PDF ise (en çok 2) `ekspertiz-N.pdf`, resim ise (en çok 3)
+   `foto-94` … `foto-96` olarak kaydedilir. İlan fotoğrafları değişmedi (en çok 6).
 6. Birden çok sekme izlenebilir; ilk yenilemeler zamana yayılır. (1.3.1: daha önce izlenen başka
    sitelerin sekmeleri ve listeleri, güncellemeden sonra ve tarayıcı açılışında kendiliğinden silinir.)
 7. Doğrulama, robot sorusu, giriş ya da "erişim engellendi" sayfası (ilan sayfasında da) çıkarsa o
@@ -127,8 +138,9 @@ Gözcü yeni (ya da fiyatı değişen) bir ilan bulduğunda aynı klasöre şunl
 en çok 10 satırın küçük resmi (`foto-<ilanNo>.jpg`), `rows.json` ve en son `meta.json`. Gözcü'nün açıp okuduğu
 ilan sayfası, elle gönderilen ilan gibi bir klasördür (`<tarih-saat>_<site>_<ilanNo>`): `sayfa.txt`
 (başında `Gözcü detay: evet`), en çok 6 fotoğraf (`foto-01` …), 1.3.2 sürümüyle sayfanın ekran görüntüleri
-`foto-91.jpg` (üst kısım) ve `foto-92.jpg` (hasar bölümü; uygulama ikisini de fotoğraf olarak alır)
-ve en son `meta.json`; PDF yoktur. Durum bilgisi `<tarih-saat>_gozcu-durum` klasörüne yazılır (her durum
+`foto-91.jpg` (üst kısım) ve `foto-92.jpg` (hasar bölümü; uygulama ikisini de fotoğraf olarak alır),
+1.6 sürümüyle `foto-93.jpg` (ekspertiz bölümü), ilanın kendi ekspertiz raporu (`ekspertiz-1.pdf` …, rapor resmi
+`foto-94` … `foto-96`) ve en son `meta.json`. Durum bilgisi `<tarih-saat>_gozcu-durum` klasörüne yazılır (her durum
 değişikliğinde ve izleme sırasında 30 dakikada bir).
 
 Uygulama bu klasörü izler ve ilanı kendisi alır. Uygulama bağlantısıyla (1.5) aynı dosyalar aynı adlarla

@@ -680,6 +680,11 @@ async def _kaynak_tara(ctx: AppContext, args: argparse.Namespace) -> int:
         from kelepir.db import repo
 
         await repo.touch_listings_seen(ctx.db, listed)
+    apply_scope = getattr(pipeline, "apply_source_scope", None) if pipeline is not None else None
+    if apply_scope is not None:  # U33: stored listings follow sources.<name>.makes / show_all
+        scope = await apply_scope(source=args.source)
+        if scope.get("changed"):
+            _out(f"{scope['changed']} kayıtlı ilanın kapsamı ayara göre güncellendi.")
     await _wait_photos(pipeline)
     return 1 if result.errors and not result.fetched else 0
 

@@ -39,6 +39,7 @@ from kelepir.db import repo
 from kelepir.db.connection import Database
 from kelepir.notify import istek, notice
 from kelepir.notify import verdicts as vv
+from kelepir.notify.outbox import FOCUS_PAYLOAD_KEY
 from kelepir.notify.outbox import flush as outbox_flush
 from kelepir.notify.templates import card_title, card_url, escape_html, format_tl
 
@@ -115,15 +116,33 @@ class Event:
     key: str
 
 
-def events_between(listing: Listing, old: dict[str, Any], new: dict[str, Any]) -> list[Event]:
-    """What the user hears about between two states of a followed listing (pure)."""
+TRACKED_SUBJECT = "Takipteki ilan"
+# U33: what a show-all listing (Intercity Toyota) that the user does not follow is watched for.
+SHOW_ALL_KINDS = frozenset({notice.KIND_REMOVED, notice.KIND_PRICE})
+
+
+def show_all_subject(listing: Listing, *, focus_label: str | None = None) -> str:
+    """'Intercity Toyota ilanı' (the subject of a show-all listing's news, U33); U34 a focus listing:
+    'Corolla Hybrid ilanı (Sahibinden)' (``focus_label``)."""
+    from kelepir.notify.queries import ORIGIN_LABELS_TR  # noqa: PLC0415 - heavy module, only here
+
+    origin = ORIGIN_LABELS_TR.get(listing.source.value, listing.source.value)
+    if focus_label:
+        return f"{focus_label} ilanı ({origin})"
+    return " ".join(p for p in (origin, listing.make) if p) + " ilanı"
+
+
+def events_between(listing: Listing, old: dict[str, Any], new: dict[str, Any], *,
+                   subject: str = TRACKED_SUBJECT) -> list[Event]:
+    """What the user hears about between two states of a followed listing (pure); ``subject`` names
+    the listing in the removal text ('Takipteki ilan', U33 'Intercity Toyota ilanı')."""
     assert listing.id is not None
     title = card_title(listing, max_len=60)
     was_gone = bool(old.get("gone", old.get("removed")))
     if new.get("gone"):
         if was_gone:
             return []
-        return [Event(notice.KIND_REMOVED, f"Takipteki ilan satılmış / yayından kalkmış görünüyor: {title}",
+        return [Event(notice.KIND_REMOVED, f"{subject} satılmış / yayından kalkmış görünüyor: {title}",
                       f"takip:{listing.id}:kaldirildi:{new.get('gone_at') or 'satildi'}")]
     out: list[Event] = []
     old_price, new_price = _price(old.get("price")), _price(new.get("price"))
@@ -139,11 +158,12 @@ def events_between(listing: Listing, old: dict[str, Any], new: dict[str, Any]) -
     return out
 
 
-def telegram_html(listing: Listing, events: list[Event], old: dict[str, Any], new: dict[str, Any]) -> str:
+def telegram_html(listing: Listing, events: list[Event], old: dict[str, Any], new: dict[str, Any], *,
+                  subject: str = TRACKED_SUBJECT) -> str:
     """The Telegram message of one check (HTML)."""
     title = escape_html(card_title(listing))
     if any(e.kind == notice.KIND_REMOVED for e in events):
-        lines = ["🚫 <b>Takipteki ilan satılmış / yayından kalkmış görünüyor</b>", f"⭐ {title}"]
+        lines = [f"🚫 <b>{escape_html(subject)} satılmış / yayından kalkmış görünüyor</b>", f"⭐ {title}"]
         price = _price(old.get("price")) or _price(new.get("price"))
         if price is not None:
             lines.append(f"Son fiyatı: {escape_html(format_tl(price))}")
@@ -153,7 +173,11 @@ def telegram_html(listing: Listing, events: list[Event], old: dict[str, Any], ne
             new_price=_price(new.get("price")) if any(e.kind == notice.KIND_PRICE for e in events) else None,
             old_verdict=_verdict(old.get("verdict")) if any(e.kind == notice.KIND_VERDICT for e in events) else None,
             new_verdict=_verdict(new.get("verdict")) if any(e.kind == notice.KIND_VERDICT for e in events) else None)
-        lines = [istek.change_text(listing, change) or f"⭐ <b>Takip</b>: {title}"]
+        text = istek.change_text(listing, change) or f"⭐ <b>Takip</b>: {title}"
+        if subject != TRACKED_SUBJECT:  # U33: not a followed listing - name its source and make instead
+            _head, _sep, rest = text.partition("\n")
+            text = f"🚗 <b>{escape_html(subject)}</b>: {title}" + (f"\n{rest}" if rest else "")
+        lines = [text]
     url = card_url(listing)
     if url:
         lines.append(f"🔗 {escape_html(url)}")
@@ -161,11 +185,14 @@ def telegram_html(listing: Listing, events: list[Event], old: dict[str, Any], ne
 
 
 async def _send(ctx: AppContext, html: str, *, key: str, listing_id: int,
-                request: istek.GozcuRequest | None) -> bool:
-    """Queue the message (with sound; a reply to the user's link message when there is one)."""
+                request: istek.GozcuRequest | None, focus: bool = False) -> bool:
+    """Queue the message (with sound; a reply to the user's link message when there is one).
+    ``focus`` (U34): news of a focus listing also rings inside the quiet hours."""
     if not telegram_enabled(ctx):
         return False
     payload: dict[str, Any] = {"texts": [html], "silent": False}
+    if focus:
+        payload[FOCUS_PAYLOAD_KEY] = True
     chat = default_chat_id(ctx)
     if request is not None:
         payload["reply_to_message_id"] = request.message_id
@@ -191,11 +218,16 @@ async def check_listing(
     request: istek.GozcuRequest | None = None,
     telegram_key: str | None = None,
     notify: bool = True,
+    kinds: frozenset[str] | None = None,
+    subject: str = TRACKED_SUBJECT,
+    quiet_first: bool = False,
 ) -> list[Event]:
     """Compare a followed listing with its last seen state and tell the user what changed (panel
     notice + Telegram). ``baseline``: the state to compare with when the watcher has not seen the
     listing yet (a Gözcü request's last read); without one the first sight only records the state,
-    except a listing already gone (the user was maybe never told). ``notify=False`` records only."""
+    except a listing already gone (the user was maybe never told). ``notify=False`` records only.
+    U33 show-all listings: ``kinds`` limits the news (sold / price), ``subject`` names the listing,
+    ``quiet_first`` records the first sight without any news (its arrival was announced already)."""
     at = to_tr(at or now())
     db = ctx.db
     async with _lock(db):
@@ -211,8 +243,12 @@ async def check_listing(
         first_sight = not isinstance(old, dict)
         if first_sight:
             old = dict(baseline) if baseline else {"gone": False}
-        events = events_between(listing, old, new) if notify else []
-        if first_sight and not baseline:
+        events = events_between(listing, old, new, subject=subject) if notify else []
+        if kinds is not None:
+            events = [e for e in events if e.kind in kinds]
+        if first_sight and quiet_first:
+            events = []
+        elif first_sight and not baseline:
             events = [e for e in events if e.kind == notice.KIND_REMOVED]
         if state.get(str(listing_id)) != new:
             state[str(listing_id)] = new
@@ -232,21 +268,50 @@ async def check_listing(
         and request.last_result == "gone" and telegram_key is None
     if not told_by_gozcu:  # a removal the Gözcü reported before this feature already went to Telegram
         key = telegram_key or "takip:" + short_hash(*(e.key for e in events), length=20)
-        await _send(ctx, telegram_html(listing, events, old, new), key=key, listing_id=listing_id,
-                    request=request if request is not None and request.message_id is not None else None)
+        await _send(ctx, telegram_html(listing, events, old, new, subject=subject), key=key, listing_id=listing_id,
+                    request=request if request is not None and request.message_id is not None else None,
+                    focus=vv.focused(listing) and ctx.config.settings.focus.notify_active)
     return events
 
 
+async def show_all_ids(db: Database) -> list[int]:
+    """U33: listings of a source whose every listing is shown (``listing.extra['show_all']``); U34: and
+    the focus listings (``listing.extra['focus']``)."""
+    rows = await db.fetchall(
+        f"SELECT id FROM listing WHERE ({_true_sql(vv.SHOW_ALL_KEY)} OR {_true_sql(vv.FOCUS_KEY)}) "
+        f"AND NOT {_true_sql(vv.OUT_OF_SCOPE_KEY)} ORDER BY id")
+    return [int(r["id"]) for r in rows]
+
+
+def _true_sql(key: str) -> str:
+    return f"lower(COALESCE(json_extract(extra_json, '$.{key}'), '')) IN ('1', 'true', 'evet', 'yes')"
+
+
 async def check_all(ctx: AppContext, *, at: datetime | None = None) -> int:
-    """Watch every tracked listing; returns how many events were told."""
+    """Watch every tracked listing, and (U33) every show-all listing for its sale and price changes;
+    returns how many events were told."""
     told = 0
-    for listing_id in await repo.list_tracked_ids(ctx.db):
+    tracked = await repo.list_tracked_ids(ctx.db)
+    for listing_id in tracked:
         try:
             request = await _request_of(ctx.db, listing_id)
             baseline = request.snapshot if request is not None and request.snapshot else None
             told += len(await check_listing(ctx, listing_id, at=at, baseline=baseline, request=request))
         except Exception:  # noqa: BLE001 - one listing must not stop the others
             log.warning("followed listing %s could not be checked", listing_id, exc_info=True)
+    followed = set(tracked)
+    for listing_id in await show_all_ids(ctx.db):
+        if listing_id in followed:
+            continue  # a followed listing gets the full ⭐ Takip news above
+        try:
+            listing = await repo.get_listing(ctx.db, listing_id)
+            if listing is None:
+                continue
+            label = ctx.config.settings.focus.label if vv.focused(listing) else None
+            told += len(await check_listing(ctx, listing_id, at=at, kinds=SHOW_ALL_KINDS,
+                                            subject=show_all_subject(listing, focus_label=label), quiet_first=True))
+        except Exception:  # noqa: BLE001
+            log.warning("show-all listing %s could not be checked", listing_id, exc_info=True)
     return told
 
 

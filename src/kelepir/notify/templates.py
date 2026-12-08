@@ -1425,6 +1425,7 @@ def listing_card(
     max_len: int = TELEGRAM_CAPTION_LIMIT,
     row_level: bool | None = None,
     evaluation: Evaluation | None = None,
+    reason_line: bool = False,
 ) -> str:
     """The simple listing card (U13; one item per line since U14; U17/U19 lines): Telegram HTML, at
     most ``max_len`` (<= 1024) UTF-16 units::
@@ -1446,7 +1447,8 @@ def listing_card(
     warning line. Without ``listing``/``facts`` the verdict's own fields are used and unknown values
     read 'bilinmiyor'. ``evaluation`` gives ⭐ FIRSAT, the offer and the favourite line (without it the
     offer is computed from the price). Reasons, questions, the city and any distance are never on the
-    card ('📋 Detay' sends the full analysis)."""
+    card ('📋 Detay' sends the full analysis) - except ``reason_line`` (U33, the announcement of a new
+    show-all listing): a ❌ / 🚨 card names its reason ('🚫 kesin kural: …') under the verdict."""
     max_len = min(max_len, TELEGRAM_CAPTION_LIMIT)
     if listing is not None:
         title = card_title(listing)
@@ -1470,6 +1472,10 @@ def listing_card(
     offer = card_offer_line(offer_basis, listing, price=None if listing is not None else verdict.price_cash)
     favourite = vv.favourite_line(evaluation)
     summary = card_summary_line(evaluation)
+    if reason_line and summary is None and evaluation is not None \
+            and verdict.category in (Category.ALINMAZ, Category.DOLANDIRICILIK):
+        why = vv.hidden_reason(evaluation) or main_reason(evaluation)
+        summary = f"🚫 {_clip(vv.clean_reason(why), 160)}" if why else None
     # U24: the AI's decision is the normal (first) card, not a 'derin analiz' follow-up
     deep = verdict.stage is Stage.DEEP and not (evaluation is not None and evaluation.scores.extra.get("authority"))
     lines = [
@@ -1573,7 +1579,9 @@ def detail_texts(
     if ai_review is not None:
         sections = {"AI incelemesi": ai_review.text.removeprefix("🤖 AI incelemesi: "), **sections}
     hidden = vv.hidden_reason(evaluation)
-    if hidden:
+    if hidden and vv.shown_all(listing):  # U33: shown anyway as a visible ❌
+        sections = {"Kesin kural": hidden, **sections}
+    elif hidden:
         sections = {"Neden listede yok": f"Elenenler sayfasında: {hidden}", **sections}
     if deep is not None and deep.report and evaluation.stage is Stage.QUICK and deep.id != evaluation.id \
             and not ai_alinmaz_only(evaluation):

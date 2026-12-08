@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Kelepir'e gönder",
   "short_name": "Kelepir",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "description": "İlanı ya da arama sonuçlarını Kelepir Radar'a gönderir; Gözcü seçtiğin aramaları yeniler, yeni ilanları açıp okur.",
   "minimum_chrome_version": "121",
   "permissions": ["activeTab", "scripting", "downloads", "storage", "alarms"],

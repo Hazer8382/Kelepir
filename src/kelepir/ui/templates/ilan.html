@@ -15,7 +15,8 @@
     <span class="muted">{{ card.source_label }} · ilan {{ card.listed_on|date }}</span>
   </p>
   {% if card.ai_review %}<p class="ai-status small"><span class="status status-{{ card.ai_review.css }}">{{ card.ai_review.text }}</span></p>{% endif %}
-  {% if card.hidden_reason %}<p class="flash flash-error small">Bu ilan listelerde gösterilmiyor (Elenenler): {{ card.hidden_reason }}</p>{% endif %}
+  {% if card.hidden_reason and card.shown_all and not card.user_verdict %}<p class="flash flash-error small">❌ Kesin kural: {{ card.hidden_reason }} ({{ 'aranan modelin' if card.focused else 'bu kaynağın' }} tüm ilanları gösterildiği için listede)</p>
+  {% elif card.hidden_reason %}<p class="flash flash-error small">Bu ilan listelerde gösterilmiyor (Elenenler): {{ card.hidden_reason }}</p>{% endif %}
   {{ mark_buttons(card, '/ilan/' ~ listing.id) }}
   {% if verdict %}<p class="headline">{{ verdict.headline }}</p>
   {% elif evaluation and not evaluation.filter_result.passed %}

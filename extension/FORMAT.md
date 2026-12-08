@@ -1,6 +1,6 @@
 # Capture format `kelepir-capture/1` (for the app's folder watcher)
 
-Extension 1.5.0. The schema id is unchanged: 1.1 added the file kind `photo` (`foto-NN.*`),
+Extension 1.6.0. The schema id is unchanged: 1.1 added the file kind `photo` (`foto-NN.*`),
 the `Sayfa türü` header line and the `LİSTE SATIRLARI` section of search-result pages, and made
 `meta.url` the canonical listing link. 1.2 adds the **Gözcü** (watcher) captures: result-page
 captures written by the extension itself for the tabs the user chose to watch (header lines
@@ -21,7 +21,14 @@ the app asks the Gözcü to open a listing link the user sent (section "Kelepir 
 listing-page capture gets the header line `Kelepir isteği: <token>` and the status file the field
 `request_results`. meta.json still has exactly the same 14 keys. 1.5 (release 1.1) adds an optional
 **HTTP transport** (section "App link (1.5)"): the same folder, file by file, is POSTed to the app,
-which writes it into its watch folder itself; the files and meta.json are unchanged.
+which writes it into its watch folder itself; the files and meta.json are unchanged. 1.6 (user
+request 2026-12-03, after a replaced hood shown only as a colour on an arabam page was missed): on a
+listing page it opens the page's own section tabs with a click (Açıklama, "Boya, Değişen ve Tramer",
+Ekspertiz, …; new `sayfa.txt` section `AÇILAN SEKMELER`), reads the per-part damage from the page
+itself when the diagram has no CSS classes (colour legend, part rows; `HASAR ŞEMASI`), photographs
+the ekspertiz part (`foto-93.jpg`, `screenshot: "ekspertiz"`) and saves the listing's own ekspertiz
+report (PDFs `ekspertiz-N.pdf`, report pictures `foto-94` … `foto-96`, `report_image: true`). The
+gallery photos are unchanged (Gözcü 6, manual capture as set in the popup).
 
 The extension writes one folder per click into `<Chrome download dir>/<subfolder>/<capture-id>/`
 (with the app link of 1.5: the app writes the same folder as `<watch_dir>/<capture-id>/`).
@@ -35,7 +42,7 @@ Default subfolder `Kelepir/gelen`, so on this PC: `%USERPROFILE%\Downloads\Kelep
 | `ilan` | one listing (detail page) | sayfa.txt with the listing sections, screenshots, up to N listing photos, ekspertiz PDFs |
 | `liste` | search results (e.g. filtered to the last 15 days), favourites, a dealer's listings | sayfa.txt with `LİSTE SATIRLARI` (one row per listing) and full-page screenshots; no photos, no PDFs, no report links |
 | `liste` + `Gözcü: evet` (1.2) | a watched search tab after the Gözcü reloaded it (1.3: also its result pages 2–3) | sayfa.txt with only the **new** (or re-priced) rows (empty page text), up to 10 row thumbnails `foto-<listing id>.*`, `rows.json`; no screenshots, no PDFs |
-| `ilan` + `Gözcü detay: evet` (1.3) | a listing the Gözcü opened itself in the watched tab (a new row of the user's model list) | sayfa.txt with the listing sections (as a manual `ilan` capture), up to 6 listing photos `foto-NN.*`, 1.3.2 up to two page screenshots saved as photos `foto-91.jpg` / `foto-92.jpg`; no `ekran-*` files, no PDF download (report links only) |
+| `ilan` + `Gözcü detay: evet` (1.3) | a listing the Gözcü opened itself in the watched tab (a new row of the user's model list) | sayfa.txt with the listing sections (as a manual `ilan` capture; 1.6 plus `AÇILAN SEKMELER`), up to 6 listing photos `foto-NN.*`, 1.3.2 up to two page screenshots saved as photos `foto-91.jpg` / `foto-92.jpg` (1.6 a third, `foto-93.jpg`, of the ekspertiz part); no `ekran-*` files; before 1.6 no PDF download (report links only), 1.6 up to 2 report PDFs `ekspertiz-N.pdf` and up to 3 report pictures `foto-94` … `foto-96` |
 
 Decision (`lib/list-rows.js` `decidePageKind`):
 - sahibinden / arabam: a detail URL (listing id parsable from the URL, see `listing_id`) is `ilan`,
@@ -143,14 +150,17 @@ then JSON-LD; the `og:image` picture moves first when the page has it, else it c
    like rule 6 (no rapor.html, no analysis).
 8. `Sayfa türü: ilan` with `Gözcü detay: evet` (1.3) — a listing page the Gözcü opened by itself
    after a row of rule 6 (section "Gözcü detay (1.3)"): read it like rule 4 (page text, hidden
-   sections, `HASAR ŞEMASI`, fields, `foto-NN` photos, `report_links`; no `ekran-*` screenshots, no
-   PDFs), but it is **not user-sent**: the listing (same source and listing id as its earlier row) gets
+   sections, 1.6 `AÇILAN SEKMELER`, `HASAR ŞEMASI`, fields, `foto-NN` photos, `report_links`, 1.6 the
+   report PDFs `ekspertiz-N.pdf`; no `ekran-*` screenshots), but it is **not user-sent**: the listing (same source and listing id as its earlier row) gets
    its full evaluation and the normal card policy, never the "user sent it" card, and the folder is
    archived like rule 6 (`data/raw/gozcu/<date>/`, not `islenen`). A capture without the line is the
    user's. 1.3.2: `foto-91.jpg` / `foto-92.jpg` are screenshots of that page (its top; its damage
    section) named in the photo range, so the app's photo pattern `foto-<1-3 digits>` takes them as
    photos (they sort after the gallery, so the main photo stays the car's own one unless the page gave
    no photo); `files[].screenshot` (`top` / `damage`) tells them apart from the car's own photos.
+   1.6: `foto-93.jpg` (`screenshot: "ekspertiz"`) shows the ekspertiz part of the page, `foto-94` …
+   `foto-96` (`report_image: true`, with `url`) are pictures of the listing's own ekspertiz report;
+   the whole range 91–99 is AI material, never a gallery photo (the AI gets 92, 93, 94–96, then 91).
 
 ## sayfa.txt
 
@@ -178,8 +188,9 @@ line, in this order:
 | Marker | Content |
 |---|---|
 | `--- LİSTE SATIRLARI ---` | `liste` pages only, and then the only section: one line per result row (below). |
+| `--- AÇILAN SEKMELER ---` | 1.6, Gözcü listing pages: the text each section tab the Gözcü opened brought onto the page, `[<tab label>]` then that text (lines that were on the page before the click are left out; a tab whose whole text is already in the page text or a hidden block is left out); phones scrubbed; max 20,000 chars per tab, 60,000 in all. The description (Açıklama) is here as text when it sits behind a tab. A line `[telefon silindi]` is a scrubbed phone, never a label. |
 | `--- GİZLİ BÖLÜMLER ---` | Hidden elements (display:none, closed tabs/details) whose text matches boya/değiş/lokal/orijinal/tramer/ekspertiz/hasar/kaput/tavan. Smallest matching container, de-duplicated, not already in the visible text. Blocks `[1]`, `[2]` …, max 60,000 chars. |
-| `--- HASAR ŞEMASI (sayfa kodundan) ---` | `Motor Kaputu: Boyalı` lines read from the paint diagram's CSS classes (13 parts, `original` / `local-painted*` / `painted*` / `changed*`), only when ≥ 3 parts are found. |
+| `--- HASAR ŞEMASI (sayfa kodundan) ---` | `Motor Kaputu: Boyalı` lines read from the paint diagram's CSS classes (13 parts, `original` / `local-painted*` / `painted*` / `changed*`), only when ≥ 3 parts are found. 1.6: without such classes (arabam) `lib/page-damage.js` reads the page itself: a part's row text ("Motor Kaputu: Değişmiş"), grouped lists ("Değişen Parçalar" + parts), a table with one column per status, status words in a part's class / data-* / aria-label / picture name, else the colour of the part's marker (SVG fill, dot, ::before) matched to exactly one entry of the page's colour legend. Statuses `Orijinal`, `Lokal boyalı`, `Boyalı`, `Değişmiş`, `Belirtilmemiş` (the app keeps that part unknown); part labels as above (`Bagaj Kapağı` for "Arka Kaput"). |
 | `--- ALANLAR ---` | `Label: Value` pairs from `dt/dd`, `li > strong + value` and 2-cell table rows (max 150). |
 | `--- RAPOR BAĞLANTILARI ---` | Report-link candidates found on the page (max 5). |
 
@@ -223,8 +234,8 @@ Always these 14 keys, in this order:
 | `title` | string | `document.title`, phones scrubbed (`Gözcü durumu` on a status capture) |
 | `captured_at` | string | ISO-8601 with fixed `+03:00` |
 | `note` | string | the user's note (multi-line kept), phones scrubbed; `""` on Gözcü captures |
-| `files` | array | `{name, kind: "text"\|"screenshot"\|"photo"\|"pdf"\|"data", bytes, url?, screenshot?}` in write order; `url` (source URL) for photos and PDFs; `data` = the Gözcü's `rows.json` / `gozcu-durum.json`; `screenshot` (1.3.2) `"top"` \| `"damage"` on a Gözcü page screenshot saved as a photo (`foto-91.jpg` / `foto-92.jpg`, no `url`); `meta.json` itself is not listed |
-| `report_links` | string[] | links not downloaded: non-PDF pages, PDFs over the limit of 3, PDFs when the option is off, failed or non-PDF downloads; every report-link candidate in a Gözcü detail capture (it downloads no PDF). Always `[]` on a results page. |
+| `files` | array | `{name, kind: "text"\|"screenshot"\|"photo"\|"pdf"\|"data", bytes, url?, screenshot?, report_image?}` in write order; `url` (source URL) for photos and PDFs; `data` = the Gözcü's `rows.json` / `gozcu-durum.json`; `screenshot` (1.3.2) `"top"` \| `"damage"` (1.6 also `"ekspertiz"`) on a Gözcü page screenshot saved as a photo (`foto-91.jpg` / `foto-92.jpg` / `foto-93.jpg`, no `url`); `report_image: true` (1.6) on a picture of the listing's ekspertiz report (`foto-94` … `foto-96`); `meta.json` itself is not listed |
+| `report_links` | string[] | links not downloaded: non-PDF pages, PDFs over the limit of 3, PDFs when the option is off, failed or non-PDF downloads; in a Gözcü detail capture every report-link candidate except (1.6) the up to 2 PDFs it saved. Always `[]` on a results page. |
 | `json_ld` | array | parsed JSON-LD blocks (`{"unparsed": "..."}` when invalid); `telephone`, `faxNumber`, `email` keys removed; phones scrubbed |
 | `og` | object | `og:*` meta values, first occurrence wins |
 | `errors` | string[] | Turkish warnings, e.g. `ekspertiz-1.pdf indirilemedi: zaman aşımı (TIMEOUT)` (Chrome's error code in parentheses), `foto-03.jpg: resim değil (text/html), silindi`, a screenshot that failed, a link that was not a PDF |
@@ -303,9 +314,29 @@ by one, like a person following the row's link (decisions.md U20: "bi aç bak a�
   error ends in "(ilan sayfasında)" or "(2. sonuç sayfası)", the tab is left on that page for the
   user, "Yeniden başlat" takes it back to the saved search; an HTTP 404/410 or a redirect away from
   the listing is a removed listing: skipped). Then the manual capture's readers: page text, hidden
-  sections, `HASAR ŞEMASI`, `ALANLAR`, report links, up to 6 photos. No PDF download, no click (never
-  "telefonu göster"), no typing. At the end the tab goes back to the saved search URL, whose page is
-  checked for a wall as well.
+  sections, `HASAR ŞEMASI`, `ALANLAR`, report links, up to 6 photos. No typing; before 1.6 no click and
+  no PDF download. At the end the tab goes back to the saved search URL, whose page is checked for a
+  wall as well.
+- Section tabs (1.6, `lib/page-sections.js`), after the page text is read: the page's own visible
+  tabs / accordions of the main content whose short label names a section (Açıklama, Boya, Değişen,
+  Tramer, Hasar, Ekspertiz, Araç / İlan bilgileri, Özellikler, Donanım, Teknik; "Devamını oku" of a
+  shortened description) are clicked one by one, at most 8, damage tabs last so their content stays
+  on screen; each waits 0.8 s and then until the page text stops changing (at most 4 s). Never
+  clicked: a control already open (`aria-selected` / `aria-expanded`, an open `<details>`, an
+  active class), a link to another page (only listed), and any label about a phone, a message,
+  WhatsApp, favourites, sharing, complaints, offers, credit / insurance, login, maps, exchange,
+  buying, campaigns, damage-history queries ("sorgula"), booking an ekspertiz ("yaptır"), the seller,
+  other / similar listings, printing, downloads, videos or photos. A click that leads to another page
+  ends the tabs: the listing is read again later without them. The text each click brought goes to
+  `AÇILAN SEKMELER`; then `lib/page-damage.js` reads the per-part damage (`HASAR ŞEMASI`, when the
+  diagram had no classes). Fixed waits, no randomness, nothing typed or hovered.
+- Ekspertiz report (1.6): up to 2 PDFs the page links (as the manual capture: `.pdf` paths and
+  sahibinden's `/expertise/<n>/`) are downloaded as `ekspertiz-N.pdf` (60 s each; a non-PDF answer is
+  deleted and stays a link); up to 3 pictures of the report — an `<img>` or a link to a picture whose
+  file name says "ekspertiz" or whose alt / title / caption / link text names the report ("Ekspertiz
+  raporu", "ekspertiz sonucu"; a title "… EKSPERTİZLİ" in a gallery picture's alt does not count; no
+  adverts, logos, icons) — as `foto-94` … `foto-96` (`report_image: true`, the type from the answer).
+  A report picture that is only the n-th gallery photo, with nothing naming it, is not recognised.
 - Screenshots (1.3.2), after the readers and before the next page, with no page load: the page is
   scrolled to its top and `chrome.tabs.captureVisibleTab` takes `foto-91.jpg` (title, price box, main
   photo, info table; JPEG quality 70). Then the damage section the page shows is looked for with the
@@ -328,12 +359,18 @@ by one, like a person following the row's link (decisions.md U20: "bi aç bak a�
   one colour (at least 99.5 % of a 96-pixel-wide sample within 16 levels of its mean colour: a
   minimized window, a locked screen, nothing painted) is dropped. With no grant, a tab that cannot
   be brought forward or a blank picture, the capture has no screenshot (no second one either) and
-  says why in `errors` (`Ekran görüntüsü alınamadı: …`); nothing else changes.
+  says why in `errors` (`Ekran görüntüsü alınamadı: …`); nothing else changes. 1.6: before
+  `foto-91.jpg` the Gözcü waits up to 2.5 s for the pictures in view still loading; the damage
+  section `readDamage` read (its parts / legend, after the damage tab was opened) is the first target
+  for `foto-92.jpg`; then the ekspertiz part (a report picture of the page, else an embedded report
+  viewer, else a title "Ekspertiz Raporu / Bilgisi / Sonucu") is brought into view the same way for
+  `foto-93.jpg` (`screenshot: "ekspertiz"`) unless the last screenshot shows it already.
 - The capture: folder `<yyyyMMdd-HHmmss>_<site>_<listing id>`; `sayfa.txt` exactly as a manual
   `ilan` capture plus the header lines `Gözcü detay: evet` (never `Gözcü: evet`) and `Satır URL: <the
   row link it was opened from, as in LİSTE SATIRLARI>`; `foto-01.<ext>` …
   `foto-06.<ext>` (kind `photo`); 1.3.2 `foto-91.jpg` / `foto-92.jpg` (kind `photo`, `screenshot`
-  `top` / `damage`, no `url`); `meta.json` last: `url` the listing link (canonical when on the
+  `top` / `damage`, no `url`; 1.6 `foto-93.jpg` `ekspertiz`); 1.6 `foto-94` … `foto-96` (report
+  pictures, `report_image: true`) and `ekspertiz-N.pdf` (kind `pdf`); `meta.json` last: `url` the listing link (canonical when on the
   same site and with the same listing id), `site` the watch's site, `listing_id` from that URL (else
   the row's id), `note` `""`, `report_links` every report-link candidate. The row of the same listing
   came earlier in a rule-6 capture; the app treats the detail as described in watcher rule 8.
